@@ -1,0 +1,252 @@
+import { mkdir } from "node:fs/promises";
+import { chromium } from "playwright-core";
+
+const BASE = "http://localhost:3210";
+const SHOTS = "tools/shots";
+
+const browser = await chromium.launch({
+  executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  headless: true,
+  args: ["--hide-scrollbars"],
+});
+
+const context = await browser.newContext({
+  viewport: { width: 1440, height: 1000 },
+  deviceScaleFactor: 1,
+});
+const page = await context.newPage();
+
+const errors = [];
+page.on("console", (message) => {
+  if (message.type() === "error") errors.push(message.text());
+});
+page.on("pageerror", (error) => errors.push(error.message));
+
+await mkdir(SHOTS, { recursive: true });
+
+const results = [];
+let step = "init";
+
+function assert(condition, label) {
+  if (!condition) throw new Error(`[${step}] ${label}`);
+  results.push(`PASS  ${step} — ${label}`);
+}
+
+async function until(predicate, label, timeout = 6000) {
+  const started = Date.now();
+  while (Date.now() - started < timeout) {
+    if (await predicate()) return;
+    await page.waitForTimeout(80);
+  }
+  throw new Error(`[${step}] timeout: ${label}`);
+}
+
+async function shot(name) {
+  await page.screenshot({ path: `${SHOTS}/${name}.png` });
+}
+
+async function textOf(locator) {
+  return (await locator.innerText()).toLowerCase();
+}
+
+async function open(path) {
+  await page.goto(`${BASE}${path}`, { waitUntil: "load", timeout: 60000 });
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(500);
+}
+
+try {
+  /* ————— Домашняя полка ————— */
+
+  await open("/");
+  const infoTitle = page.locator("aside h3");
+  const shelfDeck = page.getByRole("region", { name: "Полка тайтлов" });
+
+  step = "home/initial";
+  assert((await textOf(infoTitle)).includes("евангелион"), "активный тайтл — Евангелион");
+  assert((await shelfDeck.count()) === 1, "общая колода найдена");
+  await shot("verify-home-initial");
+
+  step = "home/next";
+  await page.getByRole("button", { name: "Следующий тайтл", exact: true }).click();
+  await until(async () => (await textOf(infoTitle)).includes("фрирен"), "инфо переключилось на Фрирен");
+  await page.waitForTimeout(750);
+  assert(
+    (await page.getByRole("link", { name: /Открыть экспонат/ }).getAttribute("href")) === "/title/frieren",
+    "CTA ведёт на /title/frieren",
+  );
+  await shot("verify-home-frieren");
+
+  step = "home/upcoming";
+  await page.getByRole("button", { name: "Перейти к тайтлу 6: Монстр", exact: true }).click();
+  await until(async () => (await textOf(infoTitle)).includes("монстр"), "инфо переключилось на Монстр");
+  await page.waitForTimeout(700);
+  assert((await page.getByRole("link", { name: /Открыть экспонат/ }).count()) === 0, "у тайтла в работе нет ссылки-CTA");
+  assert((await page.getByText("Экспонат в работе").count()) >= 1, "показан статус «Экспонат в работе»");
+
+  step = "home/keyboard";
+  await page.getByRole("button", { name: "Перейти к тайтлу 1: Евангелион", exact: true }).click();
+  await until(async () => (await textOf(infoTitle)).includes("евангелион"), "возврат к Евангелиону");
+  await shelfDeck.focus();
+  await page.keyboard.press("ArrowRight");
+  await until(async () => (await textOf(infoTitle)).includes("фрирен"), "ArrowRight → Фрирен");
+  await page.keyboard.press("End");
+  await until(async () => (await textOf(infoTitle)).includes("монстр"), "End → Монстр");
+  await page.keyboard.press("Home");
+  await until(async () => (await textOf(infoTitle)).includes("евангелион"), "Home → Евангелион");
+
+  step = "home/drag";
+  const deckBox = await shelfDeck.boundingBox();
+  if (!deckBox) throw new Error("deck bounding box not found");
+  const centerY = deckBox.y + deckBox.height / 2;
+  await page.mouse.move(deckBox.x + deckBox.width * 0.55, centerY);
+  await page.mouse.down();
+  for (let i = 1; i <= 14; i += 1) {
+    await page.mouse.move(deckBox.x + deckBox.width * 0.55 - i * 18, centerY);
+    await page.waitForTimeout(14);
+  }
+  await page.mouse.up();
+  await until(
+    async () => (await textOf(infoTitle)).includes("фрирен"),
+    "перетаскивание влево → Фрирен",
+  );
+  await page.waitForTimeout(700);
+  await shot("verify-home-dragged");
+
+  step = "home/open-cta";
+  await page.getByRole("button", { name: "Перейти к тайтлу 1: Евангелион", exact: true }).click();
+  await until(async () => (await textOf(infoTitle)).includes("евангелион"), "снова Евангелион");
+  await page.getByRole("link", { name: /Открыть экспонат/ }).click();
+  await page.waitForURL("**/title/evangelion");
+  await page.waitForTimeout(700);
+  assert(page.url().endsWith("/title/evangelion"), "клик по CTA открыл страницу Евангелиона");
+
+  /* ————— Евангелион ————— */
+
+  step = "eva/characters";
+  const evaCharacterInfo = page.locator(
+    "section[aria-labelledby='characters-title'] h3",
+  );
+  const evaDeck = page.getByRole("region", { name: "Персонажи Евангелиона" });
+  assert((await textOf(evaCharacterInfo)).includes("синдзи икари"), "первый персонаж — Синдзи");
+  await page.getByRole("button", { name: "Следующий персонаж", exact: true }).click();
+  await until(async () => (await textOf(evaCharacterInfo)).includes("аска"), "next → Аска");
+  await page.getByRole("button", { name: "Выбрать персонажа: Рэй Аянами", exact: true }).click();
+  await until(async () => (await textOf(evaCharacterInfo)).includes("рэй аянами"), "tick → Рэй");
+  await evaDeck.focus();
+  await page.keyboard.press("ArrowRight");
+  await until(async () => (await textOf(evaCharacterInfo)).includes("мисато"), "ArrowRight → Мисато");
+  await page.keyboard.press("ArrowLeft");
+  await until(async () => (await textOf(evaCharacterInfo)).includes("рэй аянами"), "ArrowLeft → Рэй");
+  await page.locator("#characters-title").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(700);
+  await shot("verify-eva-characters");
+
+  step = "eva/at-field";
+  const atPanel = page.locator('[class*="atPanel"]').first();
+  await atPanel.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  const panelBox = await atPanel.boundingBox();
+  if (!panelBox) throw new Error("atPanel bounding box not found");
+  await page.mouse.move(panelBox.x + panelBox.width * 0.3, panelBox.y + panelBox.height * 0.4);
+  await page.waitForTimeout(200);
+  const atX = await atPanel.evaluate((el) => el.style.getPropertyValue("--at-x"));
+  const atY = await atPanel.evaluate((el) => el.style.getPropertyValue("--at-y"));
+  assert(atX !== "" && atX !== "50%", `--at-x реагирует на курсор (${atX || "empty"})`);
+  assert(atY !== "" && atY !== "50%", `--at-y реагирует на курсор (${atY || "empty"})`);
+
+  step = "eva/hover-leave";
+  await page.mouse.move(20, 20);
+  await page.waitForTimeout(150);
+  const atXReset = await atPanel.evaluate((el) => el.style.getPropertyValue("--at-x"));
+  assert(atXReset === "50%", "после ухода курсора поле возвращается в центр");
+
+  /* ————— Фрирен ————— */
+
+  await open("/title/frieren");
+  step = "frieren/characters";
+  const frierenInfo = page.locator(
+    "section[aria-labelledby='characters-title'] h3",
+  );
+  assert((await textOf(frierenInfo)).includes("фрирен"), "первый спутник — Фрирен");
+  await page.getByRole("button", { name: "Следующий персонаж", exact: true }).click();
+  await until(async () => (await textOf(frierenInfo)).includes("ферн"), "next → Ферн");
+  await page.getByRole("button", { name: "Выбрать персонажа: Штарк", exact: true }).click();
+  await until(async () => (await textOf(frierenInfo)).includes("штарк"), "tick → Штарк");
+
+  step = "frieren/time";
+  const status = page.getByRole("status").first();
+  await page.getByRole("button", { name: "100 лет", exact: true }).click();
+  await until(async () => (await textOf(status)).includes("через 100 лет"), "статус обновился на 100 лет");
+  await page.waitForTimeout(1100);
+  assert(
+    (await page.getByRole("button", { name: "100 лет", exact: true }).getAttribute("aria-pressed")) === "true",
+    "кнопка 100 лет нажата",
+  );
+  const timePanel = page.locator('[class*="timePanel"]').first();
+  await timePanel.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(900);
+  await timePanel.screenshot({ path: `${SHOTS}/verify-frieren-time-100.png` });
+  await page.getByRole("button", { name: "50 лет", exact: true }).click();
+  await until(async () => (await textOf(status)).includes("через 50 лет"), "статус обновился на 50 лет");
+  await page.waitForTimeout(900);
+  await timePanel.screenshot({ path: `${SHOTS}/verify-frieren-time-50.png` });
+
+  /* ————— 404 ————— */
+
+  step = "not-found";
+  const response = await page.goto(`${BASE}/title/unknown`, {
+    waitUntil: "load",
+    timeout: 60000,
+  });
+  assert((await response?.status()) === 404, "неизвестный slug отдаёт 404");
+  assert(
+    (await page.getByText(/Такого/).count()) >= 1,
+    "кастомная страница 404 отрисована",
+  );
+
+  /* ————— Мобильный overflow ————— */
+
+  step = "mobile/overflow";
+  const mobile = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 1,
+    isMobile: true,
+    hasTouch: true,
+  });
+  for (const path of ["/", "/title/evangelion", "/title/frieren"]) {
+    await mobile.goto(`${BASE}${path}`, { waitUntil: "load", timeout: 60000 });
+    await mobile.evaluate(() => document.fonts.ready);
+    await mobile.waitForTimeout(500);
+    const metrics = await mobile.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    }));
+    assert(
+      metrics.scrollWidth <= metrics.innerWidth + 1,
+      `${path}: нет горизонтального переполнения (${metrics.scrollWidth} ≤ ${metrics.innerWidth})`,
+    );
+  }
+  await mobile.close();
+
+  step = "console";
+  // 404-ресурс — ожидаемый побочный эффект проверки not-found выше.
+  const unexpectedErrors = errors.filter(
+    (message) => !message.includes("status of 404 (Not Found)"),
+  );
+  assert(
+    unexpectedErrors.length === 0,
+    `нет неожиданных ошибок в консоли (${unexpectedErrors.length})`,
+  );
+
+  console.log(results.join("\n"));
+  console.log(`\nALL ${results.length} CHECKS PASSED`);
+} catch (error) {
+  console.log(results.join("\n"));
+  console.error(`\nFAILED: ${error.message}`);
+  if (errors.length) console.error("Console errors:", errors);
+  process.exitCode = 1;
+} finally {
+  await context.close();
+  await browser.close();
+}

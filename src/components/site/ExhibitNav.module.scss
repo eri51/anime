@@ -1,0 +1,73 @@
+@use "../../styles/mixins" as *;
+
+.nav {
+  position: fixed;
+  z-index: 60;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 64px;
+  padding-inline: var(--page-x);
+  color: var(--t-ink);
+  background: color-mix(in srgb, var(--t-bg) 78%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--t-ink) 12%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  @include kicker;
+}
+
+.back,
+.next {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  white-space: nowrap;
+  transition: color 0.25s ease, opacity 0.25s ease;
+
+  &:hover {
+    color: var(--t-accent);
+  }
+}
+
+.center {
+  display: none;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+
+  @include up($bp-md) {
+    display: flex;
+  }
+}
+
+.number {
+  color: var(--t-accent);
+}
+
+.title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.65;
+}
+
+.nextLabel {
+  opacity: 0.55;
+
+  @include down($bp-sm) {
+    display: none;
+  }
+}
+
+.next {
+  max-width: 48vw;
+  overflow: hidden;
+
+  > span:nth-child(2) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

@@ -1,0 +1,68 @@
+@use "../styles/mixins" as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 64px var(--page-x);
+  background:
+    radial-gradient(
+      ellipse at 75% 20%,
+      rgba(255, 91, 46, 0.16),
+      transparent 55%
+    ),
+    var(--site-bg);
+  color: var(--site-ink);
+}
+
+.kicker {
+  color: var(--site-muted);
+  @include kicker;
+  font-size: 0.64rem;
+}
+
+.title {
+  max-width: 1000px;
+  margin-top: 22px;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 7rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 0.93;
+  text-transform: uppercase;
+
+  span {
+    color: transparent;
+    -webkit-text-stroke: 1.2px var(--site-ink);
+  }
+}
+
+.note {
+  max-width: 420px;
+  margin-top: 22px;
+  color: var(--site-muted);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.link {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 10px;
+  margin-top: 34px;
+  padding: 14px 18px;
+  background: var(--site-accent);
+  color: var(--site-accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease;
+
+  &:hover {
+    background: color-mix(in srgb, var(--site-accent) 84%, white);
+  }
+}

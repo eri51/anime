@@ -1,0 +1,60 @@
+# Зависимости
+/node_modules/
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+
+# Сборка, тесты и кэш
+/build/
+/coverage/
+/.turbo/
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+
+# Переменные окружения и секреты
+.env
+.env.*
+!.env.example
+*.pem
+
+# Логи
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+*.log
+
+# Playwright
+/playwright-report/
+/test-results/
+/blob-report/
+/playwright/.cache/
+
+# Деплой
+/.vercel/
+
+# Редакторы и ОС
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.iml
+
+# Next.js генерирует этот файл при next dev
+AGENTS.md
+
+# Локальные скриншоты UI-проверок.
+# Нужные для README лежат в docs/screenshots и отслеживаются.
+/tools/shots/

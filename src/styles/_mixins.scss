@@ -1,0 +1,29 @@
+$bp-xl: 1280px;
+$bp-lg: 1040px;
+$bp-md: 840px;
+$bp-sm: 600px;
+
+@mixin down($bp) {
+  @media (max-width: #{$bp - 0.02px}) {
+    @content;
+  }
+}
+
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@mixin text-balance {
+  text-wrap: balance;
+}

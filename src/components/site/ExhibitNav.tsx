@@ -1,0 +1,42 @@
+import Link from "next/link";
+import type { Title } from "@/content/types";
+import styles from "./ExhibitNav.module.scss";
+
+type ExhibitNavProps = {
+  index: number;
+  total: number;
+  next: Title;
+  title: string;
+};
+
+/** Общий «корешок» альбома для страниц-экспонатов. */
+export function ExhibitNav({ index, total, next, title }: ExhibitNavProps) {
+  const number = String(index).padStart(2, "0");
+  const totalLabel = String(total).padStart(2, "0");
+
+  return (
+    <header className={styles.nav}>
+      <Link href="/" className={styles.back} aria-label="Вернуться на полку">
+        <span aria-hidden="true">←</span>
+        <span>Полка</span>
+      </Link>
+
+      <p className={styles.center}>
+        <span className={styles.number}>
+          {number} / {totalLabel}
+        </span>
+        <span className={styles.title}>{title}</span>
+      </p>
+
+      <Link
+        href={`/title/${next.slug}`}
+        className={styles.next}
+        aria-label={`Следующий экспонат: ${next.title}`}
+      >
+        <span className={styles.nextLabel}>Следующий</span>
+        <span>{next.title}</span>
+        <span aria-hidden="true">↗</span>
+      </Link>
+    </header>
+  );
+}
