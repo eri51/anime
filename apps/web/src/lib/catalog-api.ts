@@ -1,9 +1,12 @@
 import { createApiClient } from "@kadroteka/api-client";
 
 import type {
+  CatalogFacets,
+  CatalogSort,
   ExhibitStatus,
-  TagFacet,
+  Season,
   TitleDetail,
+  TitleFormat,
   TitleListResponse,
   TitleSummary,
 } from "./api-types";
@@ -24,9 +27,14 @@ type FetchOptions = {
 
 export type TitlesQuery = {
   search?: string;
-  tag?: string;
+  genres?: string[];
+  tags?: string[];
   exhibitStatus?: ExhibitStatus;
   onShelf?: boolean;
+  season?: Season;
+  year?: number;
+  format?: TitleFormat;
+  sort?: CatalogSort;
   page?: number;
   pageSize?: number;
 };
@@ -37,6 +45,11 @@ function assertResponse(response: Response, description: string): void {
   }
 }
 
+function joinList(values: string[] | undefined): string | undefined {
+  if (!values || values.length === 0) return undefined;
+  return values.join(",");
+}
+
 export async function getTitles(
   query: TitlesQuery = {},
   options: FetchOptions = {},
@@ -45,9 +58,14 @@ export async function getTitles(
     params: {
       query: {
         search: query.search,
-        tag: query.tag,
+        genre: joinList(query.genres),
+        tag: joinList(query.tags),
         exhibitStatus: query.exhibitStatus,
         onShelf: query.onShelf,
+        season: query.season,
+        year: query.year,
+        format: query.format,
+        sort: query.sort,
         page: query.page,
         pageSize: query.pageSize,
       },
@@ -102,17 +120,17 @@ export async function getReadyExhibits(
   return response.items;
 }
 
-export async function getTags(
+export async function getCatalogFacets(
   options: FetchOptions = {},
-): Promise<TagFacet[]> {
-  const { data, response } = await api.GET("/api/v1/tags", {
+): Promise<CatalogFacets> {
+  const { data, response } = await api.GET("/api/v1/catalog/facets", {
     cache: options.cache ?? defaultCache,
   });
 
-  assertResponse(response, "Не удалось загрузить список тегов");
+  assertResponse(response, "Не удалось загрузить фасеты каталога");
 
   if (!data) {
-    throw new Error("API вернул пустой ответ для списка тегов");
+    throw new Error("API вернул пустой ответ для фасетов каталога");
   }
 
   return data;

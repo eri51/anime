@@ -50,9 +50,11 @@ type SeedTitle = {
   original: string;
   romaji: string;
   year: number;
+  season: "WINTER" | "SPRING" | "SUMMER" | "FALL" | null;
   format: "TV_SERIES" | "MOVIE" | "MANGA";
   episodes: string;
   logline: string;
+  genres: string[];
   tags: string[];
   theme: SeedTheme;
   coverMotif:
@@ -82,6 +84,7 @@ function titleInput(title: SeedTitle) {
     original: title.original,
     romaji: title.romaji,
     year: title.year,
+    season: title.season,
     format: title.format,
     episodes: title.episodes,
     logline: title.logline,
@@ -125,12 +128,29 @@ async function seed(): Promise<void> {
         });
 
         await tx.titleTag.deleteMany({ where: { titleId: savedTitle.id } });
+        await tx.titleGenre.deleteMany({ where: { titleId: savedTitle.id } });
         await tx.titleCharacter.deleteMany({
           where: { titleId: savedTitle.id },
         });
         await tx.editorialReview.deleteMany({
           where: { titleId: savedTitle.id },
         });
+
+        for (const [position, name] of title.genres.entries()) {
+          const genre = await tx.genre.upsert({
+            where: { name },
+            create: { name },
+            update: {},
+          });
+
+          await tx.titleGenre.create({
+            data: {
+              titleId: savedTitle.id,
+              genreId: genre.id,
+              position,
+            },
+          });
+        }
 
         for (const [position, name] of title.tags.entries()) {
           const tag = await tx.tag.upsert({
@@ -178,10 +198,14 @@ async function seed(): Promise<void> {
       });
     }
 
+    await prisma.tag.deleteMany({ where: { titles: { none: {} } } });
+    await prisma.genre.deleteMany({ where: { titles: { none: {} } } });
+
     const titleCount = await prisma.title.count();
     const tagCount = await prisma.tag.count();
+    const genreCount = await prisma.genre.count();
     console.log(
-      `Seeded ${seedData.titles.length} titles (${titleCount} in database, ${tagCount} tags).`,
+      `Seeded ${seedData.titles.length} titles (${titleCount} in database, ${tagCount} tags, ${genreCount} genres).`,
     );
   } finally {
     await prisma.$disconnect();

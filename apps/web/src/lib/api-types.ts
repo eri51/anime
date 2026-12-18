@@ -1,18 +1,24 @@
 import type { TitleDetail } from "@kadroteka/api-client";
 
 export type {
+  CatalogFacets,
+  CatalogSort,
   EditorialAxis,
   EditorialReview,
   EditorialReviewSummary,
+  FormatFacet,
+  NamedFacet,
   PaginationMeta,
-  TagFacet,
+  SeasonFacet,
   TitleCharacter,
   TitleDetail,
   TitleListResponse,
   TitleSummary,
   TitleTheme,
+  YearFacet,
 } from "@kadroteka/api-client";
 
 export type TitleFormat = TitleDetail["format"];
 export type ExhibitStatus = TitleDetail["exhibitStatus"];
 export type CoverMotif = TitleDetail["coverMotif"];
+export type Season = NonNullable<TitleDetail["season"]>;

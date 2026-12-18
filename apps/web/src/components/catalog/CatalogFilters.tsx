@@ -1,132 +1,225 @@
 import Link from "next/link";
 
-import type { TagFacet } from "@/lib/api-types";
+import type { CatalogFacets } from "@/lib/api-types";
 import {
-  buildCatalogHref,
+  CATALOG_SEASON_LABELS,
+  CATALOG_SORT_LABELS,
+  CATALOG_STATUS_LABELS,
+  hasCatalogFilters,
   type CatalogQueryState,
-  type CatalogStatusFilter,
 } from "@/lib/catalog-query";
-import { cx } from "@/lib/cx";
+import { formatTitleFormat } from "@/lib/format";
+import { CatalogFilterForm } from "./CatalogFilterForm";
 import styles from "./CatalogView.module.scss";
 
 type CatalogFiltersProps = {
   query: CatalogQueryState;
-  tags: readonly TagFacet[];
+  facets: CatalogFacets;
 };
 
-const STATUS_OPTIONS: ReadonlyArray<{
-  value: CatalogStatusFilter | null;
-  label: string;
-}> = [
-  { value: null, label: "Все истории" },
-  { value: "ready", label: "Экспонат собран" },
-  { value: "in_progress", label: "В работе" },
-];
-
-export function CatalogFilters({ query, tags }: CatalogFiltersProps) {
-  const hasFilters = Boolean(query.search || query.tag || query.status);
+export function CatalogFilters({ query, facets }: CatalogFiltersProps) {
+  const hasFilters = hasCatalogFilters(query);
 
   return (
     <aside className={styles.filters} aria-label="Фильтры каталога">
       <h2 className={styles.filtersTitle}>Фильтры</h2>
 
-      <form action="/catalog" method="get" className={styles.searchForm}>
-        <label className={styles.filterLabel} htmlFor="catalog-search">
-          Поиск
-        </label>
-        <div className={styles.searchRow}>
-          <input
-            id="catalog-search"
-            name="search"
-            type="search"
-            className={styles.searchInput}
-            defaultValue={query.search}
-            placeholder="название или тег"
-            enterKeyHint="search"
-          />
-          {query.tag ? (
-            <input type="hidden" name="tag" value={query.tag} />
-          ) : null}
-          {query.status ? (
-            <input type="hidden" name="status" value={query.status} />
-          ) : null}
-          <button type="submit" className={styles.searchButton}>
-            Найти
-          </button>
+      <CatalogFilterForm className={styles.filterForm}>
+        <div className={styles.filterBlock}>
+          <label className={styles.filterLabel} htmlFor="catalog-search">
+            Поиск
+          </label>
+          <div className={styles.searchRow}>
+            <input
+              id="catalog-search"
+              name="search"
+              type="search"
+              className={styles.searchInput}
+              defaultValue={query.search}
+              placeholder="название или жанр"
+              enterKeyHint="search"
+            />
+            <button type="submit" className={styles.searchButton}>
+              Найти
+            </button>
+          </div>
         </div>
-      </form>
 
-      <fieldset className={styles.filterGroup}>
-        <legend className={styles.filterLabel}>Экспонат</legend>
-        <ul className={styles.filterList}>
-          {STATUS_OPTIONS.map((option) => {
-            const active = query.status === option.value;
-            const href = buildCatalogHref(query, {
-              status: option.value,
-              page: 1,
-            });
+        <div className={styles.filterBlock}>
+          <label className={styles.filterLabel} htmlFor="catalog-sort">
+            Сортировка
+          </label>
+          <select
+            id="catalog-sort"
+            name="sort"
+            className={styles.select}
+            defaultValue={query.sort}
+          >
+            {Object.entries(CATALOG_SORT_LABELS).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
 
-            return (
-              <li key={option.label}>
-                <Link
-                  href={href}
-                  className={cx(
-                    styles.filterLink,
-                    active && styles.filterActive,
-                  )}
-                  aria-current={active ? "true" : undefined}
-                >
-                  {option.label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </fieldset>
-
-      <fieldset className={styles.filterGroup}>
-        <legend className={styles.filterLabel}>Теги</legend>
-        <ul className={styles.tagList}>
-          <li>
-            <Link
-              href={buildCatalogHref(query, { tag: "", page: 1 })}
-              className={cx(styles.tagLink, !query.tag && styles.tagActive)}
-              aria-current={!query.tag ? "true" : undefined}
+        <div className={styles.selectPair}>
+          <div className={styles.filterBlock}>
+            <label className={styles.filterLabel} htmlFor="catalog-season">
+              Сезон
+            </label>
+            <select
+              id="catalog-season"
+              name="season"
+              className={styles.select}
+              defaultValue={query.season ?? ""}
             >
-              все
+              <option value="">любой</option>
+              {facets.seasons.map(({ season }) => (
+                <option key={season} value={season}>
+                  {CATALOG_SEASON_LABELS[season]}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className={styles.filterBlock}>
+            <label className={styles.filterLabel} htmlFor="catalog-year">
+              Год
+            </label>
+            <select
+              id="catalog-year"
+              name="year"
+              className={styles.select}
+              defaultValue={query.year ? String(query.year) : ""}
+            >
+              <option value="">любой</option>
+              {facets.years.map(({ year }) => (
+                <option key={year} value={year}>
+                  {year}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div className={styles.selectPair}>
+          <div className={styles.filterBlock}>
+            <label className={styles.filterLabel} htmlFor="catalog-format">
+              Тип
+            </label>
+            <select
+              id="catalog-format"
+              name="format"
+              className={styles.select}
+              defaultValue={query.format ?? ""}
+            >
+              <option value="">любой</option>
+              {facets.formats.map(({ format }) => (
+                <option key={format} value={format}>
+                  {formatTitleFormat(format)}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className={styles.filterBlock}>
+            <label className={styles.filterLabel} htmlFor="catalog-status">
+              Экспонат
+            </label>
+            <select
+              id="catalog-status"
+              name="status"
+              className={styles.select}
+              defaultValue={query.status ?? ""}
+            >
+              <option value="">любой</option>
+              {Object.entries(CATALOG_STATUS_LABELS).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <details
+          className={styles.filterGroup}
+          open={query.genres.length > 0}
+        >
+          <summary className={styles.filterLabel}>
+            Жанры
+            {query.genres.length > 0 ? (
+              <span className={styles.filterCount}>
+                {" "}
+                · {query.genres.length}
+              </span>
+            ) : null}
+          </summary>
+          <div className={styles.checkList}>
+            {facets.genres.map((genre) => (
+              <label key={genre.name} className={styles.checkItem}>
+                <input
+                  type="checkbox"
+                  name="genre"
+                  value={genre.name}
+                  aria-label={genre.name}
+                  defaultChecked={query.genres.includes(genre.name)}
+                />
+                <span>{genre.name}</span>
+                <span className={styles.checkCount} aria-hidden="true">
+                  {genre.count}
+                </span>
+              </label>
+            ))}
+          </div>
+        </details>
+
+        <details className={styles.filterGroup} open={query.tags.length > 0}>
+          <summary className={styles.filterLabel}>
+            Теги
+            {query.tags.length > 0 ? (
+              <span className={styles.filterCount}>
+                {" "}
+                · {query.tags.length}
+              </span>
+            ) : null}
+          </summary>
+          <div className={styles.checkList}>
+            {facets.tags.map((tag) => (
+              <label key={tag.name} className={styles.checkItem}>
+                <input
+                  type="checkbox"
+                  name="tag"
+                  value={tag.name}
+                  aria-label={tag.name}
+                  defaultChecked={query.tags.includes(tag.name)}
+                />
+                <span>{tag.name}</span>
+                <span className={styles.checkCount} aria-hidden="true">
+                  {tag.count}
+                </span>
+              </label>
+            ))}
+          </div>
+        </details>
+
+        <p className={styles.filterHint}>
+          Внутри жанров и тегов подходит любой выбранный. Остальные условия
+          сужают выборку.
+        </p>
+
+        <div className={styles.filterActions}>
+          <button type="submit" className={styles.applyButton}>
+            Применить
+          </button>
+          {hasFilters ? (
+            <Link href="/catalog" className={styles.resetLink}>
+              Сбросить всё
             </Link>
-          </li>
-          {tags.map((tag) => {
-            const active = query.tag === tag.name;
-            const href = buildCatalogHref(query, {
-              tag: active ? "" : tag.name,
-              page: 1,
-            });
-
-            return (
-              <li key={tag.name}>
-                <Link
-                  href={href}
-                  className={cx(
-                    styles.tagLink,
-                    active && styles.tagActive,
-                  )}
-                  aria-current={active ? "true" : undefined}
-                >
-                  {tag.name}
-                  <span className={styles.tagCount}>{tag.count}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </fieldset>
-
-      {hasFilters ? (
-        <Link href="/catalog" className={styles.resetLink}>
-          Сбросить всё
-        </Link>
-      ) : null}
+          ) : null}
+        </div>
+      </CatalogFilterForm>
     </aside>
   );
 }

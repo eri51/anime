@@ -1,7 +1,8 @@
 import Link from "next/link";
 
-import type { PaginationMeta, TagFacet, TitleSummary } from "@/lib/api-types";
+import type { CatalogFacets, PaginationMeta, TitleSummary } from "@/lib/api-types";
 import {
+  CATALOG_SORT_LABELS,
   buildCatalogHref,
   type CatalogQueryState,
 } from "@/lib/catalog-query";
@@ -14,15 +15,18 @@ import styles from "./CatalogView.module.scss";
 type CatalogViewProps = {
   titles: readonly TitleSummary[];
   meta: PaginationMeta;
-  tags: readonly TagFacet[];
+  facets: CatalogFacets;
   query: CatalogQueryState;
 };
 
-export function CatalogView({ titles, meta, tags, query }: CatalogViewProps) {
-  const resultsMeta =
+export function CatalogView({ titles, meta, facets, query }: CatalogViewProps) {
+  const pageLabel =
     meta.totalPages > 1
       ? `Страница ${padNumber(meta.page)} / ${padNumber(meta.totalPages)}`
-      : "Порядок полки";
+      : null;
+  const resultsMeta = pageLabel
+    ? `${CATALOG_SORT_LABELS[query.sort]} · ${pageLabel}`
+    : CATALOG_SORT_LABELS[query.sort];
 
   return (
     <main className={styles.page}>
@@ -35,8 +39,9 @@ export function CatalogView({ titles, meta, tags, query }: CatalogViewProps) {
         </h1>
         <div className={styles.heroFoot}>
           <p className={styles.heroLead}>
-            Все истории полки в одном месте: собранные экспонаты и те, что ещё
-            в работе. Поиск идёт по названию, оригиналу и тегам.
+            Все истории полки и каталога в одном месте. Поиск идёт по названию,
+            оригиналу, жанрам и тегам; фильтры помогают выбрать сезон, год и
+            тип, а сортировка — рейтинг или алфавит.
           </p>
           <p className={styles.heroNote}>
             Том I
@@ -47,7 +52,7 @@ export function CatalogView({ titles, meta, tags, query }: CatalogViewProps) {
       </section>
 
       <div className={styles.layout}>
-        <CatalogFilters query={query} tags={tags} />
+        <CatalogFilters query={query} facets={facets} />
 
         <section
           className={styles.results}
@@ -75,8 +80,8 @@ export function CatalogView({ titles, meta, tags, query }: CatalogViewProps) {
                 Под этот запрос ничего не нашлось
               </p>
               <p className={styles.emptyText}>
-                Попробуйте другое название, снимите тег или выберите другой
-                статус экспоната.
+                Попробуйте другое название, снимите часть жанров или тегов либо
+                выберите другой сезон или год.
               </p>
               <Link href="/catalog" className={styles.emptyLink}>
                 Показать весь каталог

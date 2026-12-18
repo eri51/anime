@@ -30,7 +30,7 @@ export interface paths {
         };
         /**
          * Список опубликованных тайтлов
-         * @description Поиск, фильтры по тегу и статусу экспоната, пагинация.
+         * @description Поиск, фильтры по жанрам, тегам, сезону, году и формату, сортировка и пагинация.
          */
         get: operations["TitlesController_list_v1"];
         put?: never;
@@ -58,7 +58,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/tags": {
+    "/api/v1/catalog/facets": {
         parameters: {
             query?: never;
             header?: never;
@@ -66,10 +66,10 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Теги опубликованных тайтлов
-         * @description Список тегов с количеством тайтлов для фильтра каталога.
+         * Фасеты каталога
+         * @description Жанры, теги, годы, сезоны и форматы опубликованных тайтлов с количеством для фильтров каталога.
          */
-        get: operations["TagsController_list_v1"];
+        get: operations["CatalogController_facets_v1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -142,6 +142,11 @@ export interface components {
             /** @example 1995 */
             year: number;
             /**
+             * @example FALL
+             * @enum {string|null}
+             */
+            season: "WINTER" | "SPRING" | "SUMMER" | "FALL" | null;
+            /**
              * @example TV_SERIES
              * @enum {string}
              */
@@ -152,11 +157,19 @@ export interface components {
             logline: string;
             /**
              * @example [
-             *       "меха",
-             *       "психология"
+             *       "апокалипсис",
+             *       "религия"
              *     ]
              */
             tags: string[];
+            /**
+             * @example [
+             *       "меха",
+             *       "психология",
+             *       "драма"
+             *     ]
+             */
+            genres: string[];
             /**
              * @example READY
              * @enum {string}
@@ -246,6 +259,11 @@ export interface components {
             /** @example 1995 */
             year: number;
             /**
+             * @example FALL
+             * @enum {string|null}
+             */
+            season: "WINTER" | "SPRING" | "SUMMER" | "FALL" | null;
+            /**
              * @example TV_SERIES
              * @enum {string}
              */
@@ -256,11 +274,19 @@ export interface components {
             logline: string;
             /**
              * @example [
-             *       "меха",
-             *       "психология"
+             *       "апокалипсис",
+             *       "религия"
              *     ]
              */
             tags: string[];
+            /**
+             * @example [
+             *       "меха",
+             *       "психология",
+             *       "драма"
+             *     ]
+             */
+            genres: string[];
             /**
              * @example READY
              * @enum {string}
@@ -280,14 +306,45 @@ export interface components {
             editorialReview: components["schemas"]["EditorialReviewDto"];
             characters: components["schemas"]["TitleCharacterDto"][];
         };
-        TagFacetDto: {
-            /** @example психология */
+        NamedFacetDto: {
+            /** @example приключения */
             name: string;
             /**
-             * @description Количество опубликованных тайтлов с этим тегом
-             * @example 2
+             * @description Количество опубликованных тайтлов с этим значением
+             * @example 8
              */
             count: number;
+        };
+        YearFacetDto: {
+            /** @example 2019 */
+            year: number;
+            /** @example 2 */
+            count: number;
+        };
+        SeasonFacetDto: {
+            /**
+             * @example SUMMER
+             * @enum {string}
+             */
+            season: "WINTER" | "SPRING" | "SUMMER" | "FALL";
+            /** @example 4 */
+            count: number;
+        };
+        FormatFacetDto: {
+            /**
+             * @example TV_SERIES
+             * @enum {string}
+             */
+            format: "TV_SERIES" | "MOVIE" | "MANGA";
+            /** @example 24 */
+            count: number;
+        };
+        CatalogFacetsDto: {
+            genres: components["schemas"]["NamedFacetDto"][];
+            tags: components["schemas"]["NamedFacetDto"][];
+            years: components["schemas"]["YearFacetDto"][];
+            seasons: components["schemas"]["SeasonFacetDto"][];
+            formats: components["schemas"]["FormatFacetDto"][];
         };
     };
     responses: never;
@@ -330,13 +387,20 @@ export interface operations {
     TitlesController_list_v1: {
         parameters: {
             query?: {
-                /** @description Поиск по названию, оригинальному названию, романизации или тегу */
+                /** @description Поиск по названию, оригинальному названию, романизации, жанру или тегу */
                 search?: string;
-                /** @description Название тега */
+                /** @description Названия жанров через запятую. Совпадение по любому из выбранных жанров. */
+                genre?: string;
+                /** @description Названия тегов через запятую. Совпадение по любому из выбранных тегов. */
                 tag?: string;
+                season?: "WINTER" | "SPRING" | "SUMMER" | "FALL";
+                year?: number;
+                format?: "TV_SERIES" | "MOVIE" | "MANGA";
                 exhibitStatus?: "READY" | "IN_PROGRESS";
                 /** @description Только тайтлы на кураторской полке главной страницы */
                 onShelf?: boolean;
+                /** @description Сортировка: shelf — порядок полки, rating — по рейтингу, title — по алфавиту, year — по году выхода (новые сначала) */
+                sort?: "shelf" | "rating" | "title" | "year";
                 page?: number;
                 pageSize?: number;
             };
@@ -391,7 +455,7 @@ export interface operations {
             };
         };
     };
-    TagsController_list_v1: {
+    CatalogController_facets_v1: {
         parameters: {
             query?: never;
             header?: never;
@@ -405,7 +469,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TagFacetDto"][];
+                    "application/json": components["schemas"]["CatalogFacetsDto"];
                 };
             };
         };

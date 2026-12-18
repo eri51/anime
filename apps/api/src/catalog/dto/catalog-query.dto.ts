@@ -3,6 +3,7 @@ import { Transform, Type } from "class-transformer";
 import {
   IsBoolean,
   IsEnum,
+  IsIn,
   IsInt,
   IsOptional,
   IsString,
@@ -11,11 +12,19 @@ import {
   Min,
 } from "class-validator";
 
-import { ExhibitStatus } from "../../generated/prisma/client.js";
+import {
+  ExhibitStatus,
+  Season,
+  TitleFormat,
+} from "../../generated/prisma/client.js";
+
+export const CATALOG_SORTS = ["shelf", "rating", "title", "year"] as const;
+export type CatalogSort = (typeof CATALOG_SORTS)[number];
 
 export class CatalogQueryDto {
   @ApiPropertyOptional({
-    description: "Поиск по названию, оригинальному названию, романизации или тегу",
+    description:
+      "Поиск по названию, оригинальному названию, романизации, жанру или тегу",
     maxLength: 120,
   })
   @IsOptional()
@@ -24,13 +33,42 @@ export class CatalogQueryDto {
   search?: string;
 
   @ApiPropertyOptional({
-    description: "Название тега",
-    maxLength: 60,
+    description:
+      "Названия жанров через запятую. Совпадение по любому из выбранных жанров.",
+    maxLength: 400,
   })
   @IsOptional()
   @IsString()
-  @MaxLength(60)
+  @MaxLength(400)
+  genre?: string;
+
+  @ApiPropertyOptional({
+    description:
+      "Названия тегов через запятую. Совпадение по любому из выбранных тегов.",
+    maxLength: 400,
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(400)
   tag?: string;
+
+  @ApiPropertyOptional({ enum: Season })
+  @IsOptional()
+  @IsEnum(Season)
+  season?: Season;
+
+  @ApiPropertyOptional({ minimum: 1900, maximum: 2100 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1900)
+  @Max(2100)
+  year?: number;
+
+  @ApiPropertyOptional({ enum: TitleFormat })
+  @IsOptional()
+  @IsEnum(TitleFormat)
+  format?: TitleFormat;
 
   @ApiPropertyOptional({ enum: ExhibitStatus })
   @IsOptional()
@@ -49,6 +87,16 @@ export class CatalogQueryDto {
   })
   @IsBoolean()
   onShelf?: boolean;
+
+  @ApiPropertyOptional({
+    enum: [...CATALOG_SORTS],
+    default: "shelf",
+    description:
+      "Сортировка: shelf — порядок полки, rating — по рейтингу, title — по алфавиту, year — по году выхода (новые сначала)",
+  })
+  @IsOptional()
+  @IsIn([...CATALOG_SORTS])
+  sort?: CatalogSort;
 
   @ApiPropertyOptional({ minimum: 1, default: 1 })
   @IsOptional()

@@ -1,8 +1,8 @@
 import createClient from "openapi-fetch";
 
-import type { components, paths } from "./schema.js";
+import type { components, operations, paths } from "./schema.js";
 
-export type { components, paths } from "./schema.js";
+export type { components, operations, paths } from "./schema.js";
 
 export type TitleSummary = components["schemas"]["TitleSummaryDto"];
 export type TitleDetail = components["schemas"]["TitleDetailDto"];
@@ -14,7 +14,16 @@ export type EditorialReviewSummary =
 export type EditorialReview = components["schemas"]["EditorialReviewDto"];
 export type EditorialAxis = components["schemas"]["EditorialAxisDto"];
 export type PaginationMeta = components["schemas"]["PaginationMetaDto"];
-export type TagFacet = components["schemas"]["TagFacetDto"];
+export type CatalogFacets = components["schemas"]["CatalogFacetsDto"];
+export type NamedFacet = components["schemas"]["NamedFacetDto"];
+export type YearFacet = components["schemas"]["YearFacetDto"];
+export type SeasonFacet = components["schemas"]["SeasonFacetDto"];
+export type FormatFacet = components["schemas"]["FormatFacetDto"];
+
+type TitlesListQuery = NonNullable<
+  operations["TitlesController_list_v1"]["parameters"]["query"]
+>;
+export type CatalogSort = NonNullable<TitlesListQuery["sort"]>;
 
 export function createApiClient(baseUrl: string) {
   return createClient<paths>({ baseUrl });

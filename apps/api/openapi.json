@@ -35,16 +35,26 @@
     },
     "/api/v1/titles": {
       "get": {
-        "description": "Поиск, фильтры по тегу и статусу экспоната, пагинация.",
+        "description": "Поиск, фильтры по жанрам, тегам, сезону, году и формату, сортировка и пагинация.",
         "operationId": "TitlesController_list_v1",
         "parameters": [
           {
             "name": "search",
             "required": false,
             "in": "query",
-            "description": "Поиск по названию, оригинальному названию, романизации или тегу",
+            "description": "Поиск по названию, оригинальному названию, романизации, жанру или тегу",
             "schema": {
               "maxLength": 120,
+              "type": "string"
+            }
+          },
+          {
+            "name": "genre",
+            "required": false,
+            "in": "query",
+            "description": "Названия жанров через запятую. Совпадение по любому из выбранных жанров.",
+            "schema": {
+              "maxLength": 400,
               "type": "string"
             }
           },
@@ -52,10 +62,47 @@
             "name": "tag",
             "required": false,
             "in": "query",
-            "description": "Название тега",
+            "description": "Названия тегов через запятую. Совпадение по любому из выбранных тегов.",
             "schema": {
-              "maxLength": 60,
+              "maxLength": 400,
               "type": "string"
+            }
+          },
+          {
+            "name": "season",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "WINTER",
+                "SPRING",
+                "SUMMER",
+                "FALL"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1900,
+              "maximum": 2100,
+              "type": "number"
+            }
+          },
+          {
+            "name": "format",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "TV_SERIES",
+                "MOVIE",
+                "MANGA"
+              ]
             }
           },
           {
@@ -77,6 +124,22 @@
             "description": "Только тайтлы на кураторской полке главной страницы",
             "schema": {
               "type": "boolean"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Сортировка: shelf — порядок полки, rating — по рейтингу, title — по алфавиту, year — по году выхода (новые сначала)",
+            "schema": {
+              "default": "shelf",
+              "type": "string",
+              "enum": [
+                "shelf",
+                "rating",
+                "title",
+                "year"
+              ]
             }
           },
           {
@@ -157,10 +220,10 @@
         ]
       }
     },
-    "/api/v1/tags": {
+    "/api/v1/catalog/facets": {
       "get": {
-        "description": "Список тегов с количеством тайтлов для фильтра каталога.",
-        "operationId": "TagsController_list_v1",
+        "description": "Жанры, теги, годы, сезоны и форматы опубликованных тайтлов с количеством для фильтров каталога.",
+        "operationId": "CatalogController_facets_v1",
         "parameters": [],
         "responses": {
           "200": {
@@ -168,18 +231,15 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/TagFacetDto"
-                  }
+                  "$ref": "#/components/schemas/CatalogFacetsDto"
                 }
               }
             }
           }
         },
-        "summary": "Теги опубликованных тайтлов",
+        "summary": "Фасеты каталога",
         "tags": [
-          "tags"
+          "catalog"
         ]
       }
     }
@@ -330,6 +390,17 @@
             "type": "number",
             "example": 1995
           },
+          "season": {
+            "type": "string",
+            "enum": [
+              "WINTER",
+              "SPRING",
+              "SUMMER",
+              "FALL"
+            ],
+            "nullable": true,
+            "example": "FALL"
+          },
           "format": {
             "type": "string",
             "enum": [
@@ -349,8 +420,19 @@
           },
           "tags": {
             "example": [
+              "апокалипсис",
+              "религия"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "genres": {
+            "example": [
               "меха",
-              "психология"
+              "психология",
+              "драма"
             ],
             "type": "array",
             "items": {
@@ -399,10 +481,12 @@
           "original",
           "romaji",
           "year",
+          "season",
           "format",
           "episodes",
           "logline",
           "tags",
+          "genres",
           "exhibitStatus",
           "coverMotif",
           "coverImageUrl",
@@ -586,6 +670,17 @@
             "type": "number",
             "example": 1995
           },
+          "season": {
+            "type": "string",
+            "enum": [
+              "WINTER",
+              "SPRING",
+              "SUMMER",
+              "FALL"
+            ],
+            "nullable": true,
+            "example": "FALL"
+          },
           "format": {
             "type": "string",
             "enum": [
@@ -605,8 +700,19 @@
           },
           "tags": {
             "example": [
+              "апокалипсис",
+              "религия"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "genres": {
+            "example": [
               "меха",
-              "психология"
+              "психология",
+              "драма"
             ],
             "type": "array",
             "items": {
@@ -661,10 +767,12 @@
           "original",
           "romaji",
           "year",
+          "season",
           "format",
           "episodes",
           "logline",
           "tags",
+          "genres",
           "exhibitStatus",
           "coverMotif",
           "coverImageUrl",
@@ -673,22 +781,126 @@
           "characters"
         ]
       },
-      "TagFacetDto": {
+      "NamedFacetDto": {
         "type": "object",
         "properties": {
           "name": {
             "type": "string",
-            "example": "психология"
+            "example": "приключения"
           },
           "count": {
             "type": "number",
-            "description": "Количество опубликованных тайтлов с этим тегом",
-            "example": 2
+            "description": "Количество опубликованных тайтлов с этим значением",
+            "example": 8
           }
         },
         "required": [
           "name",
           "count"
+        ]
+      },
+      "YearFacetDto": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "number",
+            "example": 2019
+          },
+          "count": {
+            "type": "number",
+            "example": 2
+          }
+        },
+        "required": [
+          "year",
+          "count"
+        ]
+      },
+      "SeasonFacetDto": {
+        "type": "object",
+        "properties": {
+          "season": {
+            "type": "string",
+            "enum": [
+              "WINTER",
+              "SPRING",
+              "SUMMER",
+              "FALL"
+            ],
+            "example": "SUMMER"
+          },
+          "count": {
+            "type": "number",
+            "example": 4
+          }
+        },
+        "required": [
+          "season",
+          "count"
+        ]
+      },
+      "FormatFacetDto": {
+        "type": "object",
+        "properties": {
+          "format": {
+            "type": "string",
+            "enum": [
+              "TV_SERIES",
+              "MOVIE",
+              "MANGA"
+            ],
+            "example": "TV_SERIES"
+          },
+          "count": {
+            "type": "number",
+            "example": 24
+          }
+        },
+        "required": [
+          "format",
+          "count"
+        ]
+      },
+      "CatalogFacetsDto": {
+        "type": "object",
+        "properties": {
+          "genres": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NamedFacetDto"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NamedFacetDto"
+            }
+          },
+          "years": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YearFacetDto"
+            }
+          },
+          "seasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeasonFacetDto"
+            }
+          },
+          "formats": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FormatFacetDto"
+            }
+          }
+        },
+        "required": [
+          "genres",
+          "tags",
+          "years",
+          "seasons",
+          "formats"
         ]
       }
     }

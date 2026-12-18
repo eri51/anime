@@ -3,6 +3,7 @@ import { ApiProperty } from "@nestjs/swagger";
 import {
   CoverMotif,
   ExhibitStatus,
+  Season,
   TitleFormat,
 } from "../../generated/prisma/client.js";
 import { EditorialReviewDto, EditorialReviewSummaryDto } from "./editorial-review.dto.js";
@@ -31,6 +32,9 @@ export class TitleDto {
   @ApiProperty({ example: 1995 })
   year!: number;
 
+  @ApiProperty({ enum: Season, nullable: true, example: "FALL" })
+  season!: Season | null;
+
   @ApiProperty({ enum: TitleFormat, example: "TV_SERIES" })
   format!: TitleFormat;
 
@@ -42,8 +46,11 @@ export class TitleDto {
   })
   logline!: string;
 
-  @ApiProperty({ type: [String], example: ["меха", "психология"] })
+  @ApiProperty({ type: [String], example: ["апокалипсис", "религия"] })
   tags!: string[];
+
+  @ApiProperty({ type: [String], example: ["меха", "психология", "драма"] })
+  genres!: string[];
 
   @ApiProperty({ enum: ExhibitStatus, example: "READY" })
   exhibitStatus!: ExhibitStatus;

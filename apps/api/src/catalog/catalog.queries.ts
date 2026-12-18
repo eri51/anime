@@ -6,6 +6,10 @@ export const titleSummaryInclude = {
     include: { tag: true },
     orderBy: { position: "asc" },
   },
+  genres: {
+    include: { genre: true },
+    orderBy: { position: "asc" },
+  },
 } satisfies Prisma.TitleInclude;
 
 export const titleDetailInclude = {
@@ -18,6 +22,10 @@ export const titleDetailInclude = {
   },
   tags: {
     include: { tag: true },
+    orderBy: { position: "asc" },
+  },
+  genres: {
+    include: { genre: true },
     orderBy: { position: "asc" },
   },
   characters: {

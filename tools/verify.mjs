@@ -216,6 +216,8 @@ try {
     await fetch(`${BASE}/api/v1/titles?pageSize=24`)
   ).json();
   const catalogResults = page.getByRole("list", { name: "Результаты каталога" });
+  const firstCatalogResult = async () =>
+    (await catalogResults.locator("> li").first().locator("h3").textContent())?.trim();
   assert(
     (await catalogResults.locator("> li").count()) === catalogFromApi.items.length,
     "каталог показывает все тайтлы первой страницы",
@@ -269,7 +271,7 @@ try {
   );
 
   step = "catalog/tag";
-  await open(`/catalog?tag=${encodeURIComponent("историческое")}`);
+  await open(`/catalog?tag=${encodeURIComponent("викинги")}`);
   await until(
     async () => (await page.getByRole("list", { name: "Результаты каталога" }).locator("> li").count()) === 1,
     "фильтр по тегу оставил один тайтл",
@@ -277,6 +279,81 @@ try {
   assert(
     (await page.getByRole("heading", { name: "Сага о Винланде", exact: true }).count()) === 1,
     "тег находит добавленный тайтл",
+  );
+
+  step = "catalog/genre";
+  await open(`/catalog?genre=${encodeURIComponent("историческое")}`);
+  await until(
+    async () => (await page.getByRole("list", { name: "Результаты каталога" }).locator("> li").count()) === 1,
+    "фильтр по жанру оставил один тайтл",
+  );
+  assert(
+    (await page.getByRole("heading", { name: "Сага о Винланде", exact: true }).count()) === 1,
+    "жанр находит тайтл",
+  );
+
+  step = "catalog/season-year";
+  await open("/catalog?season=SUMMER&year=2019");
+  await until(
+    async () => (await page.getByRole("list", { name: "Результаты каталога" }).locator("> li").count()) === 1,
+    "сезон и год оставили один тайтл",
+  );
+  assert(
+    (await page.getByRole("heading", { name: "Сага о Винланде", exact: true }).count()) === 1,
+    "сезон и год находят тайтл",
+  );
+
+  step = "catalog/type";
+  await open("/catalog?format=MOVIE");
+  await until(
+    async () => (await page.getByRole("list", { name: "Результаты каталога" }).locator("> li").count()) === 2,
+    "фильтр по типу оставил два фильма",
+  );
+  assert(
+    (await page.getByRole("heading", { name: "Твоё имя", exact: true }).count()) === 1 &&
+      (await page.getByRole("heading", { name: "Унесённые призраками", exact: true }).count()) === 1,
+    "фильтр по типу находит фильмы",
+  );
+
+  step = "catalog/genre-form";
+  await open("/catalog");
+  await page.locator("details").first().locator("summary").click();
+  await page.getByRole("checkbox", { name: "меха", exact: true }).check();
+  await page.getByRole("button", { name: "Применить", exact: true }).click();
+  await page.waitForURL(/[?&]genre=/);
+  await until(
+    async () => (await page.getByRole("list", { name: "Результаты каталога" }).locator("> li").count()) === 2,
+    "форма с жанром оставила два тайтла",
+  );
+  assert(
+    (await page.getByRole("heading", { name: "Евангелион", exact: true }).count()) === 1 &&
+      (await page.getByRole("heading", { name: "Код Гиас: Восставший Лелуш", exact: true }).count()) === 1,
+    "форма с жанром находит оба тайтла",
+  );
+
+  step = "catalog/sort-rating";
+  await open("/catalog");
+  await page.getByLabel("Сортировка").selectOption("rating");
+  await page.getByRole("button", { name: "Применить", exact: true }).click();
+  await page.waitForURL(/[?&]sort=rating(?:&|$)/);
+  await until(
+    async () => (await firstCatalogResult()) === "Евангелион",
+    "результаты сортировки по рейтингу загрузились",
+  );
+  assert(
+    (await firstCatalogResult()) === "Евангелион",
+    "сортировка по рейтингу ставит Евангелион первым",
+  );
+
+  step = "catalog/sort-title";
+  await open("/catalog?sort=title");
+  await until(
+    async () => (await firstCatalogResult()) === "Атака титанов",
+    "результаты сортировки по алфавиту загрузились",
+  );
+  assert(
+    (await firstCatalogResult()) === "Атака титанов",
+    "сортировка по алфавиту ставит Атаку титанов первой",
   );
 
   step = "catalog/empty";
@@ -295,6 +372,17 @@ try {
   step = "api/health";
   const health = await (await fetch(`${BASE}/api/v1/health`)).json();
   assert(health.status === "ok", "бэкенд доступен через /api фронтенда");
+
+  step = "api/facets";
+  const facets = await (await fetch(`${BASE}/api/v1/catalog/facets`)).json();
+  assert(
+    facets.genres.length >= 10 &&
+      facets.tags.length >= 20 &&
+      facets.years.length >= 10 &&
+      facets.seasons.some((item) => item.season === "SUMMER") &&
+      facets.formats.some((item) => item.format === "MOVIE"),
+    "API отдаёт жанры, теги, годы, сезоны и типы",
+  );
 
   /* ————— 404 ————— */
 
