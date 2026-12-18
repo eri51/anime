@@ -109,6 +109,7 @@ export function PublicCollectionView({
                     <Link
                       key={mode}
                       href={viewHref(profile.username, mode)}
+                      scroll={false}
                       className={cx(
                         collectionStyles.segment,
                         view === mode && collectionStyles.segmentActive,

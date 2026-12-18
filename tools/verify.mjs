@@ -1374,6 +1374,9 @@ try {
     (await catalogColumns()) === 3,
     "в каталоге по умолчанию три колонки карточек",
   );
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await page.waitForTimeout(150);
+  const catalogScrollBefore = await page.evaluate(() => window.scrollY);
   await page.getByRole("link", { name: "Компактные", exact: true }).click();
   await page.waitForURL(/[?&]view=compact(?:&|$)/);
   await until(
@@ -1382,10 +1385,11 @@ try {
   );
   assert(
     (await catalogColumns()) === 4 &&
+      (await page.evaluate(() => window.scrollY)) >= catalogScrollBefore - 1 &&
       (await page
         .getByRole("link", { name: "Компактные", exact: true })
         .getAttribute("aria-current")) === "true",
-    "компактные карточки каталога включаются и отмечены в переключателе",
+    "компактные карточки каталога включаются, отмечены и не сбрасывают прокрутку",
   );
   const catalogViewLinks = page
     .getByRole("navigation", { name: "Вид отображения каталога" })

@@ -78,6 +78,7 @@ export function CatalogView({ titles, meta, facets, query }: CatalogViewProps) {
                   <Link
                     key={mode}
                     href={buildCatalogHref(query, { view: mode })}
+                    scroll={false}
                     className={cx(
                       styles.viewLink,
                       query.view === mode && styles.viewLinkActive,
