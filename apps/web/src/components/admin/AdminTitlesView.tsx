@@ -152,6 +152,7 @@ function AdminTitlesContent() {
           className={styles.filters}
           onSubmit={applyFilters}
           aria-label="Фильтры тайтлов"
+          autoComplete="off"
         >
           <label className={cx(styles.field, styles.filterSearch)} htmlFor="admin-search">
             <span className={styles.label}>Поиск</span>
@@ -161,6 +162,9 @@ function AdminTitlesContent() {
               type="search"
               value={searchInput}
               placeholder="Название, оригинал или slug"
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
               onChange={(event) => setSearchInput(event.target.value)}
             />
           </label>

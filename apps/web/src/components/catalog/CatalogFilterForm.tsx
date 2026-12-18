@@ -37,6 +37,7 @@ export function CatalogFilterForm({
       action="/catalog"
       method="get"
       className={className}
+      autoComplete="off"
       onSubmit={handleSubmit}
     >
       {children}

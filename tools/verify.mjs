@@ -1127,7 +1127,8 @@ try {
   );
 
   step = "catalog/search";
-  await page.getByRole("searchbox", { name: "Поиск" }).fill("Фрирен");
+  const catalogSearch = page.getByRole("searchbox", { name: "Поиск" });
+  await catalogSearch.fill("Фрирен");
   await page.getByRole("button", { name: "Найти", exact: true }).click();
   await page.waitForURL("**/catalog?search=*");
   await until(
@@ -1135,8 +1136,10 @@ try {
     "поиск оставил один тайтл",
   );
   assert(
-    (await page.getByRole("link", { name: "Открыть страницу «Фрирен»" }).count()) === 1,
-    "поиск нашёл Фрирен",
+    (await page.getByRole("link", { name: "Открыть страницу «Фрирен»" }).count()) === 1 &&
+      (await catalogSearch.getAttribute("autocomplete")) === "off" &&
+      (await catalogSearch.getAttribute("autocorrect")) === "off",
+    "поиск нашёл Фрирен, история браузера в поле отключена",
   );
 
   step = "catalog/status";
@@ -1246,6 +1249,13 @@ try {
 
   step = "catalog/genre-form";
   await open("/catalog");
+  const genreGroupTransition = await page
+    .locator("details")
+    .filter({ has: page.locator("summary", { hasText: "Жанры" }) })
+    .evaluate(
+      (element) =>
+        getComputedStyle(element, "::details-content").transitionDuration,
+    );
   await page.locator("summary").filter({ hasText: "Жанры" }).click();
   await page.getByRole("checkbox", { name: "меха", exact: true }).check();
   await page.getByRole("button", { name: "Применить", exact: true }).click();
@@ -1255,9 +1265,10 @@ try {
     "форма с жанром оставила два тайтла",
   );
   assert(
-    (await page.getByRole("heading", { name: "Евангелион", exact: true }).count()) === 1 &&
+    genreGroupTransition.includes("0.32s") &&
+      (await page.getByRole("heading", { name: "Евангелион", exact: true }).count()) === 1 &&
       (await page.getByRole("heading", { name: "Код Гиас: Восставший Лелуш", exact: true }).count()) === 1,
-    "форма с жанром находит оба тайтла",
+    "группы фильтров анимированы, форма с жанром находит оба тайтла",
   );
 
   step = "catalog/sort-rating";

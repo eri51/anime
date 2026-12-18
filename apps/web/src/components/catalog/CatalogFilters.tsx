@@ -124,6 +124,9 @@ export function CatalogFilters({ query, facets }: CatalogFiltersProps) {
               defaultValue={query.search}
               placeholder="поиск по каталогу"
               enterKeyHint="search"
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
             />
             <button type="submit" className={styles.searchButton}>
               Найти
