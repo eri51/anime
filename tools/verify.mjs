@@ -634,11 +634,24 @@ try {
   await collectionBlock
     .getByRole("checkbox", { name: "Указать даты вручную", exact: true })
     .check();
-  await collectionBlock.getByLabel("Начато", { exact: true }).fill("2026-12-01");
+  await collectionBlock.getByLabel("Начато", { exact: true }).click();
+  const dateDialog = collectionBlock.getByRole("dialog", {
+    name: "Выбор даты",
+    exact: true,
+  });
+  await dateDialog.waitFor({ timeout: 15000 });
+  const todayButton = dateDialog.locator(
+    '[data-date][aria-current="date"]',
+  );
+  const pickedDate = await todayButton.getAttribute("data-date");
+  await todayButton.click();
   await collectionBlock
     .getByText("Даты сохранены.", { exact: true })
     .waitFor({ timeout: 15000 });
-  assert(quickEntry?.startedAt === "2026-12-01", "ручная дата сохраняется");
+  assert(
+    pickedDate !== null && quickEntry?.startedAt === pickedDate,
+    "ручная дата сохраняется",
+  );
 
   step = "collection/status";
   await collectionBlock

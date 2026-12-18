@@ -1,0 +1,268 @@
+@use "../../styles/mixins" as *;
+
+.root {
+  --dp-ink: var(--t-ink, var(--site-ink));
+  --dp-muted: var(--t-muted, var(--site-muted));
+  --dp-accent: var(--t-accent, var(--site-accent));
+  --dp-bg: var(--t-bg, var(--site-bg));
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--dp-ink) 18%, transparent);
+  border-radius: 0;
+  outline: none;
+  background-color: color-mix(in srgb, var(--dp-ink) 3%, transparent);
+  color: var(--dp-ink);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--dp-accent) 55%, transparent);
+  }
+
+  &:focus-visible {
+    border-color: var(--dp-accent);
+    outline: 2px solid color-mix(in srgb, var(--dp-accent) 40%, transparent);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+}
+
+.triggerOpen {
+  border-color: var(--dp-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--dp-accent) 26%, transparent);
+}
+
+.value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.placeholder {
+  color: color-mix(in srgb, var(--dp-muted) 75%, transparent);
+}
+
+.icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  border: 1px solid currentColor;
+  opacity: 0.72;
+
+  &::before {
+    position: absolute;
+    top: 4px;
+    right: -1px;
+    left: -1px;
+    height: 1px;
+    background: currentColor;
+    content: "";
+    opacity: 0.55;
+  }
+
+  &::after {
+    position: absolute;
+    top: -3px;
+    left: 2px;
+    width: 1px;
+    height: 4px;
+    background: currentColor;
+    box-shadow: 6px 0 0 currentColor;
+    content: "";
+  }
+}
+
+.panel {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  left: 0;
+  width: min(320px, calc(100vw - 32px));
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--dp-accent) 38%, transparent);
+  background: color-mix(in srgb, var(--dp-ink) 4%, var(--dp-bg));
+  box-shadow: 0 20px 48px rgb(0 0 0 / 48%);
+  color: var(--dp-ink);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.navGroup {
+  display: flex;
+  gap: 4px;
+}
+
+.navButton {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--dp-ink) 16%, transparent);
+  background: transparent;
+  color: var(--dp-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    border-color: var(--dp-accent);
+    color: var(--dp-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--dp-accent) 45%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+.monthLabel {
+  flex: 1;
+  min-width: 0;
+  color: var(--dp-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.weekdays,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.weekdays {
+  margin-bottom: 6px;
+  color: var(--dp-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-align: center;
+
+  span {
+    padding: 4px 0;
+  }
+}
+
+.day {
+  display: grid;
+  min-width: 0;
+  aspect-ratio: 1;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--dp-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--dp-accent) 52%, transparent);
+    color: var(--dp-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--dp-accent) 45%, transparent);
+    outline-offset: -2px;
+    border-color: var(--dp-accent);
+  }
+}
+
+.dayOutside {
+  color: color-mix(in srgb, var(--dp-muted) 65%, transparent);
+}
+
+.dayToday {
+  border-color: color-mix(in srgb, var(--dp-accent) 42%, transparent);
+  color: var(--dp-accent);
+}
+
+.daySelected {
+  border-color: var(--dp-accent);
+  background: var(--dp-accent);
+  color: var(--dp-bg);
+
+  &:hover {
+    color: var(--dp-bg);
+  }
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--dp-ink) 12%, transparent);
+}
+
+.footerButton {
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--dp-accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--dp-accent) 42%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--dp-accent) 45%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+@include down($bp-sm) {
+  .panel {
+    width: min(320px, calc(100vw - 24px));
+  }
+}

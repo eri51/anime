@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 
+import { DatePicker } from "@/components/kit/DatePicker";
 import type {
   LibraryEntry,
   LibraryStatus,
@@ -371,14 +372,12 @@ export function CollectionEditor({
                   <label className={styles.label} htmlFor={startedId}>
                     Начато
                   </label>
-                  <input
+                  <DatePicker
                     id={startedId}
-                    className={styles.input}
-                    type="date"
                     value={startedAt}
-                    onChange={(event) =>
-                      handleDateChange("startedAt", event.target.value)
-                    }
+                    onChange={(value) => handleDateChange("startedAt", value)}
+                    placeholder="дд.мм.гггг"
+                    clearable
                     disabled={busy}
                   />
                 </div>
@@ -387,14 +386,12 @@ export function CollectionEditor({
                   <label className={styles.label} htmlFor={finishedId}>
                     Завершено
                   </label>
-                  <input
+                  <DatePicker
                     id={finishedId}
-                    className={styles.input}
-                    type="date"
                     value={finishedAt}
-                    onChange={(event) =>
-                      handleDateChange("finishedAt", event.target.value)
-                    }
+                    onChange={(value) => handleDateChange("finishedAt", value)}
+                    placeholder="дд.мм.гггг"
+                    clearable
                     disabled={busy}
                   />
                 </div>

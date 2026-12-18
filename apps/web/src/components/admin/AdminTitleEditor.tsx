@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 
+import { DatePicker } from "@/components/kit/DatePicker";
 import { Select, type SelectOption } from "@/components/kit/Select";
 import type {
   AdminTitle,
@@ -990,18 +991,22 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                   />
                 </label>
 
-                <label className={styles.field}>
-                  <span className={styles.label}>Завершён</span>
-                  <input
-                    className={styles.input}
-                    type="date"
-                    required
+                <div className={styles.field}>
+                  <label
+                    className={styles.label}
+                    htmlFor="title-review-finished-at"
+                  >
+                    Завершён
+                  </label>
+                  <DatePicker
+                    id="title-review-finished-at"
                     value={form.review.finishedAt}
-                    onChange={(event) =>
-                      setReviewField("finishedAt", event.target.value)
+                    onChange={(value) =>
+                      setReviewField("finishedAt", value)
                     }
+                    required
                   />
-                </label>
+                </div>
 
                 <label className={cx(styles.field, styles.wide)}>
                   <span className={styles.label}>Заголовок</span>
