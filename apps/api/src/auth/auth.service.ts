@@ -7,8 +7,10 @@ import {
 import {
   AuthProvider,
   Prisma,
+  UserActionType,
   UserRole,
 } from "../generated/prisma/client.js";
+import { UserActionsService } from "../history/user-actions.service.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 import { AuthRateLimitService } from "./auth-rate-limit.service.js";
 import type { AuthSessionResult } from "./auth.types.js";
@@ -53,6 +55,7 @@ export class AuthService {
     private readonly prisma: PrismaService,
     private readonly sessionCookie: SessionCookieService,
     private readonly rateLimit: AuthRateLimitService,
+    private readonly userActions: UserActionsService,
   ) {}
 
   async register(dto: RegisterDto, ip: string): Promise<AuthSessionResult> {
@@ -105,6 +108,14 @@ export class AuthService {
           },
         });
 
+        await this.userActions.record(
+          {
+            userId: created.id,
+            type: UserActionType.ACCOUNT_REGISTERED,
+          },
+          tx,
+        );
+
         return created;
       });
     } catch (error) {
@@ -154,12 +165,22 @@ export class AuthService {
     const { token, tokenHash } = createSessionToken();
     const expiresAt = this.sessionExpiresAt();
 
-    await this.prisma.session.create({
-      data: {
-        userId: identity.userId,
-        tokenHash,
-        expiresAt,
-      },
+    await this.prisma.$transaction(async (tx) => {
+      await tx.session.create({
+        data: {
+          userId: identity.userId,
+          tokenHash,
+          expiresAt,
+        },
+      });
+
+      await this.userActions.record(
+        {
+          userId: identity.userId,
+          type: UserActionType.SIGNED_IN,
+        },
+        tx,
+      );
     });
 
     return {
@@ -198,12 +219,32 @@ export class AuthService {
   async logout(token: string | null): Promise<void> {
     if (!token) return;
 
-    await this.prisma.session.updateMany({
-      where: {
-        tokenHash: hashSessionToken(token),
-        revokedAt: null,
-      },
-      data: { revokedAt: new Date() },
+    const tokenHash = hashSessionToken(token);
+    const session = await this.prisma.session.findUnique({
+      where: { tokenHash },
+      select: { userId: true },
+    });
+
+    if (!session) return;
+
+    await this.prisma.$transaction(async (tx) => {
+      const revoked = await tx.session.updateMany({
+        where: {
+          tokenHash,
+          revokedAt: null,
+        },
+        data: { revokedAt: new Date() },
+      });
+
+      if (revoked.count > 0) {
+        await this.userActions.record(
+          {
+            userId: session.userId,
+            type: UserActionType.SIGNED_OUT,
+          },
+          tx,
+        );
+      }
     });
   }
 

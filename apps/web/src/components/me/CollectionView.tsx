@@ -82,7 +82,7 @@ export function CollectionView() {
         <p className={styles.headerCenter}>Коллекция / Том I</p>
 
         <div className={styles.headerActions}>
-          <AuthMenu showCollectionLink={false} />
+          <AuthMenu showCollectionLink={false} showHistoryLink />
           <Link href="/" className={styles.headerBack}>
             <span aria-hidden="true">←</span>
             На полку
@@ -103,6 +103,10 @@ export function CollectionView() {
             Статусы, прогресс и личные оценки из пяти метрик — в одном месте.
             Коллекция собирается со страниц тайтлов.
           </p>
+
+          <Link href="/me/history" className={styles.textLink}>
+            История действий <span aria-hidden="true">↗</span>
+          </Link>
 
           {entries ? (
             <dl className={styles.stats}>

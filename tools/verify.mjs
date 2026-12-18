@@ -210,6 +210,99 @@ try {
   );
 
   const quickAddTitle = titlesBySlug.get("death-note");
+  const historyActions = [
+    {
+      id: "verify-action-signin",
+      type: "SIGNED_IN",
+      title: null,
+      fromStatus: null,
+      toStatus: null,
+      progress: null,
+      startedAt: null,
+      finishedAt: null,
+      ratingBefore: null,
+      ratingAfter: null,
+      createdAt: "2026-12-18T18:40:00.000Z",
+    },
+    {
+      id: "verify-action-progress",
+      type: "LIBRARY_PROGRESS_UPDATED",
+      title: {
+        id: quickAddTitle.id,
+        slug: quickAddTitle.slug,
+        title: quickAddTitle.title,
+        kind: quickAddTitle.kind,
+        episodesCount: quickAddTitle.episodesCount,
+      },
+      fromStatus: "PLANNED",
+      toStatus: "IN_PROGRESS",
+      progress: 1,
+      startedAt: null,
+      finishedAt: null,
+      ratingBefore: null,
+      ratingAfter: null,
+      createdAt: "2026-12-18T18:39:00.000Z",
+    },
+    {
+      id: "verify-action-added",
+      type: "LIBRARY_ADDED",
+      title: {
+        id: quickAddTitle.id,
+        slug: quickAddTitle.slug,
+        title: quickAddTitle.title,
+        kind: quickAddTitle.kind,
+        episodesCount: quickAddTitle.episodesCount,
+      },
+      fromStatus: null,
+      toStatus: "PLANNED",
+      progress: null,
+      startedAt: null,
+      finishedAt: null,
+      ratingBefore: null,
+      ratingAfter: null,
+      createdAt: "2026-12-18T18:38:00.000Z",
+    },
+    {
+      id: "verify-action-rating",
+      type: "RATING_SAVED",
+      title: {
+        id: quickAddTitle.id,
+        slug: quickAddTitle.slug,
+        title: quickAddTitle.title,
+        kind: quickAddTitle.kind,
+        episodesCount: quickAddTitle.episodesCount,
+      },
+      fromStatus: null,
+      toStatus: null,
+      progress: null,
+      startedAt: null,
+      finishedAt: null,
+      ratingBefore: 8.2,
+      ratingAfter: 8.7,
+      createdAt: "2026-12-18T18:37:00.000Z",
+    },
+    {
+      id: "verify-action-register",
+      type: "ACCOUNT_REGISTERED",
+      title: null,
+      fromStatus: null,
+      toStatus: null,
+      progress: null,
+      startedAt: null,
+      finishedAt: null,
+      ratingBefore: null,
+      ratingAfter: null,
+      createdAt: "2026-12-18T18:36:00.000Z",
+    },
+  ];
+  await authPage.route("**/api/v1/me/history", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ items: historyActions }),
+    }),
+  );
+
   let quickEntry = null;
   await authPage.route("**/api/v1/me/library/*", async (route) => {
     const request = route.request();
@@ -444,6 +537,57 @@ try {
     .getByText("Статус сохранён.", { exact: true })
     .waitFor({ timeout: 15000 });
   assert(quickEntry?.status === "COMPLETED", "статус меняется без отдельной кнопки");
+
+  step = "cabinet/history-link";
+  await page.goto(`${BASE}/me/collection`, {
+    waitUntil: "load",
+    timeout: 60000,
+  });
+  const cabinetHistoryLink = page
+    .getByRole("link", { name: "История действий", exact: true })
+    .first();
+  await cabinetHistoryLink.waitFor({ timeout: 15000 });
+  assert(
+    (await cabinetHistoryLink.getAttribute("href")) === "/me/history",
+    "в личном кабинете есть переход к истории действий",
+  );
+  await cabinetHistoryLink.click();
+  await page.waitForURL("**/me/history");
+
+  step = "history/view";
+  await page
+    .getByRole("heading", { name: "История действий", exact: true })
+    .waitFor({ timeout: 15000 });
+  await page
+    .getByText("Прогресс обновлён", { exact: true })
+    .waitFor({ timeout: 15000 });
+  const historyTitleLinks = page.getByRole("link", {
+    name: "Тетрадь смерти",
+    exact: true,
+  });
+  assert(
+    (await historyTitleLinks.count()) >= 2,
+    "история показывает действия по тайтлам",
+  );
+  assert(
+    (await historyTitleLinks.first().getAttribute("href")) ===
+      "/title/death-note",
+    "действие ведёт на страницу тайтла",
+  );
+  assert(
+    (await page
+      .getByText(/1 из 37 эпизодов · статус: В планах → Смотрю/)
+      .count()) === 1,
+    "в истории виден автоматический переход статуса",
+  );
+  assert(
+    (await page.getByText("Вход в аккаунт", { exact: true }).count()) === 1,
+    "в истории видны действия аккаунта",
+  );
+  assert(
+    (await page.getByText("Оценка сохранена", { exact: true }).count()) === 1,
+    "в истории видны действия с оценками",
+  );
 
   page = publicPage;
   await authContext.close();
@@ -861,6 +1005,18 @@ try {
     "анонимный видит приглашение войти в коллекцию",
   );
 
+  step = "history/login-gate";
+  await open("/me/history");
+  assert(
+    (await page
+      .getByRole("heading", {
+        name: "Войдите, чтобы увидеть историю действий",
+        exact: true,
+      })
+      .count()) === 1,
+    "анонимный видит приглашение войти в историю действий",
+  );
+
   step = "auth/login-page";
   await open("/login");
   assert(
@@ -901,6 +1057,8 @@ try {
   step = "api/me-unauthorized";
   const libraryUnauthorized = await fetch(`${BASE}/api/v1/me/library`);
   assert(libraryUnauthorized.status === 401, "GET /me/library без сессии отвечает 401");
+  const historyUnauthorized = await fetch(`${BASE}/api/v1/me/history`);
+  assert(historyUnauthorized.status === 401, "GET /me/history без сессии отвечает 401");
 
   step = "api/title-ratings";
   const ratingSummary = await (
@@ -990,6 +1148,7 @@ try {
     "/login",
     "/register",
     "/me/collection",
+    "/me/history",
     "/title/evangelion",
     "/title/death-note",
     "/exhibit/evangelion",

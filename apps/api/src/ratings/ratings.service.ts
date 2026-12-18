@@ -7,7 +7,9 @@ import {
 import {
   PublishStatus,
   RatingMetricKind,
+  UserActionType,
 } from "../generated/prisma/client.js";
+import { UserActionsService } from "../history/user-actions.service.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 import { RatingDto } from "./dto/rating.dto.js";
 import { TitleRatingsSummaryDto } from "./dto/title-ratings-summary.dto.js";
@@ -26,7 +28,10 @@ type NormalizedMetric = {
 
 @Injectable()
 export class RatingsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly userActions: UserActionsService,
+  ) {}
 
   async getUserRating(
     userId: string,
@@ -71,34 +76,73 @@ export class RatingsService {
     await this.assertPublishedTitle(titleId);
 
     const overall = calculateOverallRating(metrics);
-    const rating = await this.prisma.rating.upsert({
-      where: {
-        userId_titleId: { userId, titleId },
-      },
-      create: {
-        userId,
-        titleId,
-        overall,
-        metrics: {
-          create: metrics,
+    const rating = await this.prisma.$transaction(async (tx) => {
+      const previous = await tx.rating.findUnique({
+        where: { userId_titleId: { userId, titleId } },
+        select: { overall: true },
+      });
+
+      const saved = await tx.rating.upsert({
+        where: {
+          userId_titleId: { userId, titleId },
         },
-      },
-      update: {
-        overall,
-        metrics: {
-          deleteMany: {},
-          create: metrics,
+        create: {
+          userId,
+          titleId,
+          overall,
+          metrics: {
+            create: metrics,
+          },
         },
-      },
-      include: { metrics: true },
+        update: {
+          overall,
+          metrics: {
+            deleteMany: {},
+            create: metrics,
+          },
+        },
+        include: { metrics: true },
+      });
+
+      await this.userActions.record(
+        {
+          userId,
+          type: UserActionType.RATING_SAVED,
+          titleId,
+          ratingBefore: previous?.overall ?? null,
+          ratingAfter: overall,
+        },
+        tx,
+      );
+
+      return saved;
     });
 
     return toRatingDto(rating);
   }
 
   async deleteUserRating(userId: string, titleId: string): Promise<void> {
-    await this.prisma.rating.deleteMany({
-      where: { userId, titleId },
+    await this.prisma.$transaction(async (tx) => {
+      const previous = await tx.rating.findUnique({
+        where: { userId_titleId: { userId, titleId } },
+        select: { overall: true },
+      });
+
+      if (!previous) return;
+
+      await tx.rating.delete({
+        where: { userId_titleId: { userId, titleId } },
+      });
+
+      await this.userActions.record(
+        {
+          userId,
+          type: UserActionType.RATING_REMOVED,
+          titleId,
+          ratingBefore: previous.overall,
+        },
+        tx,
+      );
     });
   }
 

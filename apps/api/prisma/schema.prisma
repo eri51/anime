@@ -55,6 +55,19 @@ enum RatingMetricKind {
   ENDING
 }
 
+enum UserActionType {
+  ACCOUNT_REGISTERED
+  SIGNED_IN
+  SIGNED_OUT
+  LIBRARY_ADDED
+  LIBRARY_STATUS_CHANGED
+  LIBRARY_PROGRESS_UPDATED
+  LIBRARY_DATES_UPDATED
+  LIBRARY_REMOVED
+  RATING_SAVED
+  RATING_REMOVED
+}
+
 enum Season {
   WINTER
   SPRING
@@ -133,6 +146,7 @@ model Title {
   studios          TitleStudio[]
   libraryEntries   LibraryEntry[]
   ratings          Rating[]
+  userActions      UserAction[]
 
   @@index([publishStatus, exhibitStatus, order])
   @@index([publishStatus, onShelf, order])
@@ -251,6 +265,7 @@ model User {
   sessions       Session[]
   libraryEntries LibraryEntry[]
   ratings        Rating[]
+  userActions    UserAction[]
 }
 
 model AuthIdentity {
@@ -325,4 +340,24 @@ model RatingMetric {
 
   @@unique([ratingId, metric])
   @@index([metric])
+}
+
+model UserAction {
+  id           String          @id @default(cuid())
+  userId       String
+  type         UserActionType
+  titleId      String?
+  fromStatus   LibraryStatus?
+  toStatus     LibraryStatus?
+  progress     Int?
+  startedAt    DateTime?       @db.Date
+  finishedAt   DateTime?       @db.Date
+  ratingBefore Float?
+  ratingAfter  Float?
+  createdAt    DateTime        @default(now())
+  user         User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title        Title?          @relation(fields: [titleId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([titleId])
 }

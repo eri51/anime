@@ -10,6 +10,7 @@ export type {
   EditorialReview,
   EditorialReviewSummary,
   FormatFacet,
+  HistoryTitle,
   LibraryEntry,
   LibraryStatus,
   LoginInput,
@@ -28,6 +29,8 @@ export type {
   TitleListResponse,
   TitleSummary,
   TitleTheme,
+  UserAction,
+  UserActionType,
   YearFacet,
 } from "@kadroteka/api-client";
 

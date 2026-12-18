@@ -4,20 +4,37 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 
-import { PublishStatus } from "../generated/prisma/client.js";
+import {
+  PublishStatus,
+  UserActionType,
+} from "../generated/prisma/client.js";
+import type {
+  LibraryStatus,
+  Prisma,
+} from "../generated/prisma/client.js";
+import { UserActionsService } from "../history/user-actions.service.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 import { RatingsService } from "../ratings/ratings.service.js";
 import { LibraryEntryStateDto, LibraryListResponseDto } from "./dto/library-entry.dto.js";
 import { LibraryQueryDto } from "./dto/library-query.dto.js";
 import { UpsertLibraryDto } from "./dto/upsert-library.dto.js";
 import { libraryEntryInclude, toLibraryEntryDto } from "./library.mapper.js";
+import { resolveLibraryStatusAfterUpsert } from "./library-status.js";
 import type { LibraryEntryDto } from "./dto/library-entry.dto.js";
+
+type EntrySnapshot = {
+  status: LibraryStatus;
+  progress: number | null;
+  startedAt: Date | null;
+  finishedAt: Date | null;
+};
 
 @Injectable()
 export class LibraryService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly ratingsService: RatingsService,
+    private readonly userActions: UserActionsService,
   ) {}
 
   async listEntries(
@@ -67,7 +84,7 @@ export class LibraryService {
     titleId: string,
     dto: UpsertLibraryDto,
   ): Promise<LibraryEntryDto> {
-    await this.assertPublishedTitle(titleId);
+    const title = await this.assertPublishedTitle(titleId);
 
     const startedAt = this.parseDateOnly(dto.startedAt, "Дата начала");
     const finishedAt = this.parseDateOnly(dto.finishedAt, "Дата завершения");
@@ -78,18 +95,44 @@ export class LibraryService {
       );
     }
 
-    const data = {
-      status: dto.status,
-      progress: dto.progress ?? null,
-      startedAt,
-      finishedAt,
-    };
+    const progress = dto.progress ?? null;
 
-    const entry = await this.prisma.libraryEntry.upsert({
-      where: { userId_titleId: { userId, titleId } },
-      create: { userId, titleId, ...data },
-      update: data,
-      include: libraryEntryInclude,
+    const entry = await this.prisma.$transaction(async (tx) => {
+      const previous = await tx.libraryEntry.findUnique({
+        where: { userId_titleId: { userId, titleId } },
+        select: {
+          status: true,
+          progress: true,
+          startedAt: true,
+          finishedAt: true,
+        },
+      });
+
+      const status = resolveLibraryStatusAfterUpsert({
+        requestedStatus: dto.status,
+        previousStatus: previous?.status ?? null,
+        previousProgress: previous?.progress ?? null,
+        nextProgress: progress,
+        episodesCount: title.episodesCount,
+      });
+
+      const data = {
+        status,
+        progress,
+        startedAt,
+        finishedAt,
+      };
+
+      const saved = await tx.libraryEntry.upsert({
+        where: { userId_titleId: { userId, titleId } },
+        create: { userId, titleId, ...data },
+        update: data,
+        include: libraryEntryInclude,
+      });
+
+      await this.recordEntryChanges(tx, userId, titleId, previous, saved);
+
+      return saved;
     });
 
     const rating = await this.ratingsService.getUserRating(userId, titleId);
@@ -97,9 +140,108 @@ export class LibraryService {
   }
 
   async deleteEntry(userId: string, titleId: string): Promise<void> {
-    await this.prisma.libraryEntry.deleteMany({
-      where: { userId, titleId },
+    await this.prisma.$transaction(async (tx) => {
+      const previous = await tx.libraryEntry.findUnique({
+        where: { userId_titleId: { userId, titleId } },
+        select: {
+          status: true,
+          progress: true,
+          startedAt: true,
+          finishedAt: true,
+        },
+      });
+
+      if (!previous) return;
+
+      await tx.libraryEntry.delete({
+        where: { userId_titleId: { userId, titleId } },
+      });
+
+      await this.userActions.record(
+        {
+          userId,
+          type: UserActionType.LIBRARY_REMOVED,
+          titleId,
+          fromStatus: previous.status,
+          progress: previous.progress,
+          startedAt: previous.startedAt,
+          finishedAt: previous.finishedAt,
+        },
+        tx,
+      );
     });
+  }
+
+  private async recordEntryChanges(
+    client: Prisma.TransactionClient,
+    userId: string,
+    titleId: string,
+    previous: EntrySnapshot | null,
+    next: EntrySnapshot,
+  ): Promise<void> {
+    if (!previous) {
+      await this.userActions.record(
+        {
+          userId,
+          type: UserActionType.LIBRARY_ADDED,
+          titleId,
+          toStatus: next.status,
+          progress: next.progress,
+          startedAt: next.startedAt,
+          finishedAt: next.finishedAt,
+        },
+        client,
+      );
+      return;
+    }
+
+    const progressChanged = previous.progress !== next.progress;
+    const statusChanged = previous.status !== next.status;
+    const datesChanged =
+      this.dateChanged(previous.startedAt, next.startedAt) ||
+      this.dateChanged(previous.finishedAt, next.finishedAt);
+
+    if (progressChanged) {
+      await this.userActions.record(
+        {
+          userId,
+          type: UserActionType.LIBRARY_PROGRESS_UPDATED,
+          titleId,
+          fromStatus: previous.status,
+          toStatus: next.status,
+          progress: next.progress,
+        },
+        client,
+      );
+    } else if (statusChanged) {
+      await this.userActions.record(
+        {
+          userId,
+          type: UserActionType.LIBRARY_STATUS_CHANGED,
+          titleId,
+          fromStatus: previous.status,
+          toStatus: next.status,
+        },
+        client,
+      );
+    }
+
+    if (datesChanged) {
+      await this.userActions.record(
+        {
+          userId,
+          type: UserActionType.LIBRARY_DATES_UPDATED,
+          titleId,
+          startedAt: next.startedAt,
+          finishedAt: next.finishedAt,
+        },
+        client,
+      );
+    }
+  }
+
+  private dateChanged(previous: Date | null, next: Date | null): boolean {
+    return (previous?.getTime() ?? null) !== (next?.getTime() ?? null);
   }
 
   private parseDateOnly(
@@ -121,17 +263,21 @@ export class LibraryService {
     return date;
   }
 
-  private async assertPublishedTitle(titleId: string): Promise<void> {
+  private async assertPublishedTitle(
+    titleId: string,
+  ): Promise<{ episodesCount: number }> {
     const title = await this.prisma.title.findFirst({
       where: {
         id: titleId,
         publishStatus: PublishStatus.PUBLISHED,
       },
-      select: { id: true },
+      select: { episodesCount: true },
     });
 
     if (!title) {
       throw new NotFoundException("Тайтл не найден");
     }
+
+    return title;
   }
 }

@@ -248,6 +248,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * История действий пользователя
+         * @description Все действия с коллекцией, оценками и аккаунтом, новые сверху.
+         */
+        get: operations["MeHistoryController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -804,6 +824,60 @@ export interface components {
             /** @description Пять метрик в каноническом порядке */
             metrics: components["schemas"]["RatingMetricSummaryDto"][];
         };
+        HistoryTitleDto: {
+            /** @example cm0title000000000000000000 */
+            id: string;
+            /** @example evangelion */
+            slug: string;
+            /** @example Евангелион */
+            title: string;
+            /**
+             * @example ANIME
+             * @enum {string}
+             */
+            kind: "ANIME" | "MANGA";
+            /** @example 26 */
+            episodesCount: number;
+        };
+        UserActionDto: {
+            /** @example cm0action000000000000000000 */
+            id: string;
+            /** @enum {string} */
+            type: "ACCOUNT_REGISTERED" | "SIGNED_IN" | "SIGNED_OUT" | "LIBRARY_ADDED" | "LIBRARY_STATUS_CHANGED" | "LIBRARY_PROGRESS_UPDATED" | "LIBRARY_DATES_UPDATED" | "LIBRARY_REMOVED" | "RATING_SAVED" | "RATING_REMOVED";
+            /** @description Тайтл, к которому относится действие; у действий аккаунта — null */
+            title: components["schemas"]["HistoryTitleDto"] | null;
+            /**
+             * @description Статус коллекции до действия
+             * @enum {string|null}
+             */
+            fromStatus: "PLANNED" | "IN_PROGRESS" | "COMPLETED" | "ON_HOLD" | "DROPPED" | null;
+            /**
+             * @description Статус коллекции после действия
+             * @enum {string|null}
+             */
+            toStatus: "PLANNED" | "IN_PROGRESS" | "COMPLETED" | "ON_HOLD" | "DROPPED" | null;
+            /** @description Прогресс после действия */
+            progress: number | null;
+            /**
+             * Format: date
+             * @description Дата начала после действия
+             */
+            startedAt: string | null;
+            /**
+             * Format: date
+             * @description Дата завершения после действия
+             */
+            finishedAt: string | null;
+            /** @description Средняя оценка до действия */
+            ratingBefore: number | null;
+            /** @description Средняя оценка после действия */
+            ratingAfter: number | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        UserHistoryResponseDto: {
+            items: components["schemas"]["UserActionDto"][];
+        };
     };
     responses: never;
     parameters: never;
@@ -1346,6 +1420,32 @@ export interface operations {
             };
             /** @description Тайтл не найден */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MeHistoryController_list_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserHistoryResponseDto"];
+                };
+            };
+            /** @description Требуется авторизация */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -760,6 +760,32 @@
           "ratings"
         ]
       }
+    },
+    "/api/v1/me/history": {
+      "get": {
+        "description": "Все действия с коллекцией, оценками и аккаунтом, новые сверху.",
+        "operationId": "MeHistoryController_list_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserHistoryResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          }
+        },
+        "summary": "История действий пользователя",
+        "tags": [
+          "history"
+        ]
+      }
     }
   },
   "info": {
@@ -2073,6 +2099,158 @@
           "count",
           "average",
           "metrics"
+        ]
+      },
+      "HistoryTitleDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "cm0title000000000000000000"
+          },
+          "slug": {
+            "type": "string",
+            "example": "evangelion"
+          },
+          "title": {
+            "type": "string",
+            "example": "Евангелион"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ANIME",
+              "MANGA"
+            ],
+            "example": "ANIME"
+          },
+          "episodesCount": {
+            "type": "number",
+            "example": 26
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "kind",
+          "episodesCount"
+        ]
+      },
+      "UserActionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "cm0action000000000000000000"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "ACCOUNT_REGISTERED",
+              "SIGNED_IN",
+              "SIGNED_OUT",
+              "LIBRARY_ADDED",
+              "LIBRARY_STATUS_CHANGED",
+              "LIBRARY_PROGRESS_UPDATED",
+              "LIBRARY_DATES_UPDATED",
+              "LIBRARY_REMOVED",
+              "RATING_SAVED",
+              "RATING_REMOVED"
+            ]
+          },
+          "title": {
+            "nullable": true,
+            "description": "Тайтл, к которому относится действие; у действий аккаунта — null",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/HistoryTitleDto"
+              }
+            ]
+          },
+          "fromStatus": {
+            "type": "string",
+            "enum": [
+              "PLANNED",
+              "IN_PROGRESS",
+              "COMPLETED",
+              "ON_HOLD",
+              "DROPPED"
+            ],
+            "nullable": true,
+            "description": "Статус коллекции до действия"
+          },
+          "toStatus": {
+            "type": "string",
+            "enum": [
+              "PLANNED",
+              "IN_PROGRESS",
+              "COMPLETED",
+              "ON_HOLD",
+              "DROPPED"
+            ],
+            "nullable": true,
+            "description": "Статус коллекции после действия"
+          },
+          "progress": {
+            "type": "number",
+            "nullable": true,
+            "description": "Прогресс после действия"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date",
+            "nullable": true,
+            "description": "Дата начала после действия"
+          },
+          "finishedAt": {
+            "type": "string",
+            "format": "date",
+            "nullable": true,
+            "description": "Дата завершения после действия"
+          },
+          "ratingBefore": {
+            "type": "number",
+            "nullable": true,
+            "description": "Средняя оценка до действия"
+          },
+          "ratingAfter": {
+            "type": "number",
+            "nullable": true,
+            "description": "Средняя оценка после действия"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "title",
+          "fromStatus",
+          "toStatus",
+          "progress",
+          "startedAt",
+          "finishedAt",
+          "ratingBefore",
+          "ratingAfter",
+          "createdAt"
+        ]
+      },
+      "UserHistoryResponseDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserActionDto"
+            }
+          }
+        },
+        "required": [
+          "items"
         ]
       }
     }

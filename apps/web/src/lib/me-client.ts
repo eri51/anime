@@ -7,6 +7,7 @@ import type {
   TitleRatingsSummary,
   UpsertLibraryInput,
   UpsertRatingInput,
+  UserAction,
 } from "@/lib/api-types";
 import { getBrowserApiClient } from "@/lib/browser-api";
 import { ApiRequestError, readApiErrorMessage } from "@/lib/api-error";
@@ -74,6 +75,18 @@ export async function fetchMyLibrary(
   );
 
   assertOk(response, error, "Не удалось загрузить коллекцию");
+  return data?.items ?? [];
+}
+
+export async function fetchMyHistory(): Promise<UserAction[]> {
+  const { data, error, response } = await getBrowserApiClient().GET(
+    "/api/v1/me/history",
+    {
+      cache: "no-store",
+    },
+  );
+
+  assertOk(response, error, "Не удалось загрузить историю действий");
   return data?.items ?? [];
 }
 

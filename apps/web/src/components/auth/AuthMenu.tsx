@@ -11,9 +11,13 @@ import styles from "./AuthMenu.module.scss";
 
 type AuthMenuProps = {
   showCollectionLink?: boolean;
+  showHistoryLink?: boolean;
 };
 
-export function AuthMenu({ showCollectionLink = true }: AuthMenuProps) {
+export function AuthMenu({
+  showCollectionLink = true,
+  showHistoryLink = false,
+}: AuthMenuProps) {
   const user = useViewer();
   const pathname = usePathname();
   const [pending, setPending] = useState(false);
@@ -60,6 +64,11 @@ export function AuthMenu({ showCollectionLink = true }: AuthMenuProps) {
       {showCollectionLink ? (
         <Link href="/me/collection" className={styles.collection}>
           Коллекция
+        </Link>
+      ) : null}
+      {showHistoryLink ? (
+        <Link href="/me/history" className={styles.history}>
+          История
         </Link>
       ) : null}
       <span className={styles.name} title={user.displayName}>

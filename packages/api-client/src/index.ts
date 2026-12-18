@@ -28,6 +28,11 @@ export type RatingMetricKind = RatingMetric["metric"];
 export type UpsertRatingInput = components["schemas"]["UpsertRatingDto"];
 export type RatingMetricSummary =
   components["schemas"]["RatingMetricSummaryDto"];
+export type UserAction = components["schemas"]["UserActionDto"];
+export type UserActionType = UserAction["type"];
+export type UserHistoryResponse =
+  components["schemas"]["UserHistoryResponseDto"];
+export type HistoryTitle = NonNullable<UserAction["title"]>;
 export type TitleRatingsSummary =
   components["schemas"]["TitleRatingsSummaryDto"];
 export type CatalogFacets = components["schemas"]["CatalogFacetsDto"];
