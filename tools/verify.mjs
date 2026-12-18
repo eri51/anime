@@ -102,6 +102,15 @@ try {
       .getAttribute("href")) === "/catalog",
     "в шапке есть ссылка на каталог",
   );
+  assert(
+    (await page.getByRole("heading", { name: /Это не каталог/ }).count()) === 0 &&
+      (await page
+        .getByRole("link", { name: "Начать с Евангелиона", exact: true })
+        .count()) === 0 &&
+      (await page.getByText("Личный альбом аниме и манги", { exact: true }).count()) === 0 &&
+      (await page.getByText("личный архив", { exact: false }).count()) === 0,
+    "на главной нет устаревших подписей, манифеста и CTA к Евангелиону",
+  );
   await shot("verify-home-guest");
 
   step = "home/public-collections";

@@ -3,7 +3,6 @@ import { HomeFooter } from "@/components/home/HomeFooter";
 import { HomeHeader } from "@/components/home/HomeHeader";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeHistory } from "@/components/home/HomeHistory";
-import { HomeManifesto } from "@/components/home/HomeManifesto";
 import { HomeMarquee } from "@/components/home/HomeMarquee";
 import type { TitleSummary as Title } from "@/lib/api-types";
 import { formatScore } from "@/lib/format";
@@ -42,7 +41,6 @@ export function HomeView({
       <HomeHistory />
       <HomeCatalogSection number="02" variant="popular" titles={popularTitles} />
       <HomeCatalogSection number="03" variant="updated" titles={recentTitles} />
-      <HomeManifesto />
       <HomeFooter />
     </main>
   );

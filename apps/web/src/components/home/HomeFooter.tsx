@@ -1,4 +1,3 @@
-import Link from "next/link";
 import styles from "./HomeView.module.scss";
 
 export function HomeFooter() {
@@ -11,9 +10,6 @@ export function HomeFooter() {
         Демо-альбом: данные и оценки вымышленные. Собрано на Next.js, Motion и
         Sass — без UI-китов.
       </p>
-      <Link href="/title/evangelion" className={styles.footerLink}>
-        Начать с Евангелиона <span aria-hidden="true">↗</span>
-      </Link>
     </footer>
   );
 }

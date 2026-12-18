@@ -10,11 +10,11 @@ import "./globals.scss";
 
 export const metadata: Metadata = {
   title: {
-    default: "EDELWEISS — личный альбом аниме и манги",
+    default: "EDELWEISS — каталог аниме",
     template: "%s — EDELWEISS",
   },
   description:
-    "Личный альбом аниме и манги: у каждого тайтла своя страница, а у избранных — собственный экспонат.",
+    "Каталог аниме: у каждой истории — своя страница, а у избранных — собственный экспонат.",
 };
 
 export const viewport: Viewport = {

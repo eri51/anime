@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { Reveal } from "@/components/kit/Reveal";
 import { HOME_SEAL_TEXT } from "@/content/home";
 import { cx } from "@/lib/cx";
-import { padNumber } from "@/lib/format";
+import { padNumber, pluralizeRu } from "@/lib/format";
 import { EASE_OUT } from "@/lib/motion";
 import styles from "./HomeView.module.scss";
 
@@ -48,7 +48,8 @@ export function HomeHero({
       <div className={styles.heroTop}>
         <p className={styles.kicker}>
           <span className={styles.kickerLine} aria-hidden="true" />
-          {titleCount} историй · личный архив
+          {titleCount}{" "}
+          {pluralizeRu(titleCount, "история", "истории", "историй")}
         </p>
         <HomeSeal />
       </div>
