@@ -16,6 +16,7 @@ import {
   AgeRating,
   AiringStatus,
   ExhibitStatus,
+  MediaKind,
   Season,
   SourceType,
   TitleFormat,
@@ -32,6 +33,15 @@ export const CATALOG_SORTS = [
 export type CatalogSort = (typeof CATALOG_SORTS)[number];
 
 export class CatalogQueryDto {
+  @ApiPropertyOptional({
+    enum: MediaKind,
+    description:
+      "Тип медиа. Если не указан, возвращаются тайтлы всех типов; аниме-разделы передают ANIME.",
+  })
+  @IsOptional()
+  @IsEnum(MediaKind)
+  kind?: MediaKind;
+
   @ApiPropertyOptional({
     description:
       "Поиск по названию, оригинальному названию, романизации, жанру, тегу или студии",

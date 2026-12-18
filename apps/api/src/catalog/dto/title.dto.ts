@@ -5,6 +5,7 @@ import {
   AiringStatus,
   CoverMotif,
   ExhibitStatus,
+  MediaKind,
   Season,
   SourceType,
   TitleFormat,
@@ -19,6 +20,13 @@ export class TitleDto {
 
   @ApiProperty({ example: "evangelion" })
   slug!: string;
+
+  @ApiProperty({
+    enum: MediaKind,
+    example: "ANIME",
+    description: "Тип медиа: аниме или манга",
+  })
+  kind!: MediaKind;
 
   @ApiProperty({ example: 1 })
   order!: number;

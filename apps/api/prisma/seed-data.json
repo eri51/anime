@@ -117,7 +117,8 @@
       "ageRating": "R",
       "source": "ORIGINAL",
       "episodesCount": 26,
-      "popularity": 84
+      "popularity": 84,
+      "kind": "ANIME"
     },
     {
       "slug": "frieren",
@@ -215,7 +216,8 @@
       "ageRating": "PG13",
       "source": "MANGA",
       "episodesCount": 28,
-      "popularity": 91
+      "popularity": 91,
+      "kind": "ANIME"
     },
     {
       "slug": "steins-gate",
@@ -265,7 +267,8 @@
       "ageRating": "PG13",
       "source": "VISUAL_NOVEL",
       "episodesCount": 24,
-      "popularity": 87
+      "popularity": 87,
+      "kind": "ANIME"
     },
     {
       "slug": "attack-on-titan",
@@ -316,7 +319,8 @@
       "ageRating": "R",
       "source": "MANGA",
       "episodesCount": 89,
-      "popularity": 98
+      "popularity": 98,
+      "kind": "ANIME"
     },
     {
       "slug": "cowboy-bebop",
@@ -367,7 +371,8 @@
       "ageRating": "R",
       "source": "ORIGINAL",
       "episodesCount": 26,
-      "popularity": 85
+      "popularity": 85,
+      "kind": "ANIME"
     },
     {
       "slug": "monster",
@@ -418,7 +423,8 @@
       "ageRating": "R",
       "source": "MANGA",
       "episodesCount": 74,
-      "popularity": 78
+      "popularity": 78,
+      "kind": "ANIME"
     },
     {
       "slug": "fullmetal-alchemist-brotherhood",
@@ -470,7 +476,8 @@
       "ageRating": "PG13",
       "source": "MANGA",
       "episodesCount": 64,
-      "popularity": 94
+      "popularity": 94,
+      "kind": "ANIME"
     },
     {
       "slug": "death-note",
@@ -521,7 +528,8 @@
       "ageRating": "R",
       "source": "MANGA",
       "episodesCount": 37,
-      "popularity": 97
+      "popularity": 97,
+      "kind": "ANIME"
     },
     {
       "slug": "one-piece",
@@ -573,7 +581,8 @@
       "ageRating": "PG13",
       "source": "MANGA",
       "episodesCount": 1000,
-      "popularity": 100
+      "popularity": 100,
+      "kind": "ANIME"
     },
     {
       "slug": "naruto",
@@ -623,7 +632,8 @@
       "ageRating": "PG13",
       "source": "MANGA",
       "episodesCount": 220,
-      "popularity": 96
+      "popularity": 96,
+      "kind": "ANIME"
     },
     {
       "slug": "hunter-x-hunter",
@@ -674,7 +684,8 @@
       "ageRating": "PG13",
       "source": "MANGA",
       "episodesCount": 148,
-      "popularity": 92
+      "popularity": 92,
+      "kind": "ANIME"
     },
     {
       "slug": "demon-slayer",
@@ -726,7 +737,8 @@
       "ageRating": "R",
       "source": "MANGA",
       "episodesCount": 63,
-      "popularity": 95
+      "popularity": 95,
+      "kind": "ANIME"
     },
     {
       "slug": "jujutsu-kaisen",
@@ -778,7 +790,8 @@
       "ageRating": "R",
       "source": "MANGA",
       "episodesCount": 47,
-      "popularity": 93
+      "popularity": 93,
+      "kind": "ANIME"
     },
     {
       "slug": "my-hero-academia",
@@ -829,7 +842,8 @@
       "ageRating": "PG13",
       "source": "MANGA",
       "episodesCount": 159,
-      "popularity": 90
+      "popularity": 90,
+      "kind": "ANIME"
     },
     {
       "slug": "chainsaw-man",
@@ -879,7 +893,8 @@
       "ageRating": "R",
       "source": "MANGA",
       "episodesCount": 12,
-      "popularity": 83
+      "popularity": 83,
+      "kind": "ANIME"
     },
     {
       "slug": "spy-x-family",
@@ -931,7 +946,8 @@
       "ageRating": "PG13",
       "source": "MANGA",
       "episodesCount": 37,
-      "popularity": 86
+      "popularity": 86,
+      "kind": "ANIME"
     },
     {
       "slug": "code-geass",
@@ -982,7 +998,8 @@
       "ageRating": "R",
       "source": "ORIGINAL",
       "episodesCount": 50,
-      "popularity": 82
+      "popularity": 82,
+      "kind": "ANIME"
     },
     {
       "slug": "psycho-pass",
@@ -1033,7 +1050,8 @@
       "ageRating": "R",
       "source": "ORIGINAL",
       "episodesCount": 22,
-      "popularity": 75
+      "popularity": 75,
+      "kind": "ANIME"
     },
     {
       "slug": "fate-zero",
@@ -1084,7 +1102,8 @@
       "ageRating": "R",
       "source": "LIGHT_NOVEL",
       "episodesCount": 25,
-      "popularity": 76
+      "popularity": 76,
+      "kind": "ANIME"
     },
     {
       "slug": "mob-psycho-100",
@@ -1136,7 +1155,8 @@
       "ageRating": "PG13",
       "source": "MANGA",
       "episodesCount": 37,
-      "popularity": 77
+      "popularity": 77,
+      "kind": "ANIME"
     },
     {
       "slug": "vinland-saga",
@@ -1188,7 +1208,8 @@
       "ageRating": "R",
       "source": "MANGA",
       "episodesCount": 48,
-      "popularity": 81
+      "popularity": 81,
+      "kind": "ANIME"
     },
     {
       "slug": "made-in-abyss",
@@ -1240,7 +1261,8 @@
       "ageRating": "R",
       "source": "MANGA",
       "episodesCount": 25,
-      "popularity": 74
+      "popularity": 74,
+      "kind": "ANIME"
     },
     {
       "slug": "dragon-ball-z",
@@ -1292,7 +1314,8 @@
       "ageRating": "PG13",
       "source": "MANGA",
       "episodesCount": 291,
-      "popularity": 80
+      "popularity": 80,
+      "kind": "ANIME"
     },
     {
       "slug": "berserk",
@@ -1344,7 +1367,8 @@
       "ageRating": "R",
       "source": "MANGA",
       "episodesCount": 25,
-      "popularity": 79
+      "popularity": 79,
+      "kind": "ANIME"
     },
     {
       "slug": "your-name",
@@ -1395,7 +1419,8 @@
       "ageRating": "PG",
       "source": "ORIGINAL",
       "episodesCount": 1,
-      "popularity": 88
+      "popularity": 88,
+      "kind": "ANIME"
     },
     {
       "slug": "spirited-away",
@@ -1446,7 +1471,8 @@
       "ageRating": "PG",
       "source": "ORIGINAL",
       "episodesCount": 1,
-      "popularity": 89
+      "popularity": 89,
+      "kind": "ANIME"
     }
   ]
 }

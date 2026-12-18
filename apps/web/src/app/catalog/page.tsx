@@ -25,8 +25,8 @@ export default async function CatalogPage({
   const apiQuery = toCatalogApiQuery(query);
 
   const [titles, facets] = await Promise.all([
-    getTitles(apiQuery, { cache: "no-store" }),
-    getCatalogFacets({ cache: "no-store" }),
+    getTitles({ ...apiQuery, kind: "ANIME" }, { cache: "no-store" }),
+    getCatalogFacets({ kind: "ANIME", cache: "no-store" }),
   ]);
 
   return (

@@ -448,7 +448,9 @@ try {
   assert(health.status === "ok", "бэкенд доступен через /api фронтенда");
 
   step = "api/facets";
-  const facets = await (await fetch(`${BASE}/api/v1/catalog/facets`)).json();
+  const facets = await (
+    await fetch(`${BASE}/api/v1/catalog/facets?kind=ANIME`)
+  ).json();
   assert(
     facets.genres.length >= 10 &&
       facets.tags.length >= 20 &&
@@ -460,6 +462,28 @@ try {
       facets.ageRatings.some((item) => item.ageRating === "PG") &&
       facets.sources.some((item) => item.source === "MANGA"),
     "API отдаёт жанры, теги, студии, годы, сезоны, типы, статусы, рейтинги и первоисточники",
+  );
+
+  step = "api/media-kind";
+  const allTitles = await (
+    await fetch(`${BASE}/api/v1/titles?pageSize=100`)
+  ).json();
+  const animeTitles = await (
+    await fetch(`${BASE}/api/v1/titles?kind=ANIME&pageSize=100`)
+  ).json();
+  const mangaTitles = await (
+    await fetch(`${BASE}/api/v1/titles?kind=MANGA&pageSize=100`)
+  ).json();
+  const mangaFacets = await (
+    await fetch(`${BASE}/api/v1/catalog/facets?kind=MANGA`)
+  ).json();
+  assert(
+    allTitles.items.every((title) => title.kind === "ANIME") &&
+      animeTitles.meta.total === allTitles.meta.total &&
+      mangaTitles.meta.total === 0 &&
+      mangaFacets.genres.length === 0 &&
+      mangaFacets.formats.length === 0,
+    "API разделяет медиа по kind; раздел манги пока пуст",
   );
 
   /* ————— 404 ————— */

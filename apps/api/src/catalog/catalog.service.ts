@@ -3,6 +3,7 @@ import { Injectable, NotFoundException } from "@nestjs/common";
 import {
   AgeRating,
   AiringStatus,
+  MediaKind,
   Prisma,
   PublishStatus,
   Season,
@@ -103,9 +104,10 @@ export class CatalogService {
     return toTitleDetail(title);
   }
 
-  async listFacets(): Promise<CatalogFacetsDto> {
+  async listFacets(kind?: MediaKind): Promise<CatalogFacetsDto> {
     const publishedTitle: Prisma.TitleWhereInput = {
       publishStatus: PublishStatus.PUBLISHED,
+      ...(kind ? { kind } : {}),
     };
 
     const [
@@ -281,6 +283,10 @@ export class CatalogService {
     const where: Prisma.TitleWhereInput = {
       publishStatus: PublishStatus.PUBLISHED,
     };
+
+    if (query.kind) {
+      where.kind = query.kind;
+    }
 
     if (query.exhibitStatus) {
       where.exhibitStatus = query.exhibitStatus;

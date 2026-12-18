@@ -6,6 +6,7 @@ import type {
   CatalogFacets,
   CatalogSort,
   ExhibitStatus,
+  MediaKind,
   Season,
   SourceType,
   TitleDetail,
@@ -29,6 +30,7 @@ type FetchOptions = {
 };
 
 export type TitlesQuery = {
+  kind?: MediaKind;
   search?: string;
   genres?: string[];
   tags?: string[];
@@ -64,6 +66,7 @@ export async function getTitles(
   const { data, response } = await api.GET("/api/v1/titles", {
     params: {
       query: {
+        kind: query.kind,
         search: query.search,
         genre: joinList(query.genres),
         tag: joinList(query.tags),
@@ -131,10 +134,19 @@ export async function getReadyExhibits(
   return response.items;
 }
 
+type CatalogFacetsOptions = FetchOptions & {
+  kind?: MediaKind;
+};
+
 export async function getCatalogFacets(
-  options: FetchOptions = {},
+  options: CatalogFacetsOptions = {},
 ): Promise<CatalogFacets> {
   const { data, response } = await api.GET("/api/v1/catalog/facets", {
+    params: {
+      query: {
+        kind: options.kind,
+      },
+    },
     cache: options.cache ?? defaultCache,
   });
 

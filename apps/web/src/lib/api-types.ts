@@ -24,6 +24,7 @@ export type {
 export type TitleFormat = TitleDetail["format"];
 export type ExhibitStatus = TitleDetail["exhibitStatus"];
 export type CoverMotif = TitleDetail["coverMotif"];
+export type MediaKind = TitleDetail["kind"];
 export type Season = NonNullable<TitleDetail["season"]>;
 export type AiringStatus = TitleDetail["airingStatus"];
 export type AgeRating = TitleDetail["ageRating"];

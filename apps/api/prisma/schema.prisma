@@ -24,6 +24,11 @@ enum TitleFormat {
   MANGA
 }
 
+enum MediaKind {
+  ANIME
+  MANGA
+}
+
 enum Season {
   WINTER
   SPRING
@@ -66,6 +71,7 @@ enum CoverMotif {
 model Title {
   id             String        @id @default(cuid())
   slug           String        @unique
+  kind           MediaKind     @default(ANIME)
   title          String
   original       String
   romaji         String
@@ -102,6 +108,8 @@ model Title {
   @@index([publishStatus, exhibitStatus, order])
   @@index([publishStatus, onShelf, order])
   @@index([publishStatus, season, year])
+  @@index([publishStatus, kind, order])
+  @@index([publishStatus, kind, onShelf, order])
   @@index([slug])
 }
 

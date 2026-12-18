@@ -35,9 +35,22 @@
     },
     "/api/v1/titles": {
       "get": {
-        "description": "Поиск, фильтры по жанрам, тегам, студиям, сезону, году, формату, статусу, первоисточнику и возрастному рейтингу, сортировка и пагинация.",
+        "description": "Поиск, фильтры по типу медиа, жанрам, тегам, студиям, сезону, году, формату, статусу, первоисточнику и возрастному рейтингу, сортировка и пагинация.",
         "operationId": "TitlesController_list_v1",
         "parameters": [
+          {
+            "name": "kind",
+            "required": false,
+            "in": "query",
+            "description": "Тип медиа. Если не указан, возвращаются тайтлы всех типов; аниме-разделы передают ANIME.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ANIME",
+                "MANGA"
+              ]
+            }
+          },
           {
             "name": "search",
             "required": false,
@@ -277,9 +290,23 @@
     },
     "/api/v1/catalog/facets": {
       "get": {
-        "description": "Жанры, теги, студии, годы, сезоны, форматы, статусы, возрастные рейтинги и первоисточники опубликованных тайтлов с количеством для фильтров каталога.",
+        "description": "Жанры, теги, студии, годы, сезоны, форматы, статусы, возрастные рейтинги и первоисточники опубликованных тайтлов с количеством для фильтров каталога. Можно ограничить типом медиа через kind.",
         "operationId": "CatalogController_facets_v1",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "kind",
+            "required": false,
+            "in": "query",
+            "description": "Тип медиа, для которого считаются фасеты. Если не указан, учитываются все типы.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ANIME",
+                "MANGA"
+              ]
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "",
@@ -290,6 +317,9 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректный тип медиа"
           }
         },
         "summary": "Фасеты каталога",
@@ -424,6 +454,15 @@
           "slug": {
             "type": "string",
             "example": "evangelion"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ANIME",
+              "MANGA"
+            ],
+            "example": "ANIME",
+            "description": "Тип медиа: аниме или манга"
           },
           "order": {
             "type": "number",
@@ -580,6 +619,7 @@
         "required": [
           "id",
           "slug",
+          "kind",
           "order",
           "title",
           "original",
@@ -760,6 +800,15 @@
             "type": "string",
             "example": "evangelion"
           },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ANIME",
+              "MANGA"
+            ],
+            "example": "ANIME",
+            "description": "Тип медиа: аниме или манга"
+          },
           "order": {
             "type": "number",
             "example": 1
@@ -921,6 +970,7 @@
         "required": [
           "id",
           "slug",
+          "kind",
           "order",
           "title",
           "original",

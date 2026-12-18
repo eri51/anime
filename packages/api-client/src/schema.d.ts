@@ -30,7 +30,7 @@ export interface paths {
         };
         /**
          * Список опубликованных тайтлов
-         * @description Поиск, фильтры по жанрам, тегам, студиям, сезону, году, формату, статусу, первоисточнику и возрастному рейтингу, сортировка и пагинация.
+         * @description Поиск, фильтры по типу медиа, жанрам, тегам, студиям, сезону, году, формату, статусу, первоисточнику и возрастному рейтингу, сортировка и пагинация.
          */
         get: operations["TitlesController_list_v1"];
         put?: never;
@@ -67,7 +67,7 @@ export interface paths {
         };
         /**
          * Фасеты каталога
-         * @description Жанры, теги, студии, годы, сезоны, форматы, статусы, возрастные рейтинги и первоисточники опубликованных тайтлов с количеством для фильтров каталога.
+         * @description Жанры, теги, студии, годы, сезоны, форматы, статусы, возрастные рейтинги и первоисточники опубликованных тайтлов с количеством для фильтров каталога. Можно ограничить типом медиа через kind.
          */
         get: operations["CatalogController_facets_v1"];
         put?: never;
@@ -131,6 +131,12 @@ export interface components {
             id: string;
             /** @example evangelion */
             slug: string;
+            /**
+             * @description Тип медиа: аниме или манга
+             * @example ANIME
+             * @enum {string}
+             */
+            kind: "ANIME" | "MANGA";
             /** @example 1 */
             order: number;
             /** @example Евангелион */
@@ -276,6 +282,12 @@ export interface components {
             id: string;
             /** @example evangelion */
             slug: string;
+            /**
+             * @description Тип медиа: аниме или манга
+             * @example ANIME
+             * @enum {string}
+             */
+            kind: "ANIME" | "MANGA";
             /** @example 1 */
             order: number;
             /** @example Евангелион */
@@ -474,6 +486,8 @@ export interface operations {
     TitlesController_list_v1: {
         parameters: {
             query?: {
+                /** @description Тип медиа. Если не указан, возвращаются тайтлы всех типов; аниме-разделы передают ANIME. */
+                kind?: "ANIME" | "MANGA";
                 /** @description Поиск по названию, оригинальному названию, романизации, жанру, тегу или студии */
                 search?: string;
                 /** @description Названия жанров через запятую. Совпадение по любому из выбранных жанров. */
@@ -549,7 +563,10 @@ export interface operations {
     };
     CatalogController_facets_v1: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Тип медиа, для которого считаются фасеты. Если не указан, учитываются все типы. */
+                kind?: "ANIME" | "MANGA";
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -563,6 +580,13 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["CatalogFacetsDto"];
                 };
+            };
+            /** @description Некорректный тип медиа */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

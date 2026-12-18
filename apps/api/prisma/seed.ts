@@ -41,6 +41,7 @@ type SeedEditorialReview = {
 
 type SeedTitle = {
   slug: string;
+  kind: "ANIME" | "MANGA";
   order: number;
   publishStatus: "DRAFT" | "PUBLISHED" | "ARCHIVED";
   exhibitStatus: "READY" | "IN_PROGRESS";
@@ -86,6 +87,7 @@ const seedData = JSON.parse(
 function titleInput(title: SeedTitle) {
   return {
     slug: title.slug,
+    kind: title.kind,
     title: title.title,
     original: title.original,
     romaji: title.romaji,
