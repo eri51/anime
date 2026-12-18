@@ -30,6 +30,7 @@ export function CatalogCard({ title, variant = "cards" }: CatalogCardProps) {
         styles.cardLink,
         variant === "compact" && styles.cardCompact,
         variant === "list" && styles.cardList,
+        variant === "compact-list" && styles.cardCompactList,
       )}
       aria-label={`Открыть страницу «${title.title}»`}
     >

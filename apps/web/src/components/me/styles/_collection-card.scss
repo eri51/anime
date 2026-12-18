@@ -83,6 +83,83 @@
   font-size: 1.45rem;
 }
 
+.cardCompactList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 9px 12px;
+  border: 1px solid var(--site-line);
+  background: color-mix(in srgb, var(--site-ink) 2.5%, transparent);
+}
+
+.compactListRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.compactListDrag {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.compactListTitle {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compactListTitle .cardTitleLink {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compactListScore {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--site-accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+
+  strong {
+    color: var(--site-accent);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 0.85;
+  }
+}
+
+.compactListScoreEmpty {
+  flex-shrink: 0;
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.compactListProgress {
+  min-width: 0;
+}
+
+.cardCompactList .progressEditor {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.cardCompactList .progressLabel {
+  display: none;
+}
+
 .cardCover {
   position: relative;
   aspect-ratio: 3 / 4;

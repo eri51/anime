@@ -5,16 +5,31 @@ import { CollectionCard } from "@/components/me/CollectionCard";
 import collectionStyles from "@/components/me/CollectionView.module.scss";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import type { PublicProfileCollection } from "@/lib/api-types";
+import { cx } from "@/lib/cx";
+import {
+  DISPLAY_MODES,
+  DISPLAY_MODE_LABELS,
+  type DisplayMode,
+} from "@/lib/display-mode";
 import { formatScore, pluralizeRu } from "@/lib/format";
 import { LIBRARY_STATUSES, libraryStatusGroupLabel } from "@/lib/library";
 import styles from "./PublicCollectionView.module.scss";
 
 type PublicCollectionViewProps = {
   collection: PublicProfileCollection;
+  view: DisplayMode;
 };
+
+function viewHref(username: string, view: DisplayMode): string {
+  const params = new URLSearchParams();
+  if (view !== "cards") params.set("view", view);
+  const query = params.toString();
+  return `/profile/${encodeURIComponent(username)}/collection${query ? `?${query}` : ""}`;
+}
 
 export function PublicCollectionView({
   collection,
+  view,
 }: PublicCollectionViewProps) {
   const { profile, items } = collection;
   const ratedLabel = `${profile.stats.rated} ${pluralizeRu(
@@ -82,46 +97,84 @@ export function PublicCollectionView({
             </Link>
           </section>
         ) : (
-          LIBRARY_STATUSES.map((status) => {
-            const groupItems = items.filter(
-              (entry) => entry.status === status,
-            );
-            if (groupItems.length === 0) return null;
-
-            const headingId = `public-collection-${status.toLowerCase()}`;
-
-            return (
-              <section
-                key={status}
-                className={collectionStyles.group}
-                aria-labelledby={headingId}
-              >
-                <div className={collectionStyles.groupHead}>
-                  <h2
-                    className={collectionStyles.groupTitle}
-                    id={headingId}
-                  >
-                    {libraryStatusGroupLabel(status)}
-                  </h2>
-                  <span className={collectionStyles.groupCount}>
-                    {groupItems.length}
-                  </span>
-                  <span
-                    className={collectionStyles.groupRule}
-                    aria-hidden="true"
-                  />
-                </div>
-
-                <ul className={collectionStyles.grid}>
-                  {groupItems.map((entry) => (
-                    <li key={entry.id}>
-                      <CollectionCard entry={entry} ratingLabel="Оценка" />
-                    </li>
+          <>
+            <div className={collectionStyles.controls}>
+              <div className={collectionStyles.controlGroup}>
+                <span className={collectionStyles.controlLabel}>Вид</span>
+                <nav
+                  className={collectionStyles.segmented}
+                  aria-label="Вид публичной коллекции"
+                >
+                  {DISPLAY_MODES.map((mode) => (
+                    <Link
+                      key={mode}
+                      href={viewHref(profile.username, mode)}
+                      className={cx(
+                        collectionStyles.segment,
+                        view === mode && collectionStyles.segmentActive,
+                      )}
+                      aria-current={view === mode ? "true" : undefined}
+                    >
+                      {DISPLAY_MODE_LABELS[mode]}
+                    </Link>
                   ))}
-                </ul>
-              </section>
-            );
-          })
+                </nav>
+              </div>
+            </div>
+
+            {LIBRARY_STATUSES.map((status) => {
+              const groupItems = items.filter(
+                (entry) => entry.status === status,
+              );
+              if (groupItems.length === 0) return null;
+
+              const headingId = `public-collection-${status.toLowerCase()}`;
+
+              return (
+                <section
+                  key={status}
+                  className={collectionStyles.group}
+                  aria-labelledby={headingId}
+                >
+                  <div className={collectionStyles.groupHead}>
+                    <h2
+                      className={collectionStyles.groupTitle}
+                      id={headingId}
+                    >
+                      {libraryStatusGroupLabel(status)}
+                    </h2>
+                    <span className={collectionStyles.groupCount}>
+                      {groupItems.length}
+                    </span>
+                    <span
+                      className={collectionStyles.groupRule}
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  <ul
+                    className={cx(
+                      collectionStyles.grid,
+                      view === "compact" && collectionStyles.gridCompact,
+                      view === "list" && collectionStyles.gridList,
+                      view === "compact-list" &&
+                        collectionStyles.gridCompactList,
+                    )}
+                  >
+                    {groupItems.map((entry) => (
+                      <li key={entry.id}>
+                        <CollectionCard
+                          entry={entry}
+                          ratingLabel="Оценка"
+                          variant={view}
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
+          </>
         )}
       </div>
 

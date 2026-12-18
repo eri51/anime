@@ -42,6 +42,42 @@ export function CollectionCard({
         ? `${entry.progress} / ${title.episodesCount} ${libraryProgressUnit(title.kind)}`
         : `${entry.progress} ${libraryProgressUnit(title.kind)}`;
 
+  if (variant === "compact-list") {
+    return (
+      <article className={cx(styles.card, styles.cardCompactList)}>
+        <div className={styles.compactListRow}>
+          {dragHandle ? (
+            <span className={styles.compactListDrag}>{dragHandle}</span>
+          ) : null}
+          <h3 className={cx(styles.cardTitle, styles.compactListTitle)}>
+            <Link href={`/title/${title.slug}`} className={styles.cardTitleLink}>
+              {title.title}
+            </Link>
+          </h3>
+          {entry.rating ? (
+            <span
+              className={styles.compactListScore}
+              aria-label={`${ratingLabel}: ${formatScore(entry.rating.overall)} из 10`}
+            >
+              <strong>{formatScore(entry.rating.overall)}</strong>
+              <span>/ 10</span>
+            </span>
+          ) : (
+            <span
+              className={styles.compactListScoreEmpty}
+              aria-label={`${ratingLabel}: нет оценки`}
+            >
+              —
+            </span>
+          )}
+        </div>
+        {progressEditor ? (
+          <div className={styles.compactListProgress}>{progressEditor}</div>
+        ) : null}
+      </article>
+    );
+  }
+
   return (
     <article
       className={cx(

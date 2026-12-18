@@ -97,6 +97,7 @@ export function CatalogView({ titles, meta, facets, query }: CatalogViewProps) {
                 styles.grid,
                 query.view === "compact" && styles.gridCompact,
                 query.view === "list" && styles.gridList,
+                query.view === "compact-list" && styles.gridCompactList,
               )}
               aria-label="Результаты каталога"
             >

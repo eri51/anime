@@ -1392,6 +1392,21 @@ try {
         .getAttribute("aria-current")) === "true",
     "список каталога включается и отмечен в переключателе",
   );
+  await page
+    .getByRole("link", { name: "Компактный список", exact: true })
+    .click();
+  await page.waitForURL(/[?&]view=compact-list(?:&|$)/);
+  await until(
+    async () => (await catalogColumns()) === 1,
+    "компактный список каталога включился",
+  );
+  assert(
+    (await catalogColumns()) === 1 &&
+      (await page
+        .getByRole("link", { name: "Компактный список", exact: true })
+        .getAttribute("aria-current")) === "true",
+    "компактный список каталога включается и отмечен в переключателе",
+  );
 
   step = "catalog/empty";
   await open("/catalog?search=несуществующая-история");
@@ -1611,6 +1626,20 @@ try {
   assert(
     (await collectionColumns("IN_PROGRESS")) === 1,
     "список коллекции включается",
+  );
+  await collectionPage
+    .getByRole("button", { name: "Компактный список", exact: true })
+    .click();
+  await until(
+    async () => (await collectionColumns("IN_PROGRESS")) === 1,
+    "компактный список коллекции включился",
+  );
+  assert(
+    (await collectionColumns("IN_PROGRESS")) === 1 &&
+      (await collectionPage
+        .getByRole("button", { name: "Компактный список", exact: true })
+        .getAttribute("aria-pressed")) === "true",
+    "компактный список коллекции включается и отмечен в переключателе",
   );
 
   step = "collection/sort";

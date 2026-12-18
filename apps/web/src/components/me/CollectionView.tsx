@@ -158,6 +158,7 @@ function CollectionGroup({
             styles.grid,
             view === "compact" && styles.gridCompact,
             view === "list" && styles.gridList,
+            view === "compact-list" && styles.gridCompactList,
           )}
         >
           {entries.map((entry) => (
