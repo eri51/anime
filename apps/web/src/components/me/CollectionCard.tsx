@@ -81,6 +81,7 @@ export function CollectionCard({ entry }: CollectionCardProps) {
           <span className={styles.statusPill}>
             {libraryStatusLabel(entry.status, title.kind)}
           </span>
+          <span>добавлено {formatDate(entry.createdAt.slice(0, 10))}</span>
           {progress ? <span>{progress}</span> : null}
           {entry.startedAt ? (
             <span>начато {formatDate(entry.startedAt)}</span>

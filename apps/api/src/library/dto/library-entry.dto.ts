@@ -38,6 +38,12 @@ export class LibraryEntryDto {
   })
   finishedAt!: string | null;
 
+  @ApiProperty({
+    format: "date-time",
+    description: "Когда запись была добавлена в коллекцию",
+  })
+  createdAt!: string;
+
   @ApiProperty({ type: TitleSummaryDto })
   title!: TitleSummaryDto;
 

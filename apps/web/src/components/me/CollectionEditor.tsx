@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useId, useState } from "react";
 
 import type {
   LibraryEntry,
@@ -8,6 +8,8 @@ import type {
   TitleDetail,
   UpsertLibraryInput,
 } from "@/lib/api-types";
+import { cx } from "@/lib/cx";
+import { formatDate } from "@/lib/format";
 import {
   LIBRARY_STATUSES,
   libraryProgressLabel,
@@ -23,7 +25,7 @@ type CollectionEditorProps = {
   onRemove: () => Promise<void>;
 };
 
-type PendingAction = "save" | "remove" | null;
+type PendingAction = "status" | "progress" | "dates" | "remove";
 
 function errorMessage(error: unknown, fallback: string): string {
   return error instanceof Error ? error.message : fallback;
@@ -36,78 +38,120 @@ export function CollectionEditor({
   onRemove,
 }: CollectionEditorProps) {
   const id = useId();
-  const statusId = `${id}-status`;
-  const progressId = `${id}-progress`;
+  const statusLabelId = `${id}-status-label`;
+  const datesId = `${id}-dates`;
   const startedId = `${id}-started`;
   const finishedId = `${id}-finished`;
 
-  const [status, setStatus] = useState<LibraryStatus>(
-    entry?.status ?? "PLANNED",
-  );
-  const [progress, setProgress] = useState(
-    entry?.progress != null ? String(entry.progress) : "",
-  );
   const [startedAt, setStartedAt] = useState(entry?.startedAt ?? "");
   const [finishedAt, setFinishedAt] = useState(entry?.finishedAt ?? "");
-  const [pending, setPending] = useState<PendingAction>(null);
+  const [showDates, setShowDates] = useState(
+    Boolean(entry?.startedAt || entry?.finishedAt),
+  );
+  const [pending, setPending] = useState<PendingAction | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
   const busy = pending !== null;
+  const progress = entry?.progress ?? 0;
+  const addedAt = entry?.createdAt
+    ? formatDate(entry.createdAt.slice(0, 10))
+    : null;
 
   function clearFeedback() {
     if (error) setError(null);
     if (notice) setNotice(null);
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function inputWith(overrides: Partial<UpsertLibraryInput>): UpsertLibraryInput {
+    return {
+      status: entry?.status ?? "PLANNED",
+      progress: entry?.progress ?? null,
+      startedAt: startedAt || null,
+      finishedAt: finishedAt || null,
+      ...overrides,
+    };
+  }
+
+  async function save(
+    input: UpsertLibraryInput,
+    action: PendingAction,
+    successMessage: string,
+    fallbackError: string,
+  ): Promise<void> {
+    if (busy) return;
+
     clearFeedback();
-
-    const parsedProgress =
-      progress.trim() === "" ? null : Number(progress);
-
-    if (
-      parsedProgress !== null &&
-      (!Number.isInteger(parsedProgress) || parsedProgress < 0)
-    ) {
-      setError("Прогресс должен быть целым неотрицательным числом");
-      return;
-    }
-
-    setPending("save");
+    setPending(action);
 
     try {
-      await onSave({
-        status,
-        progress: parsedProgress,
-        startedAt: startedAt || null,
-        finishedAt: finishedAt || null,
-      });
-      setNotice(
-        entry
-          ? "Запись в коллекции обновлена."
-          : "Тайтл добавлен в коллекцию.",
-      );
-    } catch (submitError) {
-      setError(
-        errorMessage(submitError, "Не удалось сохранить запись коллекции"),
-      );
+      await onSave(input);
+      setNotice(successMessage);
+    } catch (saveError) {
+      setError(errorMessage(saveError, fallbackError));
     } finally {
       setPending(null);
     }
   }
 
+  function handleStatusChange(nextStatus: LibraryStatus) {
+    void save(
+      inputWith({ status: nextStatus }),
+      "status",
+      entry ? "Статус сохранён." : "Тайтл добавлен в коллекцию.",
+      "Не удалось сохранить статус",
+    );
+  }
+
+  function handleProgressStep(delta: number) {
+    if (!entry) return;
+
+    const nextProgress = Math.max(0, progress + delta);
+    void save(
+      inputWith({ progress: nextProgress }),
+      "progress",
+      "Прогресс сохранён.",
+      "Не удалось сохранить прогресс",
+    );
+  }
+
+  function handleDateChange(
+    field: "startedAt" | "finishedAt",
+    value: string,
+  ) {
+    if (!entry) return;
+
+    const nextStartedAt = field === "startedAt" ? value : startedAt;
+    const nextFinishedAt = field === "finishedAt" ? value : finishedAt;
+
+    if (field === "startedAt") {
+      setStartedAt(value);
+    } else {
+      setFinishedAt(value);
+    }
+
+    void save(
+      inputWith({
+        startedAt: nextStartedAt || null,
+        finishedAt: nextFinishedAt || null,
+      }),
+      "dates",
+      "Даты сохранены.",
+      "Не удалось сохранить даты",
+    );
+  }
+
   async function handleRemove() {
+    if (busy) return;
+
     clearFeedback();
     setPending("remove");
 
     try {
       await onRemove();
-      setStatus("PLANNED");
-      setProgress("");
       setStartedAt("");
       setFinishedAt("");
+      setShowDates(false);
       setNotice("Тайтл убран из коллекции. Оценка сохранена.");
     } catch (removeError) {
       setError(
@@ -119,94 +163,146 @@ export function CollectionEditor({
   }
 
   return (
-    <form
+    <div
       className={styles.form}
-      onSubmit={handleSubmit}
+      role="group"
       aria-label={`Коллекция: ${title.title}`}
+      aria-busy={busy || undefined}
     >
+      {entry ? (
+        <p className={styles.addedAt}>
+          {addedAt
+            ? `Добавлено ${addedAt} · изменения сохраняются сразу`
+            : "Изменения сохраняются сразу"}
+        </p>
+      ) : (
+        <p className={styles.hint}>
+          Выберите статус — тайтл сразу добавится в коллекцию с сегодняшней
+          датой.
+        </p>
+      )}
+
       <div className={styles.field}>
-        <label className={styles.label} htmlFor={statusId}>
+        <p className={styles.label} id={statusLabelId}>
           Статус
-        </label>
-        <select
-          id={statusId}
-          className={styles.select}
-          value={status}
-          onChange={(event) => {
-            setStatus(event.target.value as LibraryStatus);
-            clearFeedback();
-          }}
-          disabled={busy}
+        </p>
+        <div
+          className={styles.statusOptions}
+          role="group"
+          aria-labelledby={statusLabelId}
         >
-          {LIBRARY_STATUSES.map((option) => (
-            <option key={option} value={option}>
-              {libraryStatusLabel(option, title.kind)}
-            </option>
-          ))}
-        </select>
-      </div>
+          {LIBRARY_STATUSES.map((option) => {
+            const active = entry?.status === option;
 
-      <div className={styles.field}>
-        <label className={styles.label} htmlFor={progressId}>
-          {libraryProgressLabel(title.kind)}
-        </label>
-        <input
-          id={progressId}
-          className={styles.input}
-          type="number"
-          inputMode="numeric"
-          min={0}
-          step={1}
-          value={progress}
-          onChange={(event) => {
-            setProgress(event.target.value);
-            clearFeedback();
-          }}
-          disabled={busy}
-          placeholder="—"
-        />
-        {title.episodesCount > 0 ? (
-          <p className={styles.hint}>
-            Всего: {title.episodesCount} {libraryProgressUnit(title.kind)}.
-          </p>
-        ) : null}
-      </div>
-
-      <div className={styles.dateRow}>
-        <div className={styles.field}>
-          <label className={styles.label} htmlFor={startedId}>
-            Начато
-          </label>
-          <input
-            id={startedId}
-            className={styles.input}
-            type="date"
-            value={startedAt}
-            onChange={(event) => {
-              setStartedAt(event.target.value);
-              clearFeedback();
-            }}
-            disabled={busy}
-          />
-        </div>
-
-        <div className={styles.field}>
-          <label className={styles.label} htmlFor={finishedId}>
-            Завершено
-          </label>
-          <input
-            id={finishedId}
-            className={styles.input}
-            type="date"
-            value={finishedAt}
-            onChange={(event) => {
-              setFinishedAt(event.target.value);
-              clearFeedback();
-            }}
-            disabled={busy}
-          />
+            return (
+              <button
+                key={option}
+                type="button"
+                className={cx(
+                  styles.statusOption,
+                  active && styles.statusOptionActive,
+                )}
+                aria-pressed={active}
+                onClick={() => handleStatusChange(option)}
+                disabled={busy}
+              >
+                {libraryStatusLabel(option, title.kind)}
+              </button>
+            );
+          })}
         </div>
       </div>
+
+      {entry ? (
+        <>
+          <div className={styles.field}>
+            <p className={styles.label}>
+              {libraryProgressLabel(title.kind)}
+            </p>
+            <div className={styles.progressControl}>
+              <button
+                type="button"
+                className={styles.progressButton}
+                onClick={() => handleProgressStep(-1)}
+                disabled={busy || progress <= 0}
+                aria-label="Уменьшить прогресс на 1"
+              >
+                −1
+              </button>
+
+              <p className={styles.progressValue} aria-live="polite">
+                <strong>{progress}</strong>
+                {title.episodesCount > 0 ? (
+                  <small>/ {title.episodesCount}</small>
+                ) : null}
+                <small>{libraryProgressUnit(title.kind)}</small>
+              </p>
+
+              <button
+                type="button"
+                className={styles.progressButton}
+                onClick={() => handleProgressStep(1)}
+                disabled={busy}
+                aria-label="Увеличить прогресс на 1"
+              >
+                +1
+              </button>
+            </div>
+          </div>
+
+          <div className={styles.field}>
+            <label className={styles.dateToggle}>
+              <input
+                type="checkbox"
+                checked={showDates}
+                onChange={(event) => {
+                  setShowDates(event.target.checked);
+                  clearFeedback();
+                }}
+                aria-controls={datesId}
+                disabled={busy}
+              />
+              <span>Указать даты вручную</span>
+            </label>
+
+            {showDates ? (
+              <div className={styles.dateRow} id={datesId}>
+                <div className={styles.field}>
+                  <label className={styles.label} htmlFor={startedId}>
+                    Начато
+                  </label>
+                  <input
+                    id={startedId}
+                    className={styles.input}
+                    type="date"
+                    value={startedAt}
+                    onChange={(event) =>
+                      handleDateChange("startedAt", event.target.value)
+                    }
+                    disabled={busy}
+                  />
+                </div>
+
+                <div className={styles.field}>
+                  <label className={styles.label} htmlFor={finishedId}>
+                    Завершено
+                  </label>
+                  <input
+                    id={finishedId}
+                    className={styles.input}
+                    type="date"
+                    value={finishedAt}
+                    onChange={(event) =>
+                      handleDateChange("finishedAt", event.target.value)
+                    }
+                    disabled={busy}
+                  />
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </>
+      ) : null}
 
       {notice ? (
         <p className={styles.notice} role="status">
@@ -220,30 +316,18 @@ export function CollectionEditor({
         </p>
       ) : null}
 
-      <div className={styles.actions}>
-        <button
-          type="submit"
-          className={styles.primaryButton}
-          disabled={busy}
-        >
-          {pending === "save"
-            ? "Сохраняем…"
-            : entry
-              ? "Сохранить"
-              : "Добавить в коллекцию"}
-        </button>
-
-        {entry ? (
+      {entry ? (
+        <div className={styles.actions}>
           <button
             type="button"
             className={styles.quietButton}
-            onClick={handleRemove}
+            onClick={() => void handleRemove()}
             disabled={busy}
           >
             {pending === "remove" ? "Убираем…" : "Убрать из коллекции"}
           </button>
-        ) : null}
-      </div>
-    </form>
+        </div>
+      ) : null}
+    </div>
   );
 }

@@ -183,6 +183,7 @@ try {
       finishedAt: null,
       title,
       rating: null,
+      createdAt: updatedAt,
       updatedAt,
     };
   });
@@ -205,6 +206,53 @@ try {
       status: 200,
       contentType: "application/json",
       body: JSON.stringify({ items: historyEntries }),
+    }),
+  );
+
+  const quickAddTitle = titlesBySlug.get("death-note");
+  let quickEntry = null;
+  await authPage.route("**/api/v1/me/library/*", async (route) => {
+    const request = route.request();
+    const method = request.method();
+
+    if (method === "GET") {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ entry: quickEntry }),
+      });
+      return;
+    }
+
+    if (method === "PUT") {
+      const input = request.postDataJSON();
+      quickEntry = {
+        id: "verify-death-note-entry",
+        status: input.status,
+        progress: input.progress ?? null,
+        startedAt: input.startedAt ?? null,
+        finishedAt: input.finishedAt ?? null,
+        title: quickAddTitle,
+        rating: null,
+        createdAt:
+          quickEntry?.createdAt ?? "2026-12-18T15:00:00.000Z",
+        updatedAt: new Date().toISOString(),
+      };
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify(quickEntry),
+      });
+      return;
+    }
+
+    await route.continue();
+  });
+  await authPage.route("**/api/v1/me/ratings/*", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ rating: null }),
     }),
   );
 
@@ -319,6 +367,83 @@ try {
   );
   await page.waitForTimeout(700);
   await shot("verify-home-dragged");
+
+  /* ————— Упрощённый блок коллекции ————— */
+
+  await page.goto(`${BASE}/title/death-note`, {
+    waitUntil: "load",
+    timeout: 60000,
+  });
+  const titleCollectionPanel = page.locator(
+    'section[aria-labelledby="personal-panel-title"]',
+  );
+  const collectionBlock = titleCollectionPanel.locator(
+    'section[aria-labelledby="personal-collection-title"]',
+  );
+  await collectionBlock
+    .getByText(
+      "Выберите статус — тайтл сразу добавится в коллекцию с сегодняшней датой.",
+      { exact: false },
+    )
+    .waitFor({ timeout: 15000 });
+
+  step = "collection/quick-add";
+  assert(
+    (await collectionBlock
+      .getByRole("button", { name: /Сохранить/ })
+      .count()) === 0,
+    "в коллекции нет отдельной кнопки сохранения",
+  );
+  await collectionBlock
+    .getByRole("button", { name: "Смотрю", exact: true })
+    .click();
+  await collectionBlock
+    .getByText("Тайтл добавлен в коллекцию.", { exact: true })
+    .waitFor({ timeout: 15000 });
+  assert(
+    (await collectionBlock
+      .getByRole("button", { name: "Смотрю", exact: true })
+      .getAttribute("aria-pressed")) === "true",
+    "статус добавляет тайтл сразу",
+  );
+  assert(
+    (await collectionBlock.innerText())
+      .toLowerCase()
+      .includes("добавлено 18.12.2026"),
+    "показана дата добавления",
+  );
+  assert(
+    (await collectionBlock.getByLabel("Начато", { exact: true }).count()) === 0,
+    "даты скрыты по умолчанию",
+  );
+
+  step = "collection/progress";
+  await collectionBlock
+    .getByRole("button", { name: "Увеличить прогресс на 1", exact: true })
+    .click();
+  await collectionBlock
+    .getByText("Прогресс сохранён.", { exact: true })
+    .waitFor({ timeout: 15000 });
+  assert(quickEntry?.progress === 1, "кнопка +1 сохраняет прогресс");
+
+  step = "collection/dates";
+  await collectionBlock
+    .getByRole("checkbox", { name: "Указать даты вручную", exact: true })
+    .check();
+  await collectionBlock.getByLabel("Начато", { exact: true }).fill("2026-12-01");
+  await collectionBlock
+    .getByText("Даты сохранены.", { exact: true })
+    .waitFor({ timeout: 15000 });
+  assert(quickEntry?.startedAt === "2026-12-01", "ручная дата сохраняется");
+
+  step = "collection/status";
+  await collectionBlock
+    .getByRole("button", { name: "Просмотрено", exact: true })
+    .click();
+  await collectionBlock
+    .getByText("Статус сохранён.", { exact: true })
+    .waitFor({ timeout: 15000 });
+  assert(quickEntry?.status === "COMPLETED", "статус меняется без отдельной кнопки");
 
   page = publicPage;
   await authContext.close();

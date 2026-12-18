@@ -28,6 +28,7 @@ export function toLibraryEntryDto(
     finishedAt: formatDateOnly(record.finishedAt),
     title: toTitleSummary(record.title),
     rating,
+    createdAt: record.createdAt.toISOString(),
     updatedAt: record.updatedAt.toISOString(),
   };
 }

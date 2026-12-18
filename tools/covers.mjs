@@ -19,6 +19,9 @@ const coverSlugs = [
 const historyEntries = coverSlugs.map((slug, index) => {
   const title = titlesBySlug.get(slug);
   if (!title) throw new Error(`Unknown title ${slug}`);
+  const updatedAt = new Date(
+    Date.UTC(2026, 11, 18, 12, 0, 0) - index * 60_000,
+  ).toISOString();
   return {
     id: `covers-${slug}`,
     status: "IN_PROGRESS",
@@ -27,9 +30,8 @@ const historyEntries = coverSlugs.map((slug, index) => {
     finishedAt: null,
     title,
     rating: null,
-    updatedAt: new Date(
-      Date.UTC(2026, 11, 18, 12, 0, 0) - index * 60_000,
-    ).toISOString(),
+    createdAt: updatedAt,
+    updatedAt,
   };
 });
 

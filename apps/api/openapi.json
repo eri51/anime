@@ -1849,6 +1849,11 @@
             "example": null,
             "description": "Дата завершения в формате YYYY-MM-DD"
           },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Когда запись была добавлена в коллекцию"
+          },
           "title": {
             "$ref": "#/components/schemas/TitleSummaryDto"
           },
@@ -1873,6 +1878,7 @@
           "progress",
           "startedAt",
           "finishedAt",
+          "createdAt",
           "title",
           "rating",
           "updatedAt"

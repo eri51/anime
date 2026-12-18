@@ -42,10 +42,11 @@
   font-size: 0.56rem;
 }
 
-.input,
-.select {
+.input {
   width: 100%;
   min-width: 0;
+  height: 42px;
+  padding: 0 12px;
   border: 1px solid color-mix(in srgb, var(--t-ink) 18%, transparent);
   border-radius: 0;
   outline: none;
@@ -54,6 +55,10 @@
   font-family: var(--font-mono);
   font-size: 0.66rem;
   transition: border-color 0.2s ease;
+
+  &::placeholder {
+    color: color-mix(in srgb, var(--t-muted) 75%, transparent);
+  }
 
   &:focus-visible {
     border-color: var(--t-accent);
@@ -67,32 +72,130 @@
   }
 }
 
-.input {
-  height: 42px;
-  padding: 0 12px;
+.addedAt {
+  @include kicker;
+  color: var(--t-muted);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+}
 
-  &::placeholder {
-    color: color-mix(in srgb, var(--t-muted) 75%, transparent);
+.statusOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.statusOption {
+  min-height: 38px;
+  padding: 0 11px;
+  border: 1px solid color-mix(in srgb, var(--t-ink) 18%, transparent);
+  background: transparent;
+  color: var(--t-muted);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--t-ink);
+    color: var(--t-ink);
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.55;
   }
 }
 
-.select {
-  appearance: none;
-  height: 42px;
-  padding: 0 30px 0 12px;
-  background-image:
-    linear-gradient(45deg, transparent 50%, var(--t-muted) 50%),
-    linear-gradient(135deg, var(--t-muted) 50%, transparent 50%);
-  background-position:
-    calc(100% - 15px) calc(50% - 2px),
-    calc(100% - 10px) calc(50% - 2px);
-  background-repeat: no-repeat;
-  background-size: 5px 5px;
-  cursor: pointer;
+.statusOptionActive,
+.statusOptionActive:hover:not(:disabled) {
+  border-color: var(--t-accent);
+  background: var(--t-accent);
+  color: var(--t-bg);
+}
 
-  option {
-    background: var(--t-bg);
-    color: var(--t-ink);
+.progressControl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.progressValue {
+  display: flex;
+  align-items: baseline;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  color: var(--t-ink);
+
+  strong {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3vw, 2.6rem);
+    font-weight: 500;
+    line-height: 0.8;
+  }
+
+  small {
+    color: var(--t-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+  }
+}
+
+.progressButton {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 42px;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--t-ink) 18%, transparent);
+  color: var(--t-ink);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--t-accent);
+    color: var(--t-accent);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.35;
+  }
+}
+
+.dateToggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--t-muted);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+
+  input {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    accent-color: var(--t-accent);
   }
 }
 

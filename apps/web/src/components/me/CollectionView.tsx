@@ -101,7 +101,7 @@ export function CollectionView() {
         <div className={styles.heroSide}>
           <p className={styles.heroLead}>
             Статусы, прогресс и личные оценки из пяти метрик — в одном месте.
-            Коллекция собирается со страниц готовых экспонатов.
+            Коллекция собирается со страниц тайтлов.
           </p>
 
           {entries ? (
@@ -171,8 +171,8 @@ export function CollectionView() {
               В коллекции ещё нет историй
             </p>
             <p className={styles.emptyText}>
-              Откройте готовый экспонат и добавьте тайтл в коллекцию — его
-              статус, прогресс и оценка появятся здесь.
+              Откройте страницу тайтла и выберите статус — запись появится
+              здесь.
             </p>
             <Link href="/catalog" className={styles.emptyLink}>
               Открыть каталог

@@ -716,6 +716,11 @@ export interface components {
              * @example null
              */
             finishedAt: string | null;
+            /**
+             * Format: date-time
+             * @description Когда запись была добавлена в коллекцию
+             */
+            createdAt: string;
             title: components["schemas"]["TitleSummaryDto"];
             /** @description Личная оценка тайтла, если она уже выставлена */
             rating: components["schemas"]["RatingDto"] | null;
