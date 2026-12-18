@@ -1,3 +1,19 @@
+import type { ExhibitStatus, TitleFormat } from "@/lib/api-types";
+
+const TITLE_FORMAT_LABELS: Record<TitleFormat, string> = {
+  TV_SERIES: "ТВ-сериал",
+  MOVIE: "фильм",
+  MANGA: "манга",
+};
+
+export function formatTitleFormat(value: TitleFormat): string {
+  return TITLE_FORMAT_LABELS[value];
+}
+
+export function isExhibitReady(status: ExhibitStatus): boolean {
+  return status === "READY";
+}
+
 export function formatScore(value: number): string {
   return value.toFixed(1).replace(".", ",");
 }

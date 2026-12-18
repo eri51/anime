@@ -4,7 +4,7 @@ import { SectionLabel } from "@/components/kit/SectionLabel";
 import { useDeck } from "@/components/kit/deck/useDeck";
 import { TitleShelfDeck } from "@/components/home/TitleShelfDeck";
 import { TitleShelfInfo } from "@/components/home/TitleShelfInfo";
-import type { Title } from "@/content/types";
+import type { TitleSummary as Title } from "@/lib/api-types";
 import { padNumber } from "@/lib/format";
 import styles from "./HomeView.module.scss";
 

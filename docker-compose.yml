@@ -2,7 +2,7 @@ name: kadroteka
 
 services:
   postgres:
-    image: postgres:17-alpine
+    image: postgres:17
     container_name: kadroteka-postgres
     restart: unless-stopped
     environment:

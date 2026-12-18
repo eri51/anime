@@ -26,6 +26,7 @@
     "prisma:generate": "npm run prisma:generate -w @kadroteka/api",
     "prisma:migrate": "npm run prisma:migrate -w @kadroteka/api",
     "prisma:deploy": "npm run prisma:deploy -w @kadroteka/api",
+    "prisma:seed": "npm run prisma:seed -w @kadroteka/api",
     "api:client": "npm run build -w @kadroteka/api && npm run openapi:write -w @kadroteka/api && npm run generate -w @kadroteka/api-client"
   },
   "devDependencies": {

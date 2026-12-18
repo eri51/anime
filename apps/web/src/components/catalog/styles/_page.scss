@@ -1,0 +1,208 @@
+@use "../../../styles/mixins" as *;
+
+/* ——— Страница каталога ——— */
+
+.page {
+  min-height: 100svh;
+  color: var(--site-ink);
+  background:
+    radial-gradient(
+      900px 480px at 88% -8%,
+      color-mix(in srgb, var(--site-accent) 12%, transparent),
+      transparent 68%
+    ),
+    var(--site-bg);
+}
+
+/* ——— Верхняя строка ——— */
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 18px;
+  height: 64px;
+  padding-inline: var(--page-x);
+  border-bottom: 1px solid var(--site-line);
+  @include kicker;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  color: var(--site-ink);
+  white-space: nowrap;
+
+  &:hover .brandMark {
+    transform: rotate(135deg);
+  }
+}
+
+.brandMark {
+  width: 9px;
+  height: 9px;
+  background: var(--site-accent);
+  transform: rotate(45deg);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.headerCenter {
+  color: var(--site-muted);
+  white-space: nowrap;
+}
+
+.headerBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: end;
+  color: var(--site-ink);
+  white-space: nowrap;
+  transition: color 0.25s ease;
+
+  > span {
+    color: var(--site-accent);
+  }
+
+  &:hover {
+    color: var(--site-accent);
+  }
+}
+
+/* ——— Вступление ——— */
+
+.hero {
+  position: relative;
+  overflow: clip;
+  padding: clamp(52px, 7.5vw, 112px) var(--page-x) clamp(34px, 4.5vw, 64px);
+  border-bottom: 1px solid var(--site-line);
+
+  &::after {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    background-image: linear-gradient(
+      to right,
+      var(--site-line) 1px,
+      transparent 1px
+    );
+    background-size: calc(100% / 6) 100%;
+    opacity: 0.38;
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
+  }
+}
+
+.heroKicker,
+.heroTitle,
+.heroFoot {
+  position: relative;
+  z-index: 1;
+}
+
+.heroKicker {
+  @include kicker;
+  font-size: 0.6rem;
+  color: var(--site-accent);
+}
+
+.heroTitle {
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-size: clamp(4.4rem, 12vw, 10.5rem);
+  font-weight: 500;
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+
+  span {
+    color: transparent;
+    -webkit-text-stroke: 1px
+      color-mix(in srgb, var(--site-ink) 48%, transparent);
+  }
+}
+
+.heroFoot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 32px;
+  margin-top: clamp(24px, 3.4vw, 44px);
+}
+
+.heroLead {
+  max-width: 46ch;
+  color: var(--site-muted);
+  font-size: clamp(0.9rem, 1.05vw, 1rem);
+  line-height: 1.65;
+}
+
+.heroNote {
+  @include kicker;
+  color: var(--site-muted);
+  font-size: 0.58rem;
+  line-height: 1.7;
+  text-align: right;
+}
+
+/* ——— Подвал ——— */
+
+.footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+  padding: 28px var(--page-x) 36px;
+  border-top: 1px solid var(--site-line);
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  line-height: 1.65;
+  text-transform: uppercase;
+}
+
+.footerBrand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--site-ink);
+  white-space: nowrap;
+
+  span {
+    color: var(--site-muted);
+  }
+}
+
+.footerNote {
+  max-width: 470px;
+}
+
+.footerLink {
+  color: var(--site-ink);
+  white-space: nowrap;
+
+  span {
+    display: inline-block;
+    margin-left: 4px;
+    color: var(--site-accent);
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  &:hover {
+    color: var(--site-accent);
+
+    span {
+      transform: translate(2px, -2px);
+    }
+  }
+}

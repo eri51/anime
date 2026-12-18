@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import type { Character } from "@/content/types";
+import type { TitleCharacter as Character } from "@/lib/api-types";
 import { padNumber } from "@/lib/format";
 import { EvaSignal, type EvaSignalVariant } from "./EvaSignal";
 import styles from "./eva.module.scss";

@@ -2,8 +2,8 @@
 
 import { motion, useReducedMotion } from "motion/react";
 
-import type { Title } from "@/content/types";
-import { formatScore, padNumber } from "@/lib/format";
+import type { TitleDetail as Title } from "@/lib/api-types";
+import { formatScore, formatTitleFormat, padNumber } from "@/lib/format";
 import { EASE_OUT } from "@/lib/motion";
 import styles from "./eva.module.scss";
 
@@ -52,7 +52,7 @@ export function EvaHero({ title, exhibitIndex }: EvaHeroProps) {
           >
             <span>Экспонат {padNumber(exhibitIndex)}</span>
             <span>{title.year}</span>
-            <span>{title.format}</span>
+            <span>{formatTitleFormat(title.format)}</span>
             <span>{title.episodes}</span>
           </motion.div>
 
@@ -103,7 +103,7 @@ export function EvaHero({ title, exhibitIndex }: EvaHeroProps) {
           >
             <div>
               <dt>Оценка</dt>
-              <dd>{formatScore(title.rating.score)}</dd>
+              <dd>{formatScore(title.editorialReview.score)}</dd>
             </div>
             <div>
               <dt>Год</dt>
@@ -111,7 +111,7 @@ export function EvaHero({ title, exhibitIndex }: EvaHeroProps) {
             </div>
             <div>
               <dt>Формат</dt>
-              <dd>{title.format}</dd>
+              <dd>{formatTitleFormat(title.format)}</dd>
             </div>
             <div>
               <dt>Эпизоды</dt>

@@ -46,7 +46,25 @@
 }
 
 .topbarMeta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   justify-self: end;
   color: var(--site-muted);
   white-space: nowrap;
+}
+
+.topbarLink {
+  color: var(--site-ink);
+  transition: color 0.25s ease;
+
+  &:hover {
+    color: var(--site-accent);
+  }
+}
+
+@include down($bp-md) {
+  .topbar {
+    grid-template-columns: 1fr auto;
+  }
 }

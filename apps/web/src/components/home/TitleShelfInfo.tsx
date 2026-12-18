@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-import type { Title } from "@/content/types";
+import type { TitleSummary as Title } from "@/lib/api-types";
 import { cx } from "@/lib/cx";
-import { formatScore, padNumber } from "@/lib/format";
+import { formatScore, formatTitleFormat, isExhibitReady, padNumber } from "@/lib/format";
 import { EASE_OUT } from "@/lib/motion";
 import styles from "./HomeView.module.scss";
 
@@ -30,10 +30,10 @@ export function TitleShelfInfo({ title, index, total }: TitleShelfInfoProps) {
         <span
           className={cx(
             styles.status,
-            title.status === "exhibit" ? styles.statusReady : styles.statusSoon,
+            isExhibitReady(title.exhibitStatus) ? styles.statusReady : styles.statusSoon,
           )}
         >
-          {title.status === "exhibit" ? "экспонат собран" : "в работе"}
+          {isExhibitReady(title.exhibitStatus) ? "экспонат собран" : "в работе"}
         </span>
       </div>
 
@@ -53,7 +53,7 @@ export function TitleShelfInfo({ title, index, total }: TitleShelfInfoProps) {
 
           <div className={styles.rating}>
             <span className={styles.ratingValue}>
-              {formatScore(title.rating.score)}
+              {formatScore(title.editorialReview.score)}
             </span>
             <span className={styles.ratingDenom}>/ 10</span>
             <span className={styles.ratingLabel}>личная оценка</span>
@@ -62,7 +62,7 @@ export function TitleShelfInfo({ title, index, total }: TitleShelfInfoProps) {
             <motion.span
               className={styles.ratingBarFill}
               initial={{ width: reduced ? undefined : "0%" }}
-              animate={{ width: `${title.rating.score * 10}%` }}
+              animate={{ width: `${title.editorialReview.score * 10}%` }}
               transition={{ duration: reduced ? 0 : 0.7, ease: EASE_OUT }}
             />
           </div>
@@ -76,7 +76,7 @@ export function TitleShelfInfo({ title, index, total }: TitleShelfInfoProps) {
           </ul>
 
           <div className={styles.ctaRow}>
-            {title.status === "exhibit" ? (
+            {isExhibitReady(title.exhibitStatus) ? (
               <Link href={`/title/${title.slug}`} className={styles.cta}>
                 Открыть экспонат
                 <span aria-hidden="true">↗</span>
@@ -85,7 +85,7 @@ export function TitleShelfInfo({ title, index, total }: TitleShelfInfoProps) {
               <span className={styles.ctaDisabled}>Экспонат в работе</span>
             )}
             <span className={styles.infoFormat}>
-              {title.format} · {title.episodes}
+              {formatTitleFormat(title.format)} · {title.episodes}
             </span>
           </div>
         </motion.div>

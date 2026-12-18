@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ComponentProps, ComponentType } from "react";
 
-import { exhibits, getExhibitBySlug, getExhibitSiblings } from "@/content/titles";
+import { getReadyExhibits, getTitleBySlug } from "@/lib/catalog-api";
+import { getExhibitSiblings } from "@/lib/exhibits";
 import { EvaScene } from "@/features/titles/evangelion/EvaScene";
 import { FrierenScene } from "@/features/titles/frieren/FrierenScene";
 
@@ -19,8 +20,12 @@ const SCENES: Record<string, ComponentType<SceneProps>> = {
 
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return exhibits.map((title) => ({ slug: title.slug }));
+export async function generateStaticParams() {
+  const exhibits = await getReadyExhibits();
+
+  return exhibits
+    .filter((title) => title.slug in SCENES)
+    .map((title) => ({ slug: title.slug }));
 }
 
 export async function generateMetadata({
@@ -29,7 +34,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const title = getExhibitBySlug(slug);
+  const title = await getTitleBySlug(slug);
 
   if (!title) {
     return { title: "Экспонат не найден" };
@@ -47,13 +52,20 @@ export default async function TitlePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const title = getExhibitBySlug(slug);
-  const siblings = getExhibitSiblings(slug);
+  const [title, readyExhibits] = await Promise.all([
+    getTitleBySlug(slug),
+    getReadyExhibits(),
+  ]);
 
-  if (!title || !siblings) notFound();
+  if (!title) notFound();
 
   const Scene = SCENES[title.slug];
   if (!Scene) notFound();
+
+  const exhibits = readyExhibits.filter((item) => item.slug in SCENES);
+  const siblings = getExhibitSiblings(exhibits, slug);
+
+  if (!siblings) notFound();
 
   return (
     <Scene

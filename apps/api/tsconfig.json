@@ -20,5 +20,5 @@
     "noUnusedParameters": true,
     "types": ["node"]
   },
-  "include": ["src", "prisma7.config.ts"]
+  "include": ["src", "prisma", "prisma7.config.ts"]
 }

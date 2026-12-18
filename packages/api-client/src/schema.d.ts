@@ -21,6 +21,63 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/titles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Список опубликованных тайтлов
+         * @description Поиск, фильтры по тегу и статусу экспоната, пагинация.
+         */
+        get: operations["TitlesController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/titles/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Тайтл с редакционным вердиктом и персонажами */
+        get: operations["TitlesController_getBySlug_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Теги опубликованных тайтлов
+         * @description Список тегов с количеством тайтлов для фильтра каталога.
+         */
+        get: operations["TagsController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -48,6 +105,179 @@ export interface components {
             database: components["schemas"]["DatabaseHealthDto"];
             /** @example 2026-12-18T10:00:00.000Z */
             timestamp: string;
+        };
+        TitleThemeDto: {
+            /** @example #0c0613 */
+            bg: string;
+            /** @example #f2ede2 */
+            ink: string;
+            /** @example #ff4a2a */
+            accent: string;
+            /** @example #c6ff33 */
+            accent2: string;
+            /** @example #170d27 */
+            surface: string;
+            /** @example #9e90b3 */
+            muted: string;
+        };
+        EditorialReviewSummaryDto: {
+            /** @example 9.4 */
+            score: number;
+            /** @example Честнее, чем хочется, и нежнее, чем кажется. */
+            headline: string;
+        };
+        TitleSummaryDto: {
+            /** @example cm0title000000000000000000 */
+            id: string;
+            /** @example evangelion */
+            slug: string;
+            /** @example 1 */
+            order: number;
+            /** @example Евангелион */
+            title: string;
+            /** @example Neon Genesis Evangelion */
+            original: string;
+            /** @example Shinsei Evangelion */
+            romaji: string;
+            /** @example 1995 */
+            year: number;
+            /**
+             * @example TV_SERIES
+             * @enum {string}
+             */
+            format: "TV_SERIES" | "MOVIE" | "MANGA";
+            /** @example 26 эпизодов */
+            episodes: string;
+            /** @example История о пилотах, ангелах и о том, как трудно подпустить кого-то ближе. */
+            logline: string;
+            /**
+             * @example [
+             *       "меха",
+             *       "психология"
+             *     ]
+             */
+            tags: string[];
+            /**
+             * @example READY
+             * @enum {string}
+             */
+            exhibitStatus: "READY" | "IN_PROGRESS";
+            /**
+             * @example EVA
+             * @enum {string}
+             */
+            coverMotif: "EVA" | "FRIEREN" | "STEINS" | "AOT" | "BEBOP" | "MONSTER";
+            theme: components["schemas"]["TitleThemeDto"];
+            editorialReview: components["schemas"]["EditorialReviewSummaryDto"];
+        };
+        PaginationMetaDto: {
+            /** @example 1 */
+            page: number;
+            /** @example 24 */
+            pageSize: number;
+            /** @example 6 */
+            total: number;
+            /** @example 1 */
+            totalPages: number;
+        };
+        TitleListResponseDto: {
+            items: components["schemas"]["TitleSummaryDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        EditorialAxisDto: {
+            /** @example Атмосфера */
+            label: string;
+            /** @example 9.5 */
+            value: number;
+        };
+        EditorialReviewDto: {
+            /** @example 9.4 */
+            score: number;
+            /** @example Честнее, чем хочется, и нежнее, чем кажется. */
+            headline: string;
+            /** @example Текст редакционного вердикта. */
+            note: string;
+            /**
+             * @description Дата завершения просмотра в формате ISO 8601 (YYYY-MM-DD)
+             * @example 2026-11-02
+             */
+            finishedAt: string;
+            axes: components["schemas"]["EditorialAxisDto"][];
+        };
+        TitleCharacterDto: {
+            /**
+             * @description Стабильный идентификатор персонажа внутри тайтла
+             * @example shinji
+             */
+            id: string;
+            /** @example Синдзи Икари */
+            name: string;
+            /** @example Shinji Ikari */
+            originalName: string;
+            /** @example Пилот Евы-01 */
+            role: string;
+            /** @example СИНХРОНИЗАЦИЯ 41 → 79% */
+            spec: string;
+            /** @example #6aa8ff */
+            accent: string;
+            /** @example «Я не хочу быть нужным. Но, наверное, всё-таки хочу». */
+            quote: string;
+            /** @example Краткая характеристика персонажа. */
+            note: string;
+        };
+        TitleDetailDto: {
+            /** @example cm0title000000000000000000 */
+            id: string;
+            /** @example evangelion */
+            slug: string;
+            /** @example 1 */
+            order: number;
+            /** @example Евангелион */
+            title: string;
+            /** @example Neon Genesis Evangelion */
+            original: string;
+            /** @example Shinsei Evangelion */
+            romaji: string;
+            /** @example 1995 */
+            year: number;
+            /**
+             * @example TV_SERIES
+             * @enum {string}
+             */
+            format: "TV_SERIES" | "MOVIE" | "MANGA";
+            /** @example 26 эпизодов */
+            episodes: string;
+            /** @example История о пилотах, ангелах и о том, как трудно подпустить кого-то ближе. */
+            logline: string;
+            /**
+             * @example [
+             *       "меха",
+             *       "психология"
+             *     ]
+             */
+            tags: string[];
+            /**
+             * @example READY
+             * @enum {string}
+             */
+            exhibitStatus: "READY" | "IN_PROGRESS";
+            /**
+             * @example EVA
+             * @enum {string}
+             */
+            coverMotif: "EVA" | "FRIEREN" | "STEINS" | "AOT" | "BEBOP" | "MONSTER";
+            theme: components["schemas"]["TitleThemeDto"];
+            editorialReview: components["schemas"]["EditorialReviewDto"];
+            characters: components["schemas"]["TitleCharacterDto"][];
+        };
+        TagFacetDto: {
+            /** @example психология */
+            name: string;
+            /**
+             * @description Количество опубликованных тайтлов с этим тегом
+             * @example 2
+             */
+            count: number;
         };
     };
     responses: never;
@@ -83,6 +313,87 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthResponseDto"];
+                };
+            };
+        };
+    };
+    TitlesController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Поиск по названию, оригинальному названию, романизации или тегу */
+                search?: string;
+                /** @description Название тега */
+                tag?: string;
+                exhibitStatus?: "READY" | "IN_PROGRESS";
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TitleListResponseDto"];
+                };
+            };
+            /** @description Некорректные параметры запроса */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TitlesController_getBySlug_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TitleDetailDto"];
+                };
+            };
+            /** @description Тайтл не найден */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TagsController_list_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TagFacetDto"][];
                 };
             };
         };

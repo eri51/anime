@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-import type { Character } from "@/content/types";
+import type { TitleCharacter as Character } from "@/lib/api-types";
 import { padNumber } from "@/lib/format";
 import { EASE_OUT } from "@/lib/motion";
 import styles from "./eva.module.scss";

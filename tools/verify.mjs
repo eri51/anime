@@ -67,6 +67,12 @@ try {
   assert((await shelfDeck.count()) === 1, "общая колода найдена");
   await shot("verify-home-initial");
 
+  step = "home/catalog-link";
+  assert(
+    (await page.getByRole("link", { name: "Каталог", exact: true }).getAttribute("href")) === "/catalog",
+    "в шапке есть ссылка на каталог",
+  );
+
   step = "home/next";
   await page.getByRole("button", { name: "Следующий тайтл", exact: true }).click();
   await until(async () => (await textOf(infoTitle)).includes("фрирен"), "инфо переключилось на Фрирен");
@@ -192,6 +198,70 @@ try {
   await page.waitForTimeout(900);
   await timePanel.screenshot({ path: `${SHOTS}/verify-frieren-time-50.png` });
 
+  /* ————— Каталог ————— */
+
+  await open("/catalog");
+  step = "catalog/initial";
+  const catalogResults = page.getByRole("list", { name: "Результаты каталога" });
+  assert((await catalogResults.locator("> li").count()) === 6, "в каталоге шесть тайтлов");
+  assert(
+    (await page.getByRole("link", { name: "Открыть экспонат «Евангелион»" }).count()) === 1,
+    "у готового экспоната есть ссылка",
+  );
+  await shot("verify-catalog");
+
+  step = "catalog/search";
+  await page.getByRole("searchbox", { name: "Поиск" }).fill("Фрирен");
+  await page.getByRole("button", { name: "Найти", exact: true }).click();
+  await page.waitForURL("**/catalog?search=*");
+  await until(
+    async () => (await page.getByRole("list", { name: "Результаты каталога" }).locator("> li").count()) === 1,
+    "поиск оставил один тайтл",
+  );
+  assert(
+    (await page.getByRole("link", { name: "Открыть экспонат «Фрирен»" }).count()) === 1,
+    "поиск нашёл Фрирен",
+  );
+
+  step = "catalog/status";
+  await open("/catalog?status=ready");
+  await until(
+    async () => (await page.getByRole("list", { name: "Результаты каталога" }).locator("> li").count()) === 2,
+    "фильтр «Экспонат собран» оставил два тайтла",
+  );
+  assert(
+    (await page.getByRole("link", { name: "Открыть экспонат «Евангелион»" }).count()) === 1,
+    "готовые экспонаты открываются",
+  );
+
+  step = "catalog/tag";
+  await open(`/catalog?tag=${encodeURIComponent("психология")}`);
+  await until(
+    async () => (await page.getByRole("list", { name: "Результаты каталога" }).locator("> li").count()) === 2,
+    "фильтр по тегу оставил два тайтла",
+  );
+  assert(
+    (await page.getByRole("heading", { name: "Монстр", exact: true }).count()) === 1,
+    "тег находит тайтл в работе",
+  );
+
+  step = "catalog/empty";
+  await open("/catalog?search=несуществующая-история");
+  await until(
+    async () => (await page.getByText("Под этот запрос ничего не нашлось").count()) === 1,
+    "пустой результат показывает сообщение",
+  );
+  assert(
+    (await page.getByRole("link", { name: "Показать весь каталог" }).count()) === 1,
+    "есть ссылка на весь каталог",
+  );
+
+  /* ————— API через прокси фронтенда ————— */
+
+  step = "api/health";
+  const health = await (await fetch(`${BASE}/api/v1/health`)).json();
+  assert(health.status === "ok", "бэкенд доступен через /api фронтенда");
+
   /* ————— 404 ————— */
 
   step = "not-found";
@@ -214,7 +284,7 @@ try {
     isMobile: true,
     hasTouch: true,
   });
-  for (const path of ["/", "/title/evangelion", "/title/frieren"]) {
+  for (const path of ["/", "/catalog", "/title/evangelion", "/title/frieren"]) {
     await mobile.goto(`${BASE}${path}`, { waitUntil: "load", timeout: 60000 });
     await mobile.evaluate(() => document.fonts.ready);
     await mobile.waitForTimeout(500);

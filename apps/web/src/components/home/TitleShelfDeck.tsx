@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Deck } from "@/components/kit/deck/Deck";
 import type { DeckApi } from "@/components/kit/deck/useDeck";
 import { CoverCard } from "@/components/home/CoverCard";
-import type { Title } from "@/content/types";
+import type { TitleSummary as Title } from "@/lib/api-types";
 import { cx } from "@/lib/cx";
 import { formatScore, padNumber } from "@/lib/format";
 import styles from "./HomeView.module.scss";
@@ -62,7 +62,7 @@ export function TitleShelfDeck({ titles, deck }: TitleShelfDeckProps) {
         slideWidth="clamp(246px, 62vw, 376px)"
         gap="clamp(16px, 2.4vw, 30px)"
         getAnnouncement={(_, item) =>
-          `Тайтл ${deck.index + 1} из ${titles.length}: ${item.title}, оценка ${formatScore(item.rating.score)} из 10.`
+          `Тайтл ${deck.index + 1} из ${titles.length}: ${item.title}, оценка ${formatScore(item.editorialReview.score)} из 10.`
         }
         renderItem={(title, _index, cardActive) => (
           <CoverCard title={title} active={cardActive} />

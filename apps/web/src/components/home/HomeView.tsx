@@ -4,7 +4,7 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { HomeManifesto } from "@/components/home/HomeManifesto";
 import { HomeMarquee } from "@/components/home/HomeMarquee";
 import { TitleShelf } from "@/components/home/TitleShelf";
-import type { Title } from "@/content/types";
+import type { TitleSummary as Title } from "@/lib/api-types";
 import { formatScore } from "@/lib/format";
 import styles from "./HomeView.module.scss";
 
@@ -16,10 +16,10 @@ export function HomeView({ titles }: HomeViewProps) {
   if (titles.length === 0) return null;
 
   const exhibitCount = titles.filter(
-    (title) => title.status === "exhibit",
+    (title) => title.exhibitStatus === "READY",
   ).length;
   const averageScore = formatScore(
-    titles.reduce((sum, title) => sum + title.rating.score, 0) / titles.length,
+    titles.reduce((sum, title) => sum + title.editorialReview.score, 0) / titles.length,
   );
 
   return (

@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 
-import type { RatingAxis } from "@/content/types";
+import type { EditorialAxis as RatingAxis } from "@/lib/api-types";
 import { cx } from "@/lib/cx";
 import { formatAxisValue } from "@/lib/format";
 import { EASE_OUT } from "@/lib/motion";

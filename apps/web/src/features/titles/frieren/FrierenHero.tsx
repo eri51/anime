@@ -2,8 +2,8 @@
 
 import { motion, useReducedMotion } from "motion/react";
 
-import type { Title } from "@/content/types";
-import { padNumber } from "@/lib/format";
+import type { TitleDetail as Title } from "@/lib/api-types";
+import { formatTitleFormat, padNumber } from "@/lib/format";
 import { EASE_OUT } from "@/lib/motion";
 import styles from "./frieren.module.scss";
 
@@ -62,7 +62,7 @@ export function FrierenHero({ title, exhibitIndex }: FrierenHeroProps) {
           >
             <span>Экспонат {padNumber(exhibitIndex)}</span>
             <span>{title.year}</span>
-            <span>{title.format}</span>
+            <span>{formatTitleFormat(title.format)}</span>
             <span>{title.episodes}</span>
           </motion.div>
 

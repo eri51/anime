@@ -55,11 +55,23 @@
 
 - npm-workspaces `apps/*` и `packages/*`; фронтенд перенесён в `apps/web`, API — в `apps/api`.
 - API использует ESM: `"type": "module"`, TypeScript с `module: "nodenext"`, относительные импорты с `.js`. В API установлен TypeScript 6 (требование Nest 12 CLI), фронтенд остаётся на TypeScript 5.9.
-- Prisma — стабильная ветка 7.10, а не тег `latest` (там сейчас Prisma 8 RC). Конфигурация — `prisma7.config.ts`, генератор `prisma-client` с явным `output`, драйвер `@prisma/adapter-pg`; сгенерированный клиент не коммитится и создаётся скриптами. Модели появятся на этапе каталога.
+- Prisma — стабильная ветка 7.10, а не тег `latest` (там сейчас Prisma 8 RC). Конфигурация — `prisma7.config.ts`, генератор `prisma-client` с явным `output`, драйвер `@prisma/adapter-pg`; сгенерированный клиент не коммитится и создаётся скриптами.
 - Nest: `ConfigModule` глобальный, глобальный `ValidationPipe` с `whitelist`/`forbidNonWhitelisted`, версионирование URI (`/api/v1/...`), Swagger на `/api/docs`, health-check `GET /api/v1/health` с `SELECT 1` через Prisma.
 - OpenAPI экспортируется из собранного приложения скриптом `apps/api/tools/write-openapi.mjs`; типы клиента генерирует `openapi-typescript`, рантайм-обёртка — `openapi-fetch`.
 - PostgreSQL в Docker Compose слушает хост-порт `5433`, чтобы не конфликтовать с локальной установкой на `5432`. Для проверки API без Docker использовался временный локальный кластер PostgreSQL 18 с отдельным портом.
-- `.env` в репозиторий не попадает; обязательные переменные описаны в `apps/api/.env.example`.
+- `.env` в репозиторий не попадает; обязательные переменные описаны в `apps/api/.env.example`. Seed запускается через `prisma db seed` (команда `tsx prisma/seed.ts` в `prisma7.config.ts`) и идемпотентно обновляет тайтлы, теги, персонажей и вердикты.
+
+### Что сделано в каталоге
+
+- Схема: `Title` с темой (шесть колонок), статусами публикации и экспоната, `coverMotif`; `Tag` + явная связь `TitleTag` с позицией; `TitleCharacter` с составным ключом `(titleId, slug)` и позицией; `EditorialReview` с `EditorialReviewAxis` для осей оценки. ID наружу не обязателен для UI, но `Title.id` отдаётся для будущих пользовательских эндпоинтов.
+- Сид: `apps/api/prisma/seed-data.json` — данные шести тайтлов, перенесённые из удалённых фронтенд-манифестов. Сид не удаляет тайтлы, а делает upsert по slug и пересобирает дочерние связи; это безопасно повторять.
+- Публичные эндпоинты: `GET /api/v1/titles` (поиск по названию/оригиналу/романизации/тегам, фильтр по тегу и статусу, пагинация), `GET /api/v1/titles/:slug`, `GET /api/v1/tags` с количеством опубликованных тайтлов. Неопубликованные тайтлы наружу не отдаются.
+- DTO разделены на summary (без персонажей и полного текста вердикта) и detail. Мапперы явные, без «проброса» Prisma-записей в API.
+- Фронтенд получает данные через `@kadroteka/api-client`; типы не дублируются, а реэкспортируются из сгенерированной схемы через `apps/web/src/lib/api-types.ts`. Алиасы имён эндпоинтов и функций — в `apps/web/src/lib/catalog-api.ts`.
+- Next.js: `/api/*` проксируется на NestJS через `rewrites`, `@kadroteka/api-client` добавлен в `transpilePackages`. Главная и страницы готовых экспонатов пререндерятся из API во время `next build`; `/catalog` динамический из-за `searchParams`. В production-сборке серверные запросы к API идут с `cache: "force-cache"`, в dev — `no-store`.
+- Каталог работает без клиентского JS для фильтров: поиск и фильтры — GET-форма и ссылки, состояние в URL, серверная фильтрация. Это даёт sharable URL и клавиатурную доступность.
+- Из-за пререндера главной и экспонатов `npm run build` и `npm run verify:ui` требуют запущенных API и PostgreSQL с применёнными миграцией и сидом.
+- Next разработка сгенерировала `.next/dev/types` с неиспользуемыми импортами, которые конфликтуют с `noUnusedLocals`; эта папка исключена из `tsconfig.json`, продовые `.next/types` остаются проверяемыми.
 
 ## Что сделано на фронтенде
 
@@ -83,3 +95,6 @@
 - [NestJS: Migration guide (v11 → v12, ESM)](https://docs.nestjs.com/migration-guide)
 - [Prisma ORM 7: Prisma Client setup](https://www.prisma.io/docs/orm/v7/prisma-client/setup-and-configuration/introduction)
 - [Prisma ORM 7: Generators](https://www.prisma.io/docs/orm/v7/prisma-schema/overview/generators)
+- [Prisma ORM 7: Seeding](https://docs.prisma.io/docs/orm/v7/prisma-migrate/workflows/seeding)
+- [Prisma Config reference](https://www.prisma.io/docs/orm/v7/reference/prisma-config-reference)
+- [Next.js: Fetching data](https://nextjs.org/docs/app/getting-started/fetching-data)

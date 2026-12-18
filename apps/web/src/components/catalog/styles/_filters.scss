@@ -1,0 +1,187 @@
+@use "../../../styles/mixins" as *;
+
+/* ——— Сетка страницы и фильтры ——— */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 270px) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding: clamp(30px, 4vw, 52px) var(--page-x) clamp(48px, 6vw, 96px);
+}
+
+.filters {
+  position: sticky;
+  top: 88px;
+  display: grid;
+  align-self: start;
+  gap: 28px;
+  padding-right: clamp(18px, 2.2vw, 32px);
+  border-right: 1px solid var(--site-line);
+}
+
+.filtersTitle {
+  @include kicker;
+  color: var(--site-accent);
+  font-size: 0.6rem;
+}
+
+.searchForm {
+  display: grid;
+  gap: 10px;
+}
+
+.filterLabel {
+  @include kicker;
+  padding: 0;
+  color: var(--site-muted);
+  font-size: 0.58rem;
+}
+
+.searchRow {
+  display: flex;
+  gap: 8px;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--site-line);
+  outline: none;
+  background: color-mix(in srgb, var(--site-ink) 3%, transparent);
+  color: var(--site-ink);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  transition: border-color 0.2s ease;
+
+  &::placeholder {
+    color: color-mix(in srgb, var(--site-muted) 75%, transparent);
+  }
+
+  &:focus-visible {
+    border-color: var(--site-accent);
+    outline: 2px solid
+      color-mix(in srgb, var(--site-accent) 40%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+.searchButton {
+  flex-shrink: 0;
+  padding: 0 14px;
+  border: 1px solid var(--site-accent);
+  background: var(--site-accent);
+  color: var(--site-accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    background: transparent;
+    color: var(--site-ink);
+  }
+}
+
+.filterGroup {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filterList {
+  display: grid;
+  gap: 2px;
+}
+
+.filterLink {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+  color: var(--site-muted);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    color: var(--site-ink);
+  }
+}
+
+.filterActive {
+  border-color: var(--site-accent);
+  color: var(--site-ink);
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tagLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 8px;
+  border: 1px solid var(--site-line);
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--site-ink) 32%, transparent);
+    color: var(--site-ink);
+  }
+}
+
+.tagActive {
+  border-color: var(--site-accent);
+  background: var(--site-accent);
+  color: var(--site-accent-ink);
+
+  &:hover {
+    border-color: var(--site-accent);
+    color: var(--site-accent-ink);
+  }
+}
+
+.tagCount {
+  font-size: 0.52rem;
+  opacity: 0.65;
+}
+
+.resetLink {
+  justify-self: start;
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  color: var(--site-accent);
+  @include kicker;
+  font-size: 0.58rem;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--site-ink);
+  }
+}

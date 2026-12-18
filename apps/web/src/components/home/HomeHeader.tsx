@@ -9,7 +9,12 @@ export function HomeHeader() {
         <span>Кадротека</span>
       </Link>
       <p className={styles.topbarCenter}>Личный альбом аниме и манги</p>
-      <p className={styles.topbarMeta}>Том I</p>
+      <nav className={styles.topbarMeta} aria-label="Разделы">
+        <Link href="/catalog" className={styles.topbarLink}>
+          Каталог
+        </Link>
+        <span>Том I</span>
+      </nav>
     </header>
   );
 }

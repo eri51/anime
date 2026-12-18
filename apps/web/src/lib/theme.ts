@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import type { TitleTheme } from "@/content/types";
+
+import type { TitleTheme } from "@/lib/api-types";
 
 export function themeVars(theme: TitleTheme): CSSProperties {
   return {

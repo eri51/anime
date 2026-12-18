@@ -6,3 +6,119 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ExhibitStatus {
+  READY
+  IN_PROGRESS
+}
+
+enum TitleFormat {
+  TV_SERIES
+  MOVIE
+  MANGA
+}
+
+enum CoverMotif {
+  EVA
+  FRIEREN
+  STEINS
+  AOT
+  BEBOP
+  MONSTER
+}
+
+model Title {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  original       String
+  romaji         String
+  year           Int
+  format         TitleFormat
+  episodes       String
+  logline        String        @db.Text
+  order          Int
+  publishStatus  PublishStatus @default(DRAFT)
+  exhibitStatus  ExhibitStatus @default(IN_PROGRESS)
+  coverMotif     CoverMotif
+  themeBg        String
+  themeInk       String
+  themeAccent    String
+  themeAccent2   String
+  themeSurface   String
+  themeMuted     String
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  editorialReview EditorialReview?
+  characters     TitleCharacter[]
+  tags           TitleTag[]
+
+  @@index([publishStatus, exhibitStatus, order])
+  @@index([slug])
+}
+
+model Tag {
+  id        String     @id @default(cuid())
+  name      String     @unique
+  createdAt DateTime   @default(now())
+  titles    TitleTag[]
+}
+
+model TitleTag {
+  titleId  String
+  tagId    String
+  position Int
+  title    Title @relation(fields: [titleId], references: [id], onDelete: Cascade)
+  tag      Tag   @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([titleId, tagId])
+  @@unique([titleId, position])
+  @@index([tagId])
+}
+
+model TitleCharacter {
+  titleId      String
+  slug         String
+  name         String
+  originalName String
+  role         String
+  spec         String
+  accent       String
+  quote        String @db.Text
+  note         String @db.Text
+  position     Int
+  title        Title  @relation(fields: [titleId], references: [id], onDelete: Cascade)
+
+  @@id([titleId, slug])
+  @@unique([titleId, position])
+}
+
+model EditorialReview {
+  id         String                 @id @default(cuid())
+  titleId    String                 @unique
+  score      Float
+  headline   String
+  note       String                 @db.Text
+  finishedAt DateTime               @db.Date
+  createdAt  DateTime               @default(now())
+  updatedAt  DateTime               @updatedAt
+  title      Title                  @relation(fields: [titleId], references: [id], onDelete: Cascade)
+  axes       EditorialReviewAxis[]
+}
+
+model EditorialReviewAxis {
+  id       String          @id @default(cuid())
+  reviewId String
+  label    String
+  value    Float
+  position Int
+  review   EditorialReview @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+
+  @@unique([reviewId, position])
+}

@@ -1,6 +1,8 @@
 import { HomeView } from "@/components/home/HomeView";
-import { titles } from "@/content/titles";
+import { getTitles } from "@/lib/catalog-api";
 
-export default function HomePage() {
-  return <HomeView titles={titles} />;
+export default async function HomePage() {
+  const { items } = await getTitles({ pageSize: 100 });
+
+  return <HomeView titles={items} />;
 }

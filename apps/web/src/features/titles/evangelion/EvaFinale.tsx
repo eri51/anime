@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import type { Title } from "@/content/types";
+import type { TitleDetail as Title, TitleSummary } from "@/lib/api-types";
 import { Reveal } from "@/components/kit/Reveal";
 import { SectionLabel } from "@/components/kit/SectionLabel";
 import { formatScore, padNumber } from "@/lib/format";
@@ -9,7 +9,7 @@ import styles from "./eva.module.scss";
 type EvaFinaleProps = {
   title: Title;
   exhibitIndex: number;
-  nextTitle: Title;
+  nextTitle: TitleSummary;
 };
 
 export function EvaFinale({
@@ -33,9 +33,9 @@ export function EvaFinale({
 
       <div className={styles.finalRow}>
         <Reveal className={styles.finalScore}>
-          <strong>{formatScore(title.rating.score)}</strong>
+          <strong>{formatScore(title.editorialReview.score)}</strong>
           <span>/ 10</span>
-          <p>{title.rating.headline}</p>
+          <p>{title.editorialReview.headline}</p>
         </Reveal>
 
         <Reveal delay={0.08} className={styles.finalNextWrap}>

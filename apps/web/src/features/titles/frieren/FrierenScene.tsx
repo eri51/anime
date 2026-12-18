@@ -1,4 +1,4 @@
-import type { Title } from "@/content/types";
+import type { TitleDetail as Title, TitleSummary } from "@/lib/api-types";
 import { ExhibitNav } from "@/components/site/ExhibitNav";
 import { themeVars } from "@/lib/theme";
 import { FrierenCharacters } from "./FrierenCharacters";
@@ -12,7 +12,7 @@ type FrierenSceneProps = {
   title: Title;
   exhibitIndex: number;
   exhibitTotal: number;
-  nextTitle: Title;
+  nextTitle: TitleSummary;
 };
 
 export function FrierenScene({

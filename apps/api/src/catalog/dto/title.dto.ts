@@ -1,0 +1,69 @@
+import { ApiProperty } from "@nestjs/swagger";
+
+import {
+  CoverMotif,
+  ExhibitStatus,
+  TitleFormat,
+} from "../../generated/prisma/client.js";
+import { EditorialReviewDto, EditorialReviewSummaryDto } from "./editorial-review.dto.js";
+import { TitleCharacterDto } from "./title-character.dto.js";
+import { TitleThemeDto } from "./title-theme.dto.js";
+
+export class TitleDto {
+  @ApiProperty({ example: "cm0title000000000000000000" })
+  id!: string;
+
+  @ApiProperty({ example: "evangelion" })
+  slug!: string;
+
+  @ApiProperty({ example: 1 })
+  order!: number;
+
+  @ApiProperty({ example: "Евангелион" })
+  title!: string;
+
+  @ApiProperty({ example: "Neon Genesis Evangelion" })
+  original!: string;
+
+  @ApiProperty({ example: "Shinsei Evangelion" })
+  romaji!: string;
+
+  @ApiProperty({ example: 1995 })
+  year!: number;
+
+  @ApiProperty({ enum: TitleFormat, example: "TV_SERIES" })
+  format!: TitleFormat;
+
+  @ApiProperty({ example: "26 эпизодов" })
+  episodes!: string;
+
+  @ApiProperty({
+    example: "История о пилотах, ангелах и о том, как трудно подпустить кого-то ближе.",
+  })
+  logline!: string;
+
+  @ApiProperty({ type: [String], example: ["меха", "психология"] })
+  tags!: string[];
+
+  @ApiProperty({ enum: ExhibitStatus, example: "READY" })
+  exhibitStatus!: ExhibitStatus;
+
+  @ApiProperty({ enum: CoverMotif, example: "EVA" })
+  coverMotif!: CoverMotif;
+
+  @ApiProperty({ type: TitleThemeDto })
+  theme!: TitleThemeDto;
+}
+
+export class TitleSummaryDto extends TitleDto {
+  @ApiProperty({ type: EditorialReviewSummaryDto })
+  editorialReview!: EditorialReviewSummaryDto;
+}
+
+export class TitleDetailDto extends TitleDto {
+  @ApiProperty({ type: EditorialReviewDto })
+  editorialReview!: EditorialReviewDto;
+
+  @ApiProperty({ type: [TitleCharacterDto] })
+  characters!: TitleCharacterDto[];
+}

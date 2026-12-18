@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Title } from "@/content/types";
+import type { TitleSummary as Title } from "@/lib/api-types";
 import { padNumber } from "@/lib/format";
 import styles from "./ExhibitNav.module.scss";
 

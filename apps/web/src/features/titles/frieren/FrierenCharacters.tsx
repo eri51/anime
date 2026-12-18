@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { CSSProperties } from "react";
 
-import type { Character } from "@/content/types";
+import type { TitleCharacter as Character } from "@/lib/api-types";
 import { CharacterDeckControls } from "@/components/kit/deck/CharacterDeckControls";
 import { Deck } from "@/components/kit/deck/Deck";
 import { useDeck } from "@/components/kit/deck/useDeck";

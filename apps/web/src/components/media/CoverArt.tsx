@@ -1,4 +1,4 @@
-import type { Title } from "@/content/types";
+import type { TitleSummary as Title } from "@/lib/api-types";
 import { AotCover } from "./covers/AotCover";
 import { BebopCover } from "./covers/BebopCover";
 import { EvaCover } from "./covers/EvaCover";
@@ -8,18 +8,18 @@ import { SteinsCover } from "./covers/SteinsCover";
 
 /** Обложка конкретного тайтла: выбор авторского постера по мотиву. */
 export function CoverArt({ title }: { title: Title }) {
-  switch (title.motif) {
-    case "eva":
+  switch (title.coverMotif) {
+    case "EVA":
       return <EvaCover title={title} />;
-    case "frieren":
+    case "FRIEREN":
       return <FrierenCover title={title} />;
-    case "steins":
+    case "STEINS":
       return <SteinsCover title={title} />;
-    case "aot":
+    case "AOT":
       return <AotCover title={title} />;
-    case "bebop":
+    case "BEBOP":
       return <BebopCover title={title} />;
-    case "monster":
+    case "MONSTER":
       return <MonsterCover title={title} />;
     default:
       return null;

@@ -12,6 +12,7 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:deploy": "prisma migrate deploy",
+    "prisma:seed": "prisma generate && prisma db seed",
     "prisma:studio": "prisma studio",
     "openapi:write": "node tools/write-openapi.mjs"
   },
@@ -35,6 +36,7 @@
     "@types/node": "22.19.19",
     "dotenv": "18.0.10",
     "prisma": "7.10.1",
+    "tsx": "4.23.16",
     "typescript": "6.0.3"
   }
 }

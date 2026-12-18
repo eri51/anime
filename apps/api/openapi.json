@@ -32,6 +32,147 @@
           "health"
         ]
       }
+    },
+    "/api/v1/titles": {
+      "get": {
+        "description": "Поиск, фильтры по тегу и статусу экспоната, пагинация.",
+        "operationId": "TitlesController_list_v1",
+        "parameters": [
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Поиск по названию, оригинальному названию, романизации или тегу",
+            "schema": {
+              "maxLength": 120,
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag",
+            "required": false,
+            "in": "query",
+            "description": "Название тега",
+            "schema": {
+              "maxLength": 60,
+              "type": "string"
+            }
+          },
+          {
+            "name": "exhibitStatus",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "READY",
+                "IN_PROGRESS"
+              ]
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 24,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TitleListResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные параметры запроса"
+          }
+        },
+        "summary": "Список опубликованных тайтлов",
+        "tags": [
+          "titles"
+        ]
+      }
+    },
+    "/api/v1/titles/{slug}": {
+      "get": {
+        "operationId": "TitlesController_getBySlug_v1",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "example": "evangelion",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TitleDetailDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Тайтл не найден"
+          }
+        },
+        "summary": "Тайтл с редакционным вердиктом и персонажами",
+        "tags": [
+          "titles"
+        ]
+      }
+    },
+    "/api/v1/tags": {
+      "get": {
+        "description": "Список тегов с количеством тайтлов для фильтра каталога.",
+        "operationId": "TagsController_list_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TagFacetDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Теги опубликованных тайтлов",
+        "tags": [
+          "tags"
+        ]
+      }
     }
   },
   "info": {
@@ -93,6 +234,436 @@
           "service",
           "database",
           "timestamp"
+        ]
+      },
+      "TitleThemeDto": {
+        "type": "object",
+        "properties": {
+          "bg": {
+            "type": "string",
+            "example": "#0c0613"
+          },
+          "ink": {
+            "type": "string",
+            "example": "#f2ede2"
+          },
+          "accent": {
+            "type": "string",
+            "example": "#ff4a2a"
+          },
+          "accent2": {
+            "type": "string",
+            "example": "#c6ff33"
+          },
+          "surface": {
+            "type": "string",
+            "example": "#170d27"
+          },
+          "muted": {
+            "type": "string",
+            "example": "#9e90b3"
+          }
+        },
+        "required": [
+          "bg",
+          "ink",
+          "accent",
+          "accent2",
+          "surface",
+          "muted"
+        ]
+      },
+      "EditorialReviewSummaryDto": {
+        "type": "object",
+        "properties": {
+          "score": {
+            "type": "number",
+            "example": 9.4
+          },
+          "headline": {
+            "type": "string",
+            "example": "Честнее, чем хочется, и нежнее, чем кажется."
+          }
+        },
+        "required": [
+          "score",
+          "headline"
+        ]
+      },
+      "TitleSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "cm0title000000000000000000"
+          },
+          "slug": {
+            "type": "string",
+            "example": "evangelion"
+          },
+          "order": {
+            "type": "number",
+            "example": 1
+          },
+          "title": {
+            "type": "string",
+            "example": "Евангелион"
+          },
+          "original": {
+            "type": "string",
+            "example": "Neon Genesis Evangelion"
+          },
+          "romaji": {
+            "type": "string",
+            "example": "Shinsei Evangelion"
+          },
+          "year": {
+            "type": "number",
+            "example": 1995
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "TV_SERIES",
+              "MOVIE",
+              "MANGA"
+            ],
+            "example": "TV_SERIES"
+          },
+          "episodes": {
+            "type": "string",
+            "example": "26 эпизодов"
+          },
+          "logline": {
+            "type": "string",
+            "example": "История о пилотах, ангелах и о том, как трудно подпустить кого-то ближе."
+          },
+          "tags": {
+            "example": [
+              "меха",
+              "психология"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "exhibitStatus": {
+            "type": "string",
+            "enum": [
+              "READY",
+              "IN_PROGRESS"
+            ],
+            "example": "READY"
+          },
+          "coverMotif": {
+            "type": "string",
+            "enum": [
+              "EVA",
+              "FRIEREN",
+              "STEINS",
+              "AOT",
+              "BEBOP",
+              "MONSTER"
+            ],
+            "example": "EVA"
+          },
+          "theme": {
+            "$ref": "#/components/schemas/TitleThemeDto"
+          },
+          "editorialReview": {
+            "$ref": "#/components/schemas/EditorialReviewSummaryDto"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "order",
+          "title",
+          "original",
+          "romaji",
+          "year",
+          "format",
+          "episodes",
+          "logline",
+          "tags",
+          "exhibitStatus",
+          "coverMotif",
+          "theme",
+          "editorialReview"
+        ]
+      },
+      "PaginationMetaDto": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "number",
+            "example": 1
+          },
+          "pageSize": {
+            "type": "number",
+            "example": 24
+          },
+          "total": {
+            "type": "number",
+            "example": 6
+          },
+          "totalPages": {
+            "type": "number",
+            "example": 1
+          }
+        },
+        "required": [
+          "page",
+          "pageSize",
+          "total",
+          "totalPages"
+        ]
+      },
+      "TitleListResponseDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TitleSummaryDto"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PaginationMetaDto"
+          }
+        },
+        "required": [
+          "items",
+          "meta"
+        ]
+      },
+      "EditorialAxisDto": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "example": "Атмосфера"
+          },
+          "value": {
+            "type": "number",
+            "example": 9.5
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ]
+      },
+      "EditorialReviewDto": {
+        "type": "object",
+        "properties": {
+          "score": {
+            "type": "number",
+            "example": 9.4
+          },
+          "headline": {
+            "type": "string",
+            "example": "Честнее, чем хочется, и нежнее, чем кажется."
+          },
+          "note": {
+            "type": "string",
+            "example": "Текст редакционного вердикта."
+          },
+          "finishedAt": {
+            "type": "string",
+            "description": "Дата завершения просмотра в формате ISO 8601 (YYYY-MM-DD)",
+            "example": "2026-11-02"
+          },
+          "axes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EditorialAxisDto"
+            }
+          }
+        },
+        "required": [
+          "score",
+          "headline",
+          "note",
+          "finishedAt",
+          "axes"
+        ]
+      },
+      "TitleCharacterDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Стабильный идентификатор персонажа внутри тайтла",
+            "example": "shinji"
+          },
+          "name": {
+            "type": "string",
+            "example": "Синдзи Икари"
+          },
+          "originalName": {
+            "type": "string",
+            "example": "Shinji Ikari"
+          },
+          "role": {
+            "type": "string",
+            "example": "Пилот Евы-01"
+          },
+          "spec": {
+            "type": "string",
+            "example": "СИНХРОНИЗАЦИЯ 41 → 79%"
+          },
+          "accent": {
+            "type": "string",
+            "example": "#6aa8ff"
+          },
+          "quote": {
+            "type": "string",
+            "example": "«Я не хочу быть нужным. Но, наверное, всё-таки хочу»."
+          },
+          "note": {
+            "type": "string",
+            "example": "Краткая характеристика персонажа."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "originalName",
+          "role",
+          "spec",
+          "accent",
+          "quote",
+          "note"
+        ]
+      },
+      "TitleDetailDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "cm0title000000000000000000"
+          },
+          "slug": {
+            "type": "string",
+            "example": "evangelion"
+          },
+          "order": {
+            "type": "number",
+            "example": 1
+          },
+          "title": {
+            "type": "string",
+            "example": "Евангелион"
+          },
+          "original": {
+            "type": "string",
+            "example": "Neon Genesis Evangelion"
+          },
+          "romaji": {
+            "type": "string",
+            "example": "Shinsei Evangelion"
+          },
+          "year": {
+            "type": "number",
+            "example": 1995
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "TV_SERIES",
+              "MOVIE",
+              "MANGA"
+            ],
+            "example": "TV_SERIES"
+          },
+          "episodes": {
+            "type": "string",
+            "example": "26 эпизодов"
+          },
+          "logline": {
+            "type": "string",
+            "example": "История о пилотах, ангелах и о том, как трудно подпустить кого-то ближе."
+          },
+          "tags": {
+            "example": [
+              "меха",
+              "психология"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "exhibitStatus": {
+            "type": "string",
+            "enum": [
+              "READY",
+              "IN_PROGRESS"
+            ],
+            "example": "READY"
+          },
+          "coverMotif": {
+            "type": "string",
+            "enum": [
+              "EVA",
+              "FRIEREN",
+              "STEINS",
+              "AOT",
+              "BEBOP",
+              "MONSTER"
+            ],
+            "example": "EVA"
+          },
+          "theme": {
+            "$ref": "#/components/schemas/TitleThemeDto"
+          },
+          "editorialReview": {
+            "$ref": "#/components/schemas/EditorialReviewDto"
+          },
+          "characters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TitleCharacterDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "order",
+          "title",
+          "original",
+          "romaji",
+          "year",
+          "format",
+          "episodes",
+          "logline",
+          "tags",
+          "exhibitStatus",
+          "coverMotif",
+          "theme",
+          "editorialReview",
+          "characters"
+        ]
+      },
+      "TagFacetDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "психология"
+          },
+          "count": {
+            "type": "number",
+            "description": "Количество опубликованных тайтлов с этим тегом",
+            "example": 2
+          }
+        },
+        "required": [
+          "name",
+          "count"
         ]
       }
     }

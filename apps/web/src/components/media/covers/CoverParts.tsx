@@ -1,4 +1,4 @@
-import type { Title } from "@/content/types";
+import type { TitleSummary as Title } from "@/lib/api-types";
 import { padNumber } from "@/lib/format";
 import styles from "../CoverArt.module.scss";
 

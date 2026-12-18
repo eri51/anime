@@ -1,6 +1,7 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
 
+import { CatalogModule } from "./catalog/catalog.module.js";
 import { HealthModule } from "./health/health.module.js";
 
 @Module({
@@ -10,6 +11,7 @@ import { HealthModule } from "./health/health.module.js";
       cache: true,
     }),
     HealthModule,
+    CatalogModule,
   ],
 })
 export class AppModule {}
