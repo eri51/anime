@@ -2121,6 +2121,13 @@ try {
       (await adminPage.getByText("Мотив обложки", { exact: true }).count()) === 0,
     "админская форма нового тайтла открывается без полки, ручного порядка и мотива обложки",
   );
+  assert(
+    (await adminPage
+      .getByLabel("Год", { exact: true })
+      .evaluate((element) => getComputedStyle(element).appearance)) ===
+      "textfield",
+    "у числовых полей админки скрыты браузерные стрелки",
+  );
 
   const genreInput = adminPage.getByRole("combobox", {
     name: "Жанры",

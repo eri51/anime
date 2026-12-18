@@ -413,6 +413,17 @@
   height: 42px;
 }
 
+.input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+  }
+}
+
 .textarea {
   min-height: 96px;
   padding-block: 10px;
