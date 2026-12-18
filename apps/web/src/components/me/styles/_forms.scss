@@ -211,6 +211,10 @@
 }
 
 .dateToggle {
+  --check-accent: var(--t-accent);
+  --check-border: color-mix(in srgb, var(--t-ink) 30%, transparent);
+  --check-border-hover: color-mix(in srgb, var(--t-ink) 55%, transparent);
+  --check-bg: color-mix(in srgb, var(--t-ink) 3%, transparent);
   display: flex;
   align-items: center;
   gap: 9px;
@@ -222,13 +226,6 @@
   text-transform: uppercase;
   cursor: pointer;
   user-select: none;
-
-  input {
-    width: 14px;
-    height: 14px;
-    margin: 0;
-    accent-color: var(--t-accent);
-  }
 }
 
 .dateRow {

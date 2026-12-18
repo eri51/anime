@@ -11,6 +11,7 @@ import {
 } from "react";
 
 import { UserAvatar } from "@/components/auth/UserAvatar";
+import { Checkbox } from "@/components/kit/Checkbox";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import {
   changePassword,
@@ -452,8 +453,7 @@ export function SettingsView() {
                 </div>
 
                 <label className={styles.toggleField}>
-                  <input
-                    type="checkbox"
+                  <Checkbox
                     className={styles.checkbox}
                     checked={profilePublic}
                     onChange={(event) => {

@@ -1257,7 +1257,14 @@ try {
         getComputedStyle(element, "::details-content").transitionDuration,
     );
   await page.locator("summary").filter({ hasText: "Жанры" }).click();
-  await page.getByRole("checkbox", { name: "меха", exact: true }).check();
+  const genreCheckbox = page.getByRole("checkbox", {
+    name: "меха",
+    exact: true,
+  });
+  const genreCheckboxOpacity = await genreCheckbox.evaluate(
+    (element) => getComputedStyle(element).opacity,
+  );
+  await genreCheckbox.check();
   await page.getByRole("button", { name: "Применить", exact: true }).click();
   await page.waitForURL(/[?&]genre=/);
   await until(
@@ -1265,10 +1272,11 @@ try {
     "форма с жанром оставила два тайтла",
   );
   assert(
-    genreGroupTransition.includes("0.32s") &&
+    genreCheckboxOpacity === "0" &&
+      genreGroupTransition.includes("0.32s") &&
       (await page.getByRole("heading", { name: "Евангелион", exact: true }).count()) === 1 &&
       (await page.getByRole("heading", { name: "Код Гиас: Восставший Лелуш", exact: true }).count()) === 1,
-    "группы фильтров анимированы, форма с жанром находит оба тайтла",
+    "чекбоксы в каталоге скрыты, группы фильтров анимированы, форма с жанром находит оба тайтла",
   );
 
   step = "catalog/sort-rating";

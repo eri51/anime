@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 
+import { Checkbox } from "@/components/kit/Checkbox";
 import { DatePicker } from "@/components/kit/DatePicker";
 import type {
   LibraryEntry,
@@ -353,8 +354,8 @@ export function CollectionEditor({
 
           <div className={styles.field}>
             <label className={styles.dateToggle}>
-              <input
-                type="checkbox"
+              <Checkbox
+                size="sm"
                 checked={showDates}
                 onChange={(event) => {
                   setShowDates(event.target.checked);
