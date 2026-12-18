@@ -454,6 +454,271 @@
         ]
       }
     },
+    "/api/v1/admin/titles": {
+      "get": {
+        "description": "Возвращает все тайтлы, включая черновики и архивные записи. Доступно только роли ADMIN. Поиск идёт по названию, оригиналу, романизации и slug; можно отфильтровать по статусу публикации и типу медиа.",
+        "operationId": "AdminTitlesController_list_v1",
+        "parameters": [
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Поиск по названию, оригиналу, романизации или slug",
+            "schema": {
+              "maxLength": 120,
+              "type": "string"
+            }
+          },
+          {
+            "name": "publishStatus",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "DRAFT",
+                "PUBLISHED",
+                "ARCHIVED"
+              ]
+            }
+          },
+          {
+            "name": "kind",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ANIME",
+                "MANGA"
+              ]
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 24,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminTitleListResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные параметры запроса"
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          }
+        },
+        "summary": "Список тайтлов для администратора",
+        "tags": [
+          "admin"
+        ]
+      },
+      "post": {
+        "description": "Создаёт запись каталога. По умолчанию новый тайтл получает статус черновика, экспонат «в работе», стандартный fallback-мотив обложки и placeholder редакционного вердикта, если вердикт не передан. Дата обновления карточки назначается сервером.",
+        "operationId": "AdminTitlesController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAdminTitleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminTitleDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные тайтла"
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          },
+          "409": {
+            "description": "Slug уже занят"
+          }
+        },
+        "summary": "Создать тайтл",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/titles/{id}": {
+      "get": {
+        "operationId": "AdminTitlesController_get_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Идентификатор тайтла",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminTitleDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          },
+          "404": {
+            "description": "Тайтл не найден"
+          }
+        },
+        "summary": "Тайтл для администратора",
+        "tags": [
+          "admin"
+        ]
+      },
+      "patch": {
+        "description": "Частичное обновление карточки, публикации, статуса экспоната, связей, редакционного вердикта и персонажей. Переданные массивы жанров, тегов, студий и персонажей заменяют текущий набор; отсутствующие поля не меняются. Дата обновления карточки назначается сервером.",
+        "operationId": "AdminTitlesController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Идентификатор тайтла",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAdminTitleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminTitleDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные тайтла"
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          },
+          "404": {
+            "description": "Тайтл не найден"
+          },
+          "409": {
+            "description": "Slug уже занят"
+          }
+        },
+        "summary": "Обновить тайтл",
+        "tags": [
+          "admin"
+        ]
+      },
+      "delete": {
+        "description": "Удаляет запись, если она не используется в коллекциях и оценках пользователей. Связанные редакционный вердикт, персонажи и связи справочников удаляются каскадно.",
+        "operationId": "AdminTitlesController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Идентификатор тайтла",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Тайтл удалён"
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          },
+          "404": {
+            "description": "Тайтл не найден"
+          },
+          "409": {
+            "description": "Тайтл используется в коллекциях или оценках"
+          }
+        },
+        "summary": "Удалить тайтл",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/api/v1/me/library": {
       "get": {
         "description": "Записи коллекции с данными тайтла и личной оценкой. Можно отфильтровать по статусу.",
@@ -789,7 +1054,7 @@
     }
   },
   "info": {
-    "title": "Kadroteka API",
+    "title": "EDELWEISS API",
     "description": "API каталога и пользовательских коллекций EDELWEISS",
     "version": "1.0",
     "contact": {}
@@ -1772,6 +2037,888 @@
           "email",
           "password"
         ]
+      },
+      "AdminTitleListItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "cm0title000000000000000000"
+          },
+          "slug": {
+            "type": "string",
+            "example": "new-title"
+          },
+          "title": {
+            "type": "string",
+            "example": "Новый тайтл"
+          },
+          "original": {
+            "type": "string",
+            "example": "New Title"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ANIME",
+              "MANGA"
+            ],
+            "example": "ANIME"
+          },
+          "year": {
+            "type": "number",
+            "example": 2026
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "TV_SERIES",
+              "MOVIE",
+              "MANGA"
+            ],
+            "example": "TV_SERIES"
+          },
+          "publishStatus": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "PUBLISHED",
+              "ARCHIVED"
+            ],
+            "example": "DRAFT"
+          },
+          "exhibitStatus": {
+            "type": "string",
+            "enum": [
+              "READY",
+              "IN_PROGRESS"
+            ],
+            "example": "IN_PROGRESS"
+          },
+          "onShelf": {
+            "type": "boolean",
+            "example": false
+          },
+          "episodesCount": {
+            "type": "number",
+            "example": 12
+          },
+          "catalogUpdatedAt": {
+            "type": "string",
+            "format": "date",
+            "example": "2026-12-18",
+            "description": "Дата последнего обновления карточки каталога (YYYY-MM-DD)"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Техническое время последнего изменения записи"
+          },
+          "reviewScore": {
+            "type": "number",
+            "nullable": true,
+            "example": 8,
+            "description": "Оценка редакционного вердикта; null, если вердикта нет"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "original",
+          "kind",
+          "year",
+          "format",
+          "publishStatus",
+          "exhibitStatus",
+          "onShelf",
+          "episodesCount",
+          "catalogUpdatedAt",
+          "updatedAt",
+          "reviewScore"
+        ]
+      },
+      "AdminTitleListResponseDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminTitleListItemDto"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PaginationMetaDto"
+          }
+        },
+        "required": [
+          "items",
+          "meta"
+        ]
+      },
+      "AdminTitleDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "cm0title000000000000000000"
+          },
+          "slug": {
+            "type": "string",
+            "example": "evangelion"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ANIME",
+              "MANGA"
+            ],
+            "example": "ANIME",
+            "description": "Тип медиа: аниме или манга"
+          },
+          "order": {
+            "type": "number",
+            "example": 1
+          },
+          "title": {
+            "type": "string",
+            "example": "Евангелион"
+          },
+          "original": {
+            "type": "string",
+            "example": "Neon Genesis Evangelion"
+          },
+          "romaji": {
+            "type": "string",
+            "example": "Shinsei Evangelion"
+          },
+          "year": {
+            "type": "number",
+            "example": 1995
+          },
+          "season": {
+            "type": "string",
+            "enum": [
+              "WINTER",
+              "SPRING",
+              "SUMMER",
+              "FALL"
+            ],
+            "nullable": true,
+            "example": "FALL"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "TV_SERIES",
+              "MOVIE",
+              "MANGA"
+            ],
+            "example": "TV_SERIES"
+          },
+          "episodes": {
+            "type": "string",
+            "example": "26 эпизодов"
+          },
+          "episodesCount": {
+            "type": "number",
+            "example": 26
+          },
+          "airingStatus": {
+            "type": "string",
+            "enum": [
+              "RELEASED",
+              "ONGOING",
+              "ANNOUNCED"
+            ],
+            "example": "RELEASED"
+          },
+          "ageRating": {
+            "type": "string",
+            "enum": [
+              "G",
+              "PG",
+              "PG13",
+              "R",
+              "R18"
+            ],
+            "example": "R"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "ORIGINAL",
+              "MANGA",
+              "LIGHT_NOVEL",
+              "VISUAL_NOVEL",
+              "NOVEL"
+            ],
+            "example": "ORIGINAL"
+          },
+          "popularity": {
+            "type": "number",
+            "description": "Условный показатель популярности для сортировки (демо-данные)",
+            "example": 84
+          },
+          "catalogUpdatedAt": {
+            "type": "string",
+            "description": "Дата последнего обновления карточки каталога (YYYY-MM-DD)",
+            "format": "date",
+            "example": "2026-12-18"
+          },
+          "logline": {
+            "type": "string",
+            "example": "История о пилотах, ангелах и о том, как трудно подпустить кого-то ближе."
+          },
+          "tags": {
+            "example": [
+              "апокалипсис",
+              "религия"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "genres": {
+            "example": [
+              "меха",
+              "психология",
+              "драма"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "studios": {
+            "example": [
+              "Gainax"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "exhibitStatus": {
+            "type": "string",
+            "enum": [
+              "READY",
+              "IN_PROGRESS"
+            ],
+            "example": "READY"
+          },
+          "coverMotif": {
+            "type": "string",
+            "enum": [
+              "EVA",
+              "FRIEREN",
+              "STEINS",
+              "AOT",
+              "BEBOP",
+              "MONSTER",
+              "DEFAULT"
+            ],
+            "example": "EVA"
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "URL обложки-изображения. Если не задан, используется авторская CSS-обложка или fallback.",
+            "example": "/covers/evangelion.jpg"
+          },
+          "theme": {
+            "$ref": "#/components/schemas/TitleThemeDto"
+          },
+          "editorialReview": {
+            "$ref": "#/components/schemas/EditorialReviewDto"
+          },
+          "characters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TitleCharacterDto"
+            }
+          },
+          "publishStatus": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "PUBLISHED",
+              "ARCHIVED"
+            ],
+            "example": "DRAFT"
+          },
+          "onShelf": {
+            "type": "boolean",
+            "example": false
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "kind",
+          "order",
+          "title",
+          "original",
+          "romaji",
+          "year",
+          "season",
+          "format",
+          "episodes",
+          "episodesCount",
+          "airingStatus",
+          "ageRating",
+          "source",
+          "popularity",
+          "catalogUpdatedAt",
+          "logline",
+          "tags",
+          "genres",
+          "studios",
+          "exhibitStatus",
+          "coverMotif",
+          "coverImageUrl",
+          "theme",
+          "editorialReview",
+          "characters",
+          "publishStatus",
+          "onShelf",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "AdminTitleThemeInputDto": {
+        "type": "object",
+        "properties": {
+          "bg": {
+            "type": "string",
+            "example": "#0c0613"
+          },
+          "ink": {
+            "type": "string",
+            "example": "#f2ede2"
+          },
+          "accent": {
+            "type": "string",
+            "example": "#ff4a2a"
+          },
+          "accent2": {
+            "type": "string",
+            "example": "#c6ff33"
+          },
+          "surface": {
+            "type": "string",
+            "example": "#170d27"
+          },
+          "muted": {
+            "type": "string",
+            "example": "#9e90b3"
+          }
+        },
+        "required": [
+          "bg",
+          "ink",
+          "accent",
+          "accent2",
+          "surface",
+          "muted"
+        ]
+      },
+      "AdminEditorialAxisInputDto": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "example": "Атмосфера"
+          },
+          "value": {
+            "type": "number",
+            "example": 10
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ]
+      },
+      "AdminEditorialReviewInputDto": {
+        "type": "object",
+        "properties": {
+          "score": {
+            "type": "number",
+            "example": 9.4
+          },
+          "headline": {
+            "type": "string",
+            "example": "Честнее, чем хочется, и нежнее, чем кажется."
+          },
+          "note": {
+            "type": "string",
+            "example": "Текст редакционного вердикта."
+          },
+          "finishedAt": {
+            "type": "string",
+            "example": "2026-11-02",
+            "description": "Дата завершения просмотра в формате YYYY-MM-DD"
+          },
+          "axes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminEditorialAxisInputDto"
+            }
+          }
+        },
+        "required": [
+          "score",
+          "headline",
+          "note",
+          "finishedAt"
+        ]
+      },
+      "AdminTitleCharacterInputDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "example": "shinji"
+          },
+          "name": {
+            "type": "string",
+            "example": "Синдзи Икари"
+          },
+          "originalName": {
+            "type": "string",
+            "example": "Shinji Ikari"
+          },
+          "role": {
+            "type": "string",
+            "example": "Пилот Евы-01"
+          },
+          "spec": {
+            "type": "string",
+            "example": "СИНХРОНИЗАЦИЯ 41 → 79%"
+          },
+          "accent": {
+            "type": "string",
+            "example": "#6aa8ff"
+          },
+          "quote": {
+            "type": "string",
+            "example": "«Я не хочу быть нужным. Но, наверное, всё-таки хочу»."
+          },
+          "note": {
+            "type": "string",
+            "example": "Краткая характеристика персонажа."
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "originalName",
+          "role",
+          "spec",
+          "accent",
+          "quote",
+          "note"
+        ]
+      },
+      "CreateAdminTitleDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "example": "new-title"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ANIME",
+              "MANGA"
+            ],
+            "default": "ANIME"
+          },
+          "title": {
+            "type": "string",
+            "example": "Новый тайтл"
+          },
+          "original": {
+            "type": "string",
+            "example": "New Title"
+          },
+          "romaji": {
+            "type": "string",
+            "example": "New Title"
+          },
+          "year": {
+            "type": "number",
+            "minimum": 1900,
+            "maximum": 2100,
+            "example": 2026
+          },
+          "season": {
+            "type": "string",
+            "enum": [
+              "WINTER",
+              "SPRING",
+              "SUMMER",
+              "FALL"
+            ],
+            "nullable": true,
+            "example": null
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "TV_SERIES",
+              "MOVIE",
+              "MANGA"
+            ],
+            "example": "TV_SERIES"
+          },
+          "episodes": {
+            "type": "string",
+            "example": "12 эпизодов"
+          },
+          "episodesCount": {
+            "type": "number",
+            "minimum": 0,
+            "example": 12
+          },
+          "airingStatus": {
+            "type": "string",
+            "enum": [
+              "RELEASED",
+              "ONGOING",
+              "ANNOUNCED"
+            ],
+            "default": "RELEASED"
+          },
+          "ageRating": {
+            "type": "string",
+            "enum": [
+              "G",
+              "PG",
+              "PG13",
+              "R",
+              "R18"
+            ],
+            "default": "PG13"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "ORIGINAL",
+              "MANGA",
+              "LIGHT_NOVEL",
+              "VISUAL_NOVEL",
+              "NOVEL"
+            ],
+            "default": "ORIGINAL"
+          },
+          "popularity": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0,
+            "example": 60
+          },
+          "logline": {
+            "type": "string",
+            "example": "Краткое описание тайтла."
+          },
+          "order": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Позиция на полке. Если не указана, будет назначена следующей."
+          },
+          "publishStatus": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "PUBLISHED",
+              "ARCHIVED"
+            ],
+            "default": "DRAFT"
+          },
+          "exhibitStatus": {
+            "type": "string",
+            "enum": [
+              "READY",
+              "IN_PROGRESS"
+            ],
+            "default": "IN_PROGRESS"
+          },
+          "onShelf": {
+            "type": "boolean",
+            "default": false
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "nullable": true,
+            "example": "/covers/new-title.jpg"
+          },
+          "coverMotif": {
+            "type": "string",
+            "enum": [
+              "EVA",
+              "FRIEREN",
+              "STEINS",
+              "AOT",
+              "BEBOP",
+              "MONSTER",
+              "DEFAULT"
+            ],
+            "default": "DEFAULT"
+          },
+          "theme": {
+            "$ref": "#/components/schemas/AdminTitleThemeInputDto"
+          },
+          "genres": {
+            "example": [
+              "драма",
+              "фэнтези"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tags": {
+            "example": [
+              "путешествие"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "studios": {
+            "example": [
+              "Studio Name"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "editorialReview": {
+            "$ref": "#/components/schemas/AdminEditorialReviewInputDto"
+          },
+          "characters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminTitleCharacterInputDto"
+            }
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "original",
+          "romaji",
+          "year",
+          "format",
+          "episodes",
+          "episodesCount",
+          "logline",
+          "theme"
+        ]
+      },
+      "UpdateAdminTitleDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "example": "new-title"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ANIME",
+              "MANGA"
+            ],
+            "default": "ANIME"
+          },
+          "title": {
+            "type": "string",
+            "example": "Новый тайтл"
+          },
+          "original": {
+            "type": "string",
+            "example": "New Title"
+          },
+          "romaji": {
+            "type": "string",
+            "example": "New Title"
+          },
+          "year": {
+            "type": "number",
+            "minimum": 1900,
+            "maximum": 2100,
+            "example": 2026
+          },
+          "season": {
+            "type": "string",
+            "enum": [
+              "WINTER",
+              "SPRING",
+              "SUMMER",
+              "FALL"
+            ],
+            "nullable": true,
+            "example": null
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "TV_SERIES",
+              "MOVIE",
+              "MANGA"
+            ],
+            "example": "TV_SERIES"
+          },
+          "episodes": {
+            "type": "string",
+            "example": "12 эпизодов"
+          },
+          "episodesCount": {
+            "type": "number",
+            "minimum": 0,
+            "example": 12
+          },
+          "airingStatus": {
+            "type": "string",
+            "enum": [
+              "RELEASED",
+              "ONGOING",
+              "ANNOUNCED"
+            ],
+            "default": "RELEASED"
+          },
+          "ageRating": {
+            "type": "string",
+            "enum": [
+              "G",
+              "PG",
+              "PG13",
+              "R",
+              "R18"
+            ],
+            "default": "PG13"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "ORIGINAL",
+              "MANGA",
+              "LIGHT_NOVEL",
+              "VISUAL_NOVEL",
+              "NOVEL"
+            ],
+            "default": "ORIGINAL"
+          },
+          "popularity": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0,
+            "example": 60
+          },
+          "logline": {
+            "type": "string",
+            "example": "Краткое описание тайтла."
+          },
+          "order": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Позиция на полке. Если не указана, будет назначена следующей."
+          },
+          "publishStatus": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "PUBLISHED",
+              "ARCHIVED"
+            ],
+            "default": "DRAFT"
+          },
+          "exhibitStatus": {
+            "type": "string",
+            "enum": [
+              "READY",
+              "IN_PROGRESS"
+            ],
+            "default": "IN_PROGRESS"
+          },
+          "onShelf": {
+            "type": "boolean",
+            "default": false
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "nullable": true,
+            "example": "/covers/new-title.jpg"
+          },
+          "coverMotif": {
+            "type": "string",
+            "enum": [
+              "EVA",
+              "FRIEREN",
+              "STEINS",
+              "AOT",
+              "BEBOP",
+              "MONSTER",
+              "DEFAULT"
+            ],
+            "default": "DEFAULT"
+          },
+          "theme": {
+            "$ref": "#/components/schemas/AdminTitleThemeInputDto"
+          },
+          "genres": {
+            "example": [
+              "драма",
+              "фэнтези"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tags": {
+            "example": [
+              "путешествие"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "studios": {
+            "example": [
+              "Studio Name"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "editorialReview": {
+            "$ref": "#/components/schemas/AdminEditorialReviewInputDto"
+          },
+          "characters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminTitleCharacterInputDto"
+            }
+          }
+        }
       },
       "RatingMetricDto": {
         "type": "object",

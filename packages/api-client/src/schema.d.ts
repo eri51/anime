@@ -155,6 +155,55 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/titles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Список тайтлов для администратора
+         * @description Возвращает все тайтлы, включая черновики и архивные записи. Доступно только роли ADMIN. Поиск идёт по названию, оригиналу, романизации и slug; можно отфильтровать по статусу публикации и типу медиа.
+         */
+        get: operations["AdminTitlesController_list_v1"];
+        put?: never;
+        /**
+         * Создать тайтл
+         * @description Создаёт запись каталога. По умолчанию новый тайтл получает статус черновика, экспонат «в работе», стандартный fallback-мотив обложки и placeholder редакционного вердикта, если вердикт не передан. Дата обновления карточки назначается сервером.
+         */
+        post: operations["AdminTitlesController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/titles/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Тайтл для администратора */
+        get: operations["AdminTitlesController_get_v1"];
+        put?: never;
+        post?: never;
+        /**
+         * Удалить тайтл
+         * @description Удаляет запись, если она не используется в коллекциях и оценках пользователей. Связанные редакционный вердикт, персонажи и связи справочников удаляются каскадно.
+         */
+        delete: operations["AdminTitlesController_remove_v1"];
+        options?: never;
+        head?: never;
+        /**
+         * Обновить тайтл
+         * @description Частичное обновление карточки, публикации, статуса экспоната, связей, редакционного вердикта и персонажей. Переданные массивы жанров, тегов, студий и персонажей заменяют текущий набор; отсутствующие поля не меняются. Дата обновления карточки назначается сервером.
+         */
+        patch: operations["AdminTitlesController_update_v1"];
+        trace?: never;
+    };
     "/api/v1/me/library": {
         parameters: {
             query?: never;
@@ -686,6 +735,420 @@ export interface components {
              */
             password: string;
         };
+        AdminTitleListItemDto: {
+            /** @example cm0title000000000000000000 */
+            id: string;
+            /** @example new-title */
+            slug: string;
+            /** @example Новый тайтл */
+            title: string;
+            /** @example New Title */
+            original: string;
+            /**
+             * @example ANIME
+             * @enum {string}
+             */
+            kind: "ANIME" | "MANGA";
+            /** @example 2026 */
+            year: number;
+            /**
+             * @example TV_SERIES
+             * @enum {string}
+             */
+            format: "TV_SERIES" | "MOVIE" | "MANGA";
+            /**
+             * @example DRAFT
+             * @enum {string}
+             */
+            publishStatus: "DRAFT" | "PUBLISHED" | "ARCHIVED";
+            /**
+             * @example IN_PROGRESS
+             * @enum {string}
+             */
+            exhibitStatus: "READY" | "IN_PROGRESS";
+            /** @example false */
+            onShelf: boolean;
+            /** @example 12 */
+            episodesCount: number;
+            /**
+             * Format: date
+             * @description Дата последнего обновления карточки каталога (YYYY-MM-DD)
+             * @example 2026-12-18
+             */
+            catalogUpdatedAt: string;
+            /**
+             * Format: date-time
+             * @description Техническое время последнего изменения записи
+             */
+            updatedAt: string;
+            /**
+             * @description Оценка редакционного вердикта; null, если вердикта нет
+             * @example 8
+             */
+            reviewScore: number | null;
+        };
+        AdminTitleListResponseDto: {
+            items: components["schemas"]["AdminTitleListItemDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        AdminTitleDto: {
+            /** @example cm0title000000000000000000 */
+            id: string;
+            /** @example evangelion */
+            slug: string;
+            /**
+             * @description Тип медиа: аниме или манга
+             * @example ANIME
+             * @enum {string}
+             */
+            kind: "ANIME" | "MANGA";
+            /** @example 1 */
+            order: number;
+            /** @example Евангелион */
+            title: string;
+            /** @example Neon Genesis Evangelion */
+            original: string;
+            /** @example Shinsei Evangelion */
+            romaji: string;
+            /** @example 1995 */
+            year: number;
+            /**
+             * @example FALL
+             * @enum {string|null}
+             */
+            season: "WINTER" | "SPRING" | "SUMMER" | "FALL" | null;
+            /**
+             * @example TV_SERIES
+             * @enum {string}
+             */
+            format: "TV_SERIES" | "MOVIE" | "MANGA";
+            /** @example 26 эпизодов */
+            episodes: string;
+            /** @example 26 */
+            episodesCount: number;
+            /**
+             * @example RELEASED
+             * @enum {string}
+             */
+            airingStatus: "RELEASED" | "ONGOING" | "ANNOUNCED";
+            /**
+             * @example R
+             * @enum {string}
+             */
+            ageRating: "G" | "PG" | "PG13" | "R" | "R18";
+            /**
+             * @example ORIGINAL
+             * @enum {string}
+             */
+            source: "ORIGINAL" | "MANGA" | "LIGHT_NOVEL" | "VISUAL_NOVEL" | "NOVEL";
+            /**
+             * @description Условный показатель популярности для сортировки (демо-данные)
+             * @example 84
+             */
+            popularity: number;
+            /**
+             * Format: date
+             * @description Дата последнего обновления карточки каталога (YYYY-MM-DD)
+             * @example 2026-12-18
+             */
+            catalogUpdatedAt: string;
+            /** @example История о пилотах, ангелах и о том, как трудно подпустить кого-то ближе. */
+            logline: string;
+            /**
+             * @example [
+             *       "апокалипсис",
+             *       "религия"
+             *     ]
+             */
+            tags: string[];
+            /**
+             * @example [
+             *       "меха",
+             *       "психология",
+             *       "драма"
+             *     ]
+             */
+            genres: string[];
+            /**
+             * @example [
+             *       "Gainax"
+             *     ]
+             */
+            studios: string[];
+            /**
+             * @example READY
+             * @enum {string}
+             */
+            exhibitStatus: "READY" | "IN_PROGRESS";
+            /**
+             * @example EVA
+             * @enum {string}
+             */
+            coverMotif: "EVA" | "FRIEREN" | "STEINS" | "AOT" | "BEBOP" | "MONSTER" | "DEFAULT";
+            /**
+             * @description URL обложки-изображения. Если не задан, используется авторская CSS-обложка или fallback.
+             * @example /covers/evangelion.jpg
+             */
+            coverImageUrl: string | null;
+            theme: components["schemas"]["TitleThemeDto"];
+            editorialReview: components["schemas"]["EditorialReviewDto"];
+            characters: components["schemas"]["TitleCharacterDto"][];
+            /**
+             * @example DRAFT
+             * @enum {string}
+             */
+            publishStatus: "DRAFT" | "PUBLISHED" | "ARCHIVED";
+            /** @example false */
+            onShelf: boolean;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        AdminTitleThemeInputDto: {
+            /** @example #0c0613 */
+            bg: string;
+            /** @example #f2ede2 */
+            ink: string;
+            /** @example #ff4a2a */
+            accent: string;
+            /** @example #c6ff33 */
+            accent2: string;
+            /** @example #170d27 */
+            surface: string;
+            /** @example #9e90b3 */
+            muted: string;
+        };
+        AdminEditorialAxisInputDto: {
+            /** @example Атмосфера */
+            label: string;
+            /** @example 10 */
+            value: number;
+        };
+        AdminEditorialReviewInputDto: {
+            /** @example 9.4 */
+            score: number;
+            /** @example Честнее, чем хочется, и нежнее, чем кажется. */
+            headline: string;
+            /** @example Текст редакционного вердикта. */
+            note: string;
+            /**
+             * @description Дата завершения просмотра в формате YYYY-MM-DD
+             * @example 2026-11-02
+             */
+            finishedAt: string;
+            axes?: components["schemas"]["AdminEditorialAxisInputDto"][];
+        };
+        AdminTitleCharacterInputDto: {
+            /** @example shinji */
+            slug: string;
+            /** @example Синдзи Икари */
+            name: string;
+            /** @example Shinji Ikari */
+            originalName: string;
+            /** @example Пилот Евы-01 */
+            role: string;
+            /** @example СИНХРОНИЗАЦИЯ 41 → 79% */
+            spec: string;
+            /** @example #6aa8ff */
+            accent: string;
+            /** @example «Я не хочу быть нужным. Но, наверное, всё-таки хочу». */
+            quote: string;
+            /** @example Краткая характеристика персонажа. */
+            note: string;
+        };
+        CreateAdminTitleDto: {
+            /** @example new-title */
+            slug: string;
+            /**
+             * @default ANIME
+             * @enum {string}
+             */
+            kind: "ANIME" | "MANGA";
+            /** @example Новый тайтл */
+            title: string;
+            /** @example New Title */
+            original: string;
+            /** @example New Title */
+            romaji: string;
+            /** @example 2026 */
+            year: number;
+            /**
+             * @example null
+             * @enum {string|null}
+             */
+            season?: "WINTER" | "SPRING" | "SUMMER" | "FALL" | null;
+            /**
+             * @example TV_SERIES
+             * @enum {string}
+             */
+            format: "TV_SERIES" | "MOVIE" | "MANGA";
+            /** @example 12 эпизодов */
+            episodes: string;
+            /** @example 12 */
+            episodesCount: number;
+            /**
+             * @default RELEASED
+             * @enum {string}
+             */
+            airingStatus: "RELEASED" | "ONGOING" | "ANNOUNCED";
+            /**
+             * @default PG13
+             * @enum {string}
+             */
+            ageRating: "G" | "PG" | "PG13" | "R" | "R18";
+            /**
+             * @default ORIGINAL
+             * @enum {string}
+             */
+            source: "ORIGINAL" | "MANGA" | "LIGHT_NOVEL" | "VISUAL_NOVEL" | "NOVEL";
+            /**
+             * @default 0
+             * @example 60
+             */
+            popularity: number;
+            /** @example Краткое описание тайтла. */
+            logline: string;
+            /** @description Позиция на полке. Если не указана, будет назначена следующей. */
+            order?: number;
+            /**
+             * @default DRAFT
+             * @enum {string}
+             */
+            publishStatus: "DRAFT" | "PUBLISHED" | "ARCHIVED";
+            /**
+             * @default IN_PROGRESS
+             * @enum {string}
+             */
+            exhibitStatus: "READY" | "IN_PROGRESS";
+            /** @default false */
+            onShelf: boolean;
+            /** @example /covers/new-title.jpg */
+            coverImageUrl?: string | null;
+            /**
+             * @default DEFAULT
+             * @enum {string}
+             */
+            coverMotif: "EVA" | "FRIEREN" | "STEINS" | "AOT" | "BEBOP" | "MONSTER" | "DEFAULT";
+            theme: components["schemas"]["AdminTitleThemeInputDto"];
+            /**
+             * @example [
+             *       "драма",
+             *       "фэнтези"
+             *     ]
+             */
+            genres?: string[];
+            /**
+             * @example [
+             *       "путешествие"
+             *     ]
+             */
+            tags?: string[];
+            /**
+             * @example [
+             *       "Studio Name"
+             *     ]
+             */
+            studios?: string[];
+            editorialReview?: components["schemas"]["AdminEditorialReviewInputDto"];
+            characters?: components["schemas"]["AdminTitleCharacterInputDto"][];
+        };
+        UpdateAdminTitleDto: {
+            /** @example new-title */
+            slug?: string;
+            /**
+             * @default ANIME
+             * @enum {string}
+             */
+            kind: "ANIME" | "MANGA";
+            /** @example Новый тайтл */
+            title?: string;
+            /** @example New Title */
+            original?: string;
+            /** @example New Title */
+            romaji?: string;
+            /** @example 2026 */
+            year?: number;
+            /**
+             * @example null
+             * @enum {string|null}
+             */
+            season?: "WINTER" | "SPRING" | "SUMMER" | "FALL" | null;
+            /**
+             * @example TV_SERIES
+             * @enum {string}
+             */
+            format?: "TV_SERIES" | "MOVIE" | "MANGA";
+            /** @example 12 эпизодов */
+            episodes?: string;
+            /** @example 12 */
+            episodesCount?: number;
+            /**
+             * @default RELEASED
+             * @enum {string}
+             */
+            airingStatus: "RELEASED" | "ONGOING" | "ANNOUNCED";
+            /**
+             * @default PG13
+             * @enum {string}
+             */
+            ageRating: "G" | "PG" | "PG13" | "R" | "R18";
+            /**
+             * @default ORIGINAL
+             * @enum {string}
+             */
+            source: "ORIGINAL" | "MANGA" | "LIGHT_NOVEL" | "VISUAL_NOVEL" | "NOVEL";
+            /**
+             * @default 0
+             * @example 60
+             */
+            popularity: number;
+            /** @example Краткое описание тайтла. */
+            logline?: string;
+            /** @description Позиция на полке. Если не указана, будет назначена следующей. */
+            order?: number;
+            /**
+             * @default DRAFT
+             * @enum {string}
+             */
+            publishStatus: "DRAFT" | "PUBLISHED" | "ARCHIVED";
+            /**
+             * @default IN_PROGRESS
+             * @enum {string}
+             */
+            exhibitStatus: "READY" | "IN_PROGRESS";
+            /** @default false */
+            onShelf: boolean;
+            /** @example /covers/new-title.jpg */
+            coverImageUrl?: string | null;
+            /**
+             * @default DEFAULT
+             * @enum {string}
+             */
+            coverMotif: "EVA" | "FRIEREN" | "STEINS" | "AOT" | "BEBOP" | "MONSTER" | "DEFAULT";
+            theme?: components["schemas"]["AdminTitleThemeInputDto"];
+            /**
+             * @example [
+             *       "драма",
+             *       "фэнтези"
+             *     ]
+             */
+            genres?: string[];
+            /**
+             * @example [
+             *       "путешествие"
+             *     ]
+             */
+            tags?: string[];
+            /**
+             * @example [
+             *       "Studio Name"
+             *     ]
+             */
+            studios?: string[];
+            editorialReview?: components["schemas"]["AdminEditorialReviewInputDto"];
+            characters?: components["schemas"]["AdminTitleCharacterInputDto"][];
+        };
         RatingMetricDto: {
             /**
              * @description Метрика оценки
@@ -1148,6 +1611,257 @@ export interface operations {
             };
             /** @description Требуется авторизация */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminTitlesController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Поиск по названию, оригиналу, романизации или slug */
+                search?: string;
+                publishStatus?: "DRAFT" | "PUBLISHED" | "ARCHIVED";
+                kind?: "ANIME" | "MANGA";
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminTitleListResponseDto"];
+                };
+            };
+            /** @description Некорректные параметры запроса */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminTitlesController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAdminTitleDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminTitleDto"];
+                };
+            };
+            /** @description Некорректные данные тайтла */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Slug уже занят */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminTitlesController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Идентификатор тайтла */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminTitleDto"];
+                };
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Тайтл не найден */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminTitlesController_remove_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Идентификатор тайтла */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Тайтл удалён */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Тайтл не найден */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Тайтл используется в коллекциях или оценках */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminTitlesController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Идентификатор тайтла */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAdminTitleDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminTitleDto"];
+                };
+            };
+            /** @description Некорректные данные тайтла */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Тайтл не найден */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Slug уже занят */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

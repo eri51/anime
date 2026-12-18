@@ -6,6 +6,7 @@ import { AuthController } from "./auth.controller.js";
 import { AuthGuard } from "./auth.guard.js";
 import { AuthRateLimitService } from "./auth-rate-limit.service.js";
 import { AuthService } from "./auth.service.js";
+import { RolesGuard } from "./roles.guard.js";
 import { SessionCookieService } from "./session-cookie.service.js";
 
 @Module({
@@ -15,8 +16,9 @@ import { SessionCookieService } from "./session-cookie.service.js";
     AuthService,
     AuthGuard,
     AuthRateLimitService,
+    RolesGuard,
     SessionCookieService,
   ],
-  exports: [AuthGuard, AuthService, SessionCookieService],
+  exports: [AuthGuard, AuthService, RolesGuard, SessionCookieService],
 })
 export class AuthModule {}

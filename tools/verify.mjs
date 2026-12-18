@@ -1135,6 +1135,11 @@ try {
   assert(libraryUnauthorized.status === 401, "GET /me/library без сессии отвечает 401");
   const historyUnauthorized = await fetch(`${BASE}/api/v1/me/history`);
   assert(historyUnauthorized.status === 401, "GET /me/history без сессии отвечает 401");
+  const adminTitlesUnauthorized = await fetch(`${BASE}/api/v1/admin/titles`);
+  assert(
+    adminTitlesUnauthorized.status === 401,
+    "GET /admin/titles без сессии отвечает 401",
+  );
 
   step = "api/title-ratings";
   const ratingSummary = await (
