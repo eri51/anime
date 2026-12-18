@@ -67,4 +67,12 @@
   .topbar {
     grid-template-columns: 1fr auto;
   }
+
+  .topbarMeta {
+    gap: 10px;
+  }
+
+  .topbarVolume {
+    display: none;
+  }
 }

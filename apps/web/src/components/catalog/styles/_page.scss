@@ -55,11 +55,19 @@
   white-space: nowrap;
 }
 
+.headerActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  justify-self: end;
+  min-width: 0;
+}
+
 .headerBack {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  justify-self: end;
   color: var(--site-ink);
   white-space: nowrap;
   transition: color 0.25s ease;

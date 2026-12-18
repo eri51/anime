@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { AuthMenu } from "@/components/auth/AuthMenu";
 import styles from "./CatalogView.module.scss";
 
 export function CatalogHeader() {
@@ -12,10 +13,13 @@ export function CatalogHeader() {
 
       <p className={styles.headerCenter}>Указатель / Том I</p>
 
-      <Link href="/" className={styles.headerBack}>
-        <span aria-hidden="true">←</span>
-        На полку
-      </Link>
+      <div className={styles.headerActions}>
+        <AuthMenu />
+        <Link href="/" className={styles.headerBack}>
+          <span aria-hidden="true">←</span>
+          На полку
+        </Link>
+      </div>
     </header>
   );
 }

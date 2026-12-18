@@ -10,7 +10,23 @@ import {
   SwaggerModule,
 } from "@nestjs/swagger";
 
+function trustProxySetting(value: string | undefined): boolean | number | string {
+  const normalized = value?.trim();
+
+  if (!normalized) return "loopback";
+  if (normalized === "true") return true;
+  if (normalized === "false") return false;
+  if (/^\d+$/.test(normalized)) return Number(normalized);
+  return normalized;
+}
+
 export function configureApplication(app: INestApplication): void {
+  const config = app.get(ConfigService);
+
+  app.getHttpAdapter().getInstance().set(
+    "trust proxy",
+    trustProxySetting(config.get<string>("TRUST_PROXY")),
+  );
   app.setGlobalPrefix("api");
   app.enableVersioning({
     type: VersioningType.URI,

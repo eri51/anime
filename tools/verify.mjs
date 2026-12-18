@@ -83,6 +83,13 @@ try {
     "в шапке есть ссылка на каталог",
   );
 
+  step = "home/login-link";
+  await page.getByRole("link", { name: "Войти", exact: true }).waitFor();
+  assert(
+    (await page.getByRole("link", { name: "Войти", exact: true }).count()) === 1,
+    "в шапке главной есть вход",
+  );
+
   step = "home/next";
   await page.getByRole("button", { name: "Следующий тайтл", exact: true }).click();
   await until(async () => (await textOf(infoTitle)).includes("фрирен"), "инфо переключилось на Фрирен");
@@ -231,6 +238,13 @@ try {
     "у готового экспоната есть ссылка",
   );
   await shot("verify-catalog");
+
+  step = "catalog/login-link";
+  await page.getByRole("link", { name: "Войти", exact: true }).waitFor();
+  assert(
+    (await page.getByRole("link", { name: "Войти", exact: true }).count()) === 1,
+    "в шапке каталога есть вход",
+  );
 
   step = "catalog/covers";
   const expectedImages = catalogFromApi.items.filter((title) => title.coverImageUrl).length;
@@ -441,6 +455,43 @@ try {
     "есть ссылка на весь каталог",
   );
 
+  step = "auth/login-page";
+  await open("/login");
+  assert(
+    (await page.getByRole("heading", { name: "Вход читателя", exact: true }).count()) === 1 &&
+      (await page.getByRole("button", { name: "Войти", exact: true }).count()) === 1 &&
+      (await page.getByRole("link", { name: "Зарегистрироваться", exact: true }).count()) === 1,
+    "страница входа содержит форму и переход к регистрации",
+  );
+
+  step = "auth/register-page";
+  await open("/register");
+  assert(
+    (await page.getByRole("heading", { name: "Новый читатель", exact: true }).count()) === 1 &&
+      (await page.getByRole("button", { name: "Создать аккаунт", exact: true }).count()) === 1 &&
+      (await page.getByRole("link", { name: "Войти", exact: true }).count()) === 1,
+    "страница регистрации содержит форму и переход ко входу",
+  );
+
+  step = "auth/unauthorized";
+  const meResponse = await fetch(`${BASE}/api/v1/auth/me`);
+  assert(meResponse.status === 401, "GET /auth/me без сессии отвечает 401");
+
+  step = "auth/csrf";
+  const forbidden = await fetch(`${BASE}/api/v1/auth/register`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Origin: "https://evil.example",
+    },
+    body: JSON.stringify({
+      email: "not-used@example.com",
+      displayName: "x",
+      password: "short",
+    }),
+  });
+  assert(forbidden.status === 403, "запрос с чужим Origin отклоняется");
+
   /* ————— API через прокси фронтенда ————— */
 
   step = "api/health";
@@ -508,7 +559,14 @@ try {
     isMobile: true,
     hasTouch: true,
   });
-  for (const path of ["/", "/catalog", "/title/evangelion", "/title/frieren"]) {
+  for (const path of [
+    "/",
+    "/catalog",
+    "/login",
+    "/register",
+    "/title/evangelion",
+    "/title/frieren",
+  ]) {
     await mobile.goto(`${BASE}${path}`, { waitUntil: "load", timeout: 60000 });
     await mobile.evaluate(() => document.fonts.ready);
     await mobile.waitForTimeout(500);

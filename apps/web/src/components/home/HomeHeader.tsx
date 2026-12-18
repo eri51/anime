@@ -1,4 +1,6 @@
 import Link from "next/link";
+
+import { AuthMenu } from "@/components/auth/AuthMenu";
 import styles from "./HomeView.module.scss";
 
 export function HomeHeader() {
@@ -13,7 +15,8 @@ export function HomeHeader() {
         <Link href="/catalog" className={styles.topbarLink}>
           Каталог
         </Link>
-        <span>Том I</span>
+        <span className={styles.topbarVolume}>Том I</span>
+        <AuthMenu />
       </nav>
     </header>
   );

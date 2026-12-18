@@ -1,6 +1,9 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
+import { APP_GUARD } from "@nestjs/core";
 
+import { AuthModule } from "./auth/auth.module.js";
+import { CsrfOriginGuard } from "./auth/csrf-origin.guard.js";
 import { CatalogModule } from "./catalog/catalog.module.js";
 import { HealthModule } from "./health/health.module.js";
 
@@ -12,6 +15,13 @@ import { HealthModule } from "./health/health.module.js";
     }),
     HealthModule,
     CatalogModule,
+    AuthModule,
+  ],
+  providers: [
+    {
+      provide: APP_GUARD,
+      useClass: CsrfOriginGuard,
+    },
   ],
 })
 export class AppModule {}

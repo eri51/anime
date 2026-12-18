@@ -1,0 +1,138 @@
+"use client";
+
+import Link from "next/link";
+import { useId, useState, type FormEvent } from "react";
+
+import { login, register } from "@/lib/auth-client";
+import styles from "./AuthView.module.scss";
+
+type AuthFormProps = {
+  mode: "login" | "register";
+};
+
+export function AuthForm({ mode }: AuthFormProps) {
+  const isRegister = mode === "register";
+  const id = useId();
+  const displayNameId = `${id}-display-name`;
+  const emailId = `${id}-email`;
+  const passwordId = `${id}-password`;
+
+  const [displayName, setDisplayName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError(null);
+    setPending(true);
+
+    try {
+      const result = isRegister
+        ? await register({ displayName, email, password })
+        : await login({ email, password });
+
+      if (!result.ok) {
+        setError(result.message);
+        setPending(false);
+        return;
+      }
+
+      window.location.assign("/");
+    } catch {
+      setError("Не удалось связаться с сервером. Попробуйте ещё раз.");
+      setPending(false);
+    }
+  }
+
+  return (
+    <form
+      className={styles.form}
+      onSubmit={handleSubmit}
+      aria-label={isRegister ? "Регистрация" : "Вход"}
+    >
+      {isRegister ? (
+        <div className={styles.field}>
+          <label className={styles.label} htmlFor={displayNameId}>
+            Имя
+          </label>
+          <input
+            id={displayNameId}
+            name="displayName"
+            type="text"
+            className={styles.input}
+            value={displayName}
+            onChange={(event) => setDisplayName(event.target.value)}
+            autoComplete="nickname"
+            minLength={2}
+            maxLength={60}
+            required
+          />
+        </div>
+      ) : null}
+
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor={emailId}>
+          Email
+        </label>
+        <input
+          id={emailId}
+          name="email"
+          type="email"
+          className={styles.input}
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          autoComplete="email"
+          inputMode="email"
+          maxLength={254}
+          required
+        />
+      </div>
+
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor={passwordId}>
+          Пароль
+        </label>
+        <input
+          id={passwordId}
+          name="password"
+          type="password"
+          className={styles.input}
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          autoComplete={isRegister ? "new-password" : "current-password"}
+          minLength={isRegister ? 8 : undefined}
+          maxLength={128}
+          required
+        />
+        {isRegister ? (
+          <p className={styles.hint}>Минимум 8 символов.</p>
+        ) : null}
+      </div>
+
+      {error ? (
+        <p className={styles.error} role="alert">
+          {error}
+        </p>
+      ) : null}
+
+      <button type="submit" className={styles.submit} disabled={pending}>
+        {pending
+          ? isRegister
+            ? "Создаём аккаунт…"
+            : "Входим…"
+          : isRegister
+            ? "Создать аккаунт"
+            : "Войти"}
+      </button>
+
+      <p className={styles.alt}>
+        {isRegister ? "Уже есть аккаунт?" : "Нет аккаунта?"}{" "}
+        <Link href={isRegister ? "/login" : "/register"}>
+          {isRegister ? "Войти" : "Зарегистрироваться"}
+        </Link>
+      </p>
+    </form>
+  );
+}

@@ -73,12 +73,29 @@
 - Ориентир по составу фильтров и сортировок — каталог Shikimori: жанры, тематики, статус, тип, сезон и год, студия, первоисточник, возрастной рейтинг, сортировки по рейтингу, популярности, алфавиту, дате выхода, числу серий, рейтингу MAL, случайно и по ID. В «Кадротеке» пока нет полей для длительности серии, лицензии, внешнего рейтинга MAL, даты окончания и сортировок «случайно»/ID, а наш «Статус экспоната» — собственный фильтр, а не статус выхода.
 - Обложки: `coverImageUrl` имеет приоритет; без него для `DEFAULT` рисуется стандартный типографический fallback, для старых мотивов — авторские CSS-постеры. Локальные изображения кладутся в `apps/web/public/covers/`; внешние URL тоже подходят. В тестах проверяется соответствие количества `data-cover="image"` и `data-cover="fallback"` данным API.
 - Публичные эндпоинты: `GET /api/v1/titles` (поиск по названию/оригиналу/романизации/жанрам/тегам/студиям; фильтры по `kind`, жанрам, тегам, студиям, статусу выхода, первоисточнику, возрастному рейтингу, сезону, году, формату, статусу экспоната и `onShelf`; сортировка; пагинация), `GET /api/v1/titles/:slug` и `GET /api/v1/catalog/facets` (с опциональным `kind`). Неопубликованные тайтлы наружу не отдаются.
+- Эндпоинты авторизации: `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`, `GET /api/v1/auth/me`. Регистрация и вход сразу ставят cookie сессии и возвращают пользователя без хешей; `me` без валидной сессии отвечает `401`.
 - DTO разделены на summary (без персонажей и полного текста вердикта) и detail. Мапперы явные, без «проброса» Prisma-записей в API.
 - Фронтенд получает данные через `@kadroteka/api-client`; типы не дублируются, а реэкспортируются из сгенерированной схемы через `apps/web/src/lib/api-types.ts`. Алиасы имён эндпоинтов и функций — в `apps/web/src/lib/catalog-api.ts`.
 - Next.js: `/api/*` проксируется на NestJS через `rewrites`, `@kadroteka/api-client` добавлен в `transpilePackages`. Главная и страницы готовых экспонатов пререндерятся из API во время `next build`; `/catalog` динамический из-за `searchParams`. В production-сборке серверные запросы к API идут с `cache: "force-cache"`, в dev — `no-store`.
 - Каталог работает на серверной фильтрации: поиск и фильтры — GET-форма, состояние в URL. Клиентский `CatalogFilterForm` — тонкая обёртка, которая убирает пустые параметры перед переходом; без JS форма также отправляется и работает. Это даёт sharable URL и клавиатурную доступность.
 - Из-за пререндера главной и экспонатов `npm run build` и `npm run verify:ui` требуют запущенных API и PostgreSQL с применёнными миграциями и сидом.
 - Next разработка сгенерировала `.next/dev/types` с неиспользуемыми импортами, которые конфликтуют с `noUnusedLocals`; эта папка исключена из `tsconfig.json`, продовые `.next/types` остаются проверяемыми.
+
+### Что сделано в авторизации
+
+- Prisma: `User` (`USER` / `ADMIN`), `AuthIdentity` (`provider`: `LOCAL` / `OIDC`, уникальная пара `provider + subject`, nullable `email` и `passwordHash`, `emailVerifiedAt`) и `Session` (`tokenHash` уникален, `expiresAt`, `revokedAt`); миграция `add_auth`. Для локального входа `subject` — нормализованный email.
+- Пароли — `argon2` 0.45.3, тип `argon2id` с параметрами пакета по умолчанию; проверка/хеширование вынесены в `src/auth/password.ts`.
+- Сессия: 32 случайных байта (`randomBytes().toString("base64url")`), в БД только SHA-256-хеш. Cookie `kadroteka_session` — HttpOnly, SameSite=Lax, `Secure` при `NODE_ENV=production` или `COOKIE_SECURE=true`; TTL по умолчанию 30 дней (`SESSION_TTL_DAYS`, ограничение 365).
+- Рядом ставится несекретный `kadroteka_session_hint=1` (не HttpOnly), чтобы клиентское меню не делало `/auth/me` у анонимных посетителей и не засоряло консоль 401-ми. Токен в hint не входит; при `401` клиент удаляет hint.
+- Логаут отзывает только текущую сессию (`revokedAt`) и очищает обе cookie; без сессии логаут идемпотентно отвечает `204`.
+- CSRF: глобальный `CsrfOriginGuard` на `APP_GUARD` проверяет `Origin` для `POST`/`PUT`/`PATCH`/`DELETE`. Разрешены origin(ы) из `WEB_ORIGINS` и origin самого API. Если `Origin` отсутствует, запрос пропускается — это оставлено для curl/CLI; браузерные cross-site запросы Origin присылают, а SameSite=Lax защищает cookie.
+- Rate limit: in-memory `AuthRateLimitService` с окнами по ключу. Вход — 10 попыток/15 минут на email и 30/15 минут на IP; регистрация — 5/час на email и 20/час на IP. Лимиты в коде, не в env; при горизонтальном масштабировании нужно общее хранилище. `TRUST_PROXY` по умолчанию `loopback`, чтобы за Next.js на localhost API видел клиентский IP через `X-Forwarded-For`.
+- Регистрация выполняется транзакцией: пользователь + `AuthIdentity` + `Session`; при гонке `P2002` возвращается `409` с тем же сообщением. Роль всегда `USER`. Валидационные сообщения DTO — на русском, чтобы их можно было показать в форме.
+- `GET /auth/me` использует `AuthGuard` и `@CurrentUser()`; `AuthenticatedRequest` хранит пользователя в `request.user`. Guard и `SessionCookieService` готовы к использованию в будущих `/me/*`; проверка ролей (`ADMIN`) пока не подключена.
+- Первый администратор: `npm run auth:create-admin` (`apps/api/src/auth/create-admin.ts`) читает `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` через `dotenv/config`; создаёт или обновляет локального пользователя с ролью `ADMIN` и не печатает пароль. Пароль в CLI проверяется на минимум 8 символов.
+- `@types/express` 5.0.6 добавлен в devDependencies API для типов `Request`/`Response`; `argon2` — нативный пакет с prebuilt-бинарями, проверен на локальной Windows/Node 22.
+- В `apps/api/.env.example` описаны `WEB_ORIGINS`, `SESSION_COOKIE_NAME`, `SESSION_TTL_DAYS`, `COOKIE_SECURE`, `TRUST_PROXY` и `ADMIN_*`; реальные `.env` остаются вне git.
+- `verify:ui` проверяет ссылку «Войти» в шапках, страницы `/login` и `/register`, `401` у `/auth/me` без сессии и `403` при чужом `Origin`; полный цикл регистрации/выхода/входа проверялся вручную через Playwright. Автотест полного auth-цикла с очисткой тестовых пользователей пока не добавлен.
 
 ## Что сделано на фронтенде
 
@@ -89,7 +106,11 @@
 - монолитные SCSS-модули разбиты на partial-файлы по секциям, при этом CSS-модуль остаётся один на фичу;
 - мёртвые селекторы и перенесённые в общие компоненты стили удалены;
 - убраны неиспользуемые экспорты и дублирующиеся функции;
-- исправлен забытый оранжевый оттенок в фоне 404 — он переведён на `--site-accent`.
+- исправлен забытый оранжевый оттенок в фоне 404 — он переведён на `--site-accent`;
+- страницы `/login` и `/register` — статические Server Components с общей `AuthView` и клиентской `AuthForm`; форма отправляет данные через `@kadroteka/api-client` и после успеха перезагружает главную;
+- `AuthMenu` — клиентская часть шапок главной и каталога; при отсутствии hint-cookie не делает запросов, иначе получает `/auth/me`; кнопка «Выйти» вызывает `/auth/logout` и перезагружает главную;
+- `apps/web/src/lib/auth-client.ts` создаёт браузерный API-клиент лениво с `window.location.origin` (запросы идут через Next-rewrite `/api`), разбирает сообщения об ошибках и хранит/чистит hint-cookie;
+- в шапки главной и каталога добавлено меню аккаунта; мобильная шапка скрывает том и имя пользователя, оставляя действие.
 
 ## Внешние источники
 
@@ -99,6 +120,10 @@
 - [NestJS: Modules](https://docs.nestjs.com/modules)
 - [NestJS: Validation](https://docs.nestjs.com/techniques/validation)
 - [NestJS: Prisma](https://docs.nestjs.com/data/prisma)
+- [NestJS: Guards](https://docs.nestjs.com/guards)
+- [NestJS: Authentication](https://docs.nestjs.com/security/authentication)
+- [node-argon2](https://github.com/ranisalt/node-argon2)
+- [MDN: Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie)
 - [NestJS: Migration guide (v11 → v12, ESM)](https://docs.nestjs.com/migration-guide)
 - [Prisma ORM 7: Prisma Client setup](https://www.prisma.io/docs/orm/v7/prisma-client/setup-and-configuration/introduction)
 - [Prisma ORM 7: Generators](https://www.prisma.io/docs/orm/v7/prisma-schema/overview/generators)
