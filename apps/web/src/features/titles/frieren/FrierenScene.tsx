@@ -6,7 +6,6 @@ import { FrierenCharacters } from "./FrierenCharacters";
 import { FrierenFinale } from "./FrierenFinale";
 import { FrierenHero } from "./FrierenHero";
 import { FrierenTime } from "./FrierenTime";
-import { FrierenVerdict } from "./FrierenVerdict";
 import styles from "./frieren.module.scss";
 
 type FrierenSceneProps = {
@@ -31,7 +30,6 @@ export function FrierenScene({
         title={title.title}
       />
       <FrierenHero title={title} exhibitIndex={exhibitIndex} />
-      <FrierenVerdict title={title} />
       <TitlePersonalPanel title={title} />
       <FrierenCharacters characters={title.characters} />
       <FrierenTime />

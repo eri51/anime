@@ -18,7 +18,6 @@ import {
   pluralizeRu,
 } from "@/lib/format";
 import { formatRatingsCount } from "@/lib/rating-metrics";
-import { splitParagraphs } from "@/lib/text";
 import { TitleAdminEditLink } from "./TitleAdminEditLink";
 import styles from "./TitlePageView.module.scss";
 
@@ -28,7 +27,6 @@ type TitlePageViewProps = {
 
 export function TitlePageView({ title }: TitlePageViewProps) {
   const ready = isExhibitReady(title.exhibitStatus);
-  const review = title.editorialReview;
   const readerRating = title.readerRating;
   const hasReaderRating =
     readerRating.count > 0 && readerRating.average !== null;
@@ -166,27 +164,6 @@ export function TitlePageView({ title }: TitlePageViewProps) {
                     </ul>
                   </div>
                 ) : null}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.verdict} aria-labelledby="verdict-heading">
-          <div className={styles.sectionInner}>
-            <p className={styles.sectionKicker}>Вердикт редакции</p>
-            <div className={styles.verdictGrid}>
-              <div className={styles.verdictCopy}>
-                <h2 className={styles.verdictTitle} id="verdict-heading">
-                  {review.headline}
-                </h2>
-                {splitParagraphs(review.note).map((paragraph) => (
-                  <p className={styles.verdictText} key={paragraph}>
-                    {paragraph}
-                  </p>
-                ))}
-                <p className={styles.verdictDate}>
-                  Завершено {formatDate(review.finishedAt)}
-                </p>
               </div>
             </div>
           </div>

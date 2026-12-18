@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 
-import { DatePicker } from "@/components/kit/DatePicker";
 import { Select, type SelectOption } from "@/components/kit/Select";
 import type {
   AdminTitle,
@@ -69,11 +68,6 @@ type TitleFormState = {
   genres: string[];
   tags: string[];
   studios: string[];
-  review: {
-    headline: string;
-    note: string;
-    finishedAt: string;
-  };
   characters: CharacterFormRow[];
 };
 
@@ -138,10 +132,6 @@ const EXHIBIT_OPTIONS: SelectOption[] = EXHIBIT_STATUSES.map((value) => ({
   label: EXHIBIT_STATUS_LABELS[value],
 }));
 
-function todayDateOnly(): string {
-  return new Date().toISOString().slice(0, 10);
-}
-
 function createEmptyForm(): TitleFormState {
   return {
     slug: "",
@@ -166,11 +156,6 @@ function createEmptyForm(): TitleFormState {
     genres: [],
     tags: [],
     studios: [],
-    review: {
-      headline: "Новая запись каталога",
-      note: "Экспонат и личная заметка ещё не заполнены. Текст появится позже.",
-      finishedAt: todayDateOnly(),
-    },
     characters: [],
   };
 }
@@ -199,11 +184,6 @@ function formFromTitle(title: AdminTitle): TitleFormState {
     genres: title.genres,
     tags: title.tags,
     studios: title.studios,
-    review: {
-      headline: title.editorialReview.headline,
-      note: title.editorialReview.note,
-      finishedAt: title.editorialReview.finishedAt,
-    },
     characters: title.characters.map((character) => ({
       slug: character.id,
       name: character.name,
@@ -242,11 +222,6 @@ function buildPayload(form: TitleFormState): CreateAdminTitleInput {
     genres: form.genres,
     tags: form.tags,
     studios: form.studios,
-    editorialReview: {
-      headline: form.review.headline.trim(),
-      note: form.review.note.trim(),
-      finishedAt: form.review.finishedAt,
-    },
     characters: form.characters.map((character) => ({
       slug: character.slug.trim(),
       name: character.name.trim(),
@@ -333,16 +308,6 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
     mutateForm((current) => ({
       ...current,
       theme: { ...current.theme, [key]: value },
-    }));
-  }
-
-  function setReviewField(
-    key: "headline" | "note" | "finishedAt",
-    value: string,
-  ) {
-    mutateForm((current) => ({
-      ...current,
-      review: { ...current.review, [key]: value },
     }));
   }
 
@@ -876,72 +841,11 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
 
             <section
               className={styles.formSection}
-              aria-labelledby="editor-review"
-            >
-              <div className={styles.sectionHead}>
-                <div className={styles.sectionHeading}>
-                  <p className={styles.sectionKicker}>05</p>
-                  <h2 className={styles.sectionTitle} id="editor-review">
-                    Редакционный вердикт
-                  </h2>
-                </div>
-                <p className={styles.sectionNote}>
-                  Текст и дата; для черновика можно оставить placeholder.
-                </p>
-              </div>
-
-              <div className={styles.formGrid}>
-                <div className={styles.field}>
-                  <label
-                    className={styles.label}
-                    htmlFor="title-review-finished-at"
-                  >
-                    Завершён
-                  </label>
-                  <DatePicker
-                    id="title-review-finished-at"
-                    value={form.review.finishedAt}
-                    onChange={(value) =>
-                      setReviewField("finishedAt", value)
-                    }
-                    required
-                  />
-                </div>
-
-                <label className={cx(styles.field, styles.wide)}>
-                  <span className={styles.label}>Заголовок</span>
-                  <input
-                    className={styles.input}
-                    required
-                    value={form.review.headline}
-                    onChange={(event) =>
-                      setReviewField("headline", event.target.value)
-                    }
-                  />
-                </label>
-
-                <label className={cx(styles.field, styles.wide)}>
-                  <span className={styles.label}>Текст вердикта</span>
-                  <textarea
-                    className={styles.textarea}
-                    required
-                    rows={5}
-                    value={form.review.note}
-                    onChange={(event) =>
-                      setReviewField("note", event.target.value)
-                    }
-                  />
-                </label>
-              </div>
-            </section>
-
-            <section
-              className={styles.formSection}
               aria-labelledby="editor-characters"
             >
               <div className={styles.sectionHead}>
                 <div className={styles.sectionHeading}>
-                  <p className={styles.sectionKicker}>06</p>
+                  <p className={styles.sectionKicker}>05</p>
                   <h2 className={styles.sectionTitle} id="editor-characters">
                     Персонажи
                   </h2>

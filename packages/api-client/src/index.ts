@@ -9,9 +9,6 @@ export type TitleDetail = components["schemas"]["TitleDetailDto"];
 export type TitleListResponse = components["schemas"]["TitleListResponseDto"];
 export type TitleTheme = components["schemas"]["TitleThemeDto"];
 export type TitleCharacter = components["schemas"]["TitleCharacterDto"];
-export type EditorialReviewSummary =
-  components["schemas"]["EditorialReviewSummaryDto"];
-export type EditorialReview = components["schemas"]["EditorialReviewDto"];
 export type ReaderRating = components["schemas"]["ReaderRatingDto"];
 export type PaginationMeta = components["schemas"]["PaginationMetaDto"];
 export type AuthUser = components["schemas"]["AuthUserDto"];
@@ -62,8 +59,6 @@ export type AdminRelationType =
   operations["AdminRelationsController_search_v1"]["parameters"]["query"]["type"];
 export type AdminRelationsQuery =
   operations["AdminRelationsController_search_v1"]["parameters"]["query"];
-export type AdminEditorialReviewInput =
-  components["schemas"]["AdminEditorialReviewInputDto"];
 export type AdminTitleCharacterInput =
   components["schemas"]["AdminTitleCharacterInputDto"];
 export type CreateAdminTitleInput =

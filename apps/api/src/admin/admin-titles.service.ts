@@ -19,7 +19,6 @@ import { titleDetailInclude } from "../catalog/catalog.queries.js";
 import { buildReaderRating } from "../catalog/reader-rating.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 import {
-  AdminEditorialReviewInputDto,
   AdminTitleCharacterInputDto,
   CreateAdminTitleDto,
 } from "./dto/admin-title-input.dto.js";
@@ -30,11 +29,6 @@ import {
 } from "./dto/admin-title.dto.js";
 import { AdminTitlesQueryDto } from "./dto/admin-titles-query.dto.js";
 import { UpdateAdminTitleDto } from "./dto/update-admin-title.dto.js";
-
-const PLACEHOLDER_REVIEW = {
-  headline: "Новая запись каталога",
-  note: "Экспонат и личная заметка ещё не заполнены. Текст появится позже.",
-} as const;
 
 const adminTitleListSelect = {
   id: true,
@@ -145,23 +139,6 @@ export class AdminTitlesService {
       await this.replaceStudios(tx, title.id, dto.studios);
       await this.replaceCharacters(tx, title.id, dto.characters ?? []);
 
-      if (dto.editorialReview) {
-        await tx.editorialReview.create({
-          data: {
-            titleId: title.id,
-            ...this.buildReviewData(dto.editorialReview),
-          },
-        });
-      } else {
-        await tx.editorialReview.create({
-          data: {
-            titleId: title.id,
-            ...PLACEHOLDER_REVIEW,
-            finishedAt: this.utcToday(),
-          },
-        });
-      }
-
       return title.id;
     });
 
@@ -209,23 +186,6 @@ export class AdminTitlesService {
 
       if (dto.characters !== undefined) {
         await this.replaceCharacters(tx, id, dto.characters);
-      }
-
-      if (dto.editorialReview !== undefined) {
-        const review = this.buildReviewData(dto.editorialReview);
-
-        await tx.editorialReview.upsert({
-          where: { titleId: id },
-          create: {
-            titleId: id,
-            ...review,
-          },
-          update: {
-            headline: review.headline,
-            note: review.note,
-            finishedAt: review.finishedAt,
-          },
-        });
       }
     });
 
@@ -368,17 +328,6 @@ export class AdminTitlesService {
     return data;
   }
 
-  private buildReviewData(review: AdminEditorialReviewInputDto) {
-    return {
-      headline: review.headline,
-      note: review.note,
-      finishedAt: this.parseDateOnly(
-        review.finishedAt,
-        "Дата редакционного вердикта",
-      ),
-    };
-  }
-
   private async replaceGenres(
     tx: Prisma.TransactionClient,
     titleId: string,
@@ -497,24 +446,5 @@ export class AdminTitlesService {
     }
 
     return [...new Set(clean)];
-  }
-
-  private parseDateOnly(value: string, label: string): Date {
-    const date = new Date(`${value}T00:00:00.000Z`);
-
-    if (
-      Number.isNaN(date.getTime()) ||
-      date.toISOString().slice(0, 10) !== value
-    ) {
-      throw new BadRequestException(
-        `${label} должна быть существующей датой в формате YYYY-MM-DD`,
-      );
-    }
-
-    return date;
-  }
-
-  private utcToday(): Date {
-    return new Date(`${new Date().toISOString().slice(0, 10)}T00:00:00.000Z`);
   }
 }

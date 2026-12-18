@@ -9,7 +9,6 @@ import {
   SourceType,
   TitleFormat,
 } from "../../generated/prisma/client.js";
-import { EditorialReviewDto, EditorialReviewSummaryDto } from "./editorial-review.dto.js";
 import { ReaderRatingDto } from "./reader-rating.dto.js";
 import { TitleCharacterDto } from "./title-character.dto.js";
 import { TitleThemeDto } from "./title-theme.dto.js";
@@ -107,15 +106,9 @@ export class TitleDto {
   theme!: TitleThemeDto;
 }
 
-export class TitleSummaryDto extends TitleDto {
-  @ApiProperty({ type: EditorialReviewSummaryDto })
-  editorialReview!: EditorialReviewSummaryDto;
-}
+export class TitleSummaryDto extends TitleDto {}
 
 export class TitleDetailDto extends TitleDto {
-  @ApiProperty({ type: EditorialReviewDto })
-  editorialReview!: EditorialReviewDto;
-
   @ApiProperty({ type: [TitleCharacterDto] })
   characters!: TitleCharacterDto[];
 }

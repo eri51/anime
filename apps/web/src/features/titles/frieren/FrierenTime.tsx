@@ -56,7 +56,7 @@ export function FrierenTime() {
       <div className={styles.timeInner}>
         <Reveal>
           <SectionLabel
-            number="04"
+            number="03"
             label="Время"
             meta="10 · 50 · 100"
             onDark

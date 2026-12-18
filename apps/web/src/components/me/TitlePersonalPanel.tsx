@@ -153,7 +153,11 @@ export function TitlePersonalPanel({ title }: TitlePersonalPanelProps) {
   const returnPath = pathname || `/title/${title.slug}`;
 
   return (
-    <section className={styles.panel} aria-labelledby="personal-panel-title">
+    <section
+      className={styles.panel}
+      id="personal-panel"
+      aria-labelledby="personal-panel-title"
+    >
       <div className={styles.inner}>
         <div className={styles.sectionHead}>
           <p className={styles.kicker}>Личный билет</p>

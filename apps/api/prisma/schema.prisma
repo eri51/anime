@@ -126,7 +126,6 @@ model Title {
   catalogUpdatedAt DateTime         @default(now())
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
-  editorialReview  EditorialReview?
   characters       TitleCharacter[]
   tags             TitleTag[]
   genres           TitleGenre[]
@@ -215,17 +214,6 @@ model TitleCharacter {
 
   @@id([titleId, slug])
   @@unique([titleId, position])
-}
-
-model EditorialReview {
-  id         String   @id @default(cuid())
-  titleId    String   @unique
-  headline   String
-  note       String   @db.Text
-  finishedAt DateTime @db.Date
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-  title      Title    @relation(fields: [titleId], references: [id], onDelete: Cascade)
 }
 
 model User {

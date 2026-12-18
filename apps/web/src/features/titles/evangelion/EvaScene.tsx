@@ -6,7 +6,6 @@ import { EvaCharacters } from "./EvaCharacters";
 import { EvaEnvironment } from "./EvaEnvironment";
 import { EvaFinale } from "./EvaFinale";
 import { EvaHero } from "./EvaHero";
-import { EvaVerdict } from "./EvaVerdict";
 import styles from "./eva.module.scss";
 
 type EvaSceneProps = {
@@ -31,7 +30,6 @@ export function EvaScene({
         title={title.title}
       />
       <EvaHero title={title} exhibitIndex={exhibitIndex} />
-      <EvaVerdict title={title} />
       <TitlePersonalPanel title={title} />
       <EvaCharacters characters={title.characters} />
       <EvaEnvironment />

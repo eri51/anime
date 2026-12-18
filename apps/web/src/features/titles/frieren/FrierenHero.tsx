@@ -66,8 +66,8 @@ export function FrierenHero({ title, exhibitIndex }: FrierenHeroProps) {
             <span>{title.episodes}</span>
           </motion.div>
 
-          <a href="#verdict" className={styles.heroScroll}>
-            далее: вердикт <span aria-hidden="true">↓</span>
+          <a href="#personal-panel" className={styles.heroScroll}>
+            далее: коллекция <span aria-hidden="true">↓</span>
           </a>
         </div>
 

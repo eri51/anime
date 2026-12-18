@@ -56,8 +56,8 @@ export function EvaHero({ title, exhibitIndex }: EvaHeroProps) {
             <span>{title.episodes}</span>
           </motion.div>
 
-          <a href="#verdict" className={styles.heroScroll}>
-            <span aria-hidden="true">↓</span> далее: вердикт
+          <a href="#personal-panel" className={styles.heroScroll}>
+            <span aria-hidden="true">↓</span> далее: коллекция
           </a>
         </div>
 

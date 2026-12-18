@@ -49,7 +49,7 @@ export function FrierenCharacters({ characters }: FrierenCharactersProps) {
       <div className={styles.inner}>
         <Reveal>
           <SectionLabel
-            number="03"
+            number="02"
             label="Спутники"
             meta={`${padNumber(characters.length)} героя`}
           />

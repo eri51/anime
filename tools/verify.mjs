@@ -1121,9 +1121,9 @@ try {
       (title) =>
         title.readerRating !== undefined &&
         typeof title.readerRating.count === "number" &&
-        !("score" in title.editorialReview),
+        !("editorialReview" in title),
     ),
-    "API отдаёт рейтинг читателей без редакционной оценки",
+    "API отдаёт рейтинг читателей без вердикта",
   );
 
   step = "catalog/search";
@@ -2132,8 +2132,9 @@ try {
       (await adminPage.getByRole("button", { name: "Создать тайтл", exact: true }).count()) === 1 &&
       (await adminPage.getByText("Кураторская полка", { exact: true }).count()) === 0 &&
       (await adminPage.getByText("Порядок на полке", { exact: true }).count()) === 0 &&
-      (await adminPage.getByText("Мотив обложки", { exact: true }).count()) === 0,
-    "админская форма нового тайтла открывается без полки, ручного порядка и мотива обложки",
+      (await adminPage.getByText("Мотив обложки", { exact: true }).count()) === 0 &&
+      (await adminPage.getByText("Редакционный вердикт", { exact: true }).count()) === 0,
+    "админская форма нового тайтла открывается без полки, ручного порядка, мотива обложки и вердикта",
   );
   assert(
     (await adminPage

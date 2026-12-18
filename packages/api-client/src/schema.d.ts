@@ -48,7 +48,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Тайтл с редакционным вердиктом и персонажами */
+        /** Тайтл с читательским рейтингом и персонажами */
         get: operations["TitlesController_getBySlug_v1"];
         put?: never;
         post?: never;
@@ -235,7 +235,7 @@ export interface paths {
         put?: never;
         /**
          * Создать тайтл
-         * @description Создаёт запись каталога. По умолчанию новый тайтл получает статус черновика, экспонат «в работе» и placeholder редакционного вердикта, если вердикт не передан. Дата обновления карточки назначается сервером.
+         * @description Создаёт запись каталога. По умолчанию новый тайтл получает статус черновика и экспонат «в работе». Дата обновления карточки назначается сервером.
          */
         post: operations["AdminTitlesController_create_v1"];
         delete?: never;
@@ -257,14 +257,14 @@ export interface paths {
         post?: never;
         /**
          * Удалить тайтл
-         * @description Удаляет запись, если она не используется в коллекциях и оценках пользователей. Связанные редакционный вердикт, персонажи и связи справочников удаляются каскадно.
+         * @description Удаляет запись, если она не используется в коллекциях и оценках пользователей. Связанные персонажи и связи справочников удаляются каскадно.
          */
         delete: operations["AdminTitlesController_remove_v1"];
         options?: never;
         head?: never;
         /**
          * Обновить тайтл
-         * @description Частичное обновление карточки, публикации, статуса экспоната, связей, редакционного вердикта и персонажей. Переданные массивы жанров, тегов, студий и персонажей заменяют текущий набор; отсутствующие поля не меняются. Дата обновления карточки назначается сервером.
+         * @description Частичное обновление карточки, публикации, статуса экспоната, связей и персонажей. Переданные массивы жанров, тегов, студий и персонажей заменяют текущий набор; отсутствующие поля не меняются. Дата обновления карточки назначается сервером.
          */
         patch: operations["AdminTitlesController_update_v1"];
         trace?: never;
@@ -540,10 +540,6 @@ export interface components {
             /** @example #9e90b3 */
             muted: string;
         };
-        EditorialReviewSummaryDto: {
-            /** @example Честнее, чем хочется, и нежнее, чем кажется. */
-            headline: string;
-        };
         TitleSummaryDto: {
             /** @example cm0title000000000000000000 */
             id: string;
@@ -638,7 +634,6 @@ export interface components {
              */
             coverImageUrl: string | null;
             theme: components["schemas"]["TitleThemeDto"];
-            editorialReview: components["schemas"]["EditorialReviewSummaryDto"];
         };
         PaginationMetaDto: {
             /** @example 1 */
@@ -653,17 +648,6 @@ export interface components {
         TitleListResponseDto: {
             items: components["schemas"]["TitleSummaryDto"][];
             meta: components["schemas"]["PaginationMetaDto"];
-        };
-        EditorialReviewDto: {
-            /** @example Честнее, чем хочется, и нежнее, чем кажется. */
-            headline: string;
-            /** @example Текст редакционного вердикта. */
-            note: string;
-            /**
-             * @description Дата завершения просмотра в формате ISO 8601 (YYYY-MM-DD)
-             * @example 2026-11-02
-             */
-            finishedAt: string;
         };
         TitleCharacterDto: {
             /**
@@ -785,7 +769,6 @@ export interface components {
              */
             coverImageUrl: string | null;
             theme: components["schemas"]["TitleThemeDto"];
-            editorialReview: components["schemas"]["EditorialReviewDto"];
             characters: components["schemas"]["TitleCharacterDto"][];
         };
         NamedFacetDto: {
@@ -1089,7 +1072,6 @@ export interface components {
              */
             coverImageUrl: string | null;
             theme: components["schemas"]["TitleThemeDto"];
-            editorialReview: components["schemas"]["EditorialReviewDto"];
             characters: components["schemas"]["TitleCharacterDto"][];
             /**
              * @example DRAFT
@@ -1114,17 +1096,6 @@ export interface components {
             surface: string;
             /** @example #9e90b3 */
             muted: string;
-        };
-        AdminEditorialReviewInputDto: {
-            /** @example Честнее, чем хочется, и нежнее, чем кажется. */
-            headline: string;
-            /** @example Текст редакционного вердикта. */
-            note: string;
-            /**
-             * @description Дата завершения просмотра в формате YYYY-MM-DD
-             * @example 2026-11-02
-             */
-            finishedAt: string;
         };
         AdminTitleCharacterInputDto: {
             /** @example shinji */
@@ -1233,7 +1204,6 @@ export interface components {
              *     ]
              */
             studios?: string[];
-            editorialReview?: components["schemas"]["AdminEditorialReviewInputDto"];
             characters?: components["schemas"]["AdminTitleCharacterInputDto"][];
         };
         UpdateAdminTitleDto: {
@@ -1320,7 +1290,6 @@ export interface components {
              *     ]
              */
             studios?: string[];
-            editorialReview?: components["schemas"]["AdminEditorialReviewInputDto"];
             characters?: components["schemas"]["AdminTitleCharacterInputDto"][];
         };
         StoredImageDto: {

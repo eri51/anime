@@ -15,7 +15,7 @@ export function EvaEnvironment() {
     >
       <div className={styles.envCopy}>
         <Reveal>
-          <SectionLabel number="04" label="Среда" meta="Токио-3" />
+          <SectionLabel number="03" label="Среда" meta="Токио-3" />
           <h2 className={styles.envTitle} id="environment-title">
             Город, который ждёт <span>удара</span>
           </h2>

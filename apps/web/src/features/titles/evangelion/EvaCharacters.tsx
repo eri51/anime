@@ -49,7 +49,7 @@ export function EvaCharacters({ characters }: EvaCharactersProps) {
       <div className={styles.inner}>
         <Reveal>
           <SectionLabel
-            number="03"
+            number="02"
             label="Персонажи"
             meta={`${padNumber(characters.length)} человек`}
           />

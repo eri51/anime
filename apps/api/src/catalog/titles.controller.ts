@@ -31,7 +31,7 @@ export class TitlesController {
   }
 
   @Get(":slug")
-  @ApiOperation({ summary: "Тайтл с редакционным вердиктом и персонажами" })
+  @ApiOperation({ summary: "Тайтл с читательским рейтингом и персонажами" })
   @ApiParam({ name: "slug", example: "evangelion" })
   @ApiOkResponse({ type: TitleDetailDto })
   @ApiNotFoundResponse({ description: "Тайтл не найден" })

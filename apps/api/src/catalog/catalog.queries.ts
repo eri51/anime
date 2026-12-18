@@ -1,7 +1,6 @@
 import type { Prisma } from "../generated/prisma/client.js";
 
 export const titleSummaryInclude = {
-  editorialReview: true,
   ratings: { select: { overall: true } },
   tags: {
     include: { tag: true },
@@ -18,7 +17,6 @@ export const titleSummaryInclude = {
 } satisfies Prisma.TitleInclude;
 
 export const titleDetailInclude = {
-  editorialReview: true,
   ratings: { select: { overall: true } },
   tags: {
     include: { tag: true },

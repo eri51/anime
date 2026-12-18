@@ -273,7 +273,7 @@
             "description": "Тайтл не найден"
           }
         },
-        "summary": "Тайтл с редакционным вердиктом и персонажами",
+        "summary": "Тайтл с читательским рейтингом и персонажами",
         "tags": [
           "titles"
         ]
@@ -721,7 +721,7 @@
         ]
       },
       "post": {
-        "description": "Создаёт запись каталога. По умолчанию новый тайтл получает статус черновика, экспонат «в работе» и placeholder редакционного вердикта, если вердикт не передан. Дата обновления карточки назначается сервером.",
+        "description": "Создаёт запись каталога. По умолчанию новый тайтл получает статус черновика и экспонат «в работе». Дата обновления карточки назначается сервером.",
         "operationId": "AdminTitlesController_create_v1",
         "parameters": [],
         "requestBody": {
@@ -805,7 +805,7 @@
         ]
       },
       "patch": {
-        "description": "Частичное обновление карточки, публикации, статуса экспоната, связей, редакционного вердикта и персонажей. Переданные массивы жанров, тегов, студий и персонажей заменяют текущий набор; отсутствующие поля не меняются. Дата обновления карточки назначается сервером.",
+        "description": "Частичное обновление карточки, публикации, статуса экспоната, связей и персонажей. Переданные массивы жанров, тегов, студий и персонажей заменяют текущий набор; отсутствующие поля не меняются. Дата обновления карточки назначается сервером.",
         "operationId": "AdminTitlesController_update_v1",
         "parameters": [
           {
@@ -861,7 +861,7 @@
         ]
       },
       "delete": {
-        "description": "Удаляет запись, если она не используется в коллекциях и оценках пользователей. Связанные редакционный вердикт, персонажи и связи справочников удаляются каскадно.",
+        "description": "Удаляет запись, если она не используется в коллекциях и оценках пользователей. Связанные персонажи и связи справочников удаляются каскадно.",
         "operationId": "AdminTitlesController_remove_v1",
         "parameters": [
           {
@@ -1634,18 +1634,6 @@
           "muted"
         ]
       },
-      "EditorialReviewSummaryDto": {
-        "type": "object",
-        "properties": {
-          "headline": {
-            "type": "string",
-            "example": "Честнее, чем хочется, и нежнее, чем кажется."
-          }
-        },
-        "required": [
-          "headline"
-        ]
-      },
       "TitleSummaryDto": {
         "type": "object",
         "properties": {
@@ -1805,9 +1793,6 @@
           },
           "theme": {
             "$ref": "#/components/schemas/TitleThemeDto"
-          },
-          "editorialReview": {
-            "$ref": "#/components/schemas/EditorialReviewSummaryDto"
           }
         },
         "required": [
@@ -1834,8 +1819,7 @@
           "exhibitStatus",
           "readerRating",
           "coverImageUrl",
-          "theme",
-          "editorialReview"
+          "theme"
         ]
       },
       "PaginationMetaDto": {
@@ -1881,29 +1865,6 @@
         "required": [
           "items",
           "meta"
-        ]
-      },
-      "EditorialReviewDto": {
-        "type": "object",
-        "properties": {
-          "headline": {
-            "type": "string",
-            "example": "Честнее, чем хочется, и нежнее, чем кажется."
-          },
-          "note": {
-            "type": "string",
-            "example": "Текст редакционного вердикта."
-          },
-          "finishedAt": {
-            "type": "string",
-            "description": "Дата завершения просмотра в формате ISO 8601 (YYYY-MM-DD)",
-            "example": "2026-11-02"
-          }
-        },
-        "required": [
-          "headline",
-          "note",
-          "finishedAt"
         ]
       },
       "TitleCharacterDto": {
@@ -2121,9 +2082,6 @@
           "theme": {
             "$ref": "#/components/schemas/TitleThemeDto"
           },
-          "editorialReview": {
-            "$ref": "#/components/schemas/EditorialReviewDto"
-          },
           "characters": {
             "type": "array",
             "items": {
@@ -2156,7 +2114,6 @@
           "readerRating",
           "coverImageUrl",
           "theme",
-          "editorialReview",
           "characters"
         ]
       },
@@ -2817,9 +2774,6 @@
           "theme": {
             "$ref": "#/components/schemas/TitleThemeDto"
           },
-          "editorialReview": {
-            "$ref": "#/components/schemas/EditorialReviewDto"
-          },
           "characters": {
             "type": "array",
             "items": {
@@ -2869,7 +2823,6 @@
           "readerRating",
           "coverImageUrl",
           "theme",
-          "editorialReview",
           "characters",
           "publishStatus",
           "createdAt",
@@ -2911,29 +2864,6 @@
           "accent2",
           "surface",
           "muted"
-        ]
-      },
-      "AdminEditorialReviewInputDto": {
-        "type": "object",
-        "properties": {
-          "headline": {
-            "type": "string",
-            "example": "Честнее, чем хочется, и нежнее, чем кажется."
-          },
-          "note": {
-            "type": "string",
-            "example": "Текст редакционного вердикта."
-          },
-          "finishedAt": {
-            "type": "string",
-            "example": "2026-11-02",
-            "description": "Дата завершения просмотра в формате YYYY-MM-DD"
-          }
-        },
-        "required": [
-          "headline",
-          "note",
-          "finishedAt"
         ]
       },
       "AdminTitleCharacterInputDto": {
@@ -3145,9 +3075,6 @@
               "type": "string"
             }
           },
-          "editorialReview": {
-            "$ref": "#/components/schemas/AdminEditorialReviewInputDto"
-          },
           "characters": {
             "type": "array",
             "items": {
@@ -3323,9 +3250,6 @@
             "items": {
               "type": "string"
             }
-          },
-          "editorialReview": {
-            "$ref": "#/components/schemas/AdminEditorialReviewInputDto"
           },
           "characters": {
             "type": "array",

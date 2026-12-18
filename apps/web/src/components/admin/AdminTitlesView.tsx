@@ -133,9 +133,8 @@ function AdminTitlesContent() {
 
         <div className={styles.heroSide}>
           <p className={styles.heroLead}>
-            Черновики, публикация, обложки, темы, жанры и редакционные
-            вердикты. Публичные страницы видят только записи со статусом
-            PUBLISHED.
+            Черновики, публикация, обложки, темы, связи и персонажи.
+            Публичные страницы видят только записи со статусом PUBLISHED.
           </p>
           <div className={styles.heroActions}>
             <Link href="/admin/titles/new" className={styles.primaryLink}>

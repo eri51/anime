@@ -28,7 +28,6 @@ import {
 
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/u;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
-const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/u;
 
 export class AdminTitleThemeInputDto {
   @ApiProperty({ example: "#0c0613" })
@@ -54,29 +53,6 @@ export class AdminTitleThemeInputDto {
   @ApiProperty({ example: "#9e90b3" })
   @Matches(HEX_COLOR, { message: "Цвет должен быть в формате #RRGGBB" })
   muted!: string;
-}
-
-export class AdminEditorialReviewInputDto {
-  @ApiProperty({ example: "Честнее, чем хочется, и нежнее, чем кажется." })
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(300)
-  headline!: string;
-
-  @ApiProperty({ example: "Текст редакционного вердикта." })
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(5000)
-  note!: string;
-
-  @ApiProperty({
-    example: "2026-11-02",
-    description: "Дата завершения просмотра в формате YYYY-MM-DD",
-  })
-  @Matches(DATE_ONLY, {
-    message: "Дата должна быть в формате YYYY-MM-DD",
-  })
-  finishedAt!: string;
 }
 
 export class AdminTitleCharacterInputDto {
@@ -277,12 +253,6 @@ export class CreateAdminTitleDto {
   @IsString({ each: true })
   @MaxLength(80, { each: true })
   studios?: string[];
-
-  @ApiPropertyOptional({ type: AdminEditorialReviewInputDto })
-  @IsOptional()
-  @ValidateNested()
-  @Type(() => AdminEditorialReviewInputDto)
-  editorialReview?: AdminEditorialReviewInputDto;
 
   @ApiPropertyOptional({ type: [AdminTitleCharacterInputDto] })
   @IsOptional()

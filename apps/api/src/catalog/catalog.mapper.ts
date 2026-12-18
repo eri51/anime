@@ -45,30 +45,12 @@ function mapTitleBase(record: TitleRecord): TitleDto {
 }
 
 export function toTitleSummary(record: TitleSummaryRecord): TitleSummaryDto {
-  if (!record.editorialReview) {
-    throw new Error(`Title "${record.slug}" has no editorial review.`);
-  }
-
-  return {
-    ...mapTitleBase(record),
-    editorialReview: {
-      headline: record.editorialReview.headline,
-    },
-  };
+  return mapTitleBase(record);
 }
 
 export function toTitleDetail(record: TitleDetailRecord): TitleDetailDto {
-  if (!record.editorialReview) {
-    throw new Error(`Title "${record.slug}" has no editorial review.`);
-  }
-
   return {
     ...mapTitleBase(record),
-    editorialReview: {
-      headline: record.editorialReview.headline,
-      note: record.editorialReview.note,
-      finishedAt: formatDateOnly(record.editorialReview.finishedAt),
-    },
     characters: record.characters.map((character) => ({
       id: character.slug,
       name: character.name,

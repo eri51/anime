@@ -27,12 +27,6 @@ type SeedCharacter = {
   imageUrl?: string | null;
 };
 
-type SeedEditorialReview = {
-  headline: string;
-  note: string;
-  finishedAt: string;
-};
-
 type SeedTitle = {
   slug: string;
   kind: "ANIME" | "MANGA";
@@ -57,7 +51,6 @@ type SeedTitle = {
   studios: string[];
   tags: string[];
   theme: SeedTheme;
-  editorialReview: SeedEditorialReview;
   characters: SeedCharacter[];
 };
 
@@ -129,9 +122,6 @@ async function seed(): Promise<void> {
         await tx.titleCharacter.deleteMany({
           where: { titleId: savedTitle.id },
         });
-        await tx.editorialReview.deleteMany({
-          where: { titleId: savedTitle.id },
-        });
 
         for (const [position, name] of title.genres.entries()) {
           const genre = await tx.genre.upsert({
@@ -191,16 +181,6 @@ async function seed(): Promise<void> {
             })),
           });
         }
-
-        const review = title.editorialReview;
-        await tx.editorialReview.create({
-          data: {
-            titleId: savedTitle.id,
-            headline: review.headline,
-            note: review.note,
-            finishedAt: new Date(`${review.finishedAt}T00:00:00.000Z`),
-          },
-        });
       });
     }
 
