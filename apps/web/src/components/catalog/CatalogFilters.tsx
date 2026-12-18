@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { Select } from "@/components/kit/Select";
 import type { CatalogFacets } from "@/lib/api-types";
 import {
   CATALOG_AGE_RATING_LABELS,
@@ -41,23 +42,15 @@ function FilterSelect({
   options,
 }: FilterSelectProps) {
   return (
-    <div className={styles.filterBlock}>
-      <label className={styles.filterLabel} htmlFor={id}>
-        {label}
-      </label>
-      <select
-        id={id}
-        name={name}
-        className={styles.select}
-        defaultValue={value}
-      >
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
-    </div>
+    <Select
+      id={id}
+      name={name}
+      label={label}
+      labelClassName={styles.filterLabel}
+      className={styles.filterBlock}
+      options={options}
+      defaultValue={value}
+    />
   );
 }
 

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 
+import { Select, type SelectOption } from "@/components/kit/Select";
 import type { AdminTitleListResponse } from "@/lib/api-types";
 import type { MediaKind, PublishStatus } from "@/lib/api-types";
 import { fetchAdminTitles } from "@/lib/admin-client";
@@ -26,6 +27,22 @@ const PUBLISH_BADGE_CLASS: Record<PublishStatus, string> = {
   PUBLISHED: styles.statusPublished,
   ARCHIVED: styles.statusArchived,
 };
+
+const PUBLISH_FILTER_OPTIONS: SelectOption[] = [
+  { value: "", label: "Все статусы" },
+  ...PUBLISH_STATUSES.map((status) => ({
+    value: status,
+    label: PUBLISH_STATUS_LABELS[status],
+  })),
+];
+
+const KIND_FILTER_OPTIONS: SelectOption[] = [
+  { value: "", label: "Все типы" },
+  ...MEDIA_KINDS.map((kind) => ({
+    value: kind,
+    label: MEDIA_KIND_LABELS[kind],
+  })),
+];
 
 export function AdminTitlesView() {
   return (
@@ -149,43 +166,27 @@ function AdminTitlesContent() {
             />
           </label>
 
-          <label className={styles.field} htmlFor="admin-publish-status">
-            <span className={styles.label}>Публикация</span>
-            <select
-              id="admin-publish-status"
-              className={styles.select}
-              value={statusInput}
-              onChange={(event) =>
-                setStatusInput(event.target.value as PublishStatus | "")
-              }
-            >
-              <option value="">Все статусы</option>
-              {PUBLISH_STATUSES.map((status) => (
-                <option key={status} value={status}>
-                  {PUBLISH_STATUS_LABELS[status]}
-                </option>
-              ))}
-            </select>
-          </label>
+          <Select
+            id="admin-publish-status"
+            label="Публикация"
+            labelClassName={styles.label}
+            className={styles.field}
+            options={PUBLISH_FILTER_OPTIONS}
+            value={statusInput}
+            onChange={(nextValue) =>
+              setStatusInput(nextValue as PublishStatus | "")
+            }
+          />
 
-          <label className={styles.field} htmlFor="admin-kind">
-            <span className={styles.label}>Тип</span>
-            <select
-              id="admin-kind"
-              className={styles.select}
-              value={kindInput}
-              onChange={(event) =>
-                setKindInput(event.target.value as MediaKind | "")
-              }
-            >
-              <option value="">Все типы</option>
-              {MEDIA_KINDS.map((kind) => (
-                <option key={kind} value={kind}>
-                  {MEDIA_KIND_LABELS[kind]}
-                </option>
-              ))}
-            </select>
-          </label>
+          <Select
+            id="admin-kind"
+            label="Тип"
+            labelClassName={styles.label}
+            className={styles.field}
+            options={KIND_FILTER_OPTIONS}
+            value={kindInput}
+            onChange={(nextValue) => setKindInput(nextValue as MediaKind | "")}
+          />
 
           <div className={styles.filterActions}>
             <button type="submit" className={styles.primaryButton}>

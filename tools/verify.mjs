@@ -58,6 +58,13 @@ async function open(path) {
   await page.waitForTimeout(500);
 }
 
+async function chooseSelect(label, optionLabel) {
+  await page.getByRole("combobox", { name: label, exact: true }).click();
+  await page
+    .getByRole("option", { name: optionLabel, exact: true })
+    .click();
+}
+
 try {
   /* ————— Домашняя страница для гостя ————— */
 
@@ -952,7 +959,7 @@ try {
 
   step = "catalog/airing-status-form";
   await open("/catalog");
-  await page.getByLabel("Статус").selectOption("ONGOING");
+  await chooseSelect("Статус", "онгоинг");
   await page.getByRole("button", { name: "Применить", exact: true }).click();
   await page.waitForURL(/[?&]airingStatus=ONGOING(?:&|$)/);
   await until(
@@ -1005,7 +1012,13 @@ try {
 
   step = "catalog/sort-rating";
   await open("/catalog");
-  await page.getByLabel("Сортировка").selectOption("rating");
+  const sortByRating = page.getByRole("combobox", {
+    name: "Сортировка",
+    exact: true,
+  });
+  await sortByRating.click();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
   await page.getByRole("button", { name: "Применить", exact: true }).click();
   await page.waitForURL(/[?&]sort=rating(?:&|$)/);
   await until(
@@ -1030,7 +1043,7 @@ try {
 
   step = "catalog/sort-popularity";
   await open("/catalog");
-  await page.getByLabel("Сортировка").selectOption("popularity");
+  await chooseSelect("Сортировка", "по популярности");
   await page.getByRole("button", { name: "Применить", exact: true }).click();
   await page.waitForURL(/[?&]sort=popularity(?:&|$)/);
   await until(
@@ -1063,12 +1076,16 @@ try {
     (await firstCatalogResult()) === "Стальной алхимик: Братство",
     "сортировка по обновлению ставит свежую карточку первой",
   );
+  await page
+    .getByRole("combobox", { name: "Сортировка", exact: true })
+    .click();
   assert(
-    (await page.getByLabel("Сортировка").locator("option").allTextContents()).includes(
-      "по обновлению",
-    ),
+    (await page
+      .getByRole("option", { name: "по обновлению", exact: true })
+      .count()) === 1,
     "в сортировке есть вариант «по обновлению»",
   );
+  await page.keyboard.press("Escape");
 
   step = "catalog/empty";
   await open("/catalog?search=несуществующая-история");

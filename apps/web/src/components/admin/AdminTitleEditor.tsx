@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 
+import { Select, type SelectOption } from "@/components/kit/Select";
 import type {
   AdminTitle,
   AdminTitleCharacterInput,
@@ -114,6 +115,51 @@ const DEFAULT_THEME: AdminTitleThemeInput = {
   surface: "#1b1824",
   muted: "#9893a2",
 };
+
+const KIND_OPTIONS: SelectOption[] = MEDIA_KINDS.map((value) => ({
+  value,
+  label: MEDIA_KIND_LABELS[value],
+}));
+
+const SEASON_OPTIONS: SelectOption[] = [
+  { value: "", label: "Не указан" },
+  ...SEASONS.map((value) => ({ value, label: SEASON_LABELS[value] })),
+];
+
+const FORMAT_OPTIONS: SelectOption[] = TITLE_FORMATS.map((value) => ({
+  value,
+  label: TITLE_FORMAT_LABELS[value],
+}));
+
+const AIRING_OPTIONS: SelectOption[] = AIRING_STATUSES.map((value) => ({
+  value,
+  label: AIRING_STATUS_LABELS[value],
+}));
+
+const AGE_OPTIONS: SelectOption[] = AGE_RATINGS.map((value) => ({
+  value,
+  label: AGE_RATING_LABELS[value],
+}));
+
+const SOURCE_OPTIONS: SelectOption[] = SOURCE_TYPES.map((value) => ({
+  value,
+  label: SOURCE_TYPE_LABELS[value],
+}));
+
+const PUBLISH_OPTIONS: SelectOption[] = PUBLISH_STATUSES.map((value) => ({
+  value,
+  label: PUBLISH_STATUS_LABELS[value],
+}));
+
+const EXHIBIT_OPTIONS: SelectOption[] = EXHIBIT_STATUSES.map((value) => ({
+  value,
+  label: EXHIBIT_STATUS_LABELS[value],
+}));
+
+const COVER_MOTIF_OPTIONS: SelectOption[] = COVER_MOTIFS.map((value) => ({
+  value,
+  label: COVER_MOTIF_LABELS[value],
+}));
 
 function todayDateOnly(): string {
   return new Date().toISOString().slice(0, 10);
@@ -571,25 +617,17 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                   />
                 </label>
 
-                <label className={styles.field}>
-                  <span className={styles.label}>Тип записи</span>
-                  <select
-                    className={styles.select}
-                    value={form.kind}
-                    onChange={(event) =>
-                      setField(
-                        "kind",
-                        event.target.value as TitleFormState["kind"],
-                      )
-                    }
-                  >
-                    {MEDIA_KINDS.map((kind) => (
-                      <option key={kind} value={kind}>
-                        {MEDIA_KIND_LABELS[kind]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <Select
+                  id="editor-kind"
+                  label="Тип записи"
+                  labelClassName={styles.label}
+                  className={styles.field}
+                  options={KIND_OPTIONS}
+                  value={form.kind}
+                  onChange={(nextValue) =>
+                    setField("kind", nextValue as TitleFormState["kind"])
+                  }
+                />
 
                 <label className={cx(styles.field, styles.wide)}>
                   <span className={styles.label}>Название</span>
@@ -636,46 +674,29 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                   />
                 </label>
 
-                <label className={styles.field}>
-                  <span className={styles.label}>Сезон</span>
-                  <select
-                    className={styles.select}
-                    value={form.season}
-                    onChange={(event) =>
-                      setField(
-                        "season",
-                        event.target.value as TitleFormState["season"],
-                      )
-                    }
-                  >
-                    <option value="">Не указан</option>
-                    {SEASONS.map((season) => (
-                      <option key={season} value={season}>
-                        {SEASON_LABELS[season]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <Select
+                  id="editor-season"
+                  label="Сезон"
+                  labelClassName={styles.label}
+                  className={styles.field}
+                  options={SEASON_OPTIONS}
+                  value={form.season}
+                  onChange={(nextValue) =>
+                    setField("season", nextValue as TitleFormState["season"])
+                  }
+                />
 
-                <label className={styles.field}>
-                  <span className={styles.label}>Формат</span>
-                  <select
-                    className={styles.select}
-                    value={form.format}
-                    onChange={(event) =>
-                      setField(
-                        "format",
-                        event.target.value as TitleFormState["format"],
-                      )
-                    }
-                  >
-                    {TITLE_FORMATS.map((format) => (
-                      <option key={format} value={format}>
-                        {TITLE_FORMAT_LABELS[format]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <Select
+                  id="editor-format"
+                  label="Формат"
+                  labelClassName={styles.label}
+                  className={styles.field}
+                  options={FORMAT_OPTIONS}
+                  value={form.format}
+                  onChange={(nextValue) =>
+                    setField("format", nextValue as TitleFormState["format"])
+                  }
+                />
 
                 <label className={styles.field}>
                   <span className={styles.label}>Эпизоды (подпись)</span>
@@ -704,65 +725,47 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                   />
                 </label>
 
-                <label className={styles.field}>
-                  <span className={styles.label}>Статус выхода</span>
-                  <select
-                    className={styles.select}
-                    value={form.airingStatus}
-                    onChange={(event) =>
-                      setField(
-                        "airingStatus",
-                        event.target.value as TitleFormState["airingStatus"],
-                      )
-                    }
-                  >
-                    {AIRING_STATUSES.map((status) => (
-                      <option key={status} value={status}>
-                        {AIRING_STATUS_LABELS[status]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <Select
+                  id="editor-airing-status"
+                  label="Статус выхода"
+                  labelClassName={styles.label}
+                  className={styles.field}
+                  options={AIRING_OPTIONS}
+                  value={form.airingStatus}
+                  onChange={(nextValue) =>
+                    setField(
+                      "airingStatus",
+                      nextValue as TitleFormState["airingStatus"],
+                    )
+                  }
+                />
 
-                <label className={styles.field}>
-                  <span className={styles.label}>Возрастной рейтинг</span>
-                  <select
-                    className={styles.select}
-                    value={form.ageRating}
-                    onChange={(event) =>
-                      setField(
-                        "ageRating",
-                        event.target.value as TitleFormState["ageRating"],
-                      )
-                    }
-                  >
-                    {AGE_RATINGS.map((rating) => (
-                      <option key={rating} value={rating}>
-                        {AGE_RATING_LABELS[rating]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <Select
+                  id="editor-age-rating"
+                  label="Возрастной рейтинг"
+                  labelClassName={styles.label}
+                  className={styles.field}
+                  options={AGE_OPTIONS}
+                  value={form.ageRating}
+                  onChange={(nextValue) =>
+                    setField(
+                      "ageRating",
+                      nextValue as TitleFormState["ageRating"],
+                    )
+                  }
+                />
 
-                <label className={styles.field}>
-                  <span className={styles.label}>Первоисточник</span>
-                  <select
-                    className={styles.select}
-                    value={form.source}
-                    onChange={(event) =>
-                      setField(
-                        "source",
-                        event.target.value as TitleFormState["source"],
-                      )
-                    }
-                  >
-                    {SOURCE_TYPES.map((source) => (
-                      <option key={source} value={source}>
-                        {SOURCE_TYPE_LABELS[source]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <Select
+                  id="editor-source"
+                  label="Первоисточник"
+                  labelClassName={styles.label}
+                  className={styles.field}
+                  options={SOURCE_OPTIONS}
+                  value={form.source}
+                  onChange={(nextValue) =>
+                    setField("source", nextValue as TitleFormState["source"])
+                  }
+                />
 
                 <label className={styles.field}>
                   <span className={styles.label}>Популярность</span>
@@ -819,65 +822,50 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
               </div>
 
               <div className={styles.formGrid}>
-                <label className={styles.field}>
-                  <span className={styles.label}>Публикация</span>
-                  <select
-                    className={styles.select}
-                    value={form.publishStatus}
-                    onChange={(event) =>
-                      setField(
-                        "publishStatus",
-                        event.target.value as TitleFormState["publishStatus"],
-                      )
-                    }
-                  >
-                    {PUBLISH_STATUSES.map((status) => (
-                      <option key={status} value={status}>
-                        {PUBLISH_STATUS_LABELS[status]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <Select
+                  id="editor-publish-status"
+                  label="Публикация"
+                  labelClassName={styles.label}
+                  className={styles.field}
+                  options={PUBLISH_OPTIONS}
+                  value={form.publishStatus}
+                  onChange={(nextValue) =>
+                    setField(
+                      "publishStatus",
+                      nextValue as TitleFormState["publishStatus"],
+                    )
+                  }
+                />
 
-                <label className={styles.field}>
-                  <span className={styles.label}>Экспонат</span>
-                  <select
-                    className={styles.select}
-                    value={form.exhibitStatus}
-                    onChange={(event) =>
-                      setField(
-                        "exhibitStatus",
-                        event.target.value as TitleFormState["exhibitStatus"],
-                      )
-                    }
-                  >
-                    {EXHIBIT_STATUSES.map((status) => (
-                      <option key={status} value={status}>
-                        {EXHIBIT_STATUS_LABELS[status]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <Select
+                  id="editor-exhibit-status"
+                  label="Экспонат"
+                  labelClassName={styles.label}
+                  className={styles.field}
+                  options={EXHIBIT_OPTIONS}
+                  value={form.exhibitStatus}
+                  onChange={(nextValue) =>
+                    setField(
+                      "exhibitStatus",
+                      nextValue as TitleFormState["exhibitStatus"],
+                    )
+                  }
+                />
 
-                <label className={styles.field}>
-                  <span className={styles.label}>Мотив обложки</span>
-                  <select
-                    className={styles.select}
-                    value={form.coverMotif}
-                    onChange={(event) =>
-                      setField(
-                        "coverMotif",
-                        event.target.value as TitleFormState["coverMotif"],
-                      )
-                    }
-                  >
-                    {COVER_MOTIFS.map((motif) => (
-                      <option key={motif} value={motif}>
-                        {COVER_MOTIF_LABELS[motif]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <Select
+                  id="editor-cover-motif"
+                  label="Мотив обложки"
+                  labelClassName={styles.label}
+                  className={styles.field}
+                  options={COVER_MOTIF_OPTIONS}
+                  value={form.coverMotif}
+                  onChange={(nextValue) =>
+                    setField(
+                      "coverMotif",
+                      nextValue as TitleFormState["coverMotif"],
+                    )
+                  }
+                />
 
                 <AdminImageField
                   id="title-cover"

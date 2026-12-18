@@ -18,7 +18,7 @@
 ### Стек и код
 
 - Монорепа: `apps/web` — Next.js, `apps/api` — NestJS, `packages/api-client` — сгенерированный клиент API. Команды запускаются из корня репозитория.
-- Frontend — Next.js App Router, TypeScript strict, Motion, Sass + CSS Modules. Без UI-китов.
+- Frontend — Next.js App Router, TypeScript strict, Motion, Sass + CSS Modules. Без UI-китов. Нативные `<select>` в интерфейсе не использовать: выпадающие списки — только через `components/kit/Select` (кнопка `role=combobox`, портальный listbox, клавиатура, скрытый input для форм).
 - Backend — NestJS 12 (ESM), PostgreSQL и Prisma 7 в `apps/api`. Контроллеры тонкие, валидация через DTO/`ValidationPipe`, доступ к БД — через Prisma-модуль. Схема и эндпоинты развиваются по `PLAN.md`.
 - Колоды и слайдеры — только через `apps/web/src/components/kit/deck` (`useDeck` + `Deck`), не создавать параллельные движки.
 - Каталог — источник истины в PostgreSQL (`apps/api/prisma`, данные для сида — `seed-data.json`). Фронтенд не читает БД напрямую и не хранит копии тайтлов в `content`; новые тайтлы добавляются через сид или админский CRUD. Новые крупные подсистемы вне `PLAN.md` не добавлять без явной просьбы.

@@ -380,7 +380,6 @@
 }
 
 .input,
-.select,
 .textarea {
   width: 100%;
   min-width: 0;
@@ -410,8 +409,7 @@
   }
 }
 
-.input,
-.select {
+.input {
   height: 42px;
 }
 
