@@ -74,7 +74,7 @@ export class MeLibraryController {
   @ApiOperation({
     summary: "Добавить или обновить тайтл в коллекции",
     description:
-      "Идемпотентно создаёт или заменяет запись. Обязателен статус; progress, startedAt и finishedAt необязательны и заменяют прежние значения (null или отсутствие поля очищает их).",
+      "Идемпотентно создаёт или заменяет запись. Обязателен статус; progress, startedAt и finishedAt необязательны и заменяют прежние значения (null или отсутствие поля очищает их). Прогресс автоматически переводит PLANNED в IN_PROGRESS, а достижение episodesCount — в COMPLETED; статус COMPLETED фиксирует прогресс на полном числе эпизодов или глав.",
   })
   @ApiParam({ name: "titleId", description: "ID тайтла" })
   @ApiOkResponse({ type: LibraryEntryDto })

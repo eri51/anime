@@ -19,7 +19,7 @@ import { LibraryEntryStateDto, LibraryListResponseDto } from "./dto/library-entr
 import { LibraryQueryDto } from "./dto/library-query.dto.js";
 import { UpsertLibraryDto } from "./dto/upsert-library.dto.js";
 import { libraryEntryInclude, toLibraryEntryDto } from "./library.mapper.js";
-import { resolveLibraryStatusAfterUpsert } from "./library-status.js";
+import { resolveLibraryEntryStateAfterUpsert } from "./library-status.js";
 import type { LibraryEntryDto } from "./dto/library-entry.dto.js";
 
 type EntrySnapshot = {
@@ -108,7 +108,7 @@ export class LibraryService {
         },
       });
 
-      const status = resolveLibraryStatusAfterUpsert({
+      const resolved = resolveLibraryEntryStateAfterUpsert({
         requestedStatus: dto.status,
         previousStatus: previous?.status ?? null,
         previousProgress: previous?.progress ?? null,
@@ -117,8 +117,8 @@ export class LibraryService {
       });
 
       const data = {
-        status,
-        progress,
+        status: resolved.status,
+        progress: resolved.progress,
         startedAt,
         finishedAt,
       };

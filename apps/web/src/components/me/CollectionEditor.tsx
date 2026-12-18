@@ -54,6 +54,9 @@ export function CollectionEditor({
 
   const busy = pending !== null;
   const progress = entry?.progress ?? 0;
+  const completed = entry?.status === "COMPLETED";
+  const progressAtLimit =
+    title.episodesCount > 0 && progress >= title.episodesCount;
   const addedAt = entry?.createdAt
     ? formatDate(entry.createdAt.slice(0, 10))
     : null;
@@ -104,7 +107,8 @@ export function CollectionEditor({
   }
 
   function handleProgressStep(delta: number) {
-    if (!entry) return;
+    if (!entry || completed) return;
+    if (delta > 0 && progressAtLimit) return;
 
     const nextProgress = Math.max(0, progress + delta);
     void save(
@@ -224,7 +228,7 @@ export function CollectionEditor({
                 type="button"
                 className={styles.progressButton}
                 onClick={() => handleProgressStep(-1)}
-                disabled={busy || progress <= 0}
+                disabled={busy || progress <= 0 || completed}
                 aria-label="Уменьшить прогресс на 1"
               >
                 −1
@@ -242,12 +246,20 @@ export function CollectionEditor({
                 type="button"
                 className={styles.progressButton}
                 onClick={() => handleProgressStep(1)}
-                disabled={busy}
+                disabled={busy || completed || progressAtLimit}
                 aria-label="Увеличить прогресс на 1"
               >
                 +1
               </button>
             </div>
+
+            {completed && title.episodesCount > 0 ? (
+              <p className={styles.hint}>
+                При статусе «{libraryStatusLabel("COMPLETED", title.kind)}»
+                прогресс равен полному числу{" "}
+                {libraryProgressUnit(title.kind)}.
+              </p>
+            ) : null}
           </div>
 
           <div className={styles.field}>

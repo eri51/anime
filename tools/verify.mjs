@@ -319,10 +319,23 @@ try {
 
     if (method === "PUT") {
       const input = request.postDataJSON();
+      let nextStatus = input.status;
+      let nextProgress = input.progress ?? null;
+
+      if (nextStatus === "COMPLETED" && quickAddTitle.episodesCount > 0) {
+        nextProgress = quickAddTitle.episodesCount;
+      } else if (
+        nextStatus === "PLANNED" &&
+        nextProgress !== null &&
+        nextProgress > 0
+      ) {
+        nextStatus = "IN_PROGRESS";
+      }
+
       quickEntry = {
         id: "verify-death-note-entry",
-        status: input.status,
-        progress: input.progress ?? null,
+        status: nextStatus,
+        progress: nextProgress,
         startedAt: input.startedAt ?? null,
         finishedAt: input.finishedAt ?? null,
         title: quickAddTitle,
@@ -537,6 +550,19 @@ try {
     .getByText("Статус сохранён.", { exact: true })
     .waitFor({ timeout: 15000 });
   assert(quickEntry?.status === "COMPLETED", "статус меняется без отдельной кнопки");
+  assert(
+    quickEntry?.progress === quickAddTitle.episodesCount,
+    "статус «Просмотрено» заполняет весь прогресс",
+  );
+  assert(
+    (await collectionBlock
+      .getByRole("button", { name: "Увеличить прогресс на 1", exact: true })
+      .isDisabled()) &&
+      (await collectionBlock
+        .getByRole("button", { name: "Уменьшить прогресс на 1", exact: true })
+        .isDisabled()),
+    "при статусе «Просмотрено» прогресс зафиксирован",
+  );
 
   step = "cabinet/history-link";
   await page.goto(`${BASE}/me/collection`, {

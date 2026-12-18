@@ -189,7 +189,7 @@ export interface paths {
         get: operations["MeLibraryController_getEntry_v1"];
         /**
          * Добавить или обновить тайтл в коллекции
-         * @description Идемпотентно создаёт или заменяет запись. Обязателен статус; progress, startedAt и finishedAt необязательны и заменяют прежние значения (null или отсутствие поля очищает их).
+         * @description Идемпотентно создаёт или заменяет запись. Обязателен статус; progress, startedAt и finishedAt необязательны и заменяют прежние значения (null или отсутствие поля очищает их). Прогресс автоматически переводит PLANNED в IN_PROGRESS, а достижение episodesCount — в COMPLETED; статус COMPLETED фиксирует прогресс на полном числе эпизодов или глав.
          */
         put: operations["MeLibraryController_upsertEntry_v1"];
         post?: never;

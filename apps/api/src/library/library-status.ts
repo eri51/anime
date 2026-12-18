@@ -1,6 +1,6 @@
 import { LibraryStatus } from "../generated/prisma/client.js";
 
-export type LibraryStatusResolutionInput = {
+export type LibraryEntryStateResolutionInput = {
   requestedStatus: LibraryStatus;
   previousStatus: LibraryStatus | null;
   previousProgress: number | null;
@@ -8,18 +8,25 @@ export type LibraryStatusResolutionInput = {
   episodesCount: number;
 };
 
-export function resolveLibraryStatusAfterUpsert({
+export type LibraryEntryStateResolution = {
+  status: LibraryStatus;
+  progress: number | null;
+};
+
+export function resolveLibraryEntryStateAfterUpsert({
   requestedStatus,
   previousStatus,
   previousProgress,
   nextProgress,
   episodesCount,
-}: LibraryStatusResolutionInput): LibraryStatus {
+}: LibraryEntryStateResolutionInput): LibraryEntryStateResolution {
   const previous = previousProgress ?? 0;
   const next = nextProgress ?? 0;
   const isNewEntry = previousStatus === null;
   const progressIncreased = next > previous;
   const progressChanged = isNewEntry || progressIncreased;
+
+  let status = requestedStatus;
 
   if (
     progressChanged &&
@@ -27,16 +34,24 @@ export function resolveLibraryStatusAfterUpsert({
     next >= episodesCount &&
     previous < episodesCount
   ) {
-    return LibraryStatus.COMPLETED;
-  }
-
-  if (
+    status = LibraryStatus.COMPLETED;
+  } else if (
     progressChanged &&
     requestedStatus === LibraryStatus.PLANNED &&
     next > 0
   ) {
-    return LibraryStatus.IN_PROGRESS;
+    status = LibraryStatus.IN_PROGRESS;
   }
 
-  return requestedStatus;
+  let progress = nextProgress;
+
+  if (episodesCount > 0) {
+    if (status === LibraryStatus.COMPLETED) {
+      progress = episodesCount;
+    } else if (progress !== null && progress > episodesCount) {
+      progress = episodesCount;
+    }
+  }
+
+  return { status, progress };
 }
