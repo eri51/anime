@@ -9,7 +9,11 @@ import {
   MinLength,
 } from "class-validator";
 
-const USERNAME_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
+import {
+  USERNAME_MAX_LENGTH,
+  USERNAME_MIN_LENGTH,
+  USERNAME_PATTERN,
+} from "./username.constants.js";
 
 export class UpdateProfileDto {
   @ApiProperty({ example: "Аня" })
@@ -33,8 +37,10 @@ export class UpdateProfileDto {
   })
   @IsOptional()
   @IsString({ message: "Логин должен быть строкой" })
-  @MinLength(3, { message: "Логин должен быть не короче 3 символов" })
-  @MaxLength(30, { message: "Логин слишком длинный" })
+  @MinLength(USERNAME_MIN_LENGTH, {
+    message: "Логин должен быть не короче 3 символов",
+  })
+  @MaxLength(USERNAME_MAX_LENGTH, { message: "Логин слишком длинный" })
   @Matches(USERNAME_PATTERN, {
     message: "Логин: латиница, цифры и дефис",
   })

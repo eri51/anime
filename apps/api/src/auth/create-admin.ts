@@ -63,6 +63,7 @@ async function main(): Promise<void> {
       await prisma.user.create({
         data: {
           displayName: displayName || "Администратор",
+          profilePublic: false,
           role: UserRole.ADMIN,
           identities: {
             create: {

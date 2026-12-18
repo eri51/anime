@@ -2342,6 +2342,11 @@
             "type": "string",
             "example": "Аня"
           },
+          "username": {
+            "type": "string",
+            "example": "anya",
+            "description": "Публичный логин профиля: латиница, цифры и дефис, 3–30 символов."
+          },
           "password": {
             "type": "string",
             "example": "correct horse battery staple",
@@ -2353,6 +2358,7 @@
         "required": [
           "email",
           "displayName",
+          "username",
           "password"
         ]
       },

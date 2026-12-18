@@ -1347,9 +1347,10 @@ try {
   await open("/register");
   assert(
     (await page.getByRole("heading", { name: "Новый читатель", exact: true }).count()) === 1 &&
+      (await page.getByLabel("Логин профиля", { exact: true }).count()) === 1 &&
       (await page.getByRole("button", { name: "Создать аккаунт", exact: true }).count()) === 1 &&
       (await page.getByRole("link", { name: "Войти", exact: true }).count()) === 1,
-    "страница регистрации содержит форму и переход ко входу",
+    "страница регистрации содержит форму с логином и переход ко входу",
   );
 
   step = "auth/unauthorized";
@@ -1366,10 +1367,26 @@ try {
     body: JSON.stringify({
       email: "not-used@example.com",
       displayName: "x",
+      username: "x",
       password: "short",
     }),
   });
   assert(forbidden.status === 403, "запрос с чужим Origin отклоняется");
+
+  step = "auth/register-username";
+  const missingUsername = await fetch(`${BASE}/api/v1/auth/register`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email: "not-used-2@example.com",
+      displayName: "Без логина",
+      password: "password-123",
+    }),
+  });
+  assert(
+    missingUsername.status === 400,
+    "регистрация требует логин профиля",
+  );
 
   step = "api/me-unauthorized";
   const libraryUnauthorized = await fetch(`${BASE}/api/v1/me/library`);

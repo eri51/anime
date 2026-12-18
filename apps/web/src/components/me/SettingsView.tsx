@@ -414,7 +414,7 @@ export function SettingsView() {
                     className={styles.input}
                     value={username}
                     onChange={(event) => {
-                      setUsername(event.target.value);
+                      setUsername(event.target.value.toLowerCase());
                       setProfileError(null);
                       setProfileSuccess(null);
                     }}

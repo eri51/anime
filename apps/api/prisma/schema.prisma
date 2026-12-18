@@ -262,7 +262,7 @@ model User {
   avatarUrl      String?
   username       String?        @unique
   bio            String?
-  profilePublic  Boolean        @default(false)
+  profilePublic  Boolean        @default(true)
   role           UserRole       @default(USER)
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt

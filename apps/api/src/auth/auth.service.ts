@@ -91,6 +91,15 @@ export class AuthService {
       throw new ConflictException("Пользователь с таким email уже существует");
     }
 
+    const existingUsername = await this.prisma.user.findUnique({
+      where: { username: dto.username },
+      select: { id: true },
+    });
+
+    if (existingUsername) {
+      throw new ConflictException("Этот логин профиля уже занят");
+    }
+
     const passwordHash = await hashPassword(dto.password);
     const { token, tokenHash } = createSessionToken();
     const expiresAt = this.sessionExpiresAt();
@@ -102,6 +111,8 @@ export class AuthService {
         const created = await tx.user.create({
           data: {
             displayName: dto.displayName,
+            username: dto.username,
+            profilePublic: true,
             role: UserRole.USER,
             identities: {
               create: {
@@ -137,6 +148,15 @@ export class AuthService {
         error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === "P2002"
       ) {
+        const target = error.meta?.target;
+        const targetText = Array.isArray(target)
+          ? target.join(",")
+          : String(target ?? "");
+
+        if (targetText.includes("username")) {
+          throw new ConflictException("Этот логин профиля уже занят");
+        }
+
         throw new ConflictException(
           "Пользователь с таким email уже существует",
         );

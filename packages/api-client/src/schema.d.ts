@@ -836,6 +836,11 @@ export interface components {
             /** @example Аня */
             displayName: string;
             /**
+             * @description Публичный логин профиля: латиница, цифры и дефис, 3–30 символов.
+             * @example anya
+             */
+            username: string;
+            /**
              * Format: password
              * @example correct horse battery staple
              */

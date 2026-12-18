@@ -18,10 +18,12 @@ export function AuthForm({ mode }: AuthFormProps) {
   const isRegister = mode === "register";
   const id = useId();
   const displayNameId = `${id}-display-name`;
+  const usernameId = `${id}-username`;
   const emailId = `${id}-email`;
   const passwordId = `${id}-password`;
 
   const [displayName, setDisplayName] = useState("");
+  const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -39,7 +41,7 @@ export function AuthForm({ mode }: AuthFormProps) {
 
     try {
       const result = isRegister
-        ? await register({ displayName, email, password })
+        ? await register({ displayName, username, email, password })
         : await login({ email, password });
 
       if (!result.ok) {
@@ -78,6 +80,34 @@ export function AuthForm({ mode }: AuthFormProps) {
             maxLength={60}
             required
           />
+        </div>
+      ) : null}
+
+      {isRegister ? (
+        <div className={styles.field}>
+          <label className={styles.label} htmlFor={usernameId}>
+            Логин профиля
+          </label>
+          <input
+            id={usernameId}
+            name="username"
+            type="text"
+            className={styles.input}
+            value={username}
+            onChange={(event) =>
+              setUsername(event.target.value.toLowerCase())
+            }
+            autoComplete="username"
+            minLength={3}
+            maxLength={30}
+            pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
+            spellCheck={false}
+            required
+          />
+          <p className={styles.hint}>
+            Латиница, цифры и дефис, от 3 до 30 символов. Профиль будет
+            публичным по умолчанию — приватность можно поменять в настройках.
+          </p>
         </div>
       ) : null}
 
