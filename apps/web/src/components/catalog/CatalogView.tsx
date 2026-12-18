@@ -122,7 +122,7 @@ export function CatalogView({ titles, meta, facets, query }: CatalogViewProps) {
 
       <footer className={styles.footer}>
         <p className={styles.footerBrand}>
-          Кадротека <span>Том I</span>
+          EDELWEISS <span>Том I</span>
         </p>
         <p className={styles.footerNote}>
           Каталог собирается из данных API. Экспонат открывается там, где сцена

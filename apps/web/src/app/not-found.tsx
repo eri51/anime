@@ -4,7 +4,7 @@ import styles from "./not-found.module.scss";
 export default function NotFound() {
   return (
     <main className={styles.page}>
-      <p className={styles.kicker}>Кадротека / ошибка 404</p>
+      <p className={styles.kicker}>EDELWEISS / ошибка 404</p>
       <h1 className={styles.title}>
         Такой <span>страницы</span> нет в альбоме
       </h1>

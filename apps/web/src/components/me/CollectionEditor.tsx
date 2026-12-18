@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 
 import type {
   LibraryEntry,
@@ -39,12 +39,16 @@ export function CollectionEditor({
 }: CollectionEditorProps) {
   const id = useId();
   const statusLabelId = `${id}-status-label`;
+  const progressId = `${id}-progress`;
   const datesId = `${id}-dates`;
   const startedId = `${id}-started`;
   const finishedId = `${id}-finished`;
 
   const [startedAt, setStartedAt] = useState(entry?.startedAt ?? "");
   const [finishedAt, setFinishedAt] = useState(entry?.finishedAt ?? "");
+  const [progressDraft, setProgressDraft] = useState(
+    entry?.progress != null ? String(entry.progress) : "0",
+  );
   const [showDates, setShowDates] = useState(
     Boolean(entry?.startedAt || entry?.finishedAt),
   );
@@ -57,9 +61,16 @@ export function CollectionEditor({
   const completed = entry?.status === "COMPLETED";
   const progressAtLimit =
     title.episodesCount > 0 && progress >= title.episodesCount;
+  const progressDirty = Boolean(
+    entry && progressDraft.trim() !== String(entry.progress ?? 0),
+  );
   const addedAt = entry?.createdAt
     ? formatDate(entry.createdAt.slice(0, 10))
     : null;
+
+  useEffect(() => {
+    setProgressDraft(entry?.progress != null ? String(entry.progress) : "0");
+  }, [entry?.id, entry?.progress]);
 
   function clearFeedback() {
     if (error) setError(null);
@@ -113,6 +124,46 @@ export function CollectionEditor({
     const nextProgress = Math.max(0, progress + delta);
     void save(
       inputWith({ progress: nextProgress }),
+      "progress",
+      "Прогресс сохранён.",
+      "Не удалось сохранить прогресс",
+    );
+  }
+
+  function parseProgressDraft(): { value: number } | { error: string } {
+    const unit = libraryProgressUnit(title.kind);
+    const trimmed = progressDraft.trim();
+
+    if (trimmed === "") {
+      return { error: `Введите целое число ${unit}` };
+    }
+
+    const parsed = Number(trimmed);
+    if (!Number.isInteger(parsed) || parsed < 0) {
+      return { error: `Введите целое число ${unit}` };
+    }
+
+    return {
+      value:
+        title.episodesCount > 0
+          ? Math.min(parsed, title.episodesCount)
+          : parsed,
+    };
+  }
+
+  function handleManualProgress() {
+    if (!entry || completed || busy || !progressDirty) return;
+
+    const parsed = parseProgressDraft();
+    if ("error" in parsed) {
+      clearFeedback();
+      setError(parsed.error);
+      return;
+    }
+
+    setProgressDraft(String(parsed.value));
+    void save(
+      inputWith({ progress: parsed.value }),
       "progress",
       "Прогресс сохранён.",
       "Не удалось сохранить прогресс",
@@ -176,8 +227,8 @@ export function CollectionEditor({
       {entry ? (
         <p className={styles.addedAt}>
           {addedAt
-            ? `Добавлено ${addedAt} · изменения сохраняются сразу`
-            : "Изменения сохраняются сразу"}
+            ? `Добавлено ${addedAt} · статус, кнопки ±1 и даты сохраняются сразу`
+            : "Статус, кнопки ±1 и даты сохраняются сразу"}
         </p>
       ) : (
         <p className={styles.hint}>
@@ -220,38 +271,75 @@ export function CollectionEditor({
       {entry ? (
         <>
           <div className={styles.field}>
-            <p className={styles.label}>
+            <label className={styles.label} htmlFor={progressId}>
               {libraryProgressLabel(title.kind)}
-            </p>
+            </label>
             <div className={styles.progressControl}>
               <button
                 type="button"
                 className={styles.progressButton}
                 onClick={() => handleProgressStep(-1)}
-                disabled={busy || progress <= 0 || completed}
+                disabled={busy || progress <= 0 || completed || progressDirty}
                 aria-label="Уменьшить прогресс на 1"
               >
                 −1
               </button>
 
-              <p className={styles.progressValue} aria-live="polite">
-                <strong>{progress}</strong>
+              <div className={styles.progressValue}>
+                <input
+                  id={progressId}
+                  className={styles.progressInput}
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  max={title.episodesCount > 0 ? title.episodesCount : undefined}
+                  step={1}
+                  value={progressDraft}
+                  onChange={(event) => {
+                    setProgressDraft(event.target.value);
+                    clearFeedback();
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") {
+                      event.preventDefault();
+                      handleManualProgress();
+                    }
+                  }}
+                  disabled={busy || completed}
+                />
                 {title.episodesCount > 0 ? (
                   <small>/ {title.episodesCount}</small>
                 ) : null}
                 <small>{libraryProgressUnit(title.kind)}</small>
-              </p>
+              </div>
 
               <button
                 type="button"
                 className={styles.progressButton}
                 onClick={() => handleProgressStep(1)}
-                disabled={busy || completed || progressAtLimit}
+                disabled={
+                  busy || completed || progressAtLimit || progressDirty
+                }
                 aria-label="Увеличить прогресс на 1"
               >
                 +1
               </button>
             </div>
+
+            {progressDirty && !completed ? (
+              <div className={styles.progressSave}>
+                <button
+                  type="button"
+                  className={styles.quietButton}
+                  onClick={() => handleManualProgress()}
+                  disabled={busy || completed}
+                >
+                  {pending === "progress"
+                    ? "Сохраняем…"
+                    : "Сохранить число"}
+                </button>
+              </div>
+            ) : null}
 
             {completed && title.episodesCount > 0 ? (
               <p className={styles.hint}>

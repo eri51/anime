@@ -52,7 +52,7 @@ export function isSwaggerEnabled(config: ConfigService): boolean {
 export function createSwaggerDocument(app: INestApplication): OpenAPIObject {
   const swaggerConfig = new DocumentBuilder()
     .setTitle("Kadroteka API")
-    .setDescription("API каталога и пользовательских коллекций «Кадротеки»")
+    .setDescription("API каталога и пользовательских коллекций EDELWEISS")
     .setVersion("1.0")
     .build();
 

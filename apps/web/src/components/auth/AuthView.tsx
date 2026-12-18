@@ -13,7 +13,7 @@ const COPY: Record<AuthMode, { titleLead: string; titleAccent: string; lead: str
   login: {
     titleLead: "Вход",
     titleAccent: "читателя",
-    lead: "Войдите в личный аккаунт «Кадротеки», чтобы вернуться на полку.",
+    lead: "Войдите в личный аккаунт EDELWEISS, чтобы вернуться на полку.",
   },
   register: {
     titleLead: "Новый",
@@ -28,9 +28,9 @@ export function AuthView({ mode }: AuthViewProps) {
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <Link href="/" className={styles.brand} aria-label="Кадротека — на главную">
+        <Link href="/" className={styles.brand} aria-label="EDELWEISS — на главную">
           <span className={styles.brandMark} aria-hidden="true" />
-          <span>Кадротека</span>
+          <span>EDELWEISS</span>
         </Link>
 
         <p className={styles.headerCenter}>Доступ / Том I</p>
@@ -58,7 +58,7 @@ export function AuthView({ mode }: AuthViewProps) {
 
       <footer className={styles.footer}>
         <span>
-          Кадротека <span>Доступ</span>
+          EDELWEISS <span>Доступ</span>
         </span>
         <span>Личный аккаунт читателя</span>
       </footer>

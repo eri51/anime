@@ -6,9 +6,9 @@ import styles from "./HomeView.module.scss";
 export function HomeHeader() {
   return (
     <header className={styles.topbar}>
-      <Link href="/" className={styles.brand} aria-label="Кадротека — на главную">
+      <Link href="/" className={styles.brand} aria-label="EDELWEISS — на главную">
         <span className={styles.brandMark} aria-hidden="true" />
-        <span>Кадротека</span>
+        <span>EDELWEISS</span>
       </Link>
       <p className={styles.topbarCenter}>Личный альбом аниме и манги</p>
       <nav className={styles.topbarMeta} aria-label="Разделы">

@@ -54,7 +54,7 @@ export function EvaFinale({
           <span aria-hidden="true">←</span> Вернуться на полку
         </Link>
         <p>
-          Кадротека / экспонат {padNumber(exhibitIndex)} / {title.title}
+          EDELWEISS / экспонат {padNumber(exhibitIndex)} / {title.title}
         </p>
       </div>
     </section>

@@ -53,7 +53,7 @@ export function HomeHero({
         <HomeSeal />
       </div>
 
-      <h1 className={styles.masthead} aria-label="Кадротека">
+      <h1 className={styles.masthead} aria-label="EDELWEISS">
         <span className={styles.mastheadClip}>
           <motion.span
             className={styles.mastheadWord}
@@ -61,7 +61,7 @@ export function HomeHero({
             animate={{ y: "0%" }}
             transition={{ duration: 0.95, ease: EASE_OUT }}
           >
-            КАДРО
+            EDEL
           </motion.span>
         </span>
         <span className={cx(styles.mastheadClip, styles.mastheadOutline)}>
@@ -71,7 +71,7 @@ export function HomeHero({
             animate={{ y: "0%" }}
             transition={{ duration: 0.95, ease: EASE_OUT, delay: 0.08 }}
           >
-            ТЕКА
+            WEISS
           </motion.span>
         </span>
       </h1>

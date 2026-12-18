@@ -36,15 +36,15 @@ export function TitlePageView({ title }: TitlePageViewProps) {
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <Link href="/" className={styles.brand} aria-label="Кадротека — на главную">
+        <Link href="/" className={styles.brand} aria-label="EDELWEISS — на главную">
           <span className={styles.brandMark} aria-hidden="true" />
-          <span>Кадротека</span>
+          <span>EDELWEISS</span>
         </Link>
 
         <p className={styles.headerCenter}>Титул / Том I</p>
 
         <div className={styles.headerActions}>
-          <AuthMenu showCollectionLink={false} />
+          <AuthMenu />
           <Link href="/catalog" className={styles.headerBack}>
             <span aria-hidden="true">←</span>
             В каталог
@@ -244,7 +244,7 @@ export function TitlePageView({ title }: TitlePageViewProps) {
               <span aria-hidden="true">←</span> В каталог
             </Link>
             <p className={styles.footerBrand}>
-              Кадротека <span>Том I</span>
+              EDELWEISS <span>Том I</span>
             </p>
             <Link href="/" className={styles.footerLink}>
               На главную <span aria-hidden="true">↗</span>

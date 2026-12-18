@@ -1,4 +1,6 @@
 import Link from "next/link";
+
+import { AuthMenu } from "@/components/auth/AuthMenu";
 import type { TitleSummary as Title } from "@/lib/api-types";
 import { padNumber } from "@/lib/format";
 import styles from "./ExhibitNav.module.scss";
@@ -29,15 +31,18 @@ export function ExhibitNav({ index, total, next, title }: ExhibitNavProps) {
         <span className={styles.title}>{title}</span>
       </p>
 
-      <Link
-        href={`/exhibit/${next.slug}`}
-        className={styles.next}
-        aria-label={`Следующий экспонат: ${next.title}`}
-      >
-        <span className={styles.nextLabel}>Следующий</span>
-        <span>{next.title}</span>
-        <span aria-hidden="true">↗</span>
-      </Link>
+      <div className={styles.right}>
+        <AuthMenu linksOnly />
+        <Link
+          href={`/exhibit/${next.slug}`}
+          className={styles.next}
+          aria-label={`Следующий экспонат: ${next.title}`}
+        >
+          <span className={styles.nextLabel}>Следующий</span>
+          <span>{next.title}</span>
+          <span aria-hidden="true">↗</span>
+        </Link>
+      </div>
     </header>
   );
 }

@@ -74,15 +74,15 @@ export function CollectionView() {
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <Link href="/" className={styles.brand} aria-label="Кадротека — на главную">
+        <Link href="/" className={styles.brand} aria-label="EDELWEISS — на главную">
           <span className={styles.brandMark} aria-hidden="true" />
-          <span>Кадротека</span>
+          <span>EDELWEISS</span>
         </Link>
 
         <p className={styles.headerCenter}>Коллекция / Том I</p>
 
         <div className={styles.headerActions}>
-          <AuthMenu showCollectionLink={false} showHistoryLink />
+          <AuthMenu />
           <Link href="/" className={styles.headerBack}>
             <span aria-hidden="true">←</span>
             На полку
@@ -222,7 +222,7 @@ export function CollectionView() {
 
       <footer className={styles.footer}>
         <p className={styles.footerBrand}>
-          Кадротека <span>Том I</span>
+          EDELWEISS <span>Том I</span>
         </p>
         <p className={styles.footerNote}>
           Личный архив: статусы, прогресс и оценки из пяти метрик.

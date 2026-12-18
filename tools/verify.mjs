@@ -75,6 +75,12 @@ try {
   );
   assert(
     (await homeHeader
+      .getByRole("link", { name: "EDELWEISS — на главную", exact: true })
+      .count()) === 1,
+    "в шапке главной бренд EDELWEISS",
+  );
+  assert(
+    (await homeHeader
       .getByRole("link", { name: "Каталог", exact: true })
       .getAttribute("href")) === "/catalog",
     "в шапке есть ссылка на каталог",
@@ -532,6 +538,19 @@ try {
     .waitFor({ timeout: 15000 });
   assert(quickEntry?.progress === 1, "кнопка +1 сохраняет прогресс");
 
+  step = "collection/manual-progress";
+  await collectionBlock
+    .getByLabel("Просмотрено эпизодов", { exact: true })
+    .fill("2");
+  await collectionBlock
+    .getByRole("button", { name: "Сохранить число", exact: true })
+    .click();
+  await until(
+    () => quickEntry?.progress === 2,
+    "ручное число прогресса сохраняется",
+  );
+  assert(quickEntry?.progress === 2, "ручное число прогресса сохраняется");
+
   step = "collection/dates";
   await collectionBlock
     .getByRole("checkbox", { name: "Указать даты вручную", exact: true })
@@ -562,6 +581,37 @@ try {
         .getByRole("button", { name: "Уменьшить прогресс на 1", exact: true })
         .isDisabled()),
     "при статусе «Просмотрено» прогресс зафиксирован",
+  );
+
+  step = "navigation/title";
+  const titleHeader = page.locator("header").first();
+  assert(
+    (await titleHeader
+      .getByRole("link", { name: "Коллекция", exact: true })
+      .getAttribute("href")) === "/me/collection",
+    "на странице тайтла остаётся ссылка на коллекцию",
+  );
+  assert(
+    (await titleHeader
+      .getByRole("link", { name: "История", exact: true })
+      .getAttribute("href")) === "/me/history",
+    "на странице тайтла есть ссылка на историю",
+  );
+
+  step = "navigation/exhibit";
+  await page.goto(`${BASE}/exhibit/evangelion`, {
+    waitUntil: "load",
+    timeout: 60000,
+  });
+  const exhibitHeader = page.locator("header").first();
+  await exhibitHeader
+    .getByRole("link", { name: "Коллекция", exact: true })
+    .waitFor({ timeout: 15000 });
+  assert(
+    (await exhibitHeader
+      .getByRole("link", { name: "Коллекция", exact: true })
+      .getAttribute("href")) === "/me/collection",
+    "на странице экспоната есть ссылка на коллекцию",
   );
 
   step = "cabinet/history-link";

@@ -25,6 +25,18 @@
   }
 }
 
+.current {
+  color: var(--site-ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--site-accent) 70%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+
+  &:hover {
+    color: var(--site-accent);
+  }
+}
+
 .account {
   display: inline-flex;
   align-items: center;

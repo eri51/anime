@@ -5,7 +5,7 @@ export function HomeFooter() {
   return (
     <footer className={styles.footer}>
       <p className={styles.footerBrand}>
-        Кадротека <span>Том I</span>
+        EDELWEISS <span>Том I</span>
       </p>
       <p className={styles.footerNote}>
         Демо-альбом: данные и оценки вымышленные. Собрано на Next.js, Motion и

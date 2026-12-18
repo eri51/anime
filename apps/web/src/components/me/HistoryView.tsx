@@ -94,10 +94,10 @@ export function HistoryView() {
         <Link
           href="/"
           className={styles.brand}
-          aria-label="Кадротека — на главную"
+          aria-label="EDELWEISS — на главную"
         >
           <span className={styles.brandMark} aria-hidden="true" />
-          <span>Кадротека</span>
+          <span>EDELWEISS</span>
         </Link>
 
         <p className={styles.headerCenter}>История / Том I</p>
@@ -272,7 +272,7 @@ export function HistoryView() {
 
       <footer className={styles.footer}>
         <p className={styles.footerBrand}>
-          Кадротека <span>Том I</span>
+          EDELWEISS <span>Том I</span>
         </p>
         <p className={styles.footerNote}>
           Личный архив: история действий с коллекцией, оценками и аккаунтом.
