@@ -102,8 +102,12 @@ export function EvaHero({ title, exhibitIndex }: EvaHeroProps) {
             transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.55 }}
           >
             <div>
-              <dt>Оценка</dt>
-              <dd>{formatScore(title.editorialReview.score)}</dd>
+              <dt>Оценка читателей</dt>
+              <dd>
+                {title.readerRating.average !== null
+                  ? formatScore(title.readerRating.average)
+                  : "—"}
+              </dd>
             </div>
             <div>
               <dt>Год</dt>

@@ -1116,6 +1116,15 @@ try {
     catalogFromApi.items.every((title) => !("coverMotif" in title)),
     "API больше не отдаёт мотив обложки",
   );
+  assert(
+    catalogFromApi.items.every(
+      (title) =>
+        title.readerRating !== undefined &&
+        typeof title.readerRating.count === "number" &&
+        !("score" in title.editorialReview),
+    ),
+    "API отдаёт рейтинг читателей без редакционной оценки",
+  );
 
   step = "catalog/search";
   await page.getByRole("searchbox", { name: "Поиск" }).fill("Фрирен");
@@ -1252,17 +1261,22 @@ try {
   );
 
   step = "catalog/sort-rating";
+  const ratingSortedFromApi = await (
+    await fetch(`${BASE}/api/v1/titles?sort=rating&kind=ANIME&pageSize=1`)
+  ).json();
+  const expectedRatingTitle = ratingSortedFromApi.items[0]?.title;
   await open("/catalog");
-  await chooseSelect("Сортировка", "по рейтингу");
+  await chooseSelect("Сортировка", "по оценке читателей");
   await page.getByRole("button", { name: "Применить", exact: true }).click();
   await page.waitForURL(/[?&]sort=rating(?:&|$)/);
   await until(
-    async () => (await firstCatalogResult()) === "Евангелион",
-    "результаты сортировки по рейтингу загрузились",
+    async () => (await firstCatalogResult()) === expectedRatingTitle,
+    "результаты сортировки по оценке читателей загрузились",
   );
   assert(
-    (await firstCatalogResult()) === "Евангелион",
-    "сортировка по рейтингу ставит Евангелион первым",
+    expectedRatingTitle !== undefined &&
+      (await firstCatalogResult()) === expectedRatingTitle,
+    "сортировка по оценке читателей ставит лидера первым",
   );
 
   step = "catalog/sort-title";
@@ -2070,7 +2084,7 @@ try {
               episodesCount: 26,
               catalogUpdatedAt: "2026-12-18",
               updatedAt: "2026-12-18T12:00:00.000Z",
-              reviewScore: 9.4,
+              readerRating: { average: 8.5, count: 2 },
             },
           ],
           meta: { page: 1, pageSize: 50, total: 1, totalPages: 1 },

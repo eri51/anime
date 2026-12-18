@@ -42,11 +42,6 @@ import { AdminRelationInput } from "./AdminRelationInput";
 import { AdminShell } from "./AdminShell";
 import styles from "./AdminView.module.scss";
 
-type AxisFormRow = {
-  label: string;
-  value: string;
-};
-
 type CharacterFormRow = Omit<AdminTitleCharacterInput, "imageUrl"> & {
   imageUrl: string;
 };
@@ -75,11 +70,9 @@ type TitleFormState = {
   tags: string[];
   studios: string[];
   review: {
-    score: string;
     headline: string;
     note: string;
     finishedAt: string;
-    axes: AxisFormRow[];
   };
   characters: CharacterFormRow[];
 };
@@ -174,11 +167,9 @@ function createEmptyForm(): TitleFormState {
     tags: [],
     studios: [],
     review: {
-      score: "8",
       headline: "Новая запись каталога",
-      note: "Экспонат и личная заметка ещё не заполнены. Оценка и текст появятся позже.",
+      note: "Экспонат и личная заметка ещё не заполнены. Текст появится позже.",
       finishedAt: todayDateOnly(),
-      axes: [],
     },
     characters: [],
   };
@@ -209,14 +200,9 @@ function formFromTitle(title: AdminTitle): TitleFormState {
     tags: title.tags,
     studios: title.studios,
     review: {
-      score: String(title.editorialReview.score),
       headline: title.editorialReview.headline,
       note: title.editorialReview.note,
       finishedAt: title.editorialReview.finishedAt,
-      axes: title.editorialReview.axes.map((axis) => ({
-        label: axis.label,
-        value: String(axis.value),
-      })),
     },
     characters: title.characters.map((character) => ({
       slug: character.id,
@@ -257,14 +243,9 @@ function buildPayload(form: TitleFormState): CreateAdminTitleInput {
     tags: form.tags,
     studios: form.studios,
     editorialReview: {
-      score: Number(form.review.score),
       headline: form.review.headline.trim(),
       note: form.review.note.trim(),
       finishedAt: form.review.finishedAt,
-      axes: form.review.axes.map((axis) => ({
-        label: axis.label.trim(),
-        value: Number(axis.value),
-      })),
     },
     characters: form.characters.map((character) => ({
       slug: character.slug.trim(),
@@ -356,44 +337,12 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
   }
 
   function setReviewField(
-    key: "score" | "headline" | "note" | "finishedAt",
+    key: "headline" | "note" | "finishedAt",
     value: string,
   ) {
     mutateForm((current) => ({
       ...current,
       review: { ...current.review, [key]: value },
-    }));
-  }
-
-  function updateAxis(index: number, patch: Partial<AxisFormRow>) {
-    mutateForm((current) => ({
-      ...current,
-      review: {
-        ...current.review,
-        axes: current.review.axes.map((axis, axisIndex) =>
-          axisIndex === index ? { ...axis, ...patch } : axis,
-        ),
-      },
-    }));
-  }
-
-  function addAxis() {
-    mutateForm((current) => ({
-      ...current,
-      review: {
-        ...current.review,
-        axes: [...current.review.axes, { label: "", value: "" }],
-      },
-    }));
-  }
-
-  function removeAxis(index: number) {
-    mutateForm((current) => ({
-      ...current,
-      review: {
-        ...current.review,
-        axes: current.review.axes.filter((_, axisIndex) => axisIndex !== index),
-      },
     }));
   }
 
@@ -937,27 +886,11 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                   </h2>
                 </div>
                 <p className={styles.sectionNote}>
-                  Оценка, текст и оси; для черновика можно оставить placeholder.
+                  Текст и дата; для черновика можно оставить placeholder.
                 </p>
               </div>
 
               <div className={styles.formGrid}>
-                <label className={styles.field}>
-                  <span className={styles.label}>Оценка</span>
-                  <input
-                    className={styles.input}
-                    type="number"
-                    required
-                    min={0}
-                    max={10}
-                    step="0.1"
-                    value={form.review.score}
-                    onChange={(event) =>
-                      setReviewField("score", event.target.value)
-                    }
-                  />
-                </label>
-
                 <div className={styles.field}>
                   <label
                     className={styles.label}
@@ -999,64 +932,6 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                     }
                   />
                 </label>
-              </div>
-
-              <div className={styles.repeater}>
-                <div className={styles.repeaterHead}>
-                  <h3 className={styles.repeaterTitle}>Оси вердикта</h3>
-                  <button
-                    type="button"
-                    className={styles.secondaryButton}
-                    onClick={addAxis}
-                  >
-                    Добавить ось
-                  </button>
-                </div>
-
-                {form.review.axes.length === 0 ? (
-                  <p className={styles.emptyNote}>
-                    Оси не заданы. Можно добавить названия и значения.
-                  </p>
-                ) : (
-                  <ul className={styles.axisList}>
-                    {form.review.axes.map((axis, index) => (
-                      <li className={styles.axisRow} key={index}>
-                        <input
-                          className={styles.input}
-                          required
-                          value={axis.label}
-                          placeholder="Название оси"
-                          aria-label={`Ось ${index + 1}: название`}
-                          onChange={(event) =>
-                            updateAxis(index, { label: event.target.value })
-                          }
-                        />
-                        <input
-                          className={styles.input}
-                          type="number"
-                          required
-                          min={0}
-                          max={10}
-                          step="0.1"
-                          value={axis.value}
-                          placeholder="0–10"
-                          aria-label={`Ось ${index + 1}: значение`}
-                          onChange={(event) =>
-                            updateAxis(index, { value: event.target.value })
-                          }
-                        />
-                        <button
-                          type="button"
-                          className={styles.removeButton}
-                          onClick={() => removeAxis(index)}
-                          aria-label={`Удалить ось ${index + 1}`}
-                        >
-                          Удалить
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
               </div>
             </section>
 

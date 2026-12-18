@@ -7,6 +7,7 @@ import {
   TitleFormat,
 } from "../../generated/prisma/client.js";
 import { PaginationMetaDto } from "../../catalog/dto/catalog-response.dto.js";
+import { ReaderRatingDto } from "../../catalog/dto/reader-rating.dto.js";
 import { TitleDetailDto } from "../../catalog/dto/title.dto.js";
 
 export class AdminTitleDto extends TitleDetailDto {
@@ -64,13 +65,8 @@ export class AdminTitleListItemDto {
   })
   updatedAt!: string;
 
-  @ApiProperty({
-    type: Number,
-    nullable: true,
-    example: 8,
-    description: "Оценка редакционного вердикта; null, если вердикта нет",
-  })
-  reviewScore!: number | null;
+  @ApiProperty({ type: ReaderRatingDto })
+  readerRating!: ReaderRatingDto;
 }
 
 export class AdminTitleListResponseDto {

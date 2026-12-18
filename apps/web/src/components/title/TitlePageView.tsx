@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { RatingAxes } from "@/components/kit/RatingAxes";
 import { CoverArt } from "@/components/media/CoverArt";
 import { TitlePersonalPanel } from "@/components/me/TitlePersonalPanel";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -18,6 +17,7 @@ import {
   isExhibitReady,
   pluralizeRu,
 } from "@/lib/format";
+import { formatRatingsCount } from "@/lib/rating-metrics";
 import { splitParagraphs } from "@/lib/text";
 import { TitleAdminEditLink } from "./TitleAdminEditLink";
 import styles from "./TitlePageView.module.scss";
@@ -29,6 +29,9 @@ type TitlePageViewProps = {
 export function TitlePageView({ title }: TitlePageViewProps) {
   const ready = isExhibitReady(title.exhibitStatus);
   const review = title.editorialReview;
+  const readerRating = title.readerRating;
+  const hasReaderRating =
+    readerRating.count > 0 && readerRating.average !== null;
   const seasonLabel = title.season
     ? `${CATALOG_SEASON_LABELS[title.season]} ${title.year}`
     : String(title.year);
@@ -70,13 +73,25 @@ export function TitlePageView({ title }: TitlePageViewProps) {
               <div className={styles.heroRow}>
                 <div
                   className={styles.scoreBlock}
-                  aria-label={`Оценка редакции ${formatScore(review.score)} из 10`}
+                  aria-label={
+                    hasReaderRating
+                      ? `Оценка читателей ${formatScore(readerRating.average!)} из 10`
+                      : "Оценок читателей пока нет"
+                  }
                 >
                   <span className={styles.scoreValue}>
-                    {formatScore(review.score)}
+                    {hasReaderRating
+                      ? formatScore(readerRating.average!)
+                      : "—"}
                   </span>
-                  <span className={styles.scoreDenom}>/ 10</span>
-                  <span className={styles.scoreLabel}>оценка редакции</span>
+                  {hasReaderRating ? (
+                    <span className={styles.scoreDenom}>/ 10</span>
+                  ) : null}
+                  <span className={styles.scoreLabel}>
+                    {hasReaderRating
+                      ? `оценка читателей · ${formatRatingsCount(readerRating.count)}`
+                      : "оценок читателей пока нет"}
+                  </span>
                 </div>
 
                 <div className={styles.heroActions}>
@@ -172,9 +187,6 @@ export function TitlePageView({ title }: TitlePageViewProps) {
                 <p className={styles.verdictDate}>
                   Завершено {formatDate(review.finishedAt)}
                 </p>
-              </div>
-              <div className={styles.axesWrap}>
-                <RatingAxes axes={review.axes} tone="terminal" />
               </div>
             </div>
           </div>

@@ -9,6 +9,7 @@ import {
   formatTitleFormat,
   isExhibitReady,
 } from "@/lib/format";
+import { formatRatingsCount } from "@/lib/rating-metrics";
 import styles from "./CatalogView.module.scss";
 
 type CatalogCardProps = {
@@ -18,6 +19,8 @@ type CatalogCardProps = {
 
 export function CatalogCard({ title, variant = "cards" }: CatalogCardProps) {
   const ready = isExhibitReady(title.exhibitStatus);
+  const readerRating = title.readerRating;
+  const hasRating = readerRating.average !== null && readerRating.count > 0;
 
   return (
     <Link
@@ -45,9 +48,16 @@ export function CatalogCard({ title, variant = "cards" }: CatalogCardProps) {
         <p className={styles.cardOriginal}>{title.original}</p>
 
         <div className={styles.cardScore}>
-          <span>{formatScore(title.editorialReview.score)}</span>
-          <small>/ 10</small>
+          <span>
+            {hasRating ? formatScore(readerRating.average!) : "—"}
+          </span>
+          {hasRating ? <small>/ 10</small> : null}
         </div>
+        <p className={styles.cardRatingCount}>
+          {readerRating.count > 0
+            ? formatRatingsCount(readerRating.count)
+            : "оценок пока нет"}
+        </p>
 
         <p className={styles.cardLogline}>{title.logline}</p>
 

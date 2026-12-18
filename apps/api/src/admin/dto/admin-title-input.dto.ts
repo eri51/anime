@@ -6,7 +6,6 @@ import {
   IsEnum,
   IsInt,
   IsNotEmpty,
-  IsNumber,
   IsOptional,
   IsString,
   Matches,
@@ -57,27 +56,7 @@ export class AdminTitleThemeInputDto {
   muted!: string;
 }
 
-export class AdminEditorialAxisInputDto {
-  @ApiProperty({ example: "Атмосфера" })
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(80)
-  label!: string;
-
-  @ApiProperty({ example: 10 })
-  @IsNumber({ maxDecimalPlaces: 2 })
-  @Min(0)
-  @Max(10)
-  value!: number;
-}
-
 export class AdminEditorialReviewInputDto {
-  @ApiProperty({ example: 9.4 })
-  @IsNumber({ maxDecimalPlaces: 2 })
-  @Min(0)
-  @Max(10)
-  score!: number;
-
   @ApiProperty({ example: "Честнее, чем хочется, и нежнее, чем кажется." })
   @IsString()
   @IsNotEmpty()
@@ -98,14 +77,6 @@ export class AdminEditorialReviewInputDto {
     message: "Дата должна быть в формате YYYY-MM-DD",
   })
   finishedAt!: string;
-
-  @ApiPropertyOptional({ type: [AdminEditorialAxisInputDto] })
-  @IsOptional()
-  @IsArray()
-  @ArrayMaxSize(12)
-  @ValidateNested({ each: true })
-  @Type(() => AdminEditorialAxisInputDto)
-  axes?: AdminEditorialAxisInputDto[];
 }
 
 export class AdminTitleCharacterInputDto {

@@ -15,11 +15,6 @@ type SeedTheme = {
   muted: string;
 };
 
-type SeedAxis = {
-  label: string;
-  value: number;
-};
-
 type SeedCharacter = {
   slug: string;
   name: string;
@@ -33,11 +28,9 @@ type SeedCharacter = {
 };
 
 type SeedEditorialReview = {
-  score: number;
   headline: string;
   note: string;
   finishedAt: string;
-  axes: SeedAxis[];
 };
 
 type SeedTitle = {
@@ -203,17 +196,9 @@ async function seed(): Promise<void> {
         await tx.editorialReview.create({
           data: {
             titleId: savedTitle.id,
-            score: review.score,
             headline: review.headline,
             note: review.note,
             finishedAt: new Date(`${review.finishedAt}T00:00:00.000Z`),
-            axes: {
-              create: review.axes.map((axis, position) => ({
-                label: axis.label,
-                value: axis.value,
-                position,
-              })),
-            },
           },
         });
       });

@@ -14,7 +14,7 @@ export const CATALOG_PAGE_SIZE = 24;
 export type CatalogStatusFilter = "ready" | "in_progress";
 
 export const CATALOG_SORT_LABELS: Record<CatalogSort, string> = {
-  rating: "по рейтингу",
+  rating: "по оценке читателей",
   popularity: "по популярности",
   title: "по алфавиту",
   year: "по году",

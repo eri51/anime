@@ -33,8 +33,12 @@ export function EvaFinale({
 
       <div className={styles.finalRow}>
         <Reveal className={styles.finalScore}>
-          <strong>{formatScore(title.editorialReview.score)}</strong>
-          <span>/ 10</span>
+          <strong>
+            {title.readerRating.average !== null
+              ? formatScore(title.readerRating.average)
+              : "—"}
+          </strong>
+          {title.readerRating.average !== null ? <span>/ 10</span> : null}
           <p>{title.editorialReview.headline}</p>
         </Reveal>
 

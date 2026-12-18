@@ -2,6 +2,7 @@ import type { Prisma } from "../generated/prisma/client.js";
 
 export const titleSummaryInclude = {
   editorialReview: true,
+  ratings: { select: { overall: true } },
   tags: {
     include: { tag: true },
     orderBy: { position: "asc" },
@@ -17,13 +18,8 @@ export const titleSummaryInclude = {
 } satisfies Prisma.TitleInclude;
 
 export const titleDetailInclude = {
-  editorialReview: {
-    include: {
-      axes: {
-        orderBy: { position: "asc" },
-      },
-    },
-  },
+  editorialReview: true,
+  ratings: { select: { overall: true } },
   tags: {
     include: { tag: true },
     orderBy: { position: "asc" },

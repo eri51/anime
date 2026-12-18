@@ -24,10 +24,24 @@ export function HomeView({
   const exhibitCount = titles.filter(
     (title) => title.exhibitStatus === "READY",
   ).length;
-  const averageScore = formatScore(
-    titles.reduce((sum, title) => sum + title.editorialReview.score, 0) /
-      titles.length,
+  const ratedTitles = titles.filter(
+    (title) =>
+      title.readerRating.count > 0 && title.readerRating.average !== null,
   );
+  const readerRatingCount = ratedTitles.reduce(
+    (sum, title) => sum + title.readerRating.count,
+    0,
+  );
+  const averageScore =
+    readerRatingCount > 0
+      ? formatScore(
+          ratedTitles.reduce(
+            (sum, title) =>
+              sum + (title.readerRating.average ?? 0) * title.readerRating.count,
+            0,
+          ) / readerRatingCount,
+        )
+      : "—";
 
   return (
     <main className={styles.page}>

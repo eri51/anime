@@ -56,6 +56,25 @@ const SOURCE_ORDER: SourceType[] = [
   SourceType.NOVEL,
 ];
 
+type RatedTitle = ReturnType<typeof toTitleSummary>;
+
+function compareByReaderRating(a: RatedTitle, b: RatedTitle): number {
+  const aRated = a.readerRating.count > 0 && a.readerRating.average !== null;
+  const bRated = b.readerRating.count > 0 && b.readerRating.average !== null;
+
+  if (aRated !== bRated) return aRated ? -1 : 1;
+
+  if (aRated && bRated) {
+    const byAverage = b.readerRating.average! - a.readerRating.average!;
+    if (byAverage !== 0) return byAverage;
+    if (b.readerRating.count !== a.readerRating.count) {
+      return b.readerRating.count - a.readerRating.count;
+    }
+  }
+
+  return a.title.localeCompare(b.title, "ru", { sensitivity: "base" });
+}
+
 @Injectable()
 export class CatalogService {
   constructor(private readonly prisma: PrismaService) {}
@@ -65,6 +84,28 @@ export class CatalogService {
     const page = query.page ?? 1;
     const pageSize = query.pageSize ?? 24;
     const skip = (page - 1) * pageSize;
+
+    if (query.sort === "rating") {
+      const [total, titles] = await this.prisma.$transaction([
+        this.prisma.title.count({ where }),
+        this.prisma.title.findMany({
+          where,
+          orderBy: [{ title: "asc" }],
+          include: titleSummaryInclude,
+        }),
+      ]);
+      const sorted = titles.map(toTitleSummary).sort(compareByReaderRating);
+
+      return {
+        items: sorted.slice(skip, skip + pageSize),
+        meta: {
+          page,
+          pageSize,
+          total,
+          totalPages: Math.ceil(total / pageSize),
+        },
+      };
+    }
 
     const [total, titles] = await this.prisma.$transaction([
       this.prisma.title.count({ where }),
@@ -401,8 +442,6 @@ export class CatalogService {
     sort: CatalogSort | undefined,
   ): Prisma.TitleOrderByWithRelationInput[] {
     switch (sort) {
-      case "rating":
-        return [{ editorialReview: { score: "desc" } }, { title: "asc" }];
       case "title":
         return [{ title: "asc" }];
       case "year":
@@ -418,6 +457,7 @@ export class CatalogService {
   }
 
   private parseList(value: string | undefined): string[] {
+
     if (!value) return [];
     return [
       ...new Set(

@@ -10,6 +10,7 @@ import {
   TitleFormat,
 } from "../../generated/prisma/client.js";
 import { EditorialReviewDto, EditorialReviewSummaryDto } from "./editorial-review.dto.js";
+import { ReaderRatingDto } from "./reader-rating.dto.js";
 import { TitleCharacterDto } from "./title-character.dto.js";
 import { TitleThemeDto } from "./title-theme.dto.js";
 
@@ -89,6 +90,9 @@ export class TitleDto {
 
   @ApiProperty({ enum: ExhibitStatus, example: "READY" })
   exhibitStatus!: ExhibitStatus;
+
+  @ApiProperty({ type: ReaderRatingDto })
+  readerRating!: ReaderRatingDto;
 
   @ApiProperty({
     type: String,

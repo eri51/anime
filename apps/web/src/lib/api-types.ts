@@ -1,7 +1,6 @@
 import type { TitleDetail } from "@kadroteka/api-client";
 
 export type {
-  AdminEditorialAxisInput,
   AdminEditorialReviewInput,
   AdminRelationType,
   AdminTitle,
@@ -16,7 +15,6 @@ export type {
   CreateAdminTitleInput,
   CatalogFacets,
   CatalogSort,
-  EditorialAxis,
   EditorialReview,
   EditorialReviewSummary,
   FormatFacet,
@@ -33,6 +31,7 @@ export type {
   PublishStatus,
   Rating,
   RatingMetricKind,
+  ReaderRating,
   RegisterInput,
   SeasonFacet,
   SourceFacet,

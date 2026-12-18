@@ -205,6 +205,15 @@
   }
 }
 
+.cardRatingCount {
+  margin-top: -4px;
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
 .cardLogline {
   color: var(--site-muted);
   font-size: 0.8rem;

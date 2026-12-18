@@ -16,6 +16,7 @@ import {
 } from "../generated/prisma/client.js";
 import { toTitleDetail } from "../catalog/catalog.mapper.js";
 import { titleDetailInclude } from "../catalog/catalog.queries.js";
+import { buildReaderRating } from "../catalog/reader-rating.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 import {
   AdminEditorialReviewInputDto,
@@ -31,9 +32,8 @@ import { AdminTitlesQueryDto } from "./dto/admin-titles-query.dto.js";
 import { UpdateAdminTitleDto } from "./dto/update-admin-title.dto.js";
 
 const PLACEHOLDER_REVIEW = {
-  score: 8,
   headline: "Новая запись каталога",
-  note: "Экспонат и личная заметка ещё не заполнены. Оценка и текст появятся позже.",
+  note: "Экспонат и личная заметка ещё не заполнены. Текст появится позже.",
 } as const;
 
 const adminTitleListSelect = {
@@ -49,11 +49,7 @@ const adminTitleListSelect = {
   episodesCount: true,
   catalogUpdatedAt: true,
   updatedAt: true,
-  editorialReview: {
-    select: {
-      score: true,
-    },
-  },
+  ratings: { select: { overall: true } },
 } satisfies Prisma.TitleSelect;
 
 function formatDateOnly(date: Date): string {
@@ -225,14 +221,9 @@ export class AdminTitlesService {
             ...review,
           },
           update: {
-            score: review.score,
             headline: review.headline,
             note: review.note,
             finishedAt: review.finishedAt,
-            axes: {
-              deleteMany: {},
-              create: review.axes.create,
-            },
           },
         });
       }
@@ -295,7 +286,7 @@ export class AdminTitlesService {
       episodesCount: title.episodesCount,
       catalogUpdatedAt: formatDateOnly(title.catalogUpdatedAt),
       updatedAt: title.updatedAt.toISOString(),
-      reviewScore: title.editorialReview?.score ?? null,
+      readerRating: buildReaderRating(title.ratings),
     };
   }
 
@@ -379,20 +370,12 @@ export class AdminTitlesService {
 
   private buildReviewData(review: AdminEditorialReviewInputDto) {
     return {
-      score: review.score,
       headline: review.headline,
       note: review.note,
       finishedAt: this.parseDateOnly(
         review.finishedAt,
         "Дата редакционного вердикта",
       ),
-      axes: {
-        create: (review.axes ?? []).map((axis, position) => ({
-          label: axis.label,
-          value: axis.value,
-          position,
-        })),
-      },
     };
   }
 

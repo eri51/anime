@@ -1,5 +1,6 @@
 import type { TitleDetailRecord, TitleSummaryRecord } from "./catalog.queries.js";
 import type { TitleDetailDto, TitleDto, TitleSummaryDto } from "./dto/title.dto.js";
+import { buildReaderRating } from "./reader-rating.js";
 
 type TitleRecord = TitleSummaryRecord | TitleDetailRecord;
 
@@ -30,6 +31,7 @@ function mapTitleBase(record: TitleRecord): TitleDto {
     genres: record.genres.map(({ genre }) => genre.name),
     studios: record.studios.map(({ studio }) => studio.name),
     exhibitStatus: record.exhibitStatus,
+    readerRating: buildReaderRating(record.ratings),
     coverImageUrl: record.coverImageUrl,
     theme: {
       bg: record.themeBg,
@@ -50,7 +52,6 @@ export function toTitleSummary(record: TitleSummaryRecord): TitleSummaryDto {
   return {
     ...mapTitleBase(record),
     editorialReview: {
-      score: record.editorialReview.score,
       headline: record.editorialReview.headline,
     },
   };
@@ -64,14 +65,9 @@ export function toTitleDetail(record: TitleDetailRecord): TitleDetailDto {
   return {
     ...mapTitleBase(record),
     editorialReview: {
-      score: record.editorialReview.score,
       headline: record.editorialReview.headline,
       note: record.editorialReview.note,
       finishedAt: formatDateOnly(record.editorialReview.finishedAt),
-      axes: record.editorialReview.axes.map((axis) => ({
-        label: axis.label,
-        value: axis.value,
-      })),
     },
     characters: record.characters.map((character) => ({
       id: character.slug,

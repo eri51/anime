@@ -1,8 +1,8 @@
 import type { TitleDetail as Title } from "@/lib/api-types";
-import { RatingAxes } from "@/components/kit/RatingAxes";
 import { Reveal } from "@/components/kit/Reveal";
 import { SectionLabel } from "@/components/kit/SectionLabel";
 import { formatDate, formatScore } from "@/lib/format";
+import { formatRatingsCount } from "@/lib/rating-metrics";
 import { splitParagraphs } from "@/lib/text";
 import styles from "./eva.module.scss";
 
@@ -12,6 +12,9 @@ type EvaVerdictProps = {
 
 export function EvaVerdict({ title }: EvaVerdictProps) {
   const noteParagraphs = splitParagraphs(title.editorialReview.note);
+  const readerRating = title.readerRating;
+  const hasReaderRating =
+    readerRating.count > 0 && readerRating.average !== null;
 
   return (
     <section
@@ -23,23 +26,28 @@ export function EvaVerdict({ title }: EvaVerdictProps) {
         <SectionLabel
           number="02"
           label="Вердикт"
-          meta="личная оценка"
+          meta="вердикт и оценка"
         />
       </Reveal>
 
       <div className={styles.verdictGrid}>
         <Reveal className={styles.verdictScoreWrap}>
-          <p className={styles.verdictKicker}>Личный вердикт</p>
+          <p className={styles.verdictKicker}>Оценка читателей</p>
           <div className={styles.verdictScore}>
             <span className={styles.verdictScoreValue}>
-              {formatScore(title.editorialReview.score)}
+              {hasReaderRating
+                ? formatScore(readerRating.average!)
+                : "—"}
             </span>
-            <span className={styles.verdictScoreMax}>/ 10</span>
+            {hasReaderRating ? (
+              <span className={styles.verdictScoreMax}>/ 10</span>
+            ) : null}
           </div>
           <p className={styles.verdictDate}>
-            Завершено · {formatDate(title.editorialReview.finishedAt)}
+            {readerRating.count > 0
+              ? formatRatingsCount(readerRating.count)
+              : "оценок пока нет"}
           </p>
-          <RatingAxes axes={title.editorialReview.axes} tone="terminal" />
         </Reveal>
 
         <Reveal className={styles.verdictText} delay={0.08}>
@@ -51,6 +59,9 @@ export function EvaVerdict({ title }: EvaVerdictProps) {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
+          <p className={styles.verdictDate}>
+            Завершено · {formatDate(title.editorialReview.finishedAt)}
+          </p>
           <div className={styles.verdictStamp} aria-hidden="true">
             <span>ПРОВЕРЕНО</span>
             <span>ЛИЧНЫЙ АРХИВ</span>

@@ -514,6 +514,18 @@ export interface components {
             /** @example 2026-12-18T10:00:00.000Z */
             timestamp: string;
         };
+        ReaderRatingDto: {
+            /**
+             * @description Средняя оценка по всем оценкам читателей
+             * @example 8.4
+             */
+            average: number | null;
+            /**
+             * @description Количество оценок читателей
+             * @example 3
+             */
+            count: number;
+        };
         TitleThemeDto: {
             /** @example #0c0613 */
             bg: string;
@@ -529,8 +541,6 @@ export interface components {
             muted: string;
         };
         EditorialReviewSummaryDto: {
-            /** @example 9.4 */
-            score: number;
             /** @example Честнее, чем хочется, и нежнее, чем кажется. */
             headline: string;
         };
@@ -621,6 +631,7 @@ export interface components {
              * @enum {string}
              */
             exhibitStatus: "READY" | "IN_PROGRESS";
+            readerRating: components["schemas"]["ReaderRatingDto"];
             /**
              * @description URL обложки-изображения. Если не задан, используется стандартный fallback.
              * @example /covers/evangelion.jpg
@@ -643,15 +654,7 @@ export interface components {
             items: components["schemas"]["TitleSummaryDto"][];
             meta: components["schemas"]["PaginationMetaDto"];
         };
-        EditorialAxisDto: {
-            /** @example Атмосфера */
-            label: string;
-            /** @example 9.5 */
-            value: number;
-        };
         EditorialReviewDto: {
-            /** @example 9.4 */
-            score: number;
             /** @example Честнее, чем хочется, и нежнее, чем кажется. */
             headline: string;
             /** @example Текст редакционного вердикта. */
@@ -661,7 +664,6 @@ export interface components {
              * @example 2026-11-02
              */
             finishedAt: string;
-            axes: components["schemas"]["EditorialAxisDto"][];
         };
         TitleCharacterDto: {
             /**
@@ -776,6 +778,7 @@ export interface components {
              * @enum {string}
              */
             exhibitStatus: "READY" | "IN_PROGRESS";
+            readerRating: components["schemas"]["ReaderRatingDto"];
             /**
              * @description URL обложки-изображения. Если не задан, используется стандартный fallback.
              * @example /covers/evangelion.jpg
@@ -986,11 +989,7 @@ export interface components {
              * @description Техническое время последнего изменения записи
              */
             updatedAt: string;
-            /**
-             * @description Оценка редакционного вердикта; null, если вердикта нет
-             * @example 8
-             */
-            reviewScore: number | null;
+            readerRating: components["schemas"]["ReaderRatingDto"];
         };
         AdminTitleListResponseDto: {
             items: components["schemas"]["AdminTitleListItemDto"][];
@@ -1083,6 +1082,7 @@ export interface components {
              * @enum {string}
              */
             exhibitStatus: "READY" | "IN_PROGRESS";
+            readerRating: components["schemas"]["ReaderRatingDto"];
             /**
              * @description URL обложки-изображения. Если не задан, используется стандартный fallback.
              * @example /covers/evangelion.jpg
@@ -1115,15 +1115,7 @@ export interface components {
             /** @example #9e90b3 */
             muted: string;
         };
-        AdminEditorialAxisInputDto: {
-            /** @example Атмосфера */
-            label: string;
-            /** @example 10 */
-            value: number;
-        };
         AdminEditorialReviewInputDto: {
-            /** @example 9.4 */
-            score: number;
             /** @example Честнее, чем хочется, и нежнее, чем кажется. */
             headline: string;
             /** @example Текст редакционного вердикта. */
@@ -1133,7 +1125,6 @@ export interface components {
              * @example 2026-11-02
              */
             finishedAt: string;
-            axes?: components["schemas"]["AdminEditorialAxisInputDto"][];
         };
         AdminTitleCharacterInputDto: {
             /** @example shinji */

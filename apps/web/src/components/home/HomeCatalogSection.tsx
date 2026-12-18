@@ -97,7 +97,11 @@ export function HomeCatalogSection({
                     ? `#${padNumber(index + 1)}`
                     : formatDate(title.catalogUpdatedAt)}
                 </span>
-                <span>{formatScore(title.editorialReview.score)} / 10</span>
+                <span>
+                  {title.readerRating.average !== null
+                    ? `${formatScore(title.readerRating.average)} / 10`
+                    : "нет оценок"}
+                </span>
               </div>
 
               <h3 className={styles.catalogCardTitle}>{title.title}</h3>

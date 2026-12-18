@@ -16,7 +16,7 @@ import {
   TITLE_FORMAT_LABELS,
 } from "@/lib/admin";
 import { cx } from "@/lib/cx";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatScore } from "@/lib/format";
 import { AdminShell } from "./AdminShell";
 import styles from "./AdminView.module.scss";
 
@@ -269,11 +269,11 @@ function AdminTitlesContent() {
 
                   <dl className={styles.rowNumbers}>
                     <div>
-                      <dt>Оценка</dt>
+                      <dt>Оценка читателей</dt>
                       <dd>
-                        {item.reviewScore === null
+                        {item.readerRating.average === null
                           ? "—"
-                          : item.reviewScore.toString().replace(".", ",")}
+                          : formatScore(item.readerRating.average)}
                       </dd>
                     </div>
                     <div>

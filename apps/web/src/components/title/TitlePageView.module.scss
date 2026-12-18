@@ -427,7 +427,7 @@
 
 .verdictGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: clamp(32px, 5vw, 84px);
   margin-top: clamp(18px, 2.2vw, 30px);
@@ -460,11 +460,6 @@
   color: var(--site-muted);
   font-size: 0.7rem;
   letter-spacing: 0.1em;
-}
-
-.axesWrap {
-  min-width: 0;
-  padding-top: 6px;
 }
 
 /* ——— Персонажи ——— */
@@ -662,7 +657,6 @@
   }
 
   .verdictGrid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
     gap: 40px;
   }
 }
@@ -698,7 +692,6 @@
   }
 
   .verdictGrid {
-    grid-template-columns: minmax(0, 1fr);
     gap: 30px;
   }
 

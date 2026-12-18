@@ -1577,6 +1577,26 @@
           "timestamp"
         ]
       },
+      "ReaderRatingDto": {
+        "type": "object",
+        "properties": {
+          "average": {
+            "type": "number",
+            "nullable": true,
+            "example": 8.4,
+            "description": "Средняя оценка по всем оценкам читателей"
+          },
+          "count": {
+            "type": "number",
+            "example": 3,
+            "description": "Количество оценок читателей"
+          }
+        },
+        "required": [
+          "average",
+          "count"
+        ]
+      },
       "TitleThemeDto": {
         "type": "object",
         "properties": {
@@ -1617,17 +1637,12 @@
       "EditorialReviewSummaryDto": {
         "type": "object",
         "properties": {
-          "score": {
-            "type": "number",
-            "example": 9.4
-          },
           "headline": {
             "type": "string",
             "example": "Честнее, чем хочется, и нежнее, чем кажется."
           }
         },
         "required": [
-          "score",
           "headline"
         ]
       },
@@ -1779,6 +1794,9 @@
             ],
             "example": "READY"
           },
+          "readerRating": {
+            "$ref": "#/components/schemas/ReaderRatingDto"
+          },
           "coverImageUrl": {
             "type": "string",
             "nullable": true,
@@ -1814,6 +1832,7 @@
           "genres",
           "studios",
           "exhibitStatus",
+          "readerRating",
           "coverImageUrl",
           "theme",
           "editorialReview"
@@ -1864,30 +1883,9 @@
           "meta"
         ]
       },
-      "EditorialAxisDto": {
-        "type": "object",
-        "properties": {
-          "label": {
-            "type": "string",
-            "example": "Атмосфера"
-          },
-          "value": {
-            "type": "number",
-            "example": 9.5
-          }
-        },
-        "required": [
-          "label",
-          "value"
-        ]
-      },
       "EditorialReviewDto": {
         "type": "object",
         "properties": {
-          "score": {
-            "type": "number",
-            "example": 9.4
-          },
           "headline": {
             "type": "string",
             "example": "Честнее, чем хочется, и нежнее, чем кажется."
@@ -1900,20 +1898,12 @@
             "type": "string",
             "description": "Дата завершения просмотра в формате ISO 8601 (YYYY-MM-DD)",
             "example": "2026-11-02"
-          },
-          "axes": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/EditorialAxisDto"
-            }
           }
         },
         "required": [
-          "score",
           "headline",
           "note",
-          "finishedAt",
-          "axes"
+          "finishedAt"
         ]
       },
       "TitleCharacterDto": {
@@ -2119,6 +2109,9 @@
             ],
             "example": "READY"
           },
+          "readerRating": {
+            "$ref": "#/components/schemas/ReaderRatingDto"
+          },
           "coverImageUrl": {
             "type": "string",
             "nullable": true,
@@ -2160,6 +2153,7 @@
           "genres",
           "studios",
           "exhibitStatus",
+          "readerRating",
           "coverImageUrl",
           "theme",
           "editorialReview",
@@ -2625,11 +2619,8 @@
             "format": "date-time",
             "description": "Техническое время последнего изменения записи"
           },
-          "reviewScore": {
-            "type": "number",
-            "nullable": true,
-            "example": 8,
-            "description": "Оценка редакционного вердикта; null, если вердикта нет"
+          "readerRating": {
+            "$ref": "#/components/schemas/ReaderRatingDto"
           }
         },
         "required": [
@@ -2645,7 +2636,7 @@
           "episodesCount",
           "catalogUpdatedAt",
           "updatedAt",
-          "reviewScore"
+          "readerRating"
         ]
       },
       "AdminTitleListResponseDto": {
@@ -2814,6 +2805,9 @@
             ],
             "example": "READY"
           },
+          "readerRating": {
+            "$ref": "#/components/schemas/ReaderRatingDto"
+          },
           "coverImageUrl": {
             "type": "string",
             "nullable": true,
@@ -2872,6 +2866,7 @@
           "genres",
           "studios",
           "exhibitStatus",
+          "readerRating",
           "coverImageUrl",
           "theme",
           "editorialReview",
@@ -2918,30 +2913,9 @@
           "muted"
         ]
       },
-      "AdminEditorialAxisInputDto": {
-        "type": "object",
-        "properties": {
-          "label": {
-            "type": "string",
-            "example": "Атмосфера"
-          },
-          "value": {
-            "type": "number",
-            "example": 10
-          }
-        },
-        "required": [
-          "label",
-          "value"
-        ]
-      },
       "AdminEditorialReviewInputDto": {
         "type": "object",
         "properties": {
-          "score": {
-            "type": "number",
-            "example": 9.4
-          },
           "headline": {
             "type": "string",
             "example": "Честнее, чем хочется, и нежнее, чем кажется."
@@ -2954,16 +2928,9 @@
             "type": "string",
             "example": "2026-11-02",
             "description": "Дата завершения просмотра в формате YYYY-MM-DD"
-          },
-          "axes": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AdminEditorialAxisInputDto"
-            }
           }
         },
         "required": [
-          "score",
           "headline",
           "note",
           "finishedAt"
