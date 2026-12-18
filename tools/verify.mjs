@@ -1729,6 +1729,13 @@ try {
     name: "Жанры",
     exact: true,
   });
+  await genreInput.focus();
+  assert(
+    (await adminPage
+      .getByRole("listbox", { name: "Подсказки: Жанры", exact: true })
+      .count()) === 1,
+    "панель подсказок открывается сразу при фокусе, без повторного раскрытия",
+  );
   await genreInput.fill("ком");
   await adminPage
     .getByRole("option", { name: "Комедия", exact: true })

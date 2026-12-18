@@ -113,6 +113,12 @@ export function AdminRelationInput({
   }, [open]);
 
   useEffect(() => {
+    if (open) return;
+    setLoading(false);
+    setError(null);
+  }, [open]);
+
+  useEffect(() => {
     if (!open || activeIndex < 0) return;
 
     const active = visibleSuggestions[activeIndex];
@@ -206,8 +212,7 @@ export function AdminRelationInput({
     }
   }
 
-  const showPanel =
-    open && (loading || error !== null || visibleSuggestions.length > 0 || Boolean(trimmedQuery));
+  const showPanel = open;
   const activeOptionId =
     open && activeIndex >= 0 && visibleSuggestions[activeIndex]
       ? `${listboxId}-option-${activeIndex}`
@@ -222,7 +227,13 @@ export function AdminRelationInput({
       <div className={styles.control}>
         <div
           className={cx(styles.box, open && styles.boxOpen)}
-          onClick={() => inputRef.current?.focus()}
+          onClick={() => {
+            inputRef.current?.focus();
+            if (!open) {
+              setOpen(true);
+              setLoading(true);
+            }
+          }}
         >
           {values.map((value, index) => (
             <span className={styles.chip} key={`${value}-${index}`}>
@@ -253,7 +264,16 @@ export function AdminRelationInput({
             aria-expanded={showPanel}
             aria-controls={showPanel ? listboxId : undefined}
             aria-activedescendant={activeOptionId}
-            onFocus={() => setOpen(true)}
+            onFocus={() => {
+              setOpen(true);
+              setLoading(true);
+            }}
+            onClick={() => {
+              if (!open) {
+                setOpen(true);
+                setLoading(true);
+              }
+            }}
             onBlur={(event) => {
               if (
                 !rootRef.current?.contains(
@@ -267,6 +287,8 @@ export function AdminRelationInput({
             onChange={(event) => {
               setQuery(event.target.value);
               setOpen(true);
+              setLoading(true);
+              setError(null);
             }}
             onKeyDown={handleInputKeyDown}
           />
@@ -280,13 +302,7 @@ export function AdminRelationInput({
             role="listbox"
             aria-label={`Подсказки: ${label}`}
           >
-            {loading ? (
-              <li className={styles.panelState}>Ищем в справочнике…</li>
-            ) : error ? (
-              <li className={styles.panelState}>
-                {error}. Enter добавит введённое значение.
-              </li>
-            ) : visibleSuggestions.length > 0 ? (
+            {visibleSuggestions.length > 0 ? (
               visibleSuggestions.map((name, index) => (
                 <li
                   key={name}
@@ -310,9 +326,17 @@ export function AdminRelationInput({
                   </span>
                 </li>
               ))
+            ) : loading ? (
+              <li className={styles.panelState}>Ищем в справочнике…</li>
+            ) : error ? (
+              <li className={styles.panelState}>
+                {error}. Enter добавит введённое значение.
+              </li>
             ) : (
               <li className={styles.panelState}>
-                Ничего не найдено. Enter добавит «{trimmedQuery}».
+                {trimmedQuery
+                  ? `Ничего не найдено. Enter добавит «${trimmedQuery}».`
+                  : "Начните вводить название."}
               </li>
             )}
           </ul>
