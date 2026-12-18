@@ -61,6 +61,9 @@ export type CreateAdminTitleInput =
 export type UpdateAdminTitleInput =
   components["schemas"]["UpdateAdminTitleDto"];
 export type PublishStatus = AdminTitle["publishStatus"];
+export type StoredImage = components["schemas"]["StoredImageDto"];
+export type StoredObject = components["schemas"]["StoredObjectDto"];
+export type StoredObjectList = components["schemas"]["StoredObjectListDto"];
 
 type TitlesListQuery = NonNullable<
   operations["TitlesController_list_v1"]["parameters"]["query"]

@@ -84,6 +84,7 @@ export function toTitleDetail(record: TitleDetailRecord): TitleDetailDto {
       accent: character.accent,
       quote: character.quote,
       note: character.note,
+      imageUrl: character.imageUrl,
     })),
   };
 }

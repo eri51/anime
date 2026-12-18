@@ -204,6 +204,67 @@ export interface paths {
         patch: operations["AdminTitlesController_update_v1"];
         trace?: never;
     };
+    "/api/v1/admin/storage/images": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Загрузить изображение
+         * @description Принимает JPEG, PNG, WebP, GIF или AVIF до 8 МБ, сохраняет объект под случайным ключом и возвращает URL для карточек. По умолчанию папка media; для обложек и персонажей передайте folder=covers или folder=characters.
+         */
+        post: operations["AdminStorageController_upload_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/storage/objects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Список объектов хранилища
+         * @description Все загруженные изображения; можно отфильтровать по префиксу ключа, например covers/.
+         */
+        get: operations["AdminStorageController_list_v1"];
+        put?: never;
+        post?: never;
+        /**
+         * Удалить объект
+         * @description Удаляет изображение, если оно не используется ни в одной карточке тайтла или персонажа.
+         */
+        delete: operations["AdminStorageController_remove_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media/{folder}/{filename}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Публичное изображение из хранилища */
+        get: operations["MediaController_get_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/library": {
         parameters: {
             query?: never;
@@ -521,6 +582,11 @@ export interface components {
             quote: string;
             /** @example Краткая характеристика персонажа. */
             note: string;
+            /**
+             * @description URL загруженного изображения персонажа; null, если изображение не задано
+             * @example /api/v1/media/characters/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.jpg
+             */
+            imageUrl: string | null;
         };
         TitleDetailDto: {
             /** @example cm0title000000000000000000 */
@@ -956,6 +1022,11 @@ export interface components {
             quote: string;
             /** @example Краткая характеристика персонажа. */
             note: string;
+            /**
+             * @description URL изображения персонажа
+             * @example /api/v1/media/characters/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.jpg
+             */
+            imageUrl?: string | null;
         };
         CreateAdminTitleDto: {
             /** @example new-title */
@@ -1148,6 +1219,32 @@ export interface components {
             studios?: string[];
             editorialReview?: components["schemas"]["AdminEditorialReviewInputDto"];
             characters?: components["schemas"]["AdminTitleCharacterInputDto"][];
+        };
+        StoredImageDto: {
+            /** @example covers/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.jpg */
+            key: string;
+            /** @example /api/v1/media/covers/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.jpg */
+            url: string;
+            /** @example image/jpeg */
+            contentType: string;
+            /** @example 184320 */
+            size: number;
+        };
+        StoredObjectDto: {
+            /** @example covers/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.jpg */
+            key: string;
+            /** @example /api/v1/media/covers/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.jpg */
+            url: string;
+            /** @example 184320 */
+            size: number;
+            /**
+             * Format: date-time
+             * @example 2026-12-18T20:40:00.000Z
+             */
+            lastModified: string;
+        };
+        StoredObjectListDto: {
+            items: components["schemas"]["StoredObjectDto"][];
         };
         RatingMetricDto: {
             /**
@@ -1862,6 +1959,176 @@ export interface operations {
             };
             /** @description Slug уже занят */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminStorageController_upload_v1: {
+        parameters: {
+            query?: {
+                /** @description Папка, в которую складывается изображение */
+                folder?: "covers" | "characters" | "media";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StoredImageDto"];
+                };
+            };
+            /** @description Пустой файл или неподдерживаемый формат */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Файл больше 8 МБ */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminStorageController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Префикс ключа, например covers/ */
+                prefix?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StoredObjectListDto"];
+                };
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminStorageController_remove_v1: {
+        parameters: {
+            query: {
+                /** @description Ключ объекта */
+                key: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Объект удалён */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Объект не найден */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Объект используется в карточке */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MediaController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                folder: "covers" | "characters" | "media";
+                filename: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Файл изображения */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Изображение не найдено */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

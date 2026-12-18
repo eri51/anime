@@ -158,6 +158,17 @@ export class AdminTitleCharacterInputDto {
   @IsNotEmpty()
   @MaxLength(2000)
   note!: string;
+
+  @ApiPropertyOptional({
+    type: String,
+    nullable: true,
+    description: "URL изображения персонажа",
+    example: "/api/v1/media/characters/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.jpg",
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  imageUrl?: string | null;
 }
 
 export class CreateAdminTitleDto {

@@ -1141,6 +1141,13 @@ try {
     adminTitlesUnauthorized.status === 401,
     "GET /admin/titles без сессии отвечает 401",
   );
+  const adminStorageUnauthorized = await fetch(
+    `${BASE}/api/v1/admin/storage/objects`,
+  );
+  assert(
+    adminStorageUnauthorized.status === 401,
+    "GET /admin/storage/objects без сессии отвечает 401",
+  );
 
   step = "api/title-ratings";
   const ratingSummary = await (
@@ -1263,6 +1270,7 @@ try {
   await userGateContext.close();
 
   step = "admin/list-and-create";
+  let uploadedFolder = null;
   adminContext = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
     deviceScaleFactor: 1,
@@ -1322,6 +1330,19 @@ try {
     }
     return route.continue();
   });
+  await adminPage.route("**/api/v1/admin/storage/images**", (route) => {
+    uploadedFolder = new URL(route.request().url()).searchParams.get("folder");
+    return route.fulfill({
+      status: 201,
+      contentType: "application/json",
+      body: JSON.stringify({
+        key: "covers/verify-cover.png",
+        url: "/api/v1/media/covers/verify-cover.png",
+        contentType: "image/png",
+        size: 68,
+      }),
+    });
+  });
 
   await adminPage.goto(`${BASE}/admin/titles`, {
     waitUntil: "load",
@@ -1345,6 +1366,26 @@ try {
     (await adminPage.getByLabel("Slug", { exact: true }).count()) === 1 &&
       (await adminPage.getByRole("button", { name: "Создать тайтл", exact: true }).count()) === 1,
     "админская форма нового тайтла открывается",
+  );
+
+  await adminPage.locator('input[type="file"]').first().setInputFiles({
+    name: "cover.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl2nWQAAAAASUVORK5CYII=",
+      "base64",
+    ),
+  });
+  await adminPage.waitForFunction(
+    () =>
+      document.querySelector("#title-cover")?.value ===
+      "/api/v1/media/covers/verify-cover.png",
+  );
+  assert(
+    uploadedFolder === "covers" &&
+      (await adminPage.locator("#title-cover").inputValue()) ===
+        "/api/v1/media/covers/verify-cover.png",
+    "загрузка изображения через админку обновляет URL постера",
   );
 
   /* ————— Мобильный overflow ————— */

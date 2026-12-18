@@ -719,6 +719,194 @@
         ]
       }
     },
+    "/api/v1/admin/storage/images": {
+      "post": {
+        "description": "Принимает JPEG, PNG, WebP, GIF или AVIF до 8 МБ, сохраняет объект под случайным ключом и возвращает URL для карточек. По умолчанию папка media; для обложек и персонажей передайте folder=covers или folder=characters.",
+        "operationId": "AdminStorageController_upload_v1",
+        "parameters": [
+          {
+            "name": "folder",
+            "required": false,
+            "in": "query",
+            "description": "Папка, в которую складывается изображение",
+            "schema": {
+              "default": "media",
+              "type": "string",
+              "enum": [
+                "covers",
+                "characters",
+                "media"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoredImageDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Пустой файл или неподдерживаемый формат"
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          },
+          "413": {
+            "description": "Файл больше 8 МБ"
+          }
+        },
+        "summary": "Загрузить изображение",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/storage/objects": {
+      "get": {
+        "description": "Все загруженные изображения; можно отфильтровать по префиксу ключа, например covers/.",
+        "operationId": "AdminStorageController_list_v1",
+        "parameters": [
+          {
+            "name": "prefix",
+            "required": false,
+            "in": "query",
+            "description": "Префикс ключа, например covers/",
+            "schema": {
+              "maxLength": 160,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoredObjectListDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          }
+        },
+        "summary": "Список объектов хранилища",
+        "tags": [
+          "admin"
+        ]
+      },
+      "delete": {
+        "description": "Удаляет изображение, если оно не используется ни в одной карточке тайтла или персонажа.",
+        "operationId": "AdminStorageController_remove_v1",
+        "parameters": [
+          {
+            "name": "key",
+            "required": true,
+            "in": "query",
+            "description": "Ключ объекта",
+            "schema": {
+              "example": "covers/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.jpg",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Объект удалён"
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          },
+          "404": {
+            "description": "Объект не найден"
+          },
+          "409": {
+            "description": "Объект используется в карточке"
+          }
+        },
+        "summary": "Удалить объект",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/media/{folder}/{filename}": {
+      "get": {
+        "operationId": "MediaController_get_v1",
+        "parameters": [
+          {
+            "name": "folder",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "enum": [
+                "covers",
+                "characters",
+                "media"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "filename",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "example": "0c0a1e5e-0000-4000-8000-000000000000.jpg",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Файл изображения"
+          },
+          "404": {
+            "description": "Изображение не найдено"
+          }
+        },
+        "summary": "Публичное изображение из хранилища",
+        "tags": [
+          "media"
+        ]
+      }
+    },
     "/api/v1/me/library": {
       "get": {
         "description": "Записи коллекции с данными тайтла и личной оценкой. Можно отфильтровать по статусу.",
@@ -1507,6 +1695,12 @@
           "note": {
             "type": "string",
             "example": "Краткая характеристика персонажа."
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "URL загруженного изображения персонажа; null, если изображение не задано",
+            "example": "/api/v1/media/characters/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.jpg"
           }
         },
         "required": [
@@ -1517,7 +1711,8 @@
           "spec",
           "accent",
           "quote",
-          "note"
+          "note",
+          "imageUrl"
         ]
       },
       "TitleDetailDto": {
@@ -2517,6 +2712,12 @@
           "note": {
             "type": "string",
             "example": "Краткая характеристика персонажа."
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "URL изображения персонажа",
+            "example": "/api/v1/media/characters/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.jpg"
           }
         },
         "required": [
@@ -2919,6 +3120,75 @@
             }
           }
         }
+      },
+      "StoredImageDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "example": "covers/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.jpg"
+          },
+          "url": {
+            "type": "string",
+            "example": "/api/v1/media/covers/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.jpg"
+          },
+          "contentType": {
+            "type": "string",
+            "example": "image/jpeg"
+          },
+          "size": {
+            "type": "number",
+            "example": 184320
+          }
+        },
+        "required": [
+          "key",
+          "url",
+          "contentType",
+          "size"
+        ]
+      },
+      "StoredObjectDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "example": "covers/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.jpg"
+          },
+          "url": {
+            "type": "string",
+            "example": "/api/v1/media/covers/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.jpg"
+          },
+          "size": {
+            "type": "number",
+            "example": 184320
+          },
+          "lastModified": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-18T20:40:00.000Z"
+          }
+        },
+        "required": [
+          "key",
+          "url",
+          "size",
+          "lastModified"
+        ]
+      },
+      "StoredObjectListDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoredObjectDto"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
       },
       "RatingMetricDto": {
         "type": "object",

@@ -29,6 +29,7 @@ type SeedCharacter = {
   accent: string;
   quote: string;
   note: string;
+  imageUrl?: string | null;
 };
 
 type SeedEditorialReview = {
@@ -205,6 +206,7 @@ async function seed(): Promise<void> {
             data: title.characters.map((character, position) => ({
               titleId: savedTitle.id,
               ...character,
+              imageUrl: character.imageUrl ?? null,
               position,
             })),
           });

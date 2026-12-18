@@ -38,6 +38,7 @@ import {
   updateAdminTitle,
 } from "@/lib/admin-client";
 import { cx } from "@/lib/cx";
+import { AdminImageField } from "./AdminImageField";
 import { AdminShell } from "./AdminShell";
 import styles from "./AdminView.module.scss";
 
@@ -46,7 +47,9 @@ type AxisFormRow = {
   value: string;
 };
 
-type CharacterFormRow = AdminTitleCharacterInput;
+type CharacterFormRow = Omit<AdminTitleCharacterInput, "imageUrl"> & {
+  imageUrl: string;
+};
 
 type TitleFormState = {
   slug: string;
@@ -200,6 +203,7 @@ function formFromTitle(title: AdminTitle): TitleFormState {
       accent: character.accent,
       quote: character.quote,
       note: character.note,
+      imageUrl: character.imageUrl ?? "",
     })),
   };
 }
@@ -249,6 +253,7 @@ function buildPayload(form: TitleFormState): CreateAdminTitleInput {
       accent: character.accent.trim(),
       quote: character.quote.trim(),
       note: character.note.trim(),
+      imageUrl: character.imageUrl.trim() || null,
     })),
   };
 
@@ -399,6 +404,7 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
           accent: "#b6a0ff",
           quote: "",
           note: "",
+          imageUrl: "",
         },
       ],
     }));
@@ -873,17 +879,14 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                   </select>
                 </label>
 
-                <label className={styles.field}>
-                  <span className={styles.label}>Обложка-изображение</span>
-                  <input
-                    className={styles.input}
-                    value={form.coverImageUrl}
-                    placeholder="/covers/new-title.jpg"
-                    onChange={(event) =>
-                      setField("coverImageUrl", event.target.value)
-                    }
-                  />
-                </label>
+                <AdminImageField
+                  id="title-cover"
+                  label="Постер тайтла"
+                  value={form.coverImageUrl}
+                  onChange={(value) => setField("coverImageUrl", value)}
+                  folder="covers"
+                  preview="cover"
+                />
 
                 <label className={cx(styles.field, styles.checkboxField)}>
                   <span className={styles.label}>Кураторская полка</span>
@@ -1180,6 +1183,17 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                             Удалить
                           </button>
                         </div>
+
+                        <AdminImageField
+                          id={`character-${index}-image`}
+                          label="Изображение персонажа"
+                          value={character.imageUrl}
+                          onChange={(value) =>
+                            updateCharacter(index, { imageUrl: value })
+                          }
+                          folder="characters"
+                          preview="character"
+                        />
 
                         <div className={styles.characterGrid}>
                           <label className={styles.field}>

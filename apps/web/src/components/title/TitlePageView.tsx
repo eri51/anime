@@ -217,20 +217,33 @@ export function TitlePageView({ title }: TitlePageViewProps) {
 
               <ul className={styles.characterGrid}>
                 {title.characters.map((character) => (
-                  <li className={styles.characterCard} key={character.name}>
+                  <li className={styles.characterCard} key={character.id}>
                     <span
                       className={styles.characterAccent}
                       style={{ backgroundColor: character.accent }}
                       aria-hidden="true"
                     />
-                    <p className={styles.characterRole}>{character.role}</p>
-                    <h3 className={styles.characterName}>{character.name}</h3>
-                    <p className={styles.characterOriginal}>
-                      {character.originalName}
-                    </p>
-                    <p className={styles.characterSpec}>{character.spec}</p>
-                    <p className={styles.characterQuote}>{character.quote}</p>
-                    <p className={styles.characterNote}>{character.note}</p>
+                    {character.imageUrl ? (
+                      <div className={styles.characterImage}>
+                        <img
+                          src={character.imageUrl}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          draggable={false}
+                        />
+                      </div>
+                    ) : null}
+                    <div className={styles.characterBody}>
+                      <p className={styles.characterRole}>{character.role}</p>
+                      <h3 className={styles.characterName}>{character.name}</h3>
+                      <p className={styles.characterOriginal}>
+                        {character.originalName}
+                      </p>
+                      <p className={styles.characterSpec}>{character.spec}</p>
+                      <p className={styles.characterQuote}>{character.quote}</p>
+                      <p className={styles.characterNote}>{character.note}</p>
+                    </div>
                   </li>
                 ))}
               </ul>

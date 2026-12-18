@@ -6,6 +6,7 @@ import type {
   CreateAdminTitleInput,
   MediaKind,
   PublishStatus,
+  StoredImage,
   UpdateAdminTitleInput,
 } from "@/lib/api-types";
 import { ApiRequestError, readApiErrorMessage } from "@/lib/api-error";
@@ -130,4 +131,33 @@ export async function deleteAdminTitle(id: string): Promise<void> {
   );
 
   assertOk(response, error, "Не удалось удалить тайтл");
+}
+
+export type AdminImageFolder = "covers" | "characters" | "media";
+
+export async function uploadAdminImage(
+  file: File,
+  folder: AdminImageFolder,
+): Promise<StoredImage> {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const { data, error, response } = await getBrowserApiClient().POST(
+    "/api/v1/admin/storage/images",
+    {
+      params: { query: { folder } },
+      body: formData as unknown as { file: string },
+    },
+  );
+
+  assertOk(response, error, "Не удалось загрузить изображение");
+
+  if (!data) {
+    throw new ApiRequestError(
+      "API вернул пустой ответ при загрузке изображения",
+      response.status,
+    );
+  }
+
+  return data;
 }

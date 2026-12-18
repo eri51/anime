@@ -224,6 +224,7 @@ model TitleCharacter {
   accent       String
   quote        String @db.Text
   note         String @db.Text
+  imageUrl     String?
   position     Int
   title        Title  @relation(fields: [titleId], references: [id], onDelete: Cascade)
 
