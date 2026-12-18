@@ -1,0 +1,77 @@
+@use "../../../styles/mixins" as *;
+
+/* ——— Стандартная обложка без изображения ——— */
+
+.defaultCover {
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--t-accent) 18%, transparent),
+      transparent 48%
+    ),
+    linear-gradient(
+      165deg,
+      var(--t-surface) 0%,
+      var(--t-bg) 68%,
+      #07070a 100%
+    );
+
+  &::before {
+    position: absolute;
+    z-index: 0;
+    inset: 4.5cqw;
+    content: "";
+    border: 1px solid color-mix(in srgb, var(--t-ink) 13%, transparent);
+    pointer-events: none;
+  }
+}
+
+.defaultNumber {
+  position: absolute;
+  z-index: 0;
+  right: -3cqw;
+  bottom: 20cqw;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: 42cqw;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.78;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--t-ink) 18%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+.defaultBody {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2.4cqw;
+  padding-bottom: 4cqw;
+}
+
+.defaultKicker {
+  margin: 0;
+  color: var(--t-accent);
+  font-family: var(--font-mono);
+  font-size: 2.8cqw;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.defaultTitle {
+  margin: 0;
+  color: var(--t-ink);
+  font-family: var(--font-display);
+  font-size: 12.5cqw;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 0.88;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}

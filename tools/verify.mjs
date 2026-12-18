@@ -67,6 +67,16 @@ try {
   assert((await shelfDeck.count()) === 1, "общая колода найдена");
   await shot("verify-home-initial");
 
+  step = "home/shelf";
+  const shelfFromApi = await (
+    await fetch(`${BASE}/api/v1/titles?onShelf=true&pageSize=100`)
+  ).json();
+  assert(
+    (await page.locator('button[aria-label^="Перейти к тайтлу"]').count()) ===
+      shelfFromApi.meta.total,
+    "на главной только кураторская полка",
+  );
+
   step = "home/catalog-link";
   assert(
     (await page.getByRole("link", { name: "Каталог", exact: true }).getAttribute("href")) === "/catalog",
@@ -202,13 +212,37 @@ try {
 
   await open("/catalog");
   step = "catalog/initial";
+  const catalogFromApi = await (
+    await fetch(`${BASE}/api/v1/titles?pageSize=24`)
+  ).json();
   const catalogResults = page.getByRole("list", { name: "Результаты каталога" });
-  assert((await catalogResults.locator("> li").count()) === 6, "в каталоге шесть тайтлов");
+  assert(
+    (await catalogResults.locator("> li").count()) === catalogFromApi.items.length,
+    "каталог показывает все тайтлы первой страницы",
+  );
+  assert(
+    (await page.getByRole("heading", { name: "Тетрадь смерти", exact: true }).count()) === 1,
+    "новый тайтл есть в каталоге",
+  );
   assert(
     (await page.getByRole("link", { name: "Открыть экспонат «Евангелион»" }).count()) === 1,
     "у готового экспоната есть ссылка",
   );
   await shot("verify-catalog");
+
+  step = "catalog/covers";
+  const expectedImages = catalogFromApi.items.filter((title) => title.coverImageUrl).length;
+  const expectedFallbacks = catalogFromApi.items.filter(
+    (title) => !title.coverImageUrl && title.coverMotif === "DEFAULT",
+  ).length;
+  assert(
+    (await page.locator('[data-cover="image"]').count()) === expectedImages,
+    "обложки-изображения отображаются, если заданы",
+  );
+  assert(
+    (await page.locator('[data-cover="fallback"]').count()) === expectedFallbacks,
+    "у записей без обложки показан fallback",
+  );
 
   step = "catalog/search";
   await page.getByRole("searchbox", { name: "Поиск" }).fill("Фрирен");
@@ -235,14 +269,14 @@ try {
   );
 
   step = "catalog/tag";
-  await open(`/catalog?tag=${encodeURIComponent("психология")}`);
+  await open(`/catalog?tag=${encodeURIComponent("историческое")}`);
   await until(
-    async () => (await page.getByRole("list", { name: "Результаты каталога" }).locator("> li").count()) === 2,
-    "фильтр по тегу оставил два тайтла",
+    async () => (await page.getByRole("list", { name: "Результаты каталога" }).locator("> li").count()) === 1,
+    "фильтр по тегу оставил один тайтл",
   );
   assert(
-    (await page.getByRole("heading", { name: "Монстр", exact: true }).count()) === 1,
-    "тег находит тайтл в работе",
+    (await page.getByRole("heading", { name: "Сага о Винланде", exact: true }).count()) === 1,
+    "тег находит добавленный тайтл",
   );
 
   step = "catalog/empty";

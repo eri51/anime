@@ -1,6 +1,7 @@
 import { ApiPropertyOptional } from "@nestjs/swagger";
-import { Type } from "class-transformer";
+import { Transform, Type } from "class-transformer";
 import {
+  IsBoolean,
   IsEnum,
   IsInt,
   IsOptional,
@@ -35,6 +36,19 @@ export class CatalogQueryDto {
   @IsOptional()
   @IsEnum(ExhibitStatus)
   exhibitStatus?: ExhibitStatus;
+
+  @ApiPropertyOptional({
+    type: Boolean,
+    description: "Только тайтлы на кураторской полке главной страницы",
+  })
+  @IsOptional()
+  @Transform(({ value }) => {
+    if (value === "true") return true;
+    if (value === "false") return false;
+    return value;
+  })
+  @IsBoolean()
+  onShelf?: boolean;
 
   @ApiPropertyOptional({ minimum: 1, default: 1 })
   @IsOptional()

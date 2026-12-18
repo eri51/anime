@@ -51,6 +51,15 @@ export class TitleDto {
   @ApiProperty({ enum: CoverMotif, example: "EVA" })
   coverMotif!: CoverMotif;
 
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    description:
+      "URL обложки-изображения. Если не задан, используется авторская CSS-обложка или fallback.",
+    example: "/covers/evangelion.jpg",
+  })
+  coverImageUrl!: string | null;
+
   @ApiProperty({ type: TitleThemeDto })
   theme!: TitleThemeDto;
 }

@@ -101,7 +101,9 @@
           "quote": "«Смерть — это тоже способ быть выбранным».",
           "note": "Появляется как пауза между боями и говорит то, что остальные боятся сформулировать. Каору — не романтический спаситель, а зеркало."
         }
-      ]
+      ],
+      "onShelf": true,
+      "coverImageUrl": null
     },
     {
       "slug": "frieren",
@@ -184,7 +186,9 @@
           "quote": "«Страшно. Значит, иду».",
           "note": "Он не самый смелый, а самый честный про страх. Его сила начинается там, где заканчиваются красивые слова."
         }
-      ]
+      ],
+      "onShelf": true,
+      "coverImageUrl": null
     },
     {
       "slug": "steins-gate",
@@ -219,7 +223,9 @@
         "finishedAt": "2026-07-03",
         "axes": []
       },
-      "characters": []
+      "characters": [],
+      "onShelf": true,
+      "coverImageUrl": null
     },
     {
       "slug": "attack-on-titan",
@@ -254,7 +260,9 @@
         "finishedAt": "2026-05-30",
         "axes": []
       },
-      "characters": []
+      "characters": [],
+      "onShelf": true,
+      "coverImageUrl": null
     },
     {
       "slug": "cowboy-bebop",
@@ -289,7 +297,9 @@
         "finishedAt": "2026-08-11",
         "axes": []
       },
-      "characters": []
+      "characters": [],
+      "onShelf": true,
+      "coverImageUrl": null
     },
     {
       "slug": "monster",
@@ -322,6 +332,674 @@
         "headline": "Самый тихий ужас — тот, что выглядит как разумный человек.",
         "note": "Экспонат ещё в работе: досье, карта Европы и очень много белого пространства.",
         "finishedAt": "2026-06-19",
+        "axes": []
+      },
+      "characters": [],
+      "onShelf": true,
+      "coverImageUrl": null
+    },
+    {
+      "slug": "fullmetal-alchemist-brotherhood",
+      "order": 7,
+      "publishStatus": "PUBLISHED",
+      "exhibitStatus": "IN_PROGRESS",
+      "onShelf": false,
+      "coverImageUrl": null,
+      "title": "Стальной алхимик: Братство",
+      "original": "Fullmetal Alchemist: Brotherhood",
+      "romaji": "Hagane no Renkinjutsushi: Fullmetal Alchemist",
+      "year": 2009,
+      "format": "TV_SERIES",
+      "episodes": "64 эпизода",
+      "logline": "Два брата ищут философский камень, чтобы вернуть тела, — и узнают, что у любой алхимии есть цена.",
+      "tags": [
+        "фэнтези",
+        "приключения",
+        "драма"
+      ],
+      "theme": {
+        "bg": "#121018",
+        "ink": "#f1ece1",
+        "accent": "#b6a0ff",
+        "accent2": "#7dd3c8",
+        "surface": "#1b1824",
+        "muted": "#9893a2"
+      },
+      "coverMotif": "DEFAULT",
+      "editorialReview": {
+        "score": 8,
+        "headline": "Новая запись каталога",
+        "note": "Экспонат и личная заметка ещё не заполнены. Оценка и текст появятся позже.",
+        "finishedAt": "2026-12-18",
+        "axes": []
+      },
+      "characters": []
+    },
+    {
+      "slug": "death-note",
+      "order": 8,
+      "publishStatus": "PUBLISHED",
+      "exhibitStatus": "IN_PROGRESS",
+      "onShelf": false,
+      "coverImageUrl": null,
+      "title": "Тетрадь смерти",
+      "original": "Death Note",
+      "romaji": "Death Note",
+      "year": 2006,
+      "format": "TV_SERIES",
+      "episodes": "37 эпизодов",
+      "logline": "Школьник находит тетрадь, которая убивает любого, чьё имя в неё вписано, — и вступает в игру с лучшим детективом мира.",
+      "tags": [
+        "триллер",
+        "психология",
+        "мистика"
+      ],
+      "theme": {
+        "bg": "#121018",
+        "ink": "#f1ece1",
+        "accent": "#b6a0ff",
+        "accent2": "#7dd3c8",
+        "surface": "#1b1824",
+        "muted": "#9893a2"
+      },
+      "coverMotif": "DEFAULT",
+      "editorialReview": {
+        "score": 8,
+        "headline": "Новая запись каталога",
+        "note": "Экспонат и личная заметка ещё не заполнены. Оценка и текст появятся позже.",
+        "finishedAt": "2026-12-18",
+        "axes": []
+      },
+      "characters": []
+    },
+    {
+      "slug": "one-piece",
+      "order": 9,
+      "publishStatus": "PUBLISHED",
+      "exhibitStatus": "IN_PROGRESS",
+      "onShelf": false,
+      "coverImageUrl": null,
+      "title": "Ван-Пис",
+      "original": "One Piece",
+      "romaji": "One Piece",
+      "year": 1999,
+      "format": "TV_SERIES",
+      "episodes": "более 1000 эпизодов",
+      "logline": "Пират Луффи собирает команду в поисках легендарного сокровища и проверяет на прочность мечту стать королём пиратов.",
+      "tags": [
+        "приключения",
+        "комедия",
+        "фэнтези"
+      ],
+      "theme": {
+        "bg": "#121018",
+        "ink": "#f1ece1",
+        "accent": "#b6a0ff",
+        "accent2": "#7dd3c8",
+        "surface": "#1b1824",
+        "muted": "#9893a2"
+      },
+      "coverMotif": "DEFAULT",
+      "editorialReview": {
+        "score": 8,
+        "headline": "Новая запись каталога",
+        "note": "Экспонат и личная заметка ещё не заполнены. Оценка и текст появятся позже.",
+        "finishedAt": "2026-12-18",
+        "axes": []
+      },
+      "characters": []
+    },
+    {
+      "slug": "naruto",
+      "order": 10,
+      "publishStatus": "PUBLISHED",
+      "exhibitStatus": "IN_PROGRESS",
+      "onShelf": false,
+      "coverImageUrl": null,
+      "title": "Наруто",
+      "original": "Naruto",
+      "romaji": "Naruto",
+      "year": 2002,
+      "format": "TV_SERIES",
+      "episodes": "220 эпизодов",
+      "logline": "Изгой из деревни ниндзя мечтает о признании и идёт к нему через испытания, дружбу и очень громкие обещания.",
+      "tags": [
+        "приключения",
+        "экшен",
+        "фэнтези"
+      ],
+      "theme": {
+        "bg": "#121018",
+        "ink": "#f1ece1",
+        "accent": "#b6a0ff",
+        "accent2": "#7dd3c8",
+        "surface": "#1b1824",
+        "muted": "#9893a2"
+      },
+      "coverMotif": "DEFAULT",
+      "editorialReview": {
+        "score": 8,
+        "headline": "Новая запись каталога",
+        "note": "Экспонат и личная заметка ещё не заполнены. Оценка и текст появятся позже.",
+        "finishedAt": "2026-12-18",
+        "axes": []
+      },
+      "characters": []
+    },
+    {
+      "slug": "hunter-x-hunter",
+      "order": 11,
+      "publishStatus": "PUBLISHED",
+      "exhibitStatus": "IN_PROGRESS",
+      "onShelf": false,
+      "coverImageUrl": null,
+      "title": "Охотник × Охотник",
+      "original": "Hunter × Hunter",
+      "romaji": "Hunter x Hunter",
+      "year": 2011,
+      "format": "TV_SERIES",
+      "episodes": "148 эпизодов",
+      "logline": "Гон ищет отца в опасном мире охотников, где каждое испытание проверяет не только силу, но и характер.",
+      "tags": [
+        "приключения",
+        "фэнтези",
+        "экшен"
+      ],
+      "theme": {
+        "bg": "#121018",
+        "ink": "#f1ece1",
+        "accent": "#b6a0ff",
+        "accent2": "#7dd3c8",
+        "surface": "#1b1824",
+        "muted": "#9893a2"
+      },
+      "coverMotif": "DEFAULT",
+      "editorialReview": {
+        "score": 8,
+        "headline": "Новая запись каталога",
+        "note": "Экспонат и личная заметка ещё не заполнены. Оценка и текст появятся позже.",
+        "finishedAt": "2026-12-18",
+        "axes": []
+      },
+      "characters": []
+    },
+    {
+      "slug": "demon-slayer",
+      "order": 12,
+      "publishStatus": "PUBLISHED",
+      "exhibitStatus": "IN_PROGRESS",
+      "onShelf": false,
+      "coverImageUrl": null,
+      "title": "Клинок, рассекающий демонов",
+      "original": "Demon Slayer: Kimetsu no Yaiba",
+      "romaji": "Kimetsu no Yaiba",
+      "year": 2019,
+      "format": "TV_SERIES",
+      "episodes": "более 60 эпизодов",
+      "logline": "Тандзиро идёт по следу демона, уничтожившего его семью, и пытается вернуть сестре человеческий облик.",
+      "tags": [
+        "экшен",
+        "фэнтези",
+        "драма"
+      ],
+      "theme": {
+        "bg": "#121018",
+        "ink": "#f1ece1",
+        "accent": "#b6a0ff",
+        "accent2": "#7dd3c8",
+        "surface": "#1b1824",
+        "muted": "#9893a2"
+      },
+      "coverMotif": "DEFAULT",
+      "editorialReview": {
+        "score": 8,
+        "headline": "Новая запись каталога",
+        "note": "Экспонат и личная заметка ещё не заполнены. Оценка и текст появятся позже.",
+        "finishedAt": "2026-12-18",
+        "axes": []
+      },
+      "characters": []
+    },
+    {
+      "slug": "jujutsu-kaisen",
+      "order": 13,
+      "publishStatus": "PUBLISHED",
+      "exhibitStatus": "IN_PROGRESS",
+      "onShelf": false,
+      "coverImageUrl": null,
+      "title": "Магическая битва",
+      "original": "Jujutsu Kaisen",
+      "romaji": "Jujutsu Kaisen",
+      "year": 2020,
+      "format": "TV_SERIES",
+      "episodes": "47 эпизодов",
+      "logline": "Студент-оккультист попадает в мир проклятий и начинает охоту на существ, рождённых человеческими страхами.",
+      "tags": [
+        "экшен",
+        "мистика",
+        "фэнтези"
+      ],
+      "theme": {
+        "bg": "#121018",
+        "ink": "#f1ece1",
+        "accent": "#b6a0ff",
+        "accent2": "#7dd3c8",
+        "surface": "#1b1824",
+        "muted": "#9893a2"
+      },
+      "coverMotif": "DEFAULT",
+      "editorialReview": {
+        "score": 8,
+        "headline": "Новая запись каталога",
+        "note": "Экспонат и личная заметка ещё не заполнены. Оценка и текст появятся позже.",
+        "finishedAt": "2026-12-18",
+        "axes": []
+      },
+      "characters": []
+    },
+    {
+      "slug": "my-hero-academia",
+      "order": 14,
+      "publishStatus": "PUBLISHED",
+      "exhibitStatus": "IN_PROGRESS",
+      "onShelf": false,
+      "coverImageUrl": null,
+      "title": "Моя геройская академия",
+      "original": "My Hero Academia",
+      "romaji": "Boku no Hero Academia",
+      "year": 2016,
+      "format": "TV_SERIES",
+      "episodes": "более 150 эпизодов",
+      "logline": "В мире, где почти у всех есть суперспособности, мальчик без причуды поступает в академию героев и учится быть полезным.",
+      "tags": [
+        "экшен",
+        "супергерои",
+        "драма"
+      ],
+      "theme": {
+        "bg": "#121018",
+        "ink": "#f1ece1",
+        "accent": "#b6a0ff",
+        "accent2": "#7dd3c8",
+        "surface": "#1b1824",
+        "muted": "#9893a2"
+      },
+      "coverMotif": "DEFAULT",
+      "editorialReview": {
+        "score": 8,
+        "headline": "Новая запись каталога",
+        "note": "Экспонат и личная заметка ещё не заполнены. Оценка и текст появятся позже.",
+        "finishedAt": "2026-12-18",
+        "axes": []
+      },
+      "characters": []
+    },
+    {
+      "slug": "chainsaw-man",
+      "order": 15,
+      "publishStatus": "PUBLISHED",
+      "exhibitStatus": "IN_PROGRESS",
+      "onShelf": false,
+      "coverImageUrl": null,
+      "title": "Человек-бензопила",
+      "original": "Chainsaw Man",
+      "romaji": "Chainsaw Man",
+      "year": 2022,
+      "format": "TV_SERIES",
+      "episodes": "12 эпизодов",
+      "logline": "Дэндзи идёт в охотники за демонами ради простой мечты: есть, спать и жить обычной жизнью. Но у его пилы свой план.",
+      "tags": [
+        "экшен",
+        "мистика",
+        "триллер"
+      ],
+      "theme": {
+        "bg": "#121018",
+        "ink": "#f1ece1",
+        "accent": "#b6a0ff",
+        "accent2": "#7dd3c8",
+        "surface": "#1b1824",
+        "muted": "#9893a2"
+      },
+      "coverMotif": "DEFAULT",
+      "editorialReview": {
+        "score": 8,
+        "headline": "Новая запись каталога",
+        "note": "Экспонат и личная заметка ещё не заполнены. Оценка и текст появятся позже.",
+        "finishedAt": "2026-12-18",
+        "axes": []
+      },
+      "characters": []
+    },
+    {
+      "slug": "spy-x-family",
+      "order": 16,
+      "publishStatus": "PUBLISHED",
+      "exhibitStatus": "IN_PROGRESS",
+      "onShelf": false,
+      "coverImageUrl": null,
+      "title": "Семья шпиона",
+      "original": "SPY×FAMILY",
+      "romaji": "Spy x Family",
+      "year": 2022,
+      "format": "TV_SERIES",
+      "episodes": "более 30 эпизодов",
+      "logline": "Шпион, убийца и девочка с телепатией изображают семью, не зная, что каждый скрывает правду, — и постепенно начинают ею дорожить.",
+      "tags": [
+        "комедия",
+        "романтика",
+        "экшен"
+      ],
+      "theme": {
+        "bg": "#121018",
+        "ink": "#f1ece1",
+        "accent": "#b6a0ff",
+        "accent2": "#7dd3c8",
+        "surface": "#1b1824",
+        "muted": "#9893a2"
+      },
+      "coverMotif": "DEFAULT",
+      "editorialReview": {
+        "score": 8,
+        "headline": "Новая запись каталога",
+        "note": "Экспонат и личная заметка ещё не заполнены. Оценка и текст появятся позже.",
+        "finishedAt": "2026-12-18",
+        "axes": []
+      },
+      "characters": []
+    },
+    {
+      "slug": "code-geass",
+      "order": 17,
+      "publishStatus": "PUBLISHED",
+      "exhibitStatus": "IN_PROGRESS",
+      "onShelf": false,
+      "coverImageUrl": null,
+      "title": "Код Гиас: Восставший Лелуш",
+      "original": "Code Geass: Lelouch of the Rebellion",
+      "romaji": "Code Geass: Hangyaku no Lelouch",
+      "year": 2006,
+      "format": "TV_SERIES",
+      "episodes": "50 эпизодов",
+      "logline": "Принц в изгнании получает силу подчинять волю и объявляет войну империи, которая лишила его всего.",
+      "tags": [
+        "меха",
+        "политика",
+        "драма"
+      ],
+      "theme": {
+        "bg": "#121018",
+        "ink": "#f1ece1",
+        "accent": "#b6a0ff",
+        "accent2": "#7dd3c8",
+        "surface": "#1b1824",
+        "muted": "#9893a2"
+      },
+      "coverMotif": "DEFAULT",
+      "editorialReview": {
+        "score": 8,
+        "headline": "Новая запись каталога",
+        "note": "Экспонат и личная заметка ещё не заполнены. Оценка и текст появятся позже.",
+        "finishedAt": "2026-12-18",
+        "axes": []
+      },
+      "characters": []
+    },
+    {
+      "slug": "psycho-pass",
+      "order": 18,
+      "publishStatus": "PUBLISHED",
+      "exhibitStatus": "IN_PROGRESS",
+      "onShelf": false,
+      "coverImageUrl": null,
+      "title": "Психопаспорт",
+      "original": "Psycho-Pass",
+      "romaji": "Psycho-Pass",
+      "year": 2012,
+      "format": "TV_SERIES",
+      "episodes": "22 эпизода",
+      "logline": "В городе, где преступность вычисляют по уровню психического давления, детектив ищет разлом между справедливостью и системой.",
+      "tags": [
+        "триллер",
+        "сай-фай",
+        "психология"
+      ],
+      "theme": {
+        "bg": "#121018",
+        "ink": "#f1ece1",
+        "accent": "#b6a0ff",
+        "accent2": "#7dd3c8",
+        "surface": "#1b1824",
+        "muted": "#9893a2"
+      },
+      "coverMotif": "DEFAULT",
+      "editorialReview": {
+        "score": 8,
+        "headline": "Новая запись каталога",
+        "note": "Экспонат и личная заметка ещё не заполнены. Оценка и текст появятся позже.",
+        "finishedAt": "2026-12-18",
+        "axes": []
+      },
+      "characters": []
+    },
+    {
+      "slug": "fate-zero",
+      "order": 19,
+      "publishStatus": "PUBLISHED",
+      "exhibitStatus": "IN_PROGRESS",
+      "onShelf": false,
+      "coverImageUrl": null,
+      "title": "Судьба/Зеро",
+      "original": "Fate/Zero",
+      "romaji": "Fate/Zero",
+      "year": 2011,
+      "format": "TV_SERIES",
+      "episodes": "25 эпизодов",
+      "logline": "Семь магов и семь слуг вступают в войну за Святой Грааль, где победа оказывается не просто наградой, а испытанием.",
+      "tags": [
+        "фэнтези",
+        "экшен",
+        "драма"
+      ],
+      "theme": {
+        "bg": "#121018",
+        "ink": "#f1ece1",
+        "accent": "#b6a0ff",
+        "accent2": "#7dd3c8",
+        "surface": "#1b1824",
+        "muted": "#9893a2"
+      },
+      "coverMotif": "DEFAULT",
+      "editorialReview": {
+        "score": 8,
+        "headline": "Новая запись каталога",
+        "note": "Экспонат и личная заметка ещё не заполнены. Оценка и текст появятся позже.",
+        "finishedAt": "2026-12-18",
+        "axes": []
+      },
+      "characters": []
+    },
+    {
+      "slug": "mob-psycho-100",
+      "order": 20,
+      "publishStatus": "PUBLISHED",
+      "exhibitStatus": "IN_PROGRESS",
+      "onShelf": false,
+      "coverImageUrl": null,
+      "title": "Моб Психо 100",
+      "original": "Mob Psycho 100",
+      "romaji": "Mob Psycho 100",
+      "year": 2016,
+      "format": "TV_SERIES",
+      "episodes": "37 эпизодов",
+      "logline": "Мальчик с огромной психической силой работает помощником экзорциста и постепенно учится жить среди обычных людей.",
+      "tags": [
+        "экшен",
+        "комедия",
+        "психология"
+      ],
+      "theme": {
+        "bg": "#121018",
+        "ink": "#f1ece1",
+        "accent": "#b6a0ff",
+        "accent2": "#7dd3c8",
+        "surface": "#1b1824",
+        "muted": "#9893a2"
+      },
+      "coverMotif": "DEFAULT",
+      "editorialReview": {
+        "score": 8,
+        "headline": "Новая запись каталога",
+        "note": "Экспонат и личная заметка ещё не заполнены. Оценка и текст появятся позже.",
+        "finishedAt": "2026-12-18",
+        "axes": []
+      },
+      "characters": []
+    },
+    {
+      "slug": "vinland-saga",
+      "order": 21,
+      "publishStatus": "PUBLISHED",
+      "exhibitStatus": "IN_PROGRESS",
+      "onShelf": false,
+      "coverImageUrl": null,
+      "title": "Сага о Винланде",
+      "original": "Vinland Saga",
+      "romaji": "Vinland Saga",
+      "year": 2019,
+      "format": "TV_SERIES",
+      "episodes": "48 эпизодов",
+      "logline": "Викинг Торфинн ищет землю без войн, но путь к ней лежит через месть, насилие и разочарование.",
+      "tags": [
+        "историческое",
+        "драма",
+        "экшен"
+      ],
+      "theme": {
+        "bg": "#121018",
+        "ink": "#f1ece1",
+        "accent": "#b6a0ff",
+        "accent2": "#7dd3c8",
+        "surface": "#1b1824",
+        "muted": "#9893a2"
+      },
+      "coverMotif": "DEFAULT",
+      "editorialReview": {
+        "score": 8,
+        "headline": "Новая запись каталога",
+        "note": "Экспонат и личная заметка ещё не заполнены. Оценка и текст появятся позже.",
+        "finishedAt": "2026-12-18",
+        "axes": []
+      },
+      "characters": []
+    },
+    {
+      "slug": "made-in-abyss",
+      "order": 22,
+      "publishStatus": "PUBLISHED",
+      "exhibitStatus": "IN_PROGRESS",
+      "onShelf": false,
+      "coverImageUrl": null,
+      "title": "Созданный в Бездне",
+      "original": "Made in Abyss",
+      "romaji": "Meido in Abisu",
+      "year": 2017,
+      "format": "TV_SERIES",
+      "episodes": "25 эпизодов",
+      "logline": "Девочка Рико спускается в гигантскую Бездну в поисках матери, и каждый шаг вниз даётся дороже предыдущего.",
+      "tags": [
+        "фэнтези",
+        "приключения",
+        "мистика"
+      ],
+      "theme": {
+        "bg": "#121018",
+        "ink": "#f1ece1",
+        "accent": "#b6a0ff",
+        "accent2": "#7dd3c8",
+        "surface": "#1b1824",
+        "muted": "#9893a2"
+      },
+      "coverMotif": "DEFAULT",
+      "editorialReview": {
+        "score": 8,
+        "headline": "Новая запись каталога",
+        "note": "Экспонат и личная заметка ещё не заполнены. Оценка и текст появятся позже.",
+        "finishedAt": "2026-12-18",
+        "axes": []
+      },
+      "characters": []
+    },
+    {
+      "slug": "dragon-ball-z",
+      "order": 23,
+      "publishStatus": "PUBLISHED",
+      "exhibitStatus": "IN_PROGRESS",
+      "onShelf": false,
+      "coverImageUrl": null,
+      "title": "Драконий жемчуг Z",
+      "original": "Dragon Ball Z",
+      "romaji": "Dragon Ball Z",
+      "year": 1989,
+      "format": "TV_SERIES",
+      "episodes": "291 эпизод",
+      "logline": "Гоку и его друзья защищают Землю от новых врагов и ищут предел собственных сил.",
+      "tags": [
+        "экшен",
+        "приключения",
+        "комедия"
+      ],
+      "theme": {
+        "bg": "#121018",
+        "ink": "#f1ece1",
+        "accent": "#b6a0ff",
+        "accent2": "#7dd3c8",
+        "surface": "#1b1824",
+        "muted": "#9893a2"
+      },
+      "coverMotif": "DEFAULT",
+      "editorialReview": {
+        "score": 8,
+        "headline": "Новая запись каталога",
+        "note": "Экспонат и личная заметка ещё не заполнены. Оценка и текст появятся позже.",
+        "finishedAt": "2026-12-18",
+        "axes": []
+      },
+      "characters": []
+    },
+    {
+      "slug": "berserk",
+      "order": 24,
+      "publishStatus": "PUBLISHED",
+      "exhibitStatus": "IN_PROGRESS",
+      "onShelf": false,
+      "coverImageUrl": null,
+      "title": "Берсерк",
+      "original": "Berserk",
+      "romaji": "Beruseruku",
+      "year": 1997,
+      "format": "TV_SERIES",
+      "episodes": "25 эпизодов",
+      "logline": "Воитель Гатс идёт против судьбы, пытаясь сохранить себя в мире, где мечты стоят чужой крови.",
+      "tags": [
+        "тёмное фэнтези",
+        "экшен",
+        "психология"
+      ],
+      "theme": {
+        "bg": "#121018",
+        "ink": "#f1ece1",
+        "accent": "#b6a0ff",
+        "accent2": "#7dd3c8",
+        "surface": "#1b1824",
+        "muted": "#9893a2"
+      },
+      "coverMotif": "DEFAULT",
+      "editorialReview": {
+        "score": 8,
+        "headline": "Новая запись каталога",
+        "note": "Экспонат и личная заметка ещё не заполнены. Оценка и текст появятся позже.",
+        "finishedAt": "2026-12-18",
         "axes": []
       },
       "characters": []

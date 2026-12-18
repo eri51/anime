@@ -106,6 +106,10 @@ export class CatalogService {
       where.exhibitStatus = query.exhibitStatus;
     }
 
+    if (query.onShelf !== undefined) {
+      where.onShelf = query.onShelf;
+    }
+
     const tag = query.tag?.trim();
     if (tag) {
       where.tags = {

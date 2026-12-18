@@ -71,6 +71,15 @@
             }
           },
           {
+            "name": "onShelf",
+            "required": false,
+            "in": "query",
+            "description": "Только тайтлы на кураторской полке главной страницы",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
             "name": "page",
             "required": false,
             "in": "query",
@@ -364,9 +373,16 @@
               "STEINS",
               "AOT",
               "BEBOP",
-              "MONSTER"
+              "MONSTER",
+              "DEFAULT"
             ],
             "example": "EVA"
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "URL обложки-изображения. Если не задан, используется авторская CSS-обложка или fallback.",
+            "example": "/covers/evangelion.jpg"
           },
           "theme": {
             "$ref": "#/components/schemas/TitleThemeDto"
@@ -389,6 +405,7 @@
           "tags",
           "exhibitStatus",
           "coverMotif",
+          "coverImageUrl",
           "theme",
           "editorialReview"
         ]
@@ -612,9 +629,16 @@
               "STEINS",
               "AOT",
               "BEBOP",
-              "MONSTER"
+              "MONSTER",
+              "DEFAULT"
             ],
             "example": "EVA"
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "URL обложки-изображения. Если не задан, используется авторская CSS-обложка или fallback.",
+            "example": "/covers/evangelion.jpg"
           },
           "theme": {
             "$ref": "#/components/schemas/TitleThemeDto"
@@ -643,6 +667,7 @@
           "tags",
           "exhibitStatus",
           "coverMotif",
+          "coverImageUrl",
           "theme",
           "editorialReview",
           "characters"

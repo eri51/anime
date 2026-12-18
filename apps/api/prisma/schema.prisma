@@ -31,6 +31,7 @@ enum CoverMotif {
   AOT
   BEBOP
   MONSTER
+  DEFAULT
 }
 
 model Title {
@@ -46,6 +47,8 @@ model Title {
   order          Int
   publishStatus  PublishStatus @default(DRAFT)
   exhibitStatus  ExhibitStatus @default(IN_PROGRESS)
+  onShelf        Boolean       @default(false)
+  coverImageUrl  String?
   coverMotif     CoverMotif
   themeBg        String
   themeInk       String
@@ -60,6 +63,7 @@ model Title {
   tags           TitleTag[]
 
   @@index([publishStatus, exhibitStatus, order])
+  @@index([publishStatus, onShelf, order])
   @@index([slug])
 }
 

@@ -22,6 +22,7 @@ function mapTitleBase(record: TitleRecord): TitleDto {
     tags: record.tags.map(({ tag }) => tag.name),
     exhibitStatus: record.exhibitStatus,
     coverMotif: record.coverMotif,
+    coverImageUrl: record.coverImageUrl,
     theme: {
       bg: record.themeBg,
       ink: record.themeInk,

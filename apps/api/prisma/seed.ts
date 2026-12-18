@@ -44,6 +44,8 @@ type SeedTitle = {
   order: number;
   publishStatus: "DRAFT" | "PUBLISHED" | "ARCHIVED";
   exhibitStatus: "READY" | "IN_PROGRESS";
+  onShelf: boolean;
+  coverImageUrl?: string | null;
   title: string;
   original: string;
   romaji: string;
@@ -53,7 +55,14 @@ type SeedTitle = {
   logline: string;
   tags: string[];
   theme: SeedTheme;
-  coverMotif: "EVA" | "FRIEREN" | "STEINS" | "AOT" | "BEBOP" | "MONSTER";
+  coverMotif:
+    | "EVA"
+    | "FRIEREN"
+    | "STEINS"
+    | "AOT"
+    | "BEBOP"
+    | "MONSTER"
+    | "DEFAULT";
   editorialReview: SeedEditorialReview;
   characters: SeedCharacter[];
 };
@@ -79,6 +88,8 @@ function titleInput(title: SeedTitle) {
     order: title.order,
     publishStatus: title.publishStatus,
     exhibitStatus: title.exhibitStatus,
+    onShelf: title.onShelf,
+    coverImageUrl: title.coverImageUrl ?? null,
     coverMotif: title.coverMotif,
     themeBg: title.theme.bg,
     themeInk: title.theme.ink,

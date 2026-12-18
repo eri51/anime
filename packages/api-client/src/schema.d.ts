@@ -166,7 +166,12 @@ export interface components {
              * @example EVA
              * @enum {string}
              */
-            coverMotif: "EVA" | "FRIEREN" | "STEINS" | "AOT" | "BEBOP" | "MONSTER";
+            coverMotif: "EVA" | "FRIEREN" | "STEINS" | "AOT" | "BEBOP" | "MONSTER" | "DEFAULT";
+            /**
+             * @description URL обложки-изображения. Если не задан, используется авторская CSS-обложка или fallback.
+             * @example /covers/evangelion.jpg
+             */
+            coverImageUrl: string | null;
             theme: components["schemas"]["TitleThemeDto"];
             editorialReview: components["schemas"]["EditorialReviewSummaryDto"];
         };
@@ -265,7 +270,12 @@ export interface components {
              * @example EVA
              * @enum {string}
              */
-            coverMotif: "EVA" | "FRIEREN" | "STEINS" | "AOT" | "BEBOP" | "MONSTER";
+            coverMotif: "EVA" | "FRIEREN" | "STEINS" | "AOT" | "BEBOP" | "MONSTER" | "DEFAULT";
+            /**
+             * @description URL обложки-изображения. Если не задан, используется авторская CSS-обложка или fallback.
+             * @example /covers/evangelion.jpg
+             */
+            coverImageUrl: string | null;
             theme: components["schemas"]["TitleThemeDto"];
             editorialReview: components["schemas"]["EditorialReviewDto"];
             characters: components["schemas"]["TitleCharacterDto"][];
@@ -325,6 +335,8 @@ export interface operations {
                 /** @description Название тега */
                 tag?: string;
                 exhibitStatus?: "READY" | "IN_PROGRESS";
+                /** @description Только тайтлы на кураторской полке главной страницы */
+                onShelf?: boolean;
                 page?: number;
                 pageSize?: number;
             };

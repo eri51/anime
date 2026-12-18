@@ -26,6 +26,7 @@ export type TitlesQuery = {
   search?: string;
   tag?: string;
   exhibitStatus?: ExhibitStatus;
+  onShelf?: boolean;
   page?: number;
   pageSize?: number;
 };
@@ -46,6 +47,7 @@ export async function getTitles(
         search: query.search,
         tag: query.tag,
         exhibitStatus: query.exhibitStatus,
+        onShelf: query.onShelf,
         page: query.page,
         pageSize: query.pageSize,
       },
