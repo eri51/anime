@@ -3,6 +3,7 @@ import type { TitleDetail } from "@kadroteka/api-client";
 export type {
   AdminEditorialAxisInput,
   AdminEditorialReviewInput,
+  AdminRelationType,
   AdminTitle,
   AdminTitleCharacterInput,
   AdminTitleListItem,

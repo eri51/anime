@@ -313,6 +313,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/relations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Подсказки для связей тайтла
+         * @description Возвращает существующие жанры, теги или студии из справочника с поиском по части названия. Доступно только роли ADMIN.
+         */
+        get: operations["AdminRelationsController_search_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/library": {
         parameters: {
             query?: never;
@@ -1362,6 +1382,15 @@ export interface components {
         };
         StoredObjectListDto: {
             items: components["schemas"]["StoredObjectDto"][];
+        };
+        AdminRelationListDto: {
+            /**
+             * @example [
+             *       "Драма",
+             *       "Комедия"
+             *     ]
+             */
+            items: string[];
         };
         RatingMetricDto: {
             /**
@@ -2442,6 +2471,52 @@ export interface operations {
             };
             /** @description Объект используется в карточке */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminRelationsController_search_v1: {
+        parameters: {
+            query: {
+                /** @description Тип связи: жанры, теги или студии */
+                type: "genres" | "tags" | "studios";
+                /** @description Поиск по названию без учёта регистра */
+                search?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminRelationListDto"];
+                };
+            };
+            /** @description Некорректные параметры запроса */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

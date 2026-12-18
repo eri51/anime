@@ -58,6 +58,10 @@ export type AdminTitleListResponse =
   components["schemas"]["AdminTitleListResponseDto"];
 export type AdminTitleThemeInput =
   components["schemas"]["AdminTitleThemeInputDto"];
+export type AdminRelationType =
+  operations["AdminRelationsController_search_v1"]["parameters"]["query"]["type"];
+export type AdminRelationsQuery =
+  operations["AdminRelationsController_search_v1"]["parameters"]["query"];
 export type AdminEditorialAxisInput =
   components["schemas"]["AdminEditorialAxisInputDto"];
 export type AdminEditorialReviewInput =

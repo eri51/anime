@@ -30,7 +30,6 @@ import {
   SOURCE_TYPE_LABELS,
   TITLE_FORMAT_LABELS,
   TITLE_FORMATS,
-  splitNameList,
 } from "@/lib/admin";
 import {
   createAdminTitle,
@@ -40,6 +39,7 @@ import {
 } from "@/lib/admin-client";
 import { cx } from "@/lib/cx";
 import { AdminImageField } from "./AdminImageField";
+import { AdminRelationInput } from "./AdminRelationInput";
 import { AdminShell } from "./AdminShell";
 import styles from "./AdminView.module.scss";
 
@@ -80,9 +80,9 @@ type TitleFormState = {
     | "MONSTER";
   logline: string;
   theme: AdminTitleThemeInput;
-  genres: string;
-  tags: string;
-  studios: string;
+  genres: string[];
+  tags: string[];
+  studios: string[];
   review: {
     score: string;
     headline: string;
@@ -185,9 +185,9 @@ function createEmptyForm(): TitleFormState {
     coverMotif: "DEFAULT",
     logline: "",
     theme: { ...DEFAULT_THEME },
-    genres: "",
-    tags: "",
-    studios: "",
+    genres: [],
+    tags: [],
+    studios: [],
     review: {
       score: "8",
       headline: "Новая запись каталога",
@@ -221,9 +221,9 @@ function formFromTitle(title: AdminTitle): TitleFormState {
     coverMotif: title.coverMotif,
     logline: title.logline,
     theme: { ...title.theme },
-    genres: title.genres.join(", "),
-    tags: title.tags.join(", "),
-    studios: title.studios.join(", "),
+    genres: title.genres,
+    tags: title.tags,
+    studios: title.studios,
     review: {
       score: String(title.editorialReview.score),
       headline: title.editorialReview.headline,
@@ -270,9 +270,9 @@ function buildPayload(form: TitleFormState): CreateAdminTitleInput {
     coverMotif: form.coverMotif,
     logline: form.logline.trim(),
     theme: { ...form.theme },
-    genres: splitNameList(form.genres),
-    tags: splitNameList(form.tags),
-    studios: splitNameList(form.studios),
+    genres: form.genres,
+    tags: form.tags,
+    studios: form.studios,
     editorialReview: {
       score: Number(form.review.score),
       headline: form.review.headline.trim(),
@@ -916,42 +916,44 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                   </h2>
                 </div>
                 <p className={styles.sectionNote}>
-                  Названия через запятую; порядок сохраняется в карточке.
+                  Вводите названия: Enter добавляет новое, подсказки
+                  появляются из справочника по мере ввода.
                 </p>
               </div>
 
               <div className={styles.formGrid}>
-                <label className={cx(styles.field, styles.wide)}>
-                  <span className={styles.label}>Жанры</span>
-                  <input
-                    className={styles.input}
-                    value={form.genres}
+                <div className={styles.wide}>
+                  <AdminRelationInput
+                    id="title-genres"
+                    label="Жанры"
+                    type="genres"
+                    values={form.genres}
+                    onChange={(values) => setField("genres", values)}
                     placeholder="драма, фэнтези"
-                    onChange={(event) => setField("genres", event.target.value)}
                   />
-                </label>
+                </div>
 
-                <label className={cx(styles.field, styles.wide)}>
-                  <span className={styles.label}>Теги</span>
-                  <input
-                    className={styles.input}
-                    value={form.tags}
+                <div className={styles.wide}>
+                  <AdminRelationInput
+                    id="title-tags"
+                    label="Теги"
+                    type="tags"
+                    values={form.tags}
+                    onChange={(values) => setField("tags", values)}
                     placeholder="путешествие, меланхолия"
-                    onChange={(event) => setField("tags", event.target.value)}
                   />
-                </label>
+                </div>
 
-                <label className={cx(styles.field, styles.wide)}>
-                  <span className={styles.label}>Студии</span>
-                  <input
-                    className={styles.input}
-                    value={form.studios}
+                <div className={styles.wide}>
+                  <AdminRelationInput
+                    id="title-studios"
+                    label="Студии"
+                    type="studios"
+                    values={form.studios}
+                    onChange={(values) => setField("studios", values)}
                     placeholder="Studio Name"
-                    onChange={(event) =>
-                      setField("studios", event.target.value)
-                    }
                   />
-                </label>
+                </div>
               </div>
             </section>
 

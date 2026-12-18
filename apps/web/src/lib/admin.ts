@@ -111,13 +111,6 @@ export const COVER_MOTIF_LABELS: Record<CoverMotif, string> = {
   MONSTER: "Монстр",
 };
 
-export function splitNameList(value: string): string[] {
-  return value
-    .split(",")
-    .map((item) => item.trim())
-    .filter(Boolean);
-}
-
 export function formatAdminDateTime(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;

@@ -1405,6 +1405,13 @@ try {
     adminStorageUnauthorized.status === 401,
     "GET /admin/storage/objects без сессии отвечает 401",
   );
+  const adminRelationsUnauthorized = await fetch(
+    `${BASE}/api/v1/admin/relations?type=genres`,
+  );
+  assert(
+    adminRelationsUnauthorized.status === 401,
+    "GET /admin/relations без сессии отвечает 401",
+  );
   const profileUnauthorized = await fetch(`${BASE}/api/v1/auth/me`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
@@ -1608,6 +1615,28 @@ try {
       }),
     }),
   );
+  const adminRelationValues = {
+    genres: ["Драма", "Комедия", "Фэнтези"],
+    tags: ["путешествие", "меланхолия"],
+    studios: ["MAPPA", "Studio Ghibli"],
+  };
+  await adminPage.route("**/api/v1/admin/relations**", (route) => {
+    const url = new URL(route.request().url());
+    const type = url.searchParams.get("type") ?? "genres";
+    const search = (url.searchParams.get("search") ?? "").toLowerCase();
+    const limit = Number(url.searchParams.get("limit") ?? 20);
+    const values =
+      adminRelationValues[type] ?? [];
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        items: values
+          .filter((name) => name.toLowerCase().includes(search))
+          .slice(0, limit),
+      }),
+    });
+  });
   await adminPage.route("**/api/v1/admin/titles**", (route) => {
     const url = new URL(route.request().url());
     if (
@@ -1681,6 +1710,50 @@ try {
       (await adminPage.getByText("Кураторская полка", { exact: true }).count()) === 0 &&
       (await adminPage.getByText("Порядок на полке", { exact: true }).count()) === 0,
     "админская форма нового тайтла открывается без полки и ручного порядка",
+  );
+
+  const genreInput = adminPage.getByRole("combobox", {
+    name: "Жанры",
+    exact: true,
+  });
+  await genreInput.fill("ком");
+  await adminPage
+    .getByRole("option", { name: "Комедия", exact: true })
+    .waitFor({ timeout: 15000 });
+  await adminPage
+    .getByRole("option", { name: "Комедия", exact: true })
+    .click();
+  await adminPage
+    .getByRole("button", { name: "Убрать «Комедия»", exact: true })
+    .waitFor({ timeout: 15000 });
+  assert(
+    (await adminPage
+      .getByRole("button", { name: "Убрать «Комедия»", exact: true })
+      .count()) === 1,
+    "подсказка справочника добавляет жанр плашкой",
+  );
+
+  await genreInput.fill("Новый жанр");
+  await genreInput.press("Enter");
+  await adminPage
+    .getByRole("button", { name: "Убрать «Новый жанр»", exact: true })
+    .waitFor({ timeout: 15000 });
+  assert(
+    (await adminPage
+      .getByRole("button", { name: "Убрать «Новый жанр»", exact: true })
+      .count()) === 1 &&
+      (await genreInput.inputValue()) === "",
+    "Enter добавляет новый жанр плашкой и очищает поле",
+  );
+
+  await adminPage
+    .getByRole("button", { name: "Убрать «Новый жанр»", exact: true })
+    .click();
+  assert(
+    (await adminPage
+      .getByRole("button", { name: "Убрать «Новый жанр»", exact: true })
+      .count()) === 0,
+    "плашку связи можно убрать крестиком",
   );
 
   await adminPage.locator('input[type="file"]').first().setInputFiles({

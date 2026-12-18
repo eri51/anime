@@ -1044,6 +1044,74 @@
         ]
       }
     },
+    "/api/v1/admin/relations": {
+      "get": {
+        "description": "Возвращает существующие жанры, теги или студии из справочника с поиском по части названия. Доступно только роли ADMIN.",
+        "operationId": "AdminRelationsController_search_v1",
+        "parameters": [
+          {
+            "name": "type",
+            "required": true,
+            "in": "query",
+            "description": "Тип связи: жанры, теги или студии",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "genres",
+                "tags",
+                "studios"
+              ]
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Поиск по названию без учёта регистра",
+            "schema": {
+              "maxLength": 120,
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminRelationListDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные параметры запроса"
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          }
+        },
+        "summary": "Подсказки для связей тайтла",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/api/v1/me/library": {
       "get": {
         "description": "Записи коллекции с данными тайтла и личной оценкой. Можно отфильтровать по статусу.",
@@ -3430,6 +3498,24 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/StoredObjectDto"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "AdminRelationListDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "example": [
+              "Драма",
+              "Комедия"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
             }
           }
         },

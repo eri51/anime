@@ -1,6 +1,7 @@
 "use client";
 
 import type {
+  AdminRelationType,
   AdminTitle,
   AdminTitleListResponse,
   CreateAdminTitleInput,
@@ -160,4 +161,29 @@ export async function uploadAdminImage(
   }
 
   return data;
+}
+
+export async function fetchAdminRelationSuggestions(
+  type: AdminRelationType,
+  search = "",
+  limit = 12,
+): Promise<string[]> {
+  const { data, error, response } = await getBrowserApiClient().GET(
+    "/api/v1/admin/relations",
+    {
+      params: { query: { type, search: search || undefined, limit } },
+      cache: "no-store",
+    },
+  );
+
+  assertOk(response, error, "Не удалось загрузить подсказки связей");
+
+  if (!data) {
+    throw new ApiRequestError(
+      "API вернул пустой ответ подсказок связей",
+      response.status,
+    );
+  }
+
+  return data.items;
 }
