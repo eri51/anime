@@ -35,7 +35,7 @@ export function CollectionEntry({
       ref={setNodeRef}
       style={
         transform
-          ? { transform: CSS.Transform.toString(transform) }
+          ? { transform: CSS.Translate.toString(transform) }
           : undefined
       }
       className={cx(styles.entry, isDragging && styles.entryDragging)}

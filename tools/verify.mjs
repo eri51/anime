@@ -1671,6 +1671,15 @@ try {
     await collectionPage.mouse.move(startX + 12, startY + 12, { steps: 4 });
     await collectionPage.mouse.move(endX, endY, { steps: 30 });
     await collectionPage.waitForTimeout(300);
+    const draggedStyle = await dragHandle
+      .locator("xpath=ancestor::li")
+      .getAttribute("style");
+    assert(
+      draggedStyle !== null &&
+        draggedStyle.includes("translate") &&
+        !draggedStyle.includes("scale"),
+      "карточка при перетаскивании не растягивается",
+    );
     await collectionPage.mouse.up();
   }
   await until(
