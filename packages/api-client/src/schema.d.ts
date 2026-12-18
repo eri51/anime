@@ -426,6 +426,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/profiles/{username}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Публичный профиль
+         * @description Возвращает публичную часть профиля по логину. Скрытые и несуществующие профили отвечают 404.
+         */
+        get: operations["ProfilesController_getPublicProfile_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -831,6 +851,18 @@ export interface components {
              * @example /api/v1/media/avatars/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.png
              */
             avatarUrl: string | null;
+            /**
+             * @description Публичный логин профиля
+             * @example anya
+             */
+            username: string | null;
+            /** @example Смотрю аниме по вечерам. */
+            bio: string | null;
+            /**
+             * @description Опубликован ли профиль по адресу /profile/<username>
+             * @example false
+             */
+            profilePublic: boolean;
             /** @example reader@example.com */
             email: string | null;
             /**
@@ -857,6 +889,15 @@ export interface components {
         UpdateProfileDto: {
             /** @example Аня */
             displayName: string;
+            /**
+             * @description Публичный логин профиля: латиница, цифры и дефис, 3–30 символов. null убирает логин.
+             * @example anya
+             */
+            username?: string | null;
+            /** @example Смотрю аниме по вечерам и собираю подборки. */
+            bio?: string | null;
+            /** @example true */
+            profilePublic?: boolean;
         };
         ChangePasswordDto: {
             /**
@@ -1506,6 +1547,21 @@ export interface components {
         };
         UserHistoryResponseDto: {
             items: components["schemas"]["UserActionDto"][];
+        };
+        PublicProfileDto: {
+            /** @example anya */
+            username: string;
+            /** @example Аня */
+            displayName: string;
+            /** @example /api/v1/media/avatars/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.png */
+            avatarUrl: string | null;
+            /** @example Смотрю аниме по вечерам и собираю подборки. */
+            bio: string | null;
+            /**
+             * Format: date-time
+             * @example 2026-12-18T21:40:00.000Z
+             */
+            createdAt: string;
         };
     };
     responses: never;
@@ -2649,6 +2705,34 @@ export interface operations {
             };
             /** @description Требуется авторизация */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ProfilesController_getPublicProfile_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                username: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicProfileDto"];
+                };
+            };
+            /** @description Профиль не найден или скрыт */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

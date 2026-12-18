@@ -1386,6 +1386,41 @@
           "history"
         ]
       }
+    },
+    "/api/v1/profiles/{username}": {
+      "get": {
+        "description": "Возвращает публичную часть профиля по логину. Скрытые и несуществующие профили отвечают 404.",
+        "operationId": "ProfilesController_getPublicProfile_v1",
+        "parameters": [
+          {
+            "name": "username",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicProfileDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Профиль не найден или скрыт"
+          }
+        },
+        "summary": "Публичный профиль",
+        "tags": [
+          "profiles"
+        ]
+      }
     }
   },
   "info": {
@@ -2338,6 +2373,23 @@
             "example": "/api/v1/media/avatars/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.png",
             "description": "Публичный URL загруженного аватара"
           },
+          "username": {
+            "type": "string",
+            "nullable": true,
+            "example": "anya",
+            "description": "Публичный логин профиля"
+          },
+          "bio": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 300,
+            "example": "Смотрю аниме по вечерам."
+          },
+          "profilePublic": {
+            "type": "boolean",
+            "example": false,
+            "description": "Опубликован ли профиль по адресу /profile/<username>"
+          },
           "email": {
             "type": "string",
             "nullable": true,
@@ -2363,6 +2415,9 @@
           "id",
           "displayName",
           "avatarUrl",
+          "username",
+          "bio",
+          "profilePublic",
           "email",
           "role",
           "emailVerifiedAt"
@@ -2393,6 +2448,22 @@
           "displayName": {
             "type": "string",
             "example": "Аня"
+          },
+          "username": {
+            "type": "string",
+            "nullable": true,
+            "example": "anya",
+            "description": "Публичный логин профиля: латиница, цифры и дефис, 3–30 символов. null убирает логин."
+          },
+          "bio": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 300,
+            "example": "Смотрю аниме по вечерам и собираю подборки."
+          },
+          "profilePublic": {
+            "type": "boolean",
+            "example": true
           }
         },
         "required": [
@@ -3856,6 +3927,42 @@
         },
         "required": [
           "items"
+        ]
+      },
+      "PublicProfileDto": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "example": "anya"
+          },
+          "displayName": {
+            "type": "string",
+            "example": "Аня"
+          },
+          "avatarUrl": {
+            "type": "string",
+            "nullable": true,
+            "example": "/api/v1/media/avatars/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.png"
+          },
+          "bio": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 300,
+            "example": "Смотрю аниме по вечерам и собираю подборки."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-18T21:40:00.000Z"
+          }
+        },
+        "required": [
+          "username",
+          "displayName",
+          "avatarUrl",
+          "bio",
+          "createdAt"
         ]
       }
     }

@@ -9,6 +9,7 @@ import { CatalogModule } from "./catalog/catalog.module.js";
 import { HealthModule } from "./health/health.module.js";
 import { HistoryModule } from "./history/history.module.js";
 import { LibraryModule } from "./library/library.module.js";
+import { ProfilesModule } from "./profiles/profiles.module.js";
 import { RatingsModule } from "./ratings/ratings.module.js";
 
 @Module({
@@ -24,6 +25,7 @@ import { RatingsModule } from "./ratings/ratings.module.js";
     LibraryModule,
     RatingsModule,
     HistoryModule,
+    ProfilesModule,
   ],
   providers: [
     {

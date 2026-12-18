@@ -20,6 +20,28 @@ export class AuthUserDto {
   @ApiProperty({
     type: String,
     nullable: true,
+    example: "anya",
+    description: "Публичный логин профиля",
+  })
+  username!: string | null;
+
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    maxLength: 300,
+    example: "Смотрю аниме по вечерам.",
+  })
+  bio!: string | null;
+
+  @ApiProperty({
+    example: false,
+    description: "Опубликован ли профиль по адресу /profile/<username>",
+  })
+  profilePublic!: boolean;
+
+  @ApiProperty({
+    type: String,
+    nullable: true,
     example: "reader@example.com",
   })
   email!: string | null;

@@ -37,6 +37,9 @@ type UserLike = {
   id: string;
   displayName: string;
   avatarUrl: string | null;
+  username: string | null;
+  bio: string | null;
+  profilePublic: boolean;
   role: UserRole;
 };
 
@@ -50,6 +53,9 @@ function toAuthUser(user: UserLike, identity: IdentityLike): AuthUserDto {
     id: user.id,
     displayName: user.displayName,
     avatarUrl: user.avatarUrl,
+    username: user.username,
+    bio: user.bio,
+    profilePublic: user.profilePublic,
     email: identity?.email ?? null,
     role: user.role,
     emailVerifiedAt: identity?.emailVerifiedAt?.toISOString() ?? null,
@@ -228,18 +234,53 @@ export class AuthService {
     userId: string,
     dto: UpdateProfileDto,
   ): Promise<AuthUserDto> {
-    const user = await this.prisma.user.update({
+    const current = await this.prisma.user.findUnique({
       where: { id: userId },
-      data: { displayName: dto.displayName },
-      include: {
-        identities: {
-          where: { provider: AuthProvider.LOCAL },
-          take: 1,
-        },
-      },
+      select: { username: true, profilePublic: true },
     });
 
-    return toAuthUser(user, user.identities[0] ?? null);
+    if (!current) {
+      throw new UnauthorizedException("Требуется авторизация");
+    }
+
+    const nextUsername =
+      dto.username !== undefined ? dto.username : current.username;
+    const nextProfilePublic = dto.profilePublic ?? current.profilePublic;
+
+    if (nextProfilePublic && !nextUsername) {
+      throw new BadRequestException("Укажите логин профиля");
+    }
+
+    try {
+      const user = await this.prisma.user.update({
+        where: { id: userId },
+        data: {
+          displayName: dto.displayName,
+          ...(dto.username !== undefined ? { username: dto.username } : {}),
+          ...(dto.bio !== undefined ? { bio: dto.bio } : {}),
+          ...(dto.profilePublic !== undefined
+            ? { profilePublic: dto.profilePublic }
+            : {}),
+        },
+        include: {
+          identities: {
+            where: { provider: AuthProvider.LOCAL },
+            take: 1,
+          },
+        },
+      });
+
+      return toAuthUser(user, user.identities[0] ?? null);
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === "P2002"
+      ) {
+        throw new ConflictException("Этот логин профиля уже занят");
+      }
+
+      throw error;
+    }
   }
 
   async updateAvatar(

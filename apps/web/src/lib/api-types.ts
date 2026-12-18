@@ -25,6 +25,7 @@ export type {
   LoginInput,
   NamedFacet,
   PaginationMeta,
+  PublicProfile,
   PublishStatus,
   Rating,
   RatingMetricKind,

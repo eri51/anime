@@ -4,7 +4,7 @@ import styles from "./UserAvatar.module.scss";
 type UserAvatarProps = {
   displayName: string;
   avatarUrl?: string | null;
-  size?: "sm" | "lg";
+  size?: "sm" | "lg" | "xl";
   alt?: string;
   className?: string;
 };
@@ -20,7 +20,12 @@ export function UserAvatar({
 
   return (
     <span
-      className={cx(styles.avatar, size === "lg" && styles.large, className)}
+      className={cx(
+        styles.avatar,
+        size === "lg" && styles.large,
+        size === "xl" && styles.xl,
+        className,
+      )}
       aria-hidden={alt ? undefined : true}
       aria-label={alt}
       role={alt ? "img" : undefined}

@@ -1,0 +1,159 @@
+@use "../../styles/mixins" as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  color: var(--site-ink);
+  background:
+    radial-gradient(
+      900px 520px at 84% -8%,
+      color-mix(in srgb, var(--site-accent) 14%, transparent),
+      transparent 68%
+    ),
+    var(--site-bg);
+}
+
+.heroInner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(26px, 5vw, 72px);
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding: clamp(46px, 6vw, 88px) var(--page-x) clamp(36px, 5vw, 64px);
+  border-bottom: 1px solid var(--site-line);
+}
+
+.identity {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.kicker,
+.materialsKicker {
+  @include kicker;
+  color: var(--site-accent);
+  font-size: 0.7rem;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6.8rem);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.username {
+  color: var(--site-accent);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+.bio,
+.bioMuted {
+  max-width: 62ch;
+  margin-top: 8px;
+  font-size: clamp(0.92rem, 1.05vw, 1.04rem);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.bio {
+  color: var(--site-ink);
+}
+
+.bioMuted {
+  color: var(--site-muted);
+}
+
+.meta {
+  margin-top: 10px;
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.content {
+  flex: 1;
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding: clamp(30px, 4vw, 52px) var(--page-x) clamp(48px, 6vw, 84px);
+}
+
+.materials {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(260px, 0.7fr);
+  align-items: end;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(24px, 3vw, 38px);
+  border: 1px solid var(--site-line);
+  background: color-mix(in srgb, var(--site-ink) 2.5%, transparent);
+}
+
+.materialsTitle {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.materialsNote {
+  max-width: 42ch;
+  color: var(--site-muted);
+  line-height: 1.65;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding: 18px var(--page-x);
+  border-top: 1px solid var(--site-line);
+  color: var(--site-muted);
+  @include kicker;
+  font-size: 0.7rem;
+
+  > span:first-child {
+    color: var(--site-ink);
+
+    span {
+      color: var(--site-accent);
+    }
+  }
+}
+
+@include down($bp-md) {
+  .heroInner {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .materials {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@include down($bp-sm) {
+  .footer {
+    flex-wrap: wrap;
+  }
+}

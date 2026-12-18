@@ -213,11 +213,19 @@ try {
 
   let verifyDisplayName = "Читатель";
   let verifyAvatarUrl = null;
+  let verifyUsername = null;
+  let verifyBio = null;
+  let verifyProfilePublic = false;
   let changedPassword = null;
   await authPage.route("**/api/v1/auth/me", (route) => {
     if (route.request().method() === "PATCH") {
       const body = route.request().postDataJSON();
       verifyDisplayName = body.displayName;
+      if (body.username !== undefined) verifyUsername = body.username;
+      if (body.bio !== undefined) verifyBio = body.bio;
+      if (body.profilePublic !== undefined) {
+        verifyProfilePublic = body.profilePublic;
+      }
       return route.fulfill({
         status: 200,
         contentType: "application/json",
@@ -225,6 +233,9 @@ try {
           id: "verify-reader",
           displayName: verifyDisplayName,
           avatarUrl: verifyAvatarUrl,
+          username: verifyUsername,
+          bio: verifyBio,
+          profilePublic: verifyProfilePublic,
           email: "verify@kadroteka.local",
           role: "USER",
           emailVerifiedAt: null,
@@ -239,6 +250,9 @@ try {
         id: "verify-reader",
         displayName: verifyDisplayName,
         avatarUrl: verifyAvatarUrl,
+        username: verifyUsername,
+        bio: verifyBio,
+        profilePublic: verifyProfilePublic,
         email: "verify@kadroteka.local",
         role: "USER",
         emailVerifiedAt: null,
@@ -259,6 +273,9 @@ try {
         id: "verify-reader",
         displayName: verifyDisplayName,
         avatarUrl: verifyAvatarUrl,
+        username: verifyUsername,
+        bio: verifyBio,
+        profilePublic: verifyProfilePublic,
         email: "verify@kadroteka.local",
         role: "USER",
         emailVerifiedAt: null,
@@ -764,10 +781,19 @@ try {
     .getByRole("textbox", { name: "Никнейм", exact: true })
     .fill("Новый читатель");
   await authPage
-    .getByRole("button", { name: "Сохранить никнейм", exact: true })
+    .getByRole("textbox", { name: "Логин профиля", exact: true })
+    .fill("new-reader");
+  await authPage
+    .getByRole("textbox", { name: "О себе", exact: true })
+    .fill("Люблю аниме и подборки.");
+  await authPage
+    .getByRole("checkbox", { name: /Публичный профиль/ })
+    .check();
+  await authPage
+    .getByRole("button", { name: "Сохранить профиль", exact: true })
     .click();
   await authPage
-    .getByText("Никнейм обновлён.", { exact: true })
+    .getByText("Профиль обновлён.", { exact: true })
     .waitFor({ timeout: 15000 });
   assert(
     (await authPage.getByRole("button", {
@@ -776,6 +802,20 @@ try {
     }).count()) === 1,
     "шапка обновляет никнейм после сохранения",
   );
+  assert(
+    (await authPage
+      .getByRole("link", { name: /\/profile\/new-reader/ })
+      .getAttribute("href")) === "/profile/new-reader",
+    "в настройках появляется ссылка на публичный профиль",
+  );
+  await openAccountMenu(authPage);
+  assert(
+    (await authPage
+      .getByRole("menuitem", { name: "Профиль", exact: true })
+      .getAttribute("href")) === "/profile/new-reader",
+    "публичный профиль появляется в меню аккаунта",
+  );
+  await authPage.keyboard.press("Escape");
 
   step = "settings/password";
   await authPage
@@ -1457,6 +1497,13 @@ try {
     timeout: 60000,
   });
   assert((await response?.status()) === 404, "неизвестный slug отдаёт 404");
+  const hiddenProfileResponse = await fetch(
+    `${BASE}/api/v1/profiles/nonexistent-profile`,
+  );
+  assert(
+    hiddenProfileResponse.status === 404,
+    "неизвестный или скрытый профиль отвечает 404",
+  );
   assert(
     (await page.getByText(/Такой/).count()) >= 1,
     "кастомная страница 404 отрисована",

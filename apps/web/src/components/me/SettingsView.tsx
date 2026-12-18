@@ -26,6 +26,8 @@ export function SettingsView() {
   const viewer = useViewer();
   const id = useId();
   const displayNameInputId = `${id}-display-name`;
+  const usernameInputId = `${id}-username`;
+  const bioInputId = `${id}-bio`;
   const currentPasswordInputId = `${id}-current-password`;
   const newPasswordInputId = `${id}-new-password`;
   const confirmPasswordInputId = `${id}-confirm-password`;
@@ -37,6 +39,9 @@ export function SettingsView() {
   const [avatarSuccess, setAvatarSuccess] = useState<string | null>(null);
 
   const [displayName, setDisplayName] = useState("");
+  const [username, setUsername] = useState("");
+  const [bio, setBio] = useState("");
+  const [profilePublic, setProfilePublic] = useState(false);
   const [profilePending, setProfilePending] = useState(false);
   const [profileError, setProfileError] = useState<string | null>(null);
   const [profileSuccess, setProfileSuccess] = useState<string | null>(null);
@@ -49,7 +54,12 @@ export function SettingsView() {
   const [passwordSuccess, setPasswordSuccess] = useState<string | null>(null);
 
   useEffect(() => {
-    if (viewer) setDisplayName(viewer.displayName);
+    if (!viewer) return;
+
+    setDisplayName(viewer.displayName);
+    setUsername(viewer.username ?? "");
+    setBio(viewer.bio ?? "");
+    setProfilePublic(viewer.profilePublic);
   }, [viewer]);
 
   async function handleAvatarFileChange(event: ChangeEvent<HTMLInputElement>) {
@@ -112,6 +122,8 @@ export function SettingsView() {
     if (!viewer) return;
 
     const nextDisplayName = displayName.trim();
+    const nextUsername = username.trim().toLowerCase();
+    const nextBio = bio.trim();
     setProfileError(null);
     setProfileSuccess(null);
 
@@ -120,15 +132,43 @@ export function SettingsView() {
       return;
     }
 
-    if (nextDisplayName === viewer.displayName) {
-      setProfileSuccess("Никнейм не изменился.");
+    if (
+      nextUsername.length > 0 &&
+      (nextUsername.length < 3 ||
+        nextUsername.length > 30 ||
+        !/^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(nextUsername))
+    ) {
+      setProfileError(
+        "Логин: латиница, цифры и дефис, от 3 до 30 символов",
+      );
+      return;
+    }
+
+    if (profilePublic && !nextUsername) {
+      setProfileError("Укажите логин профиля");
+      return;
+    }
+
+    const changed =
+      nextDisplayName !== viewer.displayName ||
+      nextUsername !== (viewer.username ?? "") ||
+      nextBio !== (viewer.bio ?? "") ||
+      profilePublic !== viewer.profilePublic;
+
+    if (!changed) {
+      setProfileSuccess("Профиль не изменился.");
       return;
     }
 
     setProfilePending(true);
 
     try {
-      const result = await updateProfile({ displayName: nextDisplayName });
+      const result = await updateProfile({
+        displayName: nextDisplayName,
+        username: nextUsername || null,
+        bio: nextBio || null,
+        profilePublic,
+      });
 
       if (!result.ok) {
         setProfileError(result.message);
@@ -137,7 +177,10 @@ export function SettingsView() {
 
       notifyViewerUpdated(result.user);
       setDisplayName(result.user.displayName);
-      setProfileSuccess("Никнейм обновлён.");
+      setUsername(result.user.username ?? "");
+      setBio(result.user.bio ?? "");
+      setProfilePublic(result.user.profilePublic);
+      setProfileSuccess("Профиль обновлён.");
     } catch {
       setProfileError("Не удалось связаться с сервером. Попробуйте ещё раз.");
     } finally {
@@ -183,7 +226,10 @@ export function SettingsView() {
 
   const profileChanged =
     viewer !== null && viewer !== undefined
-      ? displayName.trim() !== viewer.displayName
+      ? displayName.trim() !== viewer.displayName ||
+        username.trim().toLowerCase() !== (viewer.username ?? "") ||
+        bio.trim() !== (viewer.bio ?? "") ||
+        profilePublic !== viewer.profilePublic
       : false;
 
   return (
@@ -199,8 +245,8 @@ export function SettingsView() {
         </div>
 
         <p className={styles.lead}>
-          Немного личного: имя, которое видно в шапке и меню, и пароль для
-          входа. Остальные настройки появятся позже.
+          Аватар, имя, публичная страница профиля и пароль для входа.
+          Остальные настройки появятся позже.
         </p>
       </section>
 
@@ -217,7 +263,7 @@ export function SettingsView() {
                 Войдите, чтобы открыть настройки
               </h2>
               <p className={styles.gateText}>
-                Никнейм и пароль привязаны к аккаунту читателя.
+                Профиль, аватар и пароль привязаны к аккаунту читателя.
               </p>
             </div>
             <div className={styles.gateActions}>
@@ -248,8 +294,7 @@ export function SettingsView() {
                 </h2>
               </div>
               <p className={styles.panelLead}>
-                Аватар и имя, которые показываются справа в шапке и в меню
-                аккаунта.
+                Аватар, имя и публичная страница профиля.
               </p>
 
               <div className={styles.avatarEditor}>
@@ -318,10 +363,22 @@ export function SettingsView() {
                 </p>
               ) : null}
 
+              {viewer.profilePublic && viewer.username ? (
+                <p className={styles.profileLinkRow}>
+                  <span>Публичная страница</span>
+                  <Link
+                    href={`/profile/${viewer.username}`}
+                    className={styles.profileLink}
+                  >
+                    /profile/{viewer.username} <span aria-hidden="true">↗</span>
+                  </Link>
+                </p>
+              ) : null}
+
               <form
                 className={styles.form}
                 onSubmit={handleProfileSubmit}
-                aria-label="Изменить никнейм"
+                aria-label="Изменить профиль"
               >
                 <div className={styles.field}>
                   <label className={styles.label} htmlFor={displayNameInputId}>
@@ -346,6 +403,76 @@ export function SettingsView() {
                   <p className={styles.hint}>От 2 до 60 символов.</p>
                 </div>
 
+                <div className={styles.field}>
+                  <label className={styles.label} htmlFor={usernameInputId}>
+                    Логин профиля
+                  </label>
+                  <input
+                    id={usernameInputId}
+                    name="username"
+                    type="text"
+                    className={styles.input}
+                    value={username}
+                    onChange={(event) => {
+                      setUsername(event.target.value);
+                      setProfileError(null);
+                      setProfileSuccess(null);
+                    }}
+                    autoComplete="username"
+                    minLength={3}
+                    maxLength={30}
+                    pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
+                    spellCheck={false}
+                  />
+                  <p className={styles.hint}>
+                    Латиница, цифры и дефис, от 3 до 30 символов. Адрес
+                    профиля: /profile/логин.
+                  </p>
+                </div>
+
+                <div className={styles.field}>
+                  <label className={styles.label} htmlFor={bioInputId}>
+                    О себе
+                  </label>
+                  <textarea
+                    id={bioInputId}
+                    name="bio"
+                    className={styles.textarea}
+                    value={bio}
+                    onChange={(event) => {
+                      setBio(event.target.value);
+                      setProfileError(null);
+                      setProfileSuccess(null);
+                    }}
+                    rows={4}
+                    maxLength={300}
+                    placeholder="Пара слов о себе и вкусах"
+                  />
+                  <p className={styles.hint}>Необязательно, до 300 символов.</p>
+                </div>
+
+                <label className={styles.toggleField}>
+                  <input
+                    type="checkbox"
+                    className={styles.checkbox}
+                    checked={profilePublic}
+                    onChange={(event) => {
+                      setProfilePublic(event.target.checked);
+                      setProfileError(null);
+                      setProfileSuccess(null);
+                    }}
+                  />
+                  <span className={styles.toggleCopy}>
+                    <span className={styles.toggleTitle}>
+                      Публичный профиль
+                    </span>
+                    <span className={styles.hint}>
+                      Если включено, страница профиля доступна по ссылке. Без
+                      логина профиль опубликовать нельзя.
+                    </span>
+                  </span>
+                </label>
+
                 {profileError ? (
                   <p className={styles.error} role="alert">
                     {profileError}
@@ -362,7 +489,7 @@ export function SettingsView() {
                   className={styles.submit}
                   disabled={profilePending || !profileChanged}
                 >
-                  {profilePending ? "Сохраняем…" : "Сохранить никнейм"}
+                  {profilePending ? "Сохраняем…" : "Сохранить профиль"}
                 </button>
               </form>
             </section>

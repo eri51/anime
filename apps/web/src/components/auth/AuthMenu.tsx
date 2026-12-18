@@ -35,6 +35,10 @@ export function AuthMenu({ compact = false }: AuthMenuProps) {
   const onHistory = pathname === "/me/history";
   const onSettings = pathname === "/me/settings";
   const onAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
+  const onProfile =
+    user?.profilePublic && user.username
+      ? pathname === `/profile/${user.username}`
+      : false;
 
   useEffect(() => {
     setOpen(false);
@@ -204,6 +208,19 @@ export function AuthMenu({ compact = false }: AuthMenuProps) {
               История
             </Link>
           </li>
+          {user.profilePublic && user.username ? (
+            <li role="none">
+              <Link
+                href={`/profile/${user.username}`}
+                role="menuitem"
+                className={cx(styles.menuItem, onProfile && styles.current)}
+                aria-current={onProfile ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                Профиль
+              </Link>
+            </li>
+          ) : null}
           <li role="none">
             <Link
               href="/me/settings"

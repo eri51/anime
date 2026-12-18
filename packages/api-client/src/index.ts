@@ -19,6 +19,7 @@ export type LoginInput = components["schemas"]["LoginDto"];
 export type RegisterInput = components["schemas"]["RegisterDto"];
 export type UpdateProfileInput = components["schemas"]["UpdateProfileDto"];
 export type ChangePasswordInput = components["schemas"]["ChangePasswordDto"];
+export type PublicProfile = components["schemas"]["PublicProfileDto"];
 export type LibraryEntry = components["schemas"]["LibraryEntryDto"];
 export type LibraryEntryState = components["schemas"]["LibraryEntryStateDto"];
 export type LibraryStatus = LibraryEntry["status"];
