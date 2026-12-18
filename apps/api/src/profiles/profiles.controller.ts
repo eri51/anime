@@ -6,7 +6,10 @@ import {
   ApiTags,
 } from "@nestjs/swagger";
 
-import { PublicProfileDto } from "./dto/public-profile.dto.js";
+import {
+  PublicProfileCollectionDto,
+  PublicProfileDto,
+} from "./dto/public-profile.dto.js";
 import { ProfilesService } from "./profiles.service.js";
 
 @ApiTags("profiles")
@@ -26,5 +29,19 @@ export class ProfilesController {
     @Param("username") username: string,
   ): Promise<PublicProfileDto> {
     return this.profilesService.getPublicProfile(username);
+  }
+
+  @Get(":username/collection")
+  @ApiOperation({
+    summary: "Публичная коллекция пользователя",
+    description:
+      "Возвращает опубликованные тайтлы из коллекции пользователя, если профиль публичный. Скрытые и несуществующие профили отвечают 404.",
+  })
+  @ApiOkResponse({ type: PublicProfileCollectionDto })
+  @ApiNotFoundResponse({ description: "Профиль не найден или скрыт" })
+  getPublicCollection(
+    @Param("username") username: string,
+  ): Promise<PublicProfileCollectionDto> {
+    return this.profilesService.getPublicCollection(username);
   }
 }

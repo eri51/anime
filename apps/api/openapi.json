@@ -1421,6 +1421,41 @@
           "profiles"
         ]
       }
+    },
+    "/api/v1/profiles/{username}/collection": {
+      "get": {
+        "description": "Возвращает опубликованные тайтлы из коллекции пользователя, если профиль публичный. Скрытые и несуществующие профили отвечают 404.",
+        "operationId": "ProfilesController_getPublicCollection_v1",
+        "parameters": [
+          {
+            "name": "username",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicProfileCollectionDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Профиль не найден или скрыт"
+          }
+        },
+        "summary": "Публичная коллекция пользователя",
+        "tags": [
+          "profiles"
+        ]
+      }
     }
   },
   "info": {
@@ -3935,6 +3970,63 @@
           "items"
         ]
       },
+      "ProfileStatusCountDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "PLANNED",
+              "IN_PROGRESS",
+              "COMPLETED",
+              "ON_HOLD",
+              "DROPPED"
+            ]
+          },
+          "count": {
+            "type": "number",
+            "example": 2
+          }
+        },
+        "required": [
+          "status",
+          "count"
+        ]
+      },
+      "ProfileStatsDto": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number",
+            "example": 6,
+            "description": "Сколько опубликованных тайтлов в публичной коллекции"
+          },
+          "byStatus": {
+            "description": "Распределение коллекции по статусам",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProfileStatusCountDto"
+            }
+          },
+          "rated": {
+            "type": "number",
+            "example": 2,
+            "description": "Сколько тайтлов коллекции оценено"
+          },
+          "averageRating": {
+            "type": "number",
+            "nullable": true,
+            "example": 8.7,
+            "description": "Средняя оценка по оценённым тайтлам коллекции"
+          }
+        },
+        "required": [
+          "total",
+          "byStatus",
+          "rated",
+          "averageRating"
+        ]
+      },
       "PublicProfileDto": {
         "type": "object",
         "properties": {
@@ -3961,6 +4053,9 @@
             "type": "string",
             "format": "date-time",
             "example": "2026-12-18T21:40:00.000Z"
+          },
+          "stats": {
+            "$ref": "#/components/schemas/ProfileStatsDto"
           }
         },
         "required": [
@@ -3968,7 +4063,26 @@
           "displayName",
           "avatarUrl",
           "bio",
-          "createdAt"
+          "createdAt",
+          "stats"
+        ]
+      },
+      "PublicProfileCollectionDto": {
+        "type": "object",
+        "properties": {
+          "profile": {
+            "$ref": "#/components/schemas/PublicProfileDto"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LibraryEntryDto"
+            }
+          }
+        },
+        "required": [
+          "profile",
+          "items"
         ]
       }
     }

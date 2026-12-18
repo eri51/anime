@@ -18,9 +18,13 @@ import styles from "./CollectionView.module.scss";
 
 type CollectionCardProps = {
   entry: LibraryEntry;
+  ratingLabel?: string;
 };
 
-export function CollectionCard({ entry }: CollectionCardProps) {
+export function CollectionCard({
+  entry,
+  ratingLabel = "Моя оценка",
+}: CollectionCardProps) {
   const title = entry.title;
   const ready = isExhibitReady(title.exhibitStatus);
   const progress =
@@ -55,7 +59,7 @@ export function CollectionCard({ entry }: CollectionCardProps) {
           {entry.rating ? (
             <>
               <div className={styles.personalHead}>
-                <span className={styles.personalKicker}>Моя оценка</span>
+                <span className={styles.personalKicker}>{ratingLabel}</span>
                 <span className={styles.personalScore}>
                   <strong>{formatScore(entry.rating.overall)}</strong>
                   <span>/ 10</span>

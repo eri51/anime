@@ -1,6 +1,9 @@
+import Link from "next/link";
+
 import { UserAvatar } from "@/components/auth/UserAvatar";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import type { PublicProfile } from "@/lib/api-types";
+import { ProfileStats } from "./ProfileStats";
 import styles from "./PublicProfileView.module.scss";
 
 type PublicProfileViewProps = {
@@ -54,19 +57,34 @@ export function PublicProfileView({ profile }: PublicProfileViewProps) {
         </div>
       </section>
 
-      <section className={styles.content} aria-labelledby="profile-materials-title">
-        <div className={styles.materials}>
+      <section
+        className={styles.content}
+        aria-labelledby="profile-collection-title"
+      >
+        <div className={styles.collectionHead}>
           <div>
-            <p className={styles.materialsKicker}>Витрина</p>
-            <h2 className={styles.materialsTitle} id="profile-materials-title">
-              Публичные материалы
+            <p className={styles.collectionKicker}>Коллекция</p>
+            <h2
+              className={styles.collectionTitle}
+              id="profile-collection-title"
+            >
+              Список аниме
             </h2>
           </div>
-          <p className={styles.materialsNote}>
-            Пока в профиле только визитная карточка. Подборки и рецензии
-            появятся здесь позже.
-          </p>
+          <Link
+            href={`/profile/${profile.username}/collection`}
+            className={styles.collectionLink}
+          >
+            Открыть коллекцию <span aria-hidden="true">↗</span>
+          </Link>
         </div>
+
+        <ProfileStats stats={profile.stats} />
+
+        <p className={styles.collectionNote}>
+          Коллекция видна другим читателям, пока профиль публичный. Подборки и
+          рецензии появятся позже.
+        </p>
       </section>
 
       <footer className={styles.footer}>

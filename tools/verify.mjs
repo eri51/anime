@@ -1521,6 +1521,13 @@ try {
     hiddenProfileResponse.status === 404,
     "неизвестный или скрытый профиль отвечает 404",
   );
+  const hiddenCollectionResponse = await fetch(
+    `${BASE}/api/v1/profiles/nonexistent-profile/collection`,
+  );
+  assert(
+    hiddenCollectionResponse.status === 404,
+    "коллекция скрытого или неизвестного профиля отвечает 404",
+  );
   assert(
     (await page.getByText(/Такой/).count()) >= 1,
     "кастомная страница 404 отрисована",
