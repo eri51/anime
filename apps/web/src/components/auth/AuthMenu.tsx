@@ -20,6 +20,7 @@ export function AuthMenu({ linksOnly = false }: AuthMenuProps) {
   const [pending, setPending] = useState(false);
   const onCollection = pathname === "/me/collection";
   const onHistory = pathname === "/me/history";
+  const onAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
 
   async function handleLogout() {
     setPending(true);
@@ -74,6 +75,15 @@ export function AuthMenu({ linksOnly = false }: AuthMenuProps) {
       >
         История
       </Link>
+      {!linksOnly && user.role === "ADMIN" ? (
+        <Link
+          href="/admin/titles"
+          className={cx(styles.admin, onAdmin && styles.current)}
+          aria-current={onAdmin ? "page" : undefined}
+        >
+          Админка
+        </Link>
+      ) : null}
       {linksOnly ? null : (
         <>
           <span className={styles.name} title={user.displayName}>

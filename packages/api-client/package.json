@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Типизированный клиент API «Кадротеки», генерируемый из OpenAPI.",
+  "description": "Типизированный клиент API EDELWEISS, генерируемый из OpenAPI.",
   "exports": {
     ".": "./src/index.ts"
   },

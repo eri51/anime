@@ -43,6 +43,24 @@ export type FormatFacet = components["schemas"]["FormatFacetDto"];
 export type AiringStatusFacet = components["schemas"]["AiringStatusFacetDto"];
 export type AgeRatingFacet = components["schemas"]["AgeRatingFacetDto"];
 export type SourceFacet = components["schemas"]["SourceFacetDto"];
+export type AdminTitle = components["schemas"]["AdminTitleDto"];
+export type AdminTitleListItem =
+  components["schemas"]["AdminTitleListItemDto"];
+export type AdminTitleListResponse =
+  components["schemas"]["AdminTitleListResponseDto"];
+export type AdminTitleThemeInput =
+  components["schemas"]["AdminTitleThemeInputDto"];
+export type AdminEditorialAxisInput =
+  components["schemas"]["AdminEditorialAxisInputDto"];
+export type AdminEditorialReviewInput =
+  components["schemas"]["AdminEditorialReviewInputDto"];
+export type AdminTitleCharacterInput =
+  components["schemas"]["AdminTitleCharacterInputDto"];
+export type CreateAdminTitleInput =
+  components["schemas"]["CreateAdminTitleDto"];
+export type UpdateAdminTitleInput =
+  components["schemas"]["UpdateAdminTitleDto"];
+export type PublishStatus = AdminTitle["publishStatus"];
 
 type TitlesListQuery = NonNullable<
   operations["TitlesController_list_v1"]["parameters"]["query"]

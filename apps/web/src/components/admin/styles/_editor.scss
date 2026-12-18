@@ -1,0 +1,271 @@
+@use "../../../styles/mixins" as *;
+
+.editorForm {
+  display: grid;
+  gap: clamp(20px, 2.5vw, 30px);
+  min-width: 0;
+}
+
+.formSection {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  padding: clamp(18px, 2.5vw, 28px);
+  border: 1px solid var(--site-line);
+  background: color-mix(in srgb, var(--site-ink) 2%, transparent);
+}
+
+.sectionHead {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.sectionHeading {
+  display: grid;
+  gap: 7px;
+}
+
+.sectionKicker {
+  @include kicker;
+  color: var(--site-accent);
+  font-size: 0.54rem;
+}
+
+.sectionTitle {
+  color: var(--site-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 500;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.sectionNote {
+  max-width: 48ch;
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.57rem;
+  letter-spacing: 0.03em;
+  line-height: 1.55;
+  text-align: right;
+}
+
+.formGrid,
+.characterGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  align-items: start;
+  gap: 16px 18px;
+  min-width: 0;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.colorGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.colorControl {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+
+.colorPicker {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  padding: 2px;
+  border: 1px solid color-mix(in srgb, var(--site-ink) 18%, transparent);
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+
+  &::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+
+  &::-webkit-color-swatch {
+    border: 0;
+  }
+}
+
+.checkboxField {
+  align-content: start;
+}
+
+.checkboxLine {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  color: var(--site-ink);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.4;
+
+  input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--site-accent);
+  }
+}
+
+.repeater {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--site-line);
+}
+
+.repeaterHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.repeaterTitle {
+  color: var(--site-ink);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.repeaterNote {
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.57rem;
+  line-height: 1.5;
+}
+
+.axisList,
+.characterList {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.axisRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 130px auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.removeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--site-ink) 16%, transparent);
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    border-color: var(--admin-danger);
+    color: var(--admin-danger);
+  }
+}
+
+.characterCard {
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--site-line);
+  background: color-mix(in srgb, var(--site-ink) 1.5%, transparent);
+}
+
+.characterHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.characterIndex {
+  @include kicker;
+  color: var(--site-accent);
+  font-size: 0.54rem;
+}
+
+.formActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+  padding-top: 20px;
+  border-top: 1px solid var(--site-line);
+}
+
+@include down($bp-md) {
+  .sectionHead {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sectionNote {
+    max-width: 64ch;
+    text-align: left;
+  }
+
+  .formGrid,
+  .characterGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .colorGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@include down($bp-sm) {
+  .formSection {
+    padding: 14px;
+  }
+
+  .colorGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .axisRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .repeaterHead {
+    align-items: flex-start;
+  }
+
+  .formActions {
+    align-items: stretch;
+  }
+
+  .primaryButton,
+  .secondaryButton,
+  .dangerButton {
+    width: 100%;
+  }
+
+  .dangerButton {
+    margin-left: 0;
+  }
+}

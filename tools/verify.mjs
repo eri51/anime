@@ -17,6 +17,7 @@ const context = await browser.newContext({
 let page = await context.newPage();
 const publicPage = page;
 let authContext = null;
+let adminContext = null;
 
 const errors = [];
 page.on("console", (message) => {
@@ -1214,6 +1215,138 @@ try {
     "кастомная страница 404 отрисована",
   );
 
+  /* ————— Админка ————— */
+
+  step = "admin/guest-gate";
+  await open("/admin/titles");
+  await page
+    .getByRole("heading", { name: "Войдите как администратор", exact: true })
+    .waitFor();
+  assert(
+    (await page.getByRole("link", { name: "Админка", exact: true }).count()) === 0,
+    "гость видит приглашение войти и не видит ссылку админки",
+  );
+
+  step = "admin/non-admin-gate";
+  const userGateContext = await browser.newContext({
+    viewport: { width: 1440, height: 1000 },
+    deviceScaleFactor: 1,
+  });
+  await userGateContext.addCookies([
+    { name: "kadroteka_session_hint", value: "1", url: BASE },
+  ]);
+  const userGatePage = await userGateContext.newPage();
+  await userGatePage.route("**/api/v1/auth/me", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        id: "verify-reader-gate",
+        displayName: "Читатель",
+        email: "verify@kadroteka.local",
+        role: "USER",
+        emailVerifiedAt: null,
+      }),
+    }),
+  );
+  await userGatePage.goto(`${BASE}/admin/titles`, {
+    waitUntil: "load",
+    timeout: 60000,
+  });
+  await userGatePage
+    .getByRole("heading", { name: "Нужны права администратора", exact: true })
+    .waitFor();
+  assert(
+    (await userGatePage.getByRole("link", { name: "Админка", exact: true }).count()) === 0,
+    "обычный пользователь получает отказ без ссылки админки",
+  );
+  await userGateContext.close();
+
+  step = "admin/list-and-create";
+  adminContext = await browser.newContext({
+    viewport: { width: 1440, height: 1000 },
+    deviceScaleFactor: 1,
+  });
+  await adminContext.addCookies([
+    { name: "kadroteka_session_hint", value: "1", url: BASE },
+  ]);
+  const adminPage = await adminContext.newPage();
+  adminPage.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  adminPage.on("pageerror", (error) => errors.push(error.message));
+  await adminPage.route("**/api/v1/auth/me", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        id: "verify-admin",
+        displayName: "Администратор",
+        email: "admin@kadroteka.local",
+        role: "ADMIN",
+        emailVerifiedAt: null,
+      }),
+    }),
+  );
+  await adminPage.route("**/api/v1/admin/titles**", (route) => {
+    const url = new URL(route.request().url());
+    if (
+      url.pathname === "/api/v1/admin/titles" &&
+      route.request().method() === "GET"
+    ) {
+      return route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          items: [
+            {
+              id: "verify-admin-evangelion",
+              slug: "evangelion",
+              title: "Евангелион",
+              original: "Neon Genesis Evangelion",
+              kind: "ANIME",
+              year: 1995,
+              format: "TV_SERIES",
+              publishStatus: "PUBLISHED",
+              exhibitStatus: "READY",
+              onShelf: true,
+              episodesCount: 26,
+              catalogUpdatedAt: "2026-12-18",
+              updatedAt: "2026-12-18T12:00:00.000Z",
+              reviewScore: 9.4,
+            },
+          ],
+          meta: { page: 1, pageSize: 50, total: 1, totalPages: 1 },
+        }),
+      });
+    }
+    return route.continue();
+  });
+
+  await adminPage.goto(`${BASE}/admin/titles`, {
+    waitUntil: "load",
+    timeout: 60000,
+  });
+  await adminPage
+    .getByRole("heading", { name: "Тайтлы каталога", exact: true })
+    .waitFor();
+  await adminPage.locator("li").filter({ hasText: "Евангелион" }).first().waitFor();
+  assert(
+    (await adminPage.getByRole("link", { name: "Админка", exact: true }).getAttribute("aria-current")) === "page",
+    "админ видит ссылку админки и список тайтлов",
+  );
+
+  await adminPage.getByRole("link", { name: "Новый тайтл", exact: true }).click();
+  await adminPage.waitForURL(`${BASE}/admin/titles/new`, { timeout: 20000 });
+  await adminPage
+    .getByRole("heading", { name: "Новый тайтл", exact: true })
+    .waitFor();
+  assert(
+    (await adminPage.getByLabel("Slug", { exact: true }).count()) === 1 &&
+      (await adminPage.getByRole("button", { name: "Создать тайтл", exact: true }).count()) === 1,
+    "админская форма нового тайтла открывается",
+  );
+
   /* ————— Мобильный overflow ————— */
 
   step = "mobile/overflow";
@@ -1230,6 +1363,7 @@ try {
     "/register",
     "/me/collection",
     "/me/history",
+    "/admin/titles",
     "/title/evangelion",
     "/title/death-note",
     "/exhibit/evangelion",
@@ -1268,6 +1402,7 @@ try {
   process.exitCode = 1;
 } finally {
   if (authContext) await authContext.close();
+  if (adminContext) await adminContext.close();
   await context.close();
   await browser.close();
 }

@@ -1,0 +1,133 @@
+"use client";
+
+import type {
+  AdminTitle,
+  AdminTitleListResponse,
+  CreateAdminTitleInput,
+  MediaKind,
+  PublishStatus,
+  UpdateAdminTitleInput,
+} from "@/lib/api-types";
+import { ApiRequestError, readApiErrorMessage } from "@/lib/api-error";
+import { getBrowserApiClient } from "@/lib/browser-api";
+
+export type AdminTitlesQuery = {
+  search?: string;
+  publishStatus?: PublishStatus;
+  kind?: MediaKind;
+  page?: number;
+  pageSize?: number;
+};
+
+function assertOk(response: Response, error: unknown, fallback: string): void {
+  if (!response.ok) {
+    throw new ApiRequestError(
+      readApiErrorMessage(error) ??
+        (response.status === 401
+          ? "Требуется авторизация"
+          : response.status === 403
+            ? "Недостаточно прав"
+            : fallback),
+      response.status,
+    );
+  }
+}
+
+export async function fetchAdminTitles(
+  query: AdminTitlesQuery = {},
+): Promise<AdminTitleListResponse> {
+  const { data, error, response } = await getBrowserApiClient().GET(
+    "/api/v1/admin/titles",
+    {
+      params: { query },
+      cache: "no-store",
+    },
+  );
+
+  assertOk(response, error, "Не удалось загрузить тайтлы");
+
+  if (!data) {
+    throw new ApiRequestError(
+      "API вернул пустой ответ списка тайтлов",
+      response.status,
+    );
+  }
+
+  return data;
+}
+
+export async function fetchAdminTitle(id: string): Promise<AdminTitle> {
+  const { data, error, response } = await getBrowserApiClient().GET(
+    "/api/v1/admin/titles/{id}",
+    {
+      params: { path: { id } },
+      cache: "no-store",
+    },
+  );
+
+  assertOk(response, error, "Не удалось загрузить тайтл");
+
+  if (!data) {
+    throw new ApiRequestError(
+      "API вернул пустой ответ тайтла",
+      response.status,
+    );
+  }
+
+  return data;
+}
+
+export async function createAdminTitle(
+  input: CreateAdminTitleInput,
+): Promise<AdminTitle> {
+  const { data, error, response } = await getBrowserApiClient().POST(
+    "/api/v1/admin/titles",
+    { body: input },
+  );
+
+  assertOk(response, error, "Не удалось создать тайтл");
+
+  if (!data) {
+    throw new ApiRequestError(
+      "API вернул пустой ответ при создании тайтла",
+      response.status,
+    );
+  }
+
+  return data;
+}
+
+export async function updateAdminTitle(
+  id: string,
+  input: UpdateAdminTitleInput,
+): Promise<AdminTitle> {
+  const { data, error, response } = await getBrowserApiClient().PATCH(
+    "/api/v1/admin/titles/{id}",
+    {
+      params: { path: { id } },
+      body: input,
+    },
+  );
+
+  assertOk(response, error, "Не удалось сохранить тайтл");
+
+  if (!data) {
+    throw new ApiRequestError(
+      "API вернул пустой ответ при сохранении тайтла",
+      response.status,
+    );
+  }
+
+  return data;
+}
+
+export async function deleteAdminTitle(id: string): Promise<void> {
+  const { error, response } = await getBrowserApiClient().DELETE(
+    "/api/v1/admin/titles/{id}",
+    {
+      params: { path: { id } },
+    },
+  );
+
+  assertOk(response, error, "Не удалось удалить тайтл");
+}
