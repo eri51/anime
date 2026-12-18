@@ -42,7 +42,7 @@
   }
 }
 
-.statusReady {
+.statusActive {
   color: var(--site-ink);
   border-color: color-mix(in srgb, var(--site-ink) 34%, transparent);
 
@@ -50,10 +50,6 @@
     background: var(--site-accent);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--site-accent) 20%, transparent);
   }
-}
-
-.statusSoon {
-  color: var(--site-muted);
 }
 
 .infoBody {
@@ -88,14 +84,14 @@
   text-wrap: balance;
 }
 
-.rating {
+.progress {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
   gap: 7px;
 }
 
-.ratingValue {
+.progressValue {
   color: var(--site-accent);
   font-family: var(--font-display);
   font-size: clamp(3rem, 4.4vw, 4.2rem);
@@ -104,13 +100,13 @@
   line-height: 0.82;
 }
 
-.ratingDenom {
+.progressDenom {
   color: var(--site-muted);
   font-family: var(--font-mono);
   font-size: 0.72rem;
 }
 
-.ratingLabel {
+.progressLabel {
   margin-left: auto;
   color: var(--site-muted);
   @include kicker;
@@ -118,17 +114,25 @@
   letter-spacing: 0.12em;
 }
 
-.ratingBar {
+.progressBar {
   height: 2px;
-  margin: 14px 0 clamp(18px, 2vw, 24px);
+  margin: 14px 0 10px;
   overflow: hidden;
   background: var(--site-line);
 }
 
-.ratingBarFill {
+.progressBarFill {
   display: block;
   height: 100%;
   background: var(--site-accent);
+}
+
+.activityAt {
+  margin-bottom: clamp(18px, 2vw, 24px);
+  color: var(--site-muted);
+  @include kicker;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
 }
 
 .infoLogline {
@@ -202,19 +206,6 @@
       transform: translate(2px, -2px);
     }
   }
-}
-
-.ctaDisabled {
-  display: inline-flex;
-  align-items: center;
-  padding: 14px 19px;
-  border: 1px dashed color-mix(in srgb, var(--site-muted) 55%, transparent);
-  color: var(--site-muted);
-  font-family: var(--font-mono);
-  font-size: 0.63rem;
-  letter-spacing: 0.12em;
-  line-height: 1;
-  text-transform: uppercase;
 }
 
 .infoFormat {

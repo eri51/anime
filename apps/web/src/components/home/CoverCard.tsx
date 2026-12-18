@@ -1,6 +1,7 @@
-import type { TitleSummary as Title } from "@/lib/api-types";
+import Link from "next/link";
+
 import { CoverArt } from "@/components/media/CoverArt";
-import { formatScore } from "@/lib/format";
+import type { TitleSummary as Title } from "@/lib/api-types";
 import styles from "./CoverCard.module.scss";
 
 type CoverCardProps = {
@@ -9,22 +10,18 @@ type CoverCardProps = {
 };
 
 export function CoverCard({ title, active }: CoverCardProps) {
-  const score = formatScore(title.editorialReview.score);
-
   return (
-    <article
+    <Link
+      href={`/title/${title.slug}`}
       className={styles.card}
       data-active={active || undefined}
-      data-status={title.exhibitStatus}
-      aria-label={`${title.title}, оценка ${score} из 10`}
+      data-deck-drag
+      draggable={false}
+      aria-label={`Открыть страницу «${title.title}»`}
     >
       <div className={styles.art}>
         <CoverArt title={title} />
       </div>
-
-      {title.exhibitStatus === "IN_PROGRESS" ? (
-        <span className={styles.badge}>в работе</span>
-      ) : null}
-    </article>
+    </Link>
   );
 }

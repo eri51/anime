@@ -1,4 +1,5 @@
 .card {
+  display: block;
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
@@ -29,20 +30,4 @@
 
 .card:hover .art > * {
   filter: brightness(1.05) saturate(1.03);
-}
-
-.badge {
-  position: absolute;
-  z-index: 2;
-  top: 42px;
-  right: 14px;
-  padding: 6px 9px;
-  background: var(--site-ink);
-  color: var(--site-bg);
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  line-height: 1;
-  text-transform: uppercase;
 }

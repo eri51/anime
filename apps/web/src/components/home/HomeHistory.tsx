@@ -4,66 +4,65 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { SectionLabel } from "@/components/kit/SectionLabel";
-import type { TitleSummary } from "@/lib/api-types";
-import { fetchShelfTitles } from "@/lib/catalog-browser";
-import { isExhibitReady } from "@/lib/format";
+import type { LibraryEntry } from "@/lib/api-types";
+import { fetchMyLibrary } from "@/lib/me-client";
 import { withNextPath } from "@/lib/next-path";
 import { useViewer } from "@/lib/use-viewer";
-import { TitleShelf } from "./TitleShelf";
+import { HistoryDeck } from "./HistoryDeck";
 import styles from "./HomeView.module.scss";
 
-type ShelfNoticeMode = "loading" | "anonymous" | "error" | "empty";
+const HISTORY_LIMIT = 6;
 
-type ShelfNoticeProps = {
-  mode: ShelfNoticeMode;
+type HistoryNoticeMode = "loading" | "anonymous" | "error" | "empty";
+
+type HistoryNoticeProps = {
+  mode: HistoryNoticeMode;
   message?: string;
   onRetry?: () => void;
 };
 
-const NOTICE_META: Record<ShelfNoticeMode, string> = {
+const NOTICE_META: Record<HistoryNoticeMode, string> = {
   loading: "проверяем билет",
   anonymous: "после входа",
   error: "недоступна",
   empty: "пока пусто",
 };
 
-function ShelfNotice({ mode, message, onRetry }: ShelfNoticeProps) {
-  const hint =
-    mode === "anonymous"
-      ? "Колода открывается после входа. Популярные аниме и свежие обновления — ниже, для всех."
-      : mode === "loading"
-        ? "Проверяем билет и собираем полку."
-        : mode === "error"
-          ? "Не удалось загрузить личную витрину."
-          : "На полке пока нет тайтлов.";
+const NOTICE_HINTS: Record<HistoryNoticeMode, string> = {
+  loading: "Проверяем билет и загружаем историю.",
+  anonymous: "Войдите, чтобы увидеть последние тайтлы с отметкой о прогрессе.",
+  error: "Не удалось загрузить историю.",
+  empty: "История пока пуста — отметьте прогресс на странице тайтла.",
+};
 
+function HistoryNotice({ mode, message, onRetry }: HistoryNoticeProps) {
   return (
-    <section className={styles.shelf} id="shelf" aria-labelledby="shelf-title">
+    <section className={styles.shelf} id="history" aria-labelledby="history-title">
       <SectionLabel
         variant="home"
         number="01"
-        label="Полка"
+        label="История"
         meta={NOTICE_META[mode]}
       />
 
       <div className={styles.shelfHead}>
-        <h2 className={styles.shelfTitle} id="shelf-title">
-          Витрина <span>впечатлений</span>
+        <h2 className={styles.shelfTitle} id="history-title">
+          История <span>просмотров</span>
         </h2>
-        <p className={styles.shelfHint}>{hint}</p>
+        <p className={styles.shelfHint}>{NOTICE_HINTS[mode]}</p>
       </div>
 
       <div className={styles.shelfGate}>
         {mode === "anonymous" ? (
           <>
             <div className={styles.shelfGateCopy}>
-              <p className={styles.shelfGateKicker}>Личная колода</p>
+              <p className={styles.shelfGateKicker}>Личная история</p>
               <p className={styles.shelfGateTitle}>
-                Колода доступна после входа
+                История доступна после входа
               </p>
               <p className={styles.shelfGateText}>
-                Войдите, чтобы открыть витрину в том же порядке. Для гостей
-                остаются популярные аниме и недавние обновления ниже.
+                Она собирается из ваших отметок о прогрессе в коллекции:
+                последние просмотренные тайтлы — сверху.
               </p>
             </div>
             <div className={styles.shelfGateActions}>
@@ -84,9 +83,9 @@ function ShelfNotice({ mode, message, onRetry }: ShelfNoticeProps) {
         ) : mode === "error" ? (
           <>
             <div className={styles.shelfGateCopy}>
-              <p className={styles.shelfGateKicker}>Личная колода</p>
+              <p className={styles.shelfGateKicker}>Личная история</p>
               <p className={styles.shelfGateTitle}>
-                {message ?? "Не удалось загрузить витрину"}
+                {message ?? "Не удалось загрузить историю"}
               </p>
             </div>
             {onRetry ? (
@@ -104,8 +103,14 @@ function ShelfNotice({ mode, message, onRetry }: ShelfNoticeProps) {
         ) : mode === "empty" ? (
           <>
             <div className={styles.shelfGateCopy}>
-              <p className={styles.shelfGateKicker}>Личная колода</p>
-              <p className={styles.shelfGateTitle}>Полка пока пуста</p>
+              <p className={styles.shelfGateKicker}>Личная история</p>
+              <p className={styles.shelfGateTitle}>
+                Здесь появятся просмотренные тайтлы
+              </p>
+              <p className={styles.shelfGateText}>
+                Откройте страницу тайтла и отметьте текущий эпизод или главу —
+                запись сразу попадёт в историю.
+              </p>
             </div>
             <div className={styles.shelfGateActions}>
               <Link href="/catalog" className={styles.shelfGatePrimary}>
@@ -123,9 +128,9 @@ function ShelfNotice({ mode, message, onRetry }: ShelfNoticeProps) {
   );
 }
 
-export function HomeShelf() {
+export function HomeHistory() {
   const viewer = useViewer();
-  const [titles, setTitles] = useState<TitleSummary[] | null>(null);
+  const [entries, setEntries] = useState<LibraryEntry[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
 
@@ -133,25 +138,25 @@ export function HomeShelf() {
     if (viewer === undefined) return;
 
     if (viewer === null) {
-      setTitles(null);
+      setEntries(null);
       setError(null);
       return;
     }
 
     let active = true;
-    setTitles(null);
+    setEntries(null);
     setError(null);
 
-    fetchShelfTitles()
+    fetchMyLibrary()
       .then((items) => {
-        if (active) setTitles(items);
+        if (active) setEntries(items);
       })
       .catch((loadError: unknown) => {
         if (!active) return;
         setError(
           loadError instanceof Error
             ? loadError.message
-            : "Не удалось загрузить личную витрину",
+            : "Не удалось загрузить историю",
         );
       });
 
@@ -161,16 +166,16 @@ export function HomeShelf() {
   }, [viewer, attempt]);
 
   if (viewer === null) {
-    return <ShelfNotice mode="anonymous" />;
+    return <HistoryNotice mode="anonymous" />;
   }
 
   if (viewer === undefined) {
-    return <ShelfNotice mode="loading" />;
+    return <HistoryNotice mode="loading" />;
   }
 
   if (error) {
     return (
-      <ShelfNotice
+      <HistoryNotice
         mode="error"
         message={error}
         onRetry={() => setAttempt((value) => value + 1)}
@@ -178,17 +183,24 @@ export function HomeShelf() {
     );
   }
 
-  if (!titles) {
-    return <ShelfNotice mode="loading" />;
+  if (!entries) {
+    return <HistoryNotice mode="loading" />;
   }
 
-  if (titles.length === 0) {
-    return <ShelfNotice mode="empty" />;
+  const history = entries
+    .filter(
+      (entry) =>
+        entry.status !== "PLANNED" || (entry.progress ?? 0) > 0,
+    )
+    .sort(
+      (left, right) =>
+        Date.parse(right.updatedAt) - Date.parse(left.updatedAt),
+    )
+    .slice(0, HISTORY_LIMIT);
+
+  if (history.length === 0) {
+    return <HistoryNotice mode="empty" />;
   }
 
-  const exhibitCount = titles.filter((title) =>
-    isExhibitReady(title.exhibitStatus),
-  ).length;
-
-  return <TitleShelf titles={titles} exhibitCount={exhibitCount} />;
+  return <HistoryDeck entries={history} />;
 }

@@ -1,25 +1,18 @@
-import { HomeCatalogSection } from "@/components/home/HomeCatalogSection";
 import { HomeFooter } from "@/components/home/HomeFooter";
 import { HomeHeader } from "@/components/home/HomeHeader";
 import { HomeHero } from "@/components/home/HomeHero";
+import { HomeHistory } from "@/components/home/HomeHistory";
 import { HomeManifesto } from "@/components/home/HomeManifesto";
 import { HomeMarquee } from "@/components/home/HomeMarquee";
-import { HomeShelf } from "@/components/home/HomeShelf";
 import type { TitleSummary as Title } from "@/lib/api-types";
 import { formatScore } from "@/lib/format";
 import styles from "./HomeView.module.scss";
 
 type HomeViewProps = {
   titles: Title[];
-  popularTitles: Title[];
-  recentTitles: Title[];
 };
 
-export function HomeView({
-  titles,
-  popularTitles,
-  recentTitles,
-}: HomeViewProps) {
+export function HomeView({ titles }: HomeViewProps) {
   if (titles.length === 0) return null;
 
   const exhibitCount = titles.filter(
@@ -39,9 +32,7 @@ export function HomeView({
         averageScore={averageScore}
       />
       <HomeMarquee />
-      <HomeShelf />
-      <HomeCatalogSection number="02" variant="popular" titles={popularTitles} />
-      <HomeCatalogSection number="03" variant="updated" titles={recentTitles} />
+      <HomeHistory />
       <HomeManifesto />
       <HomeFooter />
     </main>

@@ -236,7 +236,9 @@ export function useDeck({
       const target = event.target;
       if (
         target instanceof Element &&
-        target.closest("a, button, input, textarea, select, [data-deck-no-drag]")
+        target.closest(
+          "button, input, textarea, select, [data-deck-no-drag], a:not([data-deck-drag])",
+        )
       ) {
         return;
       }

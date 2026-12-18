@@ -8,7 +8,7 @@ export function HomeManifesto() {
     <section className={styles.manifesto} aria-labelledby="manifesto-title">
       <SectionLabel
         variant="home"
-        number="04"
+        number="02"
         label="Манифест"
         meta="как это устроено"
       />

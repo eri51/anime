@@ -62,10 +62,15 @@ try {
 
   await open("/");
   step = "home/public-gate";
-  await page.getByText("Колода доступна после входа", { exact: true }).waitFor();
+  await page.getByText("История доступна после входа", { exact: true }).waitFor();
   assert(
-    (await page.getByRole("region", { name: "Полка тайтлов" }).count()) === 0,
-    "гостю колода не показывается",
+    (await page.getByRole("region", { name: "Колода истории" }).count()) === 0,
+    "гостю история не показывается",
+  );
+  assert(
+    (await page.getByRole("list", { name: "Популярные аниме" }).count()) === 0 &&
+      (await page.getByRole("list", { name: "Недавно обновлённые" }).count()) === 0,
+    "отдельных публичных подборок на главной нет",
   );
   const homeHeader = page.locator("header").first();
   await homeHeader.getByRole("link", { name: "Войти", exact: true }).waitFor();
@@ -81,64 +86,7 @@ try {
   );
   await shot("verify-home-guest");
 
-  step = "home/public-collections";
-  const popularFromApi = await (
-    await fetch(`${BASE}/api/v1/titles?kind=ANIME&sort=popularity&pageSize=6`)
-  ).json();
-  const recentFromApi = await (
-    await fetch(`${BASE}/api/v1/titles?kind=ANIME&sort=updated&pageSize=6`)
-  ).json();
-  const popularList = page.getByRole("list", { name: "Популярные аниме" });
-  const recentList = page.getByRole("list", { name: "Недавно обновлённые" });
-  await popularList.waitFor();
-  assert(
-    (await popularList.locator("> li").count()) === popularFromApi.items.length,
-    "популярных аниме столько же, сколько в API",
-  );
-  assert(
-    (await recentList.locator("> li").count()) === recentFromApi.items.length,
-    "недавно обновлённых столько же, сколько в API",
-  );
-  const popularFirst = (
-    await popularList.locator("> li").first().locator("h3").textContent()
-  )
-    ?.trim()
-    .toLowerCase();
-  const recentFirst = (
-    await recentList.locator("> li").first().locator("h3").textContent()
-  )
-    ?.trim()
-    .toLowerCase();
-  assert(
-    popularFirst === popularFromApi.items[0].title.toLowerCase(),
-    "популярные упорядочены по популярности",
-  );
-  assert(
-    recentFirst === recentFromApi.items[0].title.toLowerCase(),
-    "недавно обновлённые упорядочены по дате",
-  );
-
-  step = "home/section-order";
-  const publicOrder = await page.evaluate(() => {
-    const shelf = document.getElementById("shelf");
-    const popular = document.querySelector(
-      'section[aria-labelledby="home-popular-title"]',
-    );
-    const recent = document.querySelector(
-      'section[aria-labelledby="home-updated-title"]',
-    );
-    const top = (element) =>
-      element ? element.getBoundingClientRect().top + window.scrollY : null;
-    return [top(shelf), top(popular), top(recent)];
-  });
-  assert(
-    publicOrder.every((value) => typeof value === "number") &&
-      publicOrder[0] < publicOrder[1] &&
-      publicOrder[1] < publicOrder[2],
-    "порядок: колода → популярные → недавно обновлённые",
-  );
-
-  /* ————— Колода после входа ————— */
+  /* ————— История после входа ————— */
 
   authContext = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
@@ -152,6 +100,41 @@ try {
     if (message.type() === "error") errors.push(message.text());
   });
   authPage.on("pageerror", (error) => errors.push(error.message));
+
+  const historyCatalog = await (
+    await fetch(`${BASE}/api/v1/titles?pageSize=100`)
+  ).json();
+  const titlesBySlug = new Map(
+    historyCatalog.items.map((title) => [title.slug, title]),
+  );
+  const historyEntries = [
+    ["spirited-away", "PLANNED", null, "2026-12-18T12:00:00.000Z"],
+    ["death-note", "IN_PROGRESS", 12, "2026-12-18T11:00:00.000Z"],
+    ["evangelion", "IN_PROGRESS", 8, "2026-12-18T10:00:00.000Z"],
+    ["frieren", "COMPLETED", 28, "2026-12-17T09:00:00.000Z"],
+    ["attack-on-titan", "ON_HOLD", 5, "2026-12-16T09:00:00.000Z"],
+    ["steins-gate", "DROPPED", 3, "2026-12-15T09:00:00.000Z"],
+    [
+      "fullmetal-alchemist-brotherhood",
+      "IN_PROGRESS",
+      10,
+      "2026-12-14T09:00:00.000Z",
+    ],
+  ].map(([slug, status, progress, updatedAt]) => {
+    const title = titlesBySlug.get(slug);
+    if (!title) throw new Error(`Unknown history title ${slug}`);
+    return {
+      id: `verify-${slug}`,
+      status,
+      progress,
+      startedAt: null,
+      finishedAt: null,
+      title,
+      rating: null,
+      updatedAt,
+    };
+  });
+
   await authPage.route("**/api/v1/auth/me", (route) =>
     route.fulfill({
       status: 200,
@@ -165,58 +148,110 @@ try {
       }),
     }),
   );
+  await authPage.route("**/api/v1/me/library", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ items: historyEntries }),
+    }),
+  );
 
   page = authPage;
   await open("/");
   const infoTitle = page.locator("aside h3");
-  const shelfDeck = page.getByRole("region", { name: "Полка тайтлов" });
-  await shelfDeck.waitFor({ timeout: 15000 });
+  const historyDeck = page.getByRole("region", {
+    name: "Колода истории",
+  });
+  await historyDeck.waitFor({ timeout: 15000 });
 
-  step = "home/deck-auth";
-  assert((await shelfDeck.count()) === 1, "колода доступна после входа");
-  assert((await textOf(infoTitle)).includes("евангелион"), "активный тайтл — Евангелион");
-  await shot("verify-home-initial");
-
-  step = "home/shelf";
-  const shelfFromApi = await (
-    await fetch(`${BASE}/api/v1/titles?onShelf=true&pageSize=100`)
-  ).json();
+  step = "home/history-auth";
+  assert((await historyDeck.count()) === 1, "история доступна после входа");
   assert(
-    (await page.locator('button[aria-label^="Перейти к тайтлу"]').count()) ===
-      shelfFromApi.meta.total,
-    "на главной только кураторская полка",
+    (await textOf(infoTitle)).includes("тетрадь смерти"),
+    "активный тайтл — последний просмотренный",
   );
+  assert(
+    (await page.locator('button[aria-label^="Перейти к тайтлу"]').count()) === 6,
+    "в истории только последние шесть тайтлов",
+  );
+  assert(
+    (await page
+      .locator("#history")
+      .getByText("Унесённые призраками", { exact: true })
+      .count()) === 0,
+    "планы без прогресса не попадают в историю",
+  );
+  const historyHrefs = await page.locator("#history a").evaluateAll((links) =>
+    links.map((link) => link.getAttribute("href")),
+  );
+  assert(
+    historyHrefs.length > 0 &&
+      historyHrefs.every((href) => href?.startsWith("/title/")),
+    "ссылки колоды ведут на страницы тайтлов",
+  );
+  const info = page.locator("aside");
+  assert(
+    (await info.getByText("Смотрю", { exact: true }).count()) === 1,
+    "в истории виден статус просмотра",
+  );
+  assert(
+    (await page
+      .locator('aside [aria-label="Прогресс: 12 из 37"]')
+      .count()) === 1,
+    "в истории виден прогресс",
+  );
+  await shot("verify-home-initial");
 
   step = "home/next";
   await page.getByRole("button", { name: "Следующий тайтл", exact: true }).click();
-  await until(async () => (await textOf(infoTitle)).includes("фрирен"), "инфо переключилось на Фрирен");
+  await until(async () => (await textOf(infoTitle)).includes("евангелион"), "инфо переключилось на Евангелион");
   await page.waitForTimeout(750);
   assert(
-    (await page.getByRole("link", { name: /Открыть экспонат/ }).getAttribute("href")) === "/exhibit/frieren",
-    "CTA ведёт на /exhibit/frieren",
+    (await page
+      .locator("aside")
+      .getByRole("link", { name: "Открыть страницу «Евангелион»" })
+      .getAttribute("href")) === "/title/evangelion",
+    "CTA ведёт на страницу тайтла",
   );
-  await shot("verify-home-frieren");
+  await shot("verify-home-history-next");
 
-  step = "home/upcoming";
-  await page.getByRole("button", { name: "Перейти к тайтлу 6: Монстр", exact: true }).click();
-  await until(async () => (await textOf(infoTitle)).includes("монстр"), "инфо переключилось на Монстр");
+  step = "home/history-last";
+  await page
+    .getByRole("button", {
+      name: "Перейти к тайтлу 6: Стальной алхимик: Братство",
+      exact: true,
+    })
+    .click();
+  await until(
+    async () => (await textOf(infoTitle)).includes("стальной алхимик"),
+    "инфо переключилось на Стального алхимика",
+  );
   await page.waitForTimeout(700);
-  assert((await page.getByRole("link", { name: /Открыть экспонат/ }).count()) === 0, "у тайтла в работе нет ссылки-CTA");
-  assert((await page.getByText("Экспонат в работе").count()) >= 1, "показан статус «Экспонат в работе»");
+  assert(
+    (await page
+      .locator("aside")
+      .getByRole("link", {
+        name: "Открыть страницу «Стальной алхимик: Братство»",
+      })
+      .getAttribute("href")) === "/title/fullmetal-alchemist-brotherhood",
+    "последняя запись истории ведёт на страницу тайтла",
+  );
 
   step = "home/keyboard";
-  await page.getByRole("button", { name: "Перейти к тайтлу 1: Евангелион", exact: true }).click();
-  await until(async () => (await textOf(infoTitle)).includes("евангелион"), "возврат к Евангелиону");
-  await shelfDeck.focus();
+  await page
+    .getByRole("button", { name: "Перейти к тайтлу 1: Тетрадь смерти", exact: true })
+    .click();
+  await until(async () => (await textOf(infoTitle)).includes("тетрадь смерти"), "возврат к Тетради смерти");
+  await historyDeck.focus();
   await page.keyboard.press("ArrowRight");
-  await until(async () => (await textOf(infoTitle)).includes("фрирен"), "ArrowRight → Фрирен");
+  await until(async () => (await textOf(infoTitle)).includes("евангелион"), "ArrowRight → Евангелион");
   await page.keyboard.press("End");
-  await until(async () => (await textOf(infoTitle)).includes("монстр"), "End → Монстр");
+  await until(async () => (await textOf(infoTitle)).includes("стальной алхимик"), "End → Стальной алхимик");
   await page.keyboard.press("Home");
-  await until(async () => (await textOf(infoTitle)).includes("евангелион"), "Home → Евангелион");
+  await until(async () => (await textOf(infoTitle)).includes("тетрадь смерти"), "Home → Тетрадь смерти");
 
   step = "home/drag";
-  const deckBox = await shelfDeck.boundingBox();
+  const deckBox = await historyDeck.boundingBox();
   if (!deckBox) throw new Error("deck bounding box not found");
   const centerY = deckBox.y + deckBox.height / 2;
   await page.mouse.move(deckBox.x + deckBox.width * 0.55, centerY);
@@ -227,19 +262,11 @@ try {
   }
   await page.mouse.up();
   await until(
-    async () => (await textOf(infoTitle)).includes("фрирен"),
-    "перетаскивание влево → Фрирен",
+    async () => (await textOf(infoTitle)).includes("евангелион"),
+    "перетаскивание влево → Евангелион",
   );
   await page.waitForTimeout(700);
   await shot("verify-home-dragged");
-
-  step = "home/open-cta";
-  await page.getByRole("button", { name: "Перейти к тайтлу 1: Евангелион", exact: true }).click();
-  await until(async () => (await textOf(infoTitle)).includes("евангелион"), "снова Евангелион");
-  assert(
-    (await page.getByRole("link", { name: /Открыть экспонат/ }).getAttribute("href")) === "/exhibit/evangelion",
-    "CTA колоды ведёт на /exhibit/evangelion",
-  );
 
   page = publicPage;
   await authContext.close();

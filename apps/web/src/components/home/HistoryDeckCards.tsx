@@ -5,30 +5,36 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Deck } from "@/components/kit/deck/Deck";
 import type { DeckApi } from "@/components/kit/deck/useDeck";
 import { CoverCard } from "@/components/home/CoverCard";
-import type { TitleSummary as Title } from "@/lib/api-types";
+import type { LibraryEntry } from "@/lib/api-types";
 import { cx } from "@/lib/cx";
-import { formatScore, padNumber } from "@/lib/format";
+import { padNumber } from "@/lib/format";
+import {
+  libraryProgressUnit,
+  libraryStatusLabel,
+} from "@/lib/library";
 import styles from "./HomeView.module.scss";
 
-type TitleShelfDeckProps = {
-  titles: Title[];
+type HistoryDeckCardsProps = {
+  entries: LibraryEntry[];
   deck: DeckApi;
 };
 
-export function TitleShelfDeck({ titles, deck }: TitleShelfDeckProps) {
+export function HistoryDeckCards({ entries, deck }: HistoryDeckCardsProps) {
   const reduced = useReducedMotion();
-  const active = titles[deck.index] ?? titles[0];
+  const active = entries[deck.index] ?? entries[0];
 
   if (!active) return null;
+
+  const activeTitle = active.title;
 
   return (
     <div className={styles.stage}>
       <AnimatePresence>
         <motion.div
-          key={`glow-${active.slug}`}
+          key={`glow-${activeTitle.slug}`}
           className={styles.stageGlow}
           style={{
-            background: `radial-gradient(circle at 50% 42%, ${active.theme.accent}66, transparent 62%)`,
+            background: `radial-gradient(circle at 50% 42%, ${activeTitle.theme.accent}66, transparent 62%)`,
           }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -40,7 +46,7 @@ export function TitleShelfDeck({ titles, deck }: TitleShelfDeckProps) {
 
       <AnimatePresence mode="popLayout">
         <motion.span
-          key={`watermark-${active.slug}`}
+          key={`watermark-${activeTitle.slug}`}
           className={styles.stageWatermark}
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.55 }}
@@ -54,18 +60,22 @@ export function TitleShelfDeck({ titles, deck }: TitleShelfDeckProps) {
 
       <Deck
         deck={deck}
-        items={titles}
-        getKey={(title) => title.slug}
-        label="Полка тайтлов"
+        items={entries}
+        getKey={(entry) => entry.title.slug}
+        label="Колода истории"
         className={styles.deck}
         effect="coverflow"
         slideWidth="clamp(246px, 62vw, 376px)"
         gap="clamp(16px, 2.4vw, 30px)"
-        getAnnouncement={(_, item) =>
-          `Тайтл ${deck.index + 1} из ${titles.length}: ${item.title}, оценка ${formatScore(item.editorialReview.score)} из 10.`
-        }
-        renderItem={(title, _index, cardActive) => (
-          <CoverCard title={title} active={cardActive} />
+        getAnnouncement={(_, entry) => {
+          const progress =
+            entry.progress !== null
+              ? `, ${entry.progress} ${libraryProgressUnit(entry.title.kind)}`
+              : "";
+          return `Запись ${deck.index + 1} из ${entries.length}: ${entry.title.title}, ${libraryStatusLabel(entry.status, entry.title.kind)}${progress}.`;
+        }}
+        renderItem={(entry, _index, cardActive) => (
+          <CoverCard title={entry.title} active={cardActive} />
         )}
       />
 
@@ -92,20 +102,20 @@ export function TitleShelfDeck({ titles, deck }: TitleShelfDeckProps) {
         </div>
 
         <p className={styles.counter} aria-hidden="true">
-          <span>{padNumber(deck.index + 1)}</span> / {padNumber(titles.length)}
+          <span>{padNumber(deck.index + 1)}</span> / {padNumber(entries.length)}
         </p>
 
         <div className={styles.ticks}>
-          {titles.map((title, index) => (
+          {entries.map((entry, index) => (
             <button
-              key={title.slug}
+              key={entry.title.slug}
               type="button"
               className={cx(
                 styles.tick,
                 index === deck.index && styles.tickActive,
               )}
               onClick={() => deck.goTo(index)}
-              aria-label={`Перейти к тайтлу ${index + 1}: ${title.title}`}
+              aria-label={`Перейти к тайтлу ${index + 1}: ${entry.title.title}`}
               aria-current={index === deck.index ? "true" : undefined}
             />
           ))}
