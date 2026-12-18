@@ -157,8 +157,6 @@ export function PublicCollectionView({
                       collectionStyles.grid,
                       view === "compact" && collectionStyles.gridCompact,
                       view === "list" && collectionStyles.gridList,
-                      view === "compact-list" &&
-                        collectionStyles.gridCompactList,
                     )}
                   >
                     {groupItems.map((entry) => (

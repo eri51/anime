@@ -13,10 +13,6 @@
   .gridCompact {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-
-  .gridList {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @include down($bp-md) {
@@ -69,11 +65,6 @@
 
   .gridCompact {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .cardList {
-    grid-template-columns: 72px minmax(0, 1fr);
-    padding: 12px;
   }
 
   .heroTitle {

@@ -1379,33 +1379,26 @@ try {
         .getAttribute("aria-current")) === "true",
     "компактные карточки каталога включаются и отмечены в переключателе",
   );
-  await page.getByRole("link", { name: "Список", exact: true }).click();
-  await page.waitForURL(/[?&]view=list(?:&|$)/);
+  const catalogViewLinks = page
+    .getByRole("navigation", { name: "Вид отображения каталога" })
+    .getByRole("link");
+  assert(
+    (await catalogViewLinks.count()) === 2 &&
+      (await catalogViewLinks.allTextContents()).join("|") ===
+        "Карточки|Компактные",
+    "каталог оставляет только карточки и компактные",
+  );
+  await open("/catalog?view=list");
   await until(
-    async () => (await catalogColumns()) === 1,
-    "список каталога включился",
+    async () => (await catalogColumns()) === 3,
+    "удалённый список каталога сбрасывается на карточки",
   );
   assert(
-    (await catalogColumns()) === 1 &&
+    (await catalogColumns()) === 3 &&
       (await page
-        .getByRole("link", { name: "Список", exact: true })
+        .getByRole("link", { name: "Карточки", exact: true })
         .getAttribute("aria-current")) === "true",
-    "список каталога включается и отмечен в переключателе",
-  );
-  await page
-    .getByRole("link", { name: "Компактный список", exact: true })
-    .click();
-  await page.waitForURL(/[?&]view=compact-list(?:&|$)/);
-  await until(
-    async () => (await catalogColumns()) === 1,
-    "компактный список каталога включился",
-  );
-  assert(
-    (await catalogColumns()) === 1 &&
-      (await page
-        .getByRole("link", { name: "Компактный список", exact: true })
-        .getAttribute("aria-current")) === "true",
-    "компактный список каталога включается и отмечен в переключателе",
+    "удалённый список каталога сбрасывается на карточки",
   );
 
   step = "catalog/empty";
@@ -1623,23 +1616,24 @@ try {
     async () => (await collectionColumns("IN_PROGRESS")) === 1,
     "список коллекции включился",
   );
-  assert(
-    (await collectionColumns("IN_PROGRESS")) === 1,
-    "список коллекции включается",
-  );
-  await collectionPage
-    .getByRole("button", { name: "Компактный список", exact: true })
-    .click();
-  await until(
-    async () => (await collectionColumns("IN_PROGRESS")) === 1,
-    "компактный список коллекции включился",
-  );
+  const collectionListButton = collectionPage.getByRole("button", {
+    name: "Список",
+    exact: true,
+  });
   assert(
     (await collectionColumns("IN_PROGRESS")) === 1 &&
-      (await collectionPage
-        .getByRole("button", { name: "Компактный список", exact: true })
-        .getAttribute("aria-pressed")) === "true",
-    "компактный список коллекции включается и отмечен в переключателе",
+      (await collectionListButton.getAttribute("aria-pressed")) === "true" &&
+      (await collectionGroup("IN_PROGRESS").locator("article").first().locator("h3").count()) ===
+        1 &&
+      (await collectionGroup("IN_PROGRESS").locator("article").first().locator("p").count()) ===
+        0,
+    "список коллекции включает одноколоночные строки без обложки и лишних блоков",
+  );
+  const collectionListRow = collectionGroup("IN_PROGRESS").locator("article").first();
+  assert(
+    (await collectionListRow.locator('[class*="listEpisodes"]').count()) === 1 &&
+      (await collectionListRow.locator('[class*="listScore"]').count()) === 1,
+    "список коллекции показывает эпизоды и оценку",
   );
 
   step = "collection/sort";
@@ -1664,6 +1658,13 @@ try {
   assert(
     (await collectionFirstTitle("IN_PROGRESS")) === "Тетрадь смерти",
     "сортировка по оценке работает внутри категории",
+  );
+  await collectionPage
+    .getByRole("button", { name: "Карточки", exact: true })
+    .click();
+  await until(
+    async () => (await collectionColumns("IN_PROGRESS")) === 2,
+    "коллекция вернулась к карточкам для быстрого прогресса",
   );
 
   step = "collection/progress";

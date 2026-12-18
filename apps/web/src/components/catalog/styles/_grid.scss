@@ -98,16 +98,6 @@
   gap: clamp(14px, 1.8vw, 24px);
 }
 
-.gridList {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-}
-
-.gridCompactList {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 6px;
-}
-
 .card {
   display: flex;
   flex-direction: column;
@@ -314,96 +304,6 @@
 .cardCompact .cardFooter {
   margin-top: 0;
   padding-top: 8px;
-}
-
-.cardList {
-  display: grid;
-  grid-template-columns: clamp(82px, 9vw, 116px) minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(14px, 1.8vw, 22px);
-  height: auto;
-  padding: 14px;
-  border: 1px solid var(--site-line);
-  background: color-mix(in srgb, var(--site-ink) 2.5%, transparent);
-}
-
-.cardList.cardLink:hover {
-  transform: none;
-}
-
-.cardList .cardBody {
-  gap: 6px;
-}
-
-.cardList .cardTitle {
-  font-size: clamp(1.25rem, 1.7vw, 1.55rem);
-}
-
-.cardList .cardTags {
-  margin-top: 0;
-}
-
-.cardList .cardFooter {
-  margin-top: 2px;
-}
-
-.cardCompactList {
-  display: grid;
-  gap: 0;
-  height: auto;
-  padding: 10px 14px;
-  border: 1px solid var(--site-line);
-  background: color-mix(in srgb, var(--site-ink) 2.5%, transparent);
-}
-
-.cardCompactList.cardLink:hover {
-  border-color: color-mix(in srgb, var(--site-ink) 30%, transparent);
-  transform: none;
-}
-
-.cardCompactList .cover,
-.cardCompactList .cardOriginal,
-.cardCompactList .cardRatingCount,
-.cardCompactList .cardLogline,
-.cardCompactList .cardTags,
-.cardCompactList .cardFooter {
-  display: none;
-}
-
-.cardCompactList .cardBody {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: 18px;
-  row-gap: 2px;
-}
-
-.cardCompactList .cardTitle {
-  grid-column: 1;
-  grid-row: 1;
-  overflow: hidden;
-  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
-  line-height: 1.1;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.cardCompactList .cardMeta {
-  grid-column: 1;
-  grid-row: 2;
-  justify-content: flex-start;
-  letter-spacing: 0.08em;
-}
-
-.cardCompactList .cardScore {
-  grid-column: 2;
-  grid-row: 1;
-  justify-self: end;
-  margin-top: 0;
-}
-
-.cardCompactList .cardScore > span {
-  font-size: 1.2rem;
 }
 
 .empty {

@@ -41,22 +41,24 @@ export function CollectionCard({
       : title.episodesCount > 0
         ? `${entry.progress} / ${title.episodesCount} ${libraryProgressUnit(title.kind)}`
         : `${entry.progress} ${libraryProgressUnit(title.kind)}`;
+  const episodesLabel = progress ?? title.episodes;
 
-  if (variant === "compact-list") {
+  if (variant === "list") {
     return (
-      <article className={cx(styles.card, styles.cardCompactList)}>
-        <div className={styles.compactListRow}>
+      <article className={cx(styles.card, styles.cardList)}>
+        <div className={styles.listRow}>
           {dragHandle ? (
-            <span className={styles.compactListDrag}>{dragHandle}</span>
+            <span className={styles.listDrag}>{dragHandle}</span>
           ) : null}
-          <h3 className={cx(styles.cardTitle, styles.compactListTitle)}>
+          <h3 className={cx(styles.cardTitle, styles.listTitle)}>
             <Link href={`/title/${title.slug}`} className={styles.cardTitleLink}>
               {title.title}
             </Link>
           </h3>
+          <span className={styles.listEpisodes}>{episodesLabel}</span>
           {entry.rating ? (
             <span
-              className={styles.compactListScore}
+              className={styles.listScore}
               aria-label={`${ratingLabel}: ${formatScore(entry.rating.overall)} из 10`}
             >
               <strong>{formatScore(entry.rating.overall)}</strong>
@@ -64,16 +66,13 @@ export function CollectionCard({
             </span>
           ) : (
             <span
-              className={styles.compactListScoreEmpty}
+              className={styles.listScoreEmpty}
               aria-label={`${ratingLabel}: нет оценки`}
             >
               —
             </span>
           )}
         </div>
-        {progressEditor ? (
-          <div className={styles.compactListProgress}>{progressEditor}</div>
-        ) : null}
       </article>
     );
   }
@@ -83,7 +82,6 @@ export function CollectionCard({
       className={cx(
         styles.card,
         variant === "compact" && styles.cardCompact,
-        variant === "list" && styles.cardList,
       )}
     >
       <div className={styles.cardCover}>

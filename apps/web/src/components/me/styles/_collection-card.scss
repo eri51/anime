@@ -48,63 +48,32 @@
   gap: 4px 8px;
 }
 
-.cardCompact .progressLabel,
-.cardList .progressLabel {
+.cardCompact .progressLabel {
   display: none;
 }
 
 .cardList {
-  grid-template-columns: clamp(72px, 7vw, 96px) minmax(0, 1fr);
-  gap: 14px;
-  padding: 12px 14px;
+  display: block;
+  height: auto;
+  padding: 10px 14px;
   border: 1px solid var(--site-line);
   background: color-mix(in srgb, var(--site-ink) 2.5%, transparent);
 }
 
-.cardList .cardBody {
-  gap: 6px;
-}
-
-.cardList .cardTitle {
-  font-size: clamp(1.15rem, 1.5vw, 1.45rem);
-}
-
-.cardList .cardOriginal,
-.cardList .personalMetrics {
-  display: none;
-}
-
-.cardList .cardPersonal {
-  margin-top: 0;
-  padding-top: 8px;
-}
-
-.cardList .personalScore strong {
-  font-size: 1.45rem;
-}
-
-.cardCompactList {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 6px;
-  padding: 9px 12px;
-  border: 1px solid var(--site-line);
-  background: color-mix(in srgb, var(--site-ink) 2.5%, transparent);
-}
-
-.compactListRow {
+.listRow {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  width: 100%;
   min-width: 0;
 }
 
-.compactListDrag {
+.listDrag {
   display: inline-flex;
   flex-shrink: 0;
 }
 
-.compactListTitle {
+.listTitle {
   flex: 1;
   min-width: 0;
   margin: 0;
@@ -115,18 +84,32 @@
   white-space: nowrap;
 }
 
-.compactListTitle .cardTitleLink {
+.listTitle .cardTitleLink {
   display: block;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.compactListScore {
+.listEpisodes {
+  flex: 0 0 auto;
+  min-width: 118px;
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.listScore {
   display: inline-flex;
-  flex-shrink: 0;
+  flex: 0 0 auto;
   align-items: baseline;
+  justify-content: flex-end;
   gap: 4px;
+  min-width: 64px;
   color: var(--site-accent);
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -140,24 +123,12 @@
   }
 }
 
-.compactListScoreEmpty {
-  flex-shrink: 0;
+.listScoreEmpty {
+  flex: 0 0 64px;
   color: var(--site-muted);
   font-family: var(--font-mono);
   font-size: 0.8rem;
-}
-
-.compactListProgress {
-  min-width: 0;
-}
-
-.cardCompactList .progressEditor {
-  padding-top: 0;
-  border-top: 0;
-}
-
-.cardCompactList .progressLabel {
-  display: none;
+  text-align: right;
 }
 
 .cardCover {

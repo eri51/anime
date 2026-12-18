@@ -8,7 +8,7 @@ import {
 } from "@/lib/catalog-query";
 import { cx } from "@/lib/cx";
 import {
-  DISPLAY_MODES,
+  CATALOG_DISPLAY_MODES,
   DISPLAY_MODE_LABELS,
 } from "@/lib/display-mode";
 import { padNumber } from "@/lib/format";
@@ -74,7 +74,7 @@ export function CatalogView({ titles, meta, facets, query }: CatalogViewProps) {
                 className={styles.viewSwitch}
                 aria-label="Вид отображения каталога"
               >
-                {DISPLAY_MODES.map((mode) => (
+                {CATALOG_DISPLAY_MODES.map((mode) => (
                   <Link
                     key={mode}
                     href={buildCatalogHref(query, { view: mode })}
@@ -96,8 +96,6 @@ export function CatalogView({ titles, meta, facets, query }: CatalogViewProps) {
               className={cx(
                 styles.grid,
                 query.view === "compact" && styles.gridCompact,
-                query.view === "list" && styles.gridList,
-                query.view === "compact-list" && styles.gridCompactList,
               )}
               aria-label="Результаты каталога"
             >

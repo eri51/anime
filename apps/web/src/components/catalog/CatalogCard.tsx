@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CoverArt } from "@/components/media/CoverArt";
 import type { TitleSummary } from "@/lib/api-types";
 import { cx } from "@/lib/cx";
-import type { DisplayMode } from "@/lib/display-mode";
+import type { CatalogDisplayMode } from "@/lib/display-mode";
 import {
   formatScore,
   formatTitleFormat,
@@ -14,7 +14,7 @@ import styles from "./CatalogView.module.scss";
 
 type CatalogCardProps = {
   title: TitleSummary;
-  variant?: DisplayMode;
+  variant?: CatalogDisplayMode;
 };
 
 export function CatalogCard({ title, variant = "cards" }: CatalogCardProps) {
@@ -29,8 +29,6 @@ export function CatalogCard({ title, variant = "cards" }: CatalogCardProps) {
         styles.card,
         styles.cardLink,
         variant === "compact" && styles.cardCompact,
-        variant === "list" && styles.cardList,
-        variant === "compact-list" && styles.cardCompactList,
       )}
       aria-label={`Открыть страницу «${title.title}»`}
     >
