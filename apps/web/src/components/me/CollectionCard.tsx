@@ -55,7 +55,11 @@ export function CollectionCard({
               {title.title}
             </Link>
           </h3>
-          <span className={styles.listEpisodes}>{episodesLabel}</span>
+          {progressEditor ? (
+            <div className={styles.listEpisodesEditor}>{progressEditor}</div>
+          ) : (
+            <span className={styles.listEpisodes}>{episodesLabel}</span>
+          )}
           {entry.rating ? (
             <span
               className={styles.listScore}

@@ -1631,9 +1631,10 @@ try {
   );
   const collectionListRow = collectionGroup("IN_PROGRESS").locator("article").first();
   assert(
-    (await collectionListRow.locator('[class*="listEpisodes"]').count()) === 1 &&
+    (await collectionListRow.locator('[class*="listEpisodesEditor"]').count()) === 1 &&
+      (await collectionListRow.getByRole("textbox", { name: /Просмотрено эпизодов:/ }).count()) === 1 &&
       (await collectionListRow.locator('[class*="listScore"]').count()) === 1,
-    "список коллекции показывает эпизоды и оценку",
+    "список коллекции позволяет редактировать эпизоды и показывает оценку",
   );
 
   step = "collection/sort";
