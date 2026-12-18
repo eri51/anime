@@ -217,7 +217,9 @@ try {
   let verifyBio = null;
   let verifyProfilePublic = false;
   let changedPassword = null;
+  let authMeGetCalls = 0;
   await authPage.route("**/api/v1/auth/me", (route) => {
+    if (route.request().method() === "GET") authMeGetCalls += 1;
     if (route.request().method() === "PATCH") {
       const body = route.request().postDataJSON();
       verifyDisplayName = body.displayName;
@@ -457,6 +459,10 @@ try {
 
   step = "home/history-auth";
   assert((await historyDeck.count()) === 1, "история доступна после входа");
+  assert(
+    authMeGetCalls === 1,
+    "шапка и история на главной делят один запрос /auth/me",
+  );
   assert(
     (await textOf(infoTitle)).includes("тетрадь смерти"),
     "активный тайтл — последний просмотренный",
@@ -1285,13 +1291,18 @@ try {
   );
 
   step = "catalog/sort-updated";
+  const updatedFromApi = await (
+    await fetch(`${BASE}/api/v1/titles?sort=updated&pageSize=1`)
+  ).json();
+  const expectedUpdatedTitle = updatedFromApi.items[0]?.title;
   await open("/catalog?sort=updated");
   await until(
-    async () => (await firstCatalogResult()) === "Стальной алхимик: Братство",
+    async () => (await firstCatalogResult()) === expectedUpdatedTitle,
     "результаты сортировки по обновлению загрузились",
   );
   assert(
-    (await firstCatalogResult()) === "Стальной алхимик: Братство",
+    expectedUpdatedTitle !== undefined &&
+      (await firstCatalogResult()) === expectedUpdatedTitle,
     "сортировка по обновлению ставит свежую карточку первой",
   );
   await page

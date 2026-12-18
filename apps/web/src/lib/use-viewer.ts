@@ -1,66 +1,30 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 import type { AuthUser } from "@/lib/api-types";
-import {
-  clearSessionHint,
-  fetchCurrentUser,
-  hasSessionHint,
-} from "@/lib/auth-client";
+import { useViewerStore, type ViewerState } from "@/lib/viewer-store";
 
-export type ViewerState = AuthUser | null | undefined;
-
-export const VIEWER_UPDATED_EVENT = "kadroteka:viewer-updated";
-
-export function notifyViewerUpdated(user: AuthUser): void {
-  window.dispatchEvent(
-    new CustomEvent<AuthUser>(VIEWER_UPDATED_EVENT, { detail: user }),
-  );
-}
+export type { ViewerState } from "@/lib/viewer-store";
 
 /**
  * undefined — сессия ещё проверяется, null — пользователь не вошёл.
- * Без hint-cookie сеть не дёргается: анонимные страницы остаются чистыми.
+ * Состояние общее для всех компонентов и кэшируется в Zustand.
  */
 export function useViewer(): ViewerState {
-  const [user, setUser] = useState<ViewerState>(undefined);
+  const viewer = useViewerStore((state) => state.viewer);
 
   useEffect(() => {
-    function handleViewerUpdated(event: Event) {
-      setUser((event as CustomEvent<AuthUser>).detail);
-    }
-
-    window.addEventListener(VIEWER_UPDATED_EVENT, handleViewerUpdated);
-    return () => {
-      window.removeEventListener(VIEWER_UPDATED_EVENT, handleViewerUpdated);
-    };
+    void useViewerStore.getState().ensureLoaded();
   }, []);
 
-  useEffect(() => {
-    let active = true;
+  return viewer;
+}
 
-    if (!hasSessionHint()) {
-      setUser(null);
-      return () => {
-        active = false;
-      };
-    }
+export function notifyViewerUpdated(user: AuthUser): void {
+  useViewerStore.getState().setViewer(user);
+}
 
-    fetchCurrentUser()
-      .then((currentUser) => {
-        if (!active) return;
-        if (!currentUser) clearSessionHint();
-        setUser(currentUser);
-      })
-      .catch(() => {
-        if (active) setUser(null);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  return user;
+export function clearViewer(): void {
+  useViewerStore.getState().clearViewer();
 }

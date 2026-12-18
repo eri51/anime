@@ -13,7 +13,7 @@ import {
 import { logout } from "@/lib/auth-client";
 import { cx } from "@/lib/cx";
 import { withNextPath } from "@/lib/next-path";
-import { useViewer } from "@/lib/use-viewer";
+import { clearViewer, useViewer } from "@/lib/use-viewer";
 import { UserAvatar } from "./UserAvatar";
 import styles from "./AuthMenu.module.scss";
 
@@ -70,6 +70,7 @@ export function AuthMenu({ compact = false }: AuthMenuProps) {
 
     try {
       await logout();
+      clearViewer();
       window.location.assign("/");
     } catch {
       setPending(false);
