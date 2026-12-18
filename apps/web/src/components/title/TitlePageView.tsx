@@ -16,7 +16,6 @@ import {
   formatScore,
   formatTitleFormat,
   isExhibitReady,
-  padNumber,
   pluralizeRu,
 } from "@/lib/format";
 import { splitParagraphs } from "@/lib/text";
@@ -46,7 +45,7 @@ export function TitlePageView({ title }: TitlePageViewProps) {
                 <CoverArt title={title} />
               </div>
               <p className={styles.coverMeta}>
-                № {padNumber(title.order)} · {formatTitleFormat(title.format)}
+                {formatTitleFormat(title.format)}
               </p>
             </div>
 

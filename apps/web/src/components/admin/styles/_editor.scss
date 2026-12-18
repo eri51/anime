@@ -97,27 +97,6 @@
   }
 }
 
-.checkboxField {
-  align-content: start;
-}
-
-.checkboxLine {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 42px;
-  color: var(--site-ink);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  line-height: 1.4;
-
-  input {
-    width: 16px;
-    height: 16px;
-    accent-color: var(--site-accent);
-  }
-}
-
 .repeater {
   display: grid;
   gap: 12px;

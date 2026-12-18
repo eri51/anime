@@ -26,22 +26,6 @@
   }
 }
 
-.defaultNumber {
-  position: absolute;
-  z-index: 0;
-  right: -3cqw;
-  bottom: 20cqw;
-  color: transparent;
-  font-family: var(--font-display);
-  font-size: 42cqw;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 0.78;
-  -webkit-text-stroke: 1px color-mix(in srgb, var(--t-ink) 18%, transparent);
-  pointer-events: none;
-  user-select: none;
-}
-
 .defaultBody {
   position: relative;
   z-index: 2;

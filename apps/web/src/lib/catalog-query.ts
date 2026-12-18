@@ -13,7 +13,6 @@ export const CATALOG_PAGE_SIZE = 24;
 export type CatalogStatusFilter = "ready" | "in_progress";
 
 export const CATALOG_SORT_LABELS: Record<CatalogSort, string> = {
-  shelf: "порядок полки",
   rating: "по рейтингу",
   popularity: "по популярности",
   title: "по алфавиту",
@@ -124,7 +123,7 @@ export function parseCatalogQuery(
   const rawAgeRating = firstParam(params.ageRating)?.toUpperCase();
   const ageRating = AGE_RATINGS.find((item) => item === rawAgeRating) ?? null;
   const rawSort = firstParam(params.sort)?.toLowerCase();
-  const sort = SORTS.find((item) => item === rawSort) ?? "shelf";
+  const sort = SORTS.find((item) => item === rawSort) ?? "popularity";
   const rawYear = Number.parseInt(firstParam(params.year) ?? "", 10);
   const year =
     Number.isFinite(rawYear) && rawYear >= 1900 && rawYear <= 2100
@@ -182,7 +181,7 @@ export function hasCatalogFilters(query: CatalogQueryState): boolean {
       query.airingStatus ||
       query.source ||
       query.ageRating ||
-      query.sort !== "shelf",
+      query.sort !== "popularity",
   );
 }
 
@@ -204,7 +203,7 @@ export function buildCatalogHref(
   if (next.season) params.set("season", next.season);
   if (next.year) params.set("year", String(next.year));
   if (next.format) params.set("format", next.format);
-  if (next.sort !== "shelf") params.set("sort", next.sort);
+  if (next.sort !== "popularity") params.set("sort", next.sort);
   if (next.page > 1) params.set("page", String(next.page));
 
   const searchString = params.toString();

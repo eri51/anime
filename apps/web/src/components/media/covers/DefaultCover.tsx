@@ -1,5 +1,5 @@
 import { cx } from "@/lib/cx";
-import { formatTitleFormat, padNumber } from "@/lib/format";
+import { formatTitleFormat } from "@/lib/format";
 import { themeVars } from "@/lib/theme";
 import styles from "../CoverArt.module.scss";
 import { CoverFoot, CoverMeta } from "./CoverParts";
@@ -15,10 +15,6 @@ export function DefaultCover({ title }: CoverProps) {
       aria-hidden="true"
     >
       <CoverMeta title={title} />
-
-      <span className={styles.defaultNumber} aria-hidden="true">
-        {padNumber(title.order)}
-      </span>
 
       <div className={styles.defaultBody}>
         <p className={styles.defaultKicker}>

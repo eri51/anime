@@ -47,7 +47,6 @@ const adminTitleListSelect = {
   format: true,
   publishStatus: true,
   exhibitStatus: true,
-  onShelf: true,
   episodesCount: true,
   catalogUpdatedAt: true,
   updatedAt: true,
@@ -141,13 +140,8 @@ export class AdminTitlesService {
         );
       }
 
-      const order =
-        dto.order ??
-        ((await tx.title.aggregate({ _max: { order: true } }))._max.order ?? 0) +
-          1;
-
       const title = await tx.title.create({
-        data: this.buildCreateData(dto, order),
+        data: this.buildCreateData(dto),
         select: { id: true },
       });
 
@@ -281,7 +275,6 @@ export class AdminTitlesService {
     return {
       ...toTitleDetail(title),
       publishStatus: title.publishStatus,
-      onShelf: title.onShelf,
       createdAt: title.createdAt.toISOString(),
       updatedAt: title.updatedAt.toISOString(),
     };
@@ -300,7 +293,6 @@ export class AdminTitlesService {
       format: title.format,
       publishStatus: title.publishStatus,
       exhibitStatus: title.exhibitStatus,
-      onShelf: title.onShelf,
       episodesCount: title.episodesCount,
       catalogUpdatedAt: formatDateOnly(title.catalogUpdatedAt),
       updatedAt: title.updatedAt.toISOString(),
@@ -310,7 +302,6 @@ export class AdminTitlesService {
 
   private buildCreateData(
     dto: CreateAdminTitleDto,
-    order: number,
   ): Prisma.TitleCreateInput {
     return {
       slug: dto.slug,
@@ -328,10 +319,8 @@ export class AdminTitlesService {
       source: dto.source ?? SourceType.ORIGINAL,
       popularity: dto.popularity ?? 0,
       logline: dto.logline,
-      order,
       publishStatus: dto.publishStatus ?? PublishStatus.DRAFT,
       exhibitStatus: dto.exhibitStatus ?? ExhibitStatus.IN_PROGRESS,
-      onShelf: dto.onShelf ?? false,
       coverImageUrl: dto.coverImageUrl ?? null,
       coverMotif: dto.coverMotif ?? CoverMotif.DEFAULT,
       catalogUpdatedAt: new Date(),
@@ -368,14 +357,12 @@ export class AdminTitlesService {
     if (dto.source !== undefined) data.source = dto.source;
     if (dto.popularity !== undefined) data.popularity = dto.popularity;
     if (dto.logline !== undefined) data.logline = dto.logline;
-    if (dto.order !== undefined) data.order = dto.order;
     if (dto.publishStatus !== undefined) {
       data.publishStatus = dto.publishStatus;
     }
     if (dto.exhibitStatus !== undefined) {
       data.exhibitStatus = dto.exhibitStatus;
     }
-    if (dto.onShelf !== undefined) data.onShelf = dto.onShelf;
     if (dto.coverImageUrl !== undefined) {
       data.coverImageUrl = dto.coverImageUrl;
     }

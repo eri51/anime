@@ -1058,6 +1058,10 @@ try {
     (await page.getByRole("link", { name: "Открыть страницу «Евангелион»" }).count()) === 1,
     "карточка ведёт на страницу тайтла",
   );
+  assert(
+    (await firstCatalogResult()) === "Ван-Пис",
+    "каталог по умолчанию сортируется по популярности",
+  );
   await shot("verify-catalog");
 
   step = "catalog/login-link";
@@ -1217,13 +1221,7 @@ try {
 
   step = "catalog/sort-rating";
   await open("/catalog");
-  const sortByRating = page.getByRole("combobox", {
-    name: "Сортировка",
-    exact: true,
-  });
-  await sortByRating.click();
-  await page.keyboard.press("ArrowDown");
-  await page.keyboard.press("Enter");
+  await chooseSelect("Сортировка", "по рейтингу");
   await page.getByRole("button", { name: "Применить", exact: true }).click();
   await page.waitForURL(/[?&]sort=rating(?:&|$)/);
   await until(
@@ -1247,10 +1245,12 @@ try {
   );
 
   step = "catalog/sort-popularity";
-  await open("/catalog");
+  await open("/catalog?sort=title");
   await chooseSelect("Сортировка", "по популярности");
   await page.getByRole("button", { name: "Применить", exact: true }).click();
-  await page.waitForURL(/[?&]sort=popularity(?:&|$)/);
+  await page.waitForURL(
+    (url) => url.pathname === "/catalog" && !url.searchParams.has("sort"),
+  );
   await until(
     async () => (await firstCatalogResult()) === "Ван-Пис",
     "результаты сортировки по популярности загрузились",
@@ -1629,7 +1629,6 @@ try {
               format: "TV_SERIES",
               publishStatus: "PUBLISHED",
               exhibitStatus: "READY",
-              onShelf: true,
               episodesCount: 26,
               catalogUpdatedAt: "2026-12-18",
               updatedAt: "2026-12-18T12:00:00.000Z",
@@ -1678,8 +1677,10 @@ try {
     .waitFor();
   assert(
     (await adminPage.getByLabel("Slug", { exact: true }).count()) === 1 &&
-      (await adminPage.getByRole("button", { name: "Создать тайтл", exact: true }).count()) === 1,
-    "админская форма нового тайтла открывается",
+      (await adminPage.getByRole("button", { name: "Создать тайтл", exact: true }).count()) === 1 &&
+      (await adminPage.getByText("Кураторская полка", { exact: true }).count()) === 0 &&
+      (await adminPage.getByText("Порядок на полке", { exact: true }).count()) === 0,
+    "админская форма нового тайтла открывается без полки и ручного порядка",
   );
 
   await adminPage.locator('input[type="file"]').first().setInputFiles({

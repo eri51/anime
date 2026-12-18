@@ -23,7 +23,7 @@ export function CatalogFilterForm({
 
       const trimmed = value.trim();
       if (!trimmed) continue;
-      if (name === "sort" && trimmed === "shelf") continue;
+      if (name === "sort" && trimmed === "popularity") continue;
 
       params.append(name, trimmed);
     }

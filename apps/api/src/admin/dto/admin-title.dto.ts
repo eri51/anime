@@ -13,9 +13,6 @@ export class AdminTitleDto extends TitleDetailDto {
   @ApiProperty({ enum: PublishStatus, example: PublishStatus.DRAFT })
   publishStatus!: PublishStatus;
 
-  @ApiProperty({ example: false })
-  onShelf!: boolean;
-
   @ApiProperty({ format: "date-time" })
   createdAt!: string;
 
@@ -50,9 +47,6 @@ export class AdminTitleListItemDto {
 
   @ApiProperty({ enum: ExhibitStatus, example: ExhibitStatus.IN_PROGRESS })
   exhibitStatus!: ExhibitStatus;
-
-  @ApiProperty({ example: false })
-  onShelf!: boolean;
 
   @ApiProperty({ example: 12 })
   episodesCount!: number;

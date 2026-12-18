@@ -43,10 +43,8 @@ type SeedEditorialReview = {
 type SeedTitle = {
   slug: string;
   kind: "ANIME" | "MANGA";
-  order: number;
   publishStatus: "DRAFT" | "PUBLISHED" | "ARCHIVED";
   exhibitStatus: "READY" | "IN_PROGRESS";
-  onShelf: boolean;
   coverImageUrl?: string | null;
   title: string;
   original: string;
@@ -103,10 +101,8 @@ function titleInput(title: SeedTitle) {
     source: title.source,
     popularity: title.popularity,
     logline: title.logline,
-    order: title.order,
     publishStatus: title.publishStatus,
     exhibitStatus: title.exhibitStatus,
-    onShelf: title.onShelf,
     coverImageUrl: title.coverImageUrl ?? null,
     coverMotif: title.coverMotif,
     catalogUpdatedAt: new Date(`${title.catalogUpdatedAt}T00:00:00.000Z`),

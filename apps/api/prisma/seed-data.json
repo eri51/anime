@@ -2,7 +2,6 @@
   "titles": [
     {
       "slug": "evangelion",
-      "order": 1,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "READY",
       "title": "Евангелион",
@@ -101,7 +100,6 @@
           "note": "Появляется как пауза между боями и говорит то, что остальные боятся сформулировать. Каору — не романтический спаситель, а зеркало."
         }
       ],
-      "onShelf": true,
       "coverImageUrl": null,
       "season": "FALL",
       "genres": [
@@ -123,7 +121,6 @@
     },
     {
       "slug": "frieren",
-      "order": 2,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "READY",
       "title": "Фрирен",
@@ -202,7 +199,6 @@
           "note": "Он не самый смелый, а самый честный про страх. Его сила начинается там, где заканчиваются красивые слова."
         }
       ],
-      "onShelf": true,
       "coverImageUrl": null,
       "season": "FALL",
       "genres": [
@@ -223,7 +219,6 @@
     },
     {
       "slug": "steins-gate",
-      "order": 3,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
       "title": "Врата Штейна",
@@ -254,7 +249,6 @@
         "axes": []
       },
       "characters": [],
-      "onShelf": true,
       "coverImageUrl": null,
       "season": "SPRING",
       "genres": [
@@ -275,7 +269,6 @@
     },
     {
       "slug": "attack-on-titan",
-      "order": 4,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
       "title": "Атака титанов",
@@ -306,7 +299,6 @@
         "axes": []
       },
       "characters": [],
-      "onShelf": true,
       "coverImageUrl": null,
       "season": "SPRING",
       "genres": [
@@ -328,7 +320,6 @@
     },
     {
       "slug": "cowboy-bebop",
-      "order": 5,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
       "title": "Ковбой Бибоп",
@@ -360,7 +351,6 @@
         "axes": []
       },
       "characters": [],
-      "onShelf": true,
       "coverImageUrl": null,
       "season": "SPRING",
       "genres": [
@@ -381,7 +371,6 @@
     },
     {
       "slug": "monster",
-      "order": 6,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
       "title": "Монстр",
@@ -412,7 +401,6 @@
         "axes": []
       },
       "characters": [],
-      "onShelf": true,
       "coverImageUrl": null,
       "season": "SPRING",
       "genres": [
@@ -434,10 +422,8 @@
     },
     {
       "slug": "fullmetal-alchemist-brotherhood",
-      "order": 7,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
-      "onShelf": false,
       "coverImageUrl": null,
       "title": "Стальной алхимик: Братство",
       "original": "Fullmetal Alchemist: Brotherhood",
@@ -488,10 +474,8 @@
     },
     {
       "slug": "death-note",
-      "order": 8,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
-      "onShelf": false,
       "coverImageUrl": null,
       "title": "Тетрадь смерти",
       "original": "Death Note",
@@ -541,10 +525,8 @@
     },
     {
       "slug": "one-piece",
-      "order": 9,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
-      "onShelf": false,
       "coverImageUrl": null,
       "title": "Ван-Пис",
       "original": "One Piece",
@@ -595,10 +577,8 @@
     },
     {
       "slug": "naruto",
-      "order": 10,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
-      "onShelf": false,
       "coverImageUrl": null,
       "title": "Наруто",
       "original": "Naruto",
@@ -647,10 +627,8 @@
     },
     {
       "slug": "hunter-x-hunter",
-      "order": 11,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
-      "onShelf": false,
       "coverImageUrl": null,
       "title": "Охотник × Охотник",
       "original": "Hunter × Hunter",
@@ -700,10 +678,8 @@
     },
     {
       "slug": "demon-slayer",
-      "order": 12,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
-      "onShelf": false,
       "coverImageUrl": null,
       "title": "Клинок, рассекающий демонов",
       "original": "Demon Slayer: Kimetsu no Yaiba",
@@ -754,10 +730,8 @@
     },
     {
       "slug": "jujutsu-kaisen",
-      "order": 13,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
-      "onShelf": false,
       "coverImageUrl": null,
       "title": "Магическая битва",
       "original": "Jujutsu Kaisen",
@@ -808,10 +782,8 @@
     },
     {
       "slug": "my-hero-academia",
-      "order": 14,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
-      "onShelf": false,
       "coverImageUrl": null,
       "title": "Моя геройская академия",
       "original": "My Hero Academia",
@@ -861,10 +833,8 @@
     },
     {
       "slug": "chainsaw-man",
-      "order": 15,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
-      "onShelf": false,
       "coverImageUrl": null,
       "title": "Человек-бензопила",
       "original": "Chainsaw Man",
@@ -913,10 +883,8 @@
     },
     {
       "slug": "spy-x-family",
-      "order": 16,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
-      "onShelf": false,
       "coverImageUrl": null,
       "title": "Семья шпиона",
       "original": "SPY×FAMILY",
@@ -967,10 +935,8 @@
     },
     {
       "slug": "code-geass",
-      "order": 17,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
-      "onShelf": false,
       "coverImageUrl": null,
       "title": "Код Гиас: Восставший Лелуш",
       "original": "Code Geass: Lelouch of the Rebellion",
@@ -1020,10 +986,8 @@
     },
     {
       "slug": "psycho-pass",
-      "order": 18,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
-      "onShelf": false,
       "coverImageUrl": null,
       "title": "Психопаспорт",
       "original": "Psycho-Pass",
@@ -1073,10 +1037,8 @@
     },
     {
       "slug": "fate-zero",
-      "order": 19,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
-      "onShelf": false,
       "coverImageUrl": null,
       "title": "Судьба/Зеро",
       "original": "Fate/Zero",
@@ -1126,10 +1088,8 @@
     },
     {
       "slug": "mob-psycho-100",
-      "order": 20,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
-      "onShelf": false,
       "coverImageUrl": null,
       "title": "Моб Психо 100",
       "original": "Mob Psycho 100",
@@ -1180,10 +1140,8 @@
     },
     {
       "slug": "vinland-saga",
-      "order": 21,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
-      "onShelf": false,
       "coverImageUrl": null,
       "title": "Сага о Винланде",
       "original": "Vinland Saga",
@@ -1234,10 +1192,8 @@
     },
     {
       "slug": "made-in-abyss",
-      "order": 22,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
-      "onShelf": false,
       "coverImageUrl": null,
       "title": "Созданный в Бездне",
       "original": "Made in Abyss",
@@ -1288,10 +1244,8 @@
     },
     {
       "slug": "dragon-ball-z",
-      "order": 23,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
-      "onShelf": false,
       "coverImageUrl": null,
       "title": "Драконий жемчуг Z",
       "original": "Dragon Ball Z",
@@ -1342,10 +1296,8 @@
     },
     {
       "slug": "berserk",
-      "order": 24,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
-      "onShelf": false,
       "coverImageUrl": null,
       "title": "Берсерк",
       "original": "Berserk",
@@ -1396,10 +1348,8 @@
     },
     {
       "slug": "your-name",
-      "order": 25,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
-      "onShelf": false,
       "coverImageUrl": null,
       "title": "Твоё имя",
       "original": "Kimi no Na wa.",
@@ -1449,10 +1399,8 @@
     },
     {
       "slug": "spirited-away",
-      "order": 26,
       "publishStatus": "PUBLISHED",
       "exhibitStatus": "IN_PROGRESS",
-      "onShelf": false,
       "coverImageUrl": null,
       "title": "Унесённые призраками",
       "original": "Sen to Chihiro no Kamikakushi",

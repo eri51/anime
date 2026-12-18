@@ -3,7 +3,6 @@ import { Type } from "class-transformer";
 import {
   ArrayMaxSize,
   IsArray,
-  IsBoolean,
   IsEnum,
   IsInt,
   IsNotEmpty,
@@ -257,15 +256,6 @@ export class CreateAdminTitleDto {
   @MaxLength(1000)
   logline!: string;
 
-  @ApiPropertyOptional({
-    minimum: 1,
-    description: "Позиция на полке. Если не указана, будет назначена следующей.",
-  })
-  @IsOptional()
-  @IsInt()
-  @Min(1)
-  order?: number;
-
   @ApiPropertyOptional({ enum: PublishStatus, default: PublishStatus.DRAFT })
   @IsOptional()
   @IsEnum(PublishStatus)
@@ -278,11 +268,6 @@ export class CreateAdminTitleDto {
   @IsOptional()
   @IsEnum(ExhibitStatus)
   exhibitStatus?: ExhibitStatus;
-
-  @ApiPropertyOptional({ default: false })
-  @IsOptional()
-  @IsBoolean()
-  onShelf?: boolean;
 
   @ApiPropertyOptional({
     type: String,

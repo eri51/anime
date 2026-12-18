@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 
-import { padNumber } from "@/lib/format";
 import styles from "../CoverArt.module.scss";
 import type { CoverProps } from "./types";
 
@@ -18,9 +17,7 @@ export function FrierenCover({ title }: CoverProps) {
 
       <div className={styles.friTop}>
         <span>{title.romaji}</span>
-        <span>
-          Exp. {padNumber(title.order)} — {title.year}
-        </span>
+        <span>{title.year}</span>
       </div>
 
       <div className={styles.friBody}>

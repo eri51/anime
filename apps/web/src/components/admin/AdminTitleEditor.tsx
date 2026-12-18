@@ -67,10 +67,8 @@ type TitleFormState = {
   ageRating: "G" | "PG" | "PG13" | "R" | "R18";
   source: "ORIGINAL" | "MANGA" | "LIGHT_NOVEL" | "VISUAL_NOVEL" | "NOVEL";
   popularity: string;
-  order: string;
   publishStatus: "DRAFT" | "PUBLISHED" | "ARCHIVED";
   exhibitStatus: "READY" | "IN_PROGRESS";
-  onShelf: boolean;
   coverImageUrl: string;
   coverMotif:
     | "DEFAULT"
@@ -181,10 +179,8 @@ function createEmptyForm(): TitleFormState {
     ageRating: "PG13",
     source: "ORIGINAL",
     popularity: "0",
-    order: "",
     publishStatus: "DRAFT",
     exhibitStatus: "IN_PROGRESS",
-    onShelf: false,
     coverImageUrl: "",
     coverMotif: "DEFAULT",
     logline: "",
@@ -219,10 +215,8 @@ function formFromTitle(title: AdminTitle): TitleFormState {
     ageRating: title.ageRating,
     source: title.source,
     popularity: String(title.popularity),
-    order: String(title.order),
     publishStatus: title.publishStatus,
     exhibitStatus: title.exhibitStatus,
-    onShelf: title.onShelf,
     coverImageUrl: title.coverImageUrl ?? "",
     coverMotif: title.coverMotif,
     logline: title.logline,
@@ -272,7 +266,6 @@ function buildPayload(form: TitleFormState): CreateAdminTitleInput {
     popularity: Number(form.popularity),
     publishStatus: form.publishStatus,
     exhibitStatus: form.exhibitStatus,
-    onShelf: form.onShelf,
     coverImageUrl: form.coverImageUrl.trim() || null,
     coverMotif: form.coverMotif,
     logline: form.logline.trim(),
@@ -302,10 +295,6 @@ function buildPayload(form: TitleFormState): CreateAdminTitleInput {
       imageUrl: character.imageUrl.trim() || null,
     })),
   };
-
-  if (form.order.trim() !== "") {
-    payload.order = Number(form.order);
-  }
 
   return payload;
 }
@@ -780,18 +769,6 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                   />
                 </label>
 
-                <label className={styles.field}>
-                  <span className={styles.label}>Порядок на полке</span>
-                  <input
-                    className={styles.input}
-                    type="number"
-                    min={1}
-                    value={form.order}
-                    placeholder="Автоматически"
-                    onChange={(event) => setField("order", event.target.value)}
-                  />
-                </label>
-
                 <label className={cx(styles.field, styles.wide)}>
                   <span className={styles.label}>Логлайн</span>
                   <textarea
@@ -876,19 +853,6 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                   preview="cover"
                 />
 
-                <label className={cx(styles.field, styles.checkboxField)}>
-                  <span className={styles.label}>Кураторская полка</span>
-                  <span className={styles.checkboxLine}>
-                    <input
-                      type="checkbox"
-                      checked={form.onShelf}
-                      onChange={(event) =>
-                        setField("onShelf", event.target.checked)
-                      }
-                    />
-                    Показывать в выборке onShelf
-                  </span>
-                </label>
               </div>
             </section>
 

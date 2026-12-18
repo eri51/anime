@@ -12,7 +12,6 @@ function mapTitleBase(record: TitleRecord): TitleDto {
     id: record.id,
     slug: record.slug,
     kind: record.kind,
-    order: record.order,
     title: record.title,
     original: record.original,
     romaji: record.romaji,

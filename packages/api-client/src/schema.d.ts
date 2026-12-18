@@ -525,8 +525,6 @@ export interface components {
              * @enum {string}
              */
             kind: "ANIME" | "MANGA";
-            /** @example 1 */
-            order: number;
             /** @example Евангелион */
             title: string;
             /** @example Neon Genesis Evangelion */
@@ -687,8 +685,6 @@ export interface components {
              * @enum {string}
              */
             kind: "ANIME" | "MANGA";
-            /** @example 1 */
-            order: number;
             /** @example Евангелион */
             title: string;
             /** @example Neon Genesis Evangelion */
@@ -967,8 +963,6 @@ export interface components {
              * @enum {string}
              */
             exhibitStatus: "READY" | "IN_PROGRESS";
-            /** @example false */
-            onShelf: boolean;
             /** @example 12 */
             episodesCount: number;
             /**
@@ -1003,8 +997,6 @@ export interface components {
              * @enum {string}
              */
             kind: "ANIME" | "MANGA";
-            /** @example 1 */
-            order: number;
             /** @example Евангелион */
             title: string;
             /** @example Neon Genesis Evangelion */
@@ -1099,8 +1091,6 @@ export interface components {
              * @enum {string}
              */
             publishStatus: "DRAFT" | "PUBLISHED" | "ARCHIVED";
-            /** @example false */
-            onShelf: boolean;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -1215,8 +1205,6 @@ export interface components {
             popularity: number;
             /** @example Краткое описание тайтла. */
             logline: string;
-            /** @description Позиция на полке. Если не указана, будет назначена следующей. */
-            order?: number;
             /**
              * @default DRAFT
              * @enum {string}
@@ -1227,8 +1215,6 @@ export interface components {
              * @enum {string}
              */
             exhibitStatus: "READY" | "IN_PROGRESS";
-            /** @default false */
-            onShelf: boolean;
             /** @example /covers/new-title.jpg */
             coverImageUrl?: string | null;
             /**
@@ -1311,8 +1297,6 @@ export interface components {
             popularity: number;
             /** @example Краткое описание тайтла. */
             logline?: string;
-            /** @description Позиция на полке. Если не указана, будет назначена следующей. */
-            order?: number;
             /**
              * @default DRAFT
              * @enum {string}
@@ -1323,8 +1307,6 @@ export interface components {
              * @enum {string}
              */
             exhibitStatus: "READY" | "IN_PROGRESS";
-            /** @default false */
-            onShelf: boolean;
             /** @example /covers/new-title.jpg */
             coverImageUrl?: string | null;
             /**
@@ -1676,10 +1658,8 @@ export interface operations {
                 ageRating?: "G" | "PG" | "PG13" | "R" | "R18";
                 format?: "TV_SERIES" | "MOVIE" | "MANGA";
                 exhibitStatus?: "READY" | "IN_PROGRESS";
-                /** @description Только тайтлы на кураторской полке главной страницы */
-                onShelf?: boolean;
-                /** @description Сортировка: shelf — порядок полки, rating — по рейтингу, popularity — по популярности, title — по алфавиту, year — по году выхода (новые сначала), episodes — по числу серий, updated — по дате обновления карточки (новые сначала) */
-                sort?: "shelf" | "rating" | "popularity" | "title" | "year" | "episodes" | "updated";
+                /** @description Сортировка: rating — по рейтингу, popularity — по популярности, title — по алфавиту, year — по году выхода (новые сначала), episodes — по числу серий, updated — по дате обновления карточки (новые сначала) */
+                sort?: "rating" | "popularity" | "title" | "year" | "episodes" | "updated";
                 page?: number;
                 pageSize?: number;
             };

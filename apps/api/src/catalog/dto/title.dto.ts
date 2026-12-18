@@ -28,9 +28,6 @@ export class TitleDto {
   })
   kind!: MediaKind;
 
-  @ApiProperty({ example: 1 })
-  order!: number;
-
   @ApiProperty({ example: "Евангелион" })
   title!: string;
 

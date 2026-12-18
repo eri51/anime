@@ -1,7 +1,6 @@
 import { ApiPropertyOptional } from "@nestjs/swagger";
-import { Transform, Type } from "class-transformer";
+import { Type } from "class-transformer";
 import {
-  IsBoolean,
   IsEnum,
   IsIn,
   IsInt,
@@ -23,7 +22,6 @@ import {
 } from "../../generated/prisma/client.js";
 
 export const CATALOG_SORTS = [
-  "shelf",
   "rating",
   "popularity",
   "title",
@@ -122,23 +120,10 @@ export class CatalogQueryDto {
   exhibitStatus?: ExhibitStatus;
 
   @ApiPropertyOptional({
-    type: Boolean,
-    description: "Только тайтлы на кураторской полке главной страницы",
-  })
-  @IsOptional()
-  @Transform(({ value }) => {
-    if (value === "true") return true;
-    if (value === "false") return false;
-    return value;
-  })
-  @IsBoolean()
-  onShelf?: boolean;
-
-  @ApiPropertyOptional({
     enum: [...CATALOG_SORTS],
-    default: "shelf",
+    default: "popularity",
     description:
-      "Сортировка: shelf — порядок полки, rating — по рейтингу, popularity — по популярности, title — по алфавиту, year — по году выхода (новые сначала), episodes — по числу серий, updated — по дате обновления карточки (новые сначала)",
+      "Сортировка: rating — по рейтингу, popularity — по популярности, title — по алфавиту, year — по году выхода (новые сначала), episodes — по числу серий, updated — по дате обновления карточки (новые сначала)",
   })
   @IsOptional()
   @IsIn([...CATALOG_SORTS])

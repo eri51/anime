@@ -39,7 +39,6 @@ export type TitlesQuery = {
   source?: SourceType;
   ageRating?: AgeRating;
   exhibitStatus?: ExhibitStatus;
-  onShelf?: boolean;
   season?: Season;
   year?: number;
   format?: TitleFormat;
@@ -75,7 +74,6 @@ export async function getTitles(
         source: query.source,
         ageRating: query.ageRating,
         exhibitStatus: query.exhibitStatus,
-        onShelf: query.onShelf,
         season: query.season,
         year: query.year,
         format: query.format,

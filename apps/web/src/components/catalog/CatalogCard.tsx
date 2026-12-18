@@ -7,7 +7,6 @@ import {
   formatScore,
   formatTitleFormat,
   isExhibitReady,
-  padNumber,
 } from "@/lib/format";
 import styles from "./CatalogView.module.scss";
 
@@ -30,7 +29,6 @@ export function CatalogCard({ title }: CatalogCardProps) {
 
       <div className={styles.cardBody}>
         <div className={styles.cardMeta}>
-          <span>№ {padNumber(title.order)}</span>
           <span>
             {formatTitleFormat(title.format)} · {title.year}
           </span>

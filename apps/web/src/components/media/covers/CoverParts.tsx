@@ -1,5 +1,4 @@
 import type { TitleSummary as Title } from "@/lib/api-types";
-import { padNumber } from "@/lib/format";
 import styles from "../CoverArt.module.scss";
 
 type CoverMetaProps = {
@@ -11,9 +10,7 @@ export function CoverMeta({ title, label }: CoverMetaProps) {
   return (
     <div className={styles.coverMeta}>
       <span>{label ?? title.original}</span>
-      <span>
-        Exp. {padNumber(title.order)} — {title.year}
-      </span>
+      <span>{title.year}</span>
     </div>
   );
 }

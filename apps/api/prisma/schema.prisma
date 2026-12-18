@@ -124,10 +124,8 @@ model Title {
   source           SourceType       @default(ORIGINAL)
   popularity       Int              @default(0)
   logline          String           @db.Text
-  order            Int
   publishStatus    PublishStatus    @default(DRAFT)
   exhibitStatus    ExhibitStatus    @default(IN_PROGRESS)
-  onShelf          Boolean          @default(false)
   coverImageUrl    String?
   coverMotif       CoverMotif
   themeBg          String
@@ -148,11 +146,9 @@ model Title {
   ratings          Rating[]
   userActions      UserAction[]
 
-  @@index([publishStatus, exhibitStatus, order])
-  @@index([publishStatus, onShelf, order])
+  @@index([publishStatus, exhibitStatus])
   @@index([publishStatus, season, year])
-  @@index([publishStatus, kind, order])
-  @@index([publishStatus, kind, onShelf, order])
+  @@index([publishStatus, kind])
   @@index([publishStatus, kind, catalogUpdatedAt])
   @@index([slug])
 }

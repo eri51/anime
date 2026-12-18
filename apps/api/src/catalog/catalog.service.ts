@@ -292,10 +292,6 @@ export class CatalogService {
       where.exhibitStatus = query.exhibitStatus;
     }
 
-    if (query.onShelf !== undefined) {
-      where.onShelf = query.onShelf;
-    }
-
     if (query.season) {
       where.season = query.season;
     }
@@ -406,20 +402,18 @@ export class CatalogService {
   ): Prisma.TitleOrderByWithRelationInput[] {
     switch (sort) {
       case "rating":
-        return [{ editorialReview: { score: "desc" } }, { order: "asc" }];
-      case "popularity":
-        return [{ popularity: "desc" }, { order: "asc" }];
+        return [{ editorialReview: { score: "desc" } }, { title: "asc" }];
       case "title":
         return [{ title: "asc" }];
       case "year":
-        return [{ year: "desc" }, { order: "asc" }];
+        return [{ year: "desc" }, { title: "asc" }];
       case "episodes":
-        return [{ episodesCount: "desc" }, { order: "asc" }];
+        return [{ episodesCount: "desc" }, { title: "asc" }];
       case "updated":
-        return [{ catalogUpdatedAt: "desc" }, { order: "asc" }];
-      case "shelf":
+        return [{ catalogUpdatedAt: "desc" }, { title: "asc" }];
+      case "popularity":
       default:
-        return [{ order: "asc" }, { title: "asc" }];
+        return [{ popularity: "desc" }, { title: "asc" }];
     }
   }
 

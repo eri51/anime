@@ -265,9 +265,6 @@ function AdminTitlesContent() {
                     <span className={styles.rowSecondary}>
                       Экспонат: {EXHIBIT_STATUS_LABELS[item.exhibitStatus]}
                     </span>
-                    {item.onShelf ? (
-                      <span className={styles.rowSecondary}>На полке</span>
-                    ) : null}
                   </div>
 
                   <dl className={styles.rowNumbers}>
