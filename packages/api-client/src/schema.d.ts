@@ -179,6 +179,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/me/avatar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Загрузить аватар
+         * @description Принимает JPEG, PNG, WebP, GIF или AVIF до 8 МБ, сохраняет новый аватар и удаляет предыдущий файл.
+         */
+        post: operations["AuthController_uploadAvatar_v1"];
+        /**
+         * Удалить аватар
+         * @description Очищает аватар пользователя и удаляет файл из хранилища.
+         */
+        delete: operations["AuthController_deleteAvatar_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media/{folder}/{filename}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Публичное изображение из хранилища */
+        get: operations["MediaController_get_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/titles": {
         parameters: {
             query?: never;
@@ -267,23 +308,6 @@ export interface paths {
          * @description Удаляет изображение, если оно не используется ни в одной карточке тайтла или персонажа.
          */
         delete: operations["AdminStorageController_remove_v1"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/media/{folder}/{filename}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Публичное изображение из хранилища */
-        get: operations["MediaController_get_v1"];
-        put?: never;
-        post?: never;
-        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -802,6 +826,11 @@ export interface components {
             id: string;
             /** @example Аня */
             displayName: string;
+            /**
+             * @description Публичный URL загруженного аватара
+             * @example /api/v1/media/avatars/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.png
+             */
+            avatarUrl: string | null;
             /** @example reader@example.com */
             email: string | null;
             /**
@@ -1835,6 +1864,107 @@ export interface operations {
             };
         };
     };
+    AuthController_uploadAvatar_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthUserDto"];
+                };
+            };
+            /** @description Пустой файл или неподдерживаемый формат */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется авторизация */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Файл больше 8 МБ */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AuthController_deleteAvatar_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthUserDto"];
+                };
+            };
+            /** @description Требуется авторизация */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MediaController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                folder: "covers" | "characters" | "media";
+                filename: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Файл изображения */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Изображение не найдено */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     AdminTitlesController_list_v1: {
         parameters: {
             query?: {
@@ -2221,34 +2351,6 @@ export interface operations {
             };
             /** @description Объект используется в карточке */
             409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    MediaController_get_v1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                folder: "covers" | "characters" | "media";
-                filename: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Файл изображения */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Изображение не найдено */
-            404: {
                 headers: {
                     [name: string]: unknown;
                 };

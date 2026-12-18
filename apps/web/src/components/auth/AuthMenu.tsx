@@ -14,16 +14,12 @@ import { logout } from "@/lib/auth-client";
 import { cx } from "@/lib/cx";
 import { withNextPath } from "@/lib/next-path";
 import { useViewer } from "@/lib/use-viewer";
+import { UserAvatar } from "./UserAvatar";
 import styles from "./AuthMenu.module.scss";
 
 type AuthMenuProps = {
   compact?: boolean;
 };
-
-function avatarInitial(displayName: string): string {
-  const first = displayName.trim().charAt(0);
-  return first ? first.toUpperCase() : "?";
-}
 
 export function AuthMenu({ compact = false }: AuthMenuProps) {
   const user = useViewer();
@@ -167,9 +163,10 @@ export function AuthMenu({ compact = false }: AuthMenuProps) {
         onClick={() => setOpen((current) => !current)}
         onKeyDown={handleTriggerKeyDown}
       >
-        <span className={styles.avatar} aria-hidden="true">
-          {avatarInitial(user.displayName)}
-        </span>
+        <UserAvatar
+          displayName={user.displayName}
+          avatarUrl={user.avatarUrl}
+        />
         {!compact ? (
           <span className={styles.name}>{user.displayName}</span>
         ) : null}

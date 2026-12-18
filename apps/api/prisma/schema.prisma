@@ -259,6 +259,7 @@ model EditorialReviewAxis {
 model User {
   id             String         @id @default(cuid())
   displayName    String
+  avatarUrl      String?
   role           UserRole       @default(USER)
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt

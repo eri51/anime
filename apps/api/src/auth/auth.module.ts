@@ -2,6 +2,7 @@ import { Module } from "@nestjs/common";
 
 import { UserActionsModule } from "../history/user-actions.module.js";
 import { PrismaModule } from "../prisma/prisma.module.js";
+import { StorageModule } from "../storage/storage.module.js";
 import { AuthController } from "./auth.controller.js";
 import { AuthGuard } from "./auth.guard.js";
 import { AuthRateLimitService } from "./auth-rate-limit.service.js";
@@ -10,7 +11,7 @@ import { RolesGuard } from "./roles.guard.js";
 import { SessionCookieService } from "./session-cookie.service.js";
 
 @Module({
-  imports: [PrismaModule, UserActionsModule],
+  imports: [PrismaModule, UserActionsModule, StorageModule],
   controllers: [AuthController],
   providers: [
     AuthService,

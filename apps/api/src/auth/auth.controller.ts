@@ -1,23 +1,33 @@
 import {
   Body,
   Controller,
+  Delete,
+  FileTypeValidator,
   Get,
   HttpCode,
   HttpStatus,
   Ip,
+  MaxFileSizeValidator,
+  ParseFilePipe,
   Patch,
   Post,
   Req,
   Res,
+  UploadedFile,
   UseGuards,
+  UseInterceptors,
 } from "@nestjs/common";
+import { FileInterceptor } from "@nestjs/platform-express";
 import {
   ApiBadRequestResponse,
+  ApiBody,
   ApiConflictResponse,
+  ApiConsumes,
   ApiCreatedResponse,
   ApiNoContentResponse,
   ApiOkResponse,
   ApiOperation,
+  ApiPayloadTooLargeResponse,
   ApiTags,
   ApiTooManyRequestsResponse,
   ApiUnauthorizedResponse,
@@ -33,6 +43,17 @@ import { LoginDto } from "./dto/login.dto.js";
 import { RegisterDto } from "./dto/register.dto.js";
 import { UpdateProfileDto } from "./dto/update-profile.dto.js";
 import { SessionCookieService } from "./session-cookie.service.js";
+import {
+  IMAGE_MIME_PATTERN,
+  MAX_IMAGE_BYTES,
+} from "../storage/storage.constants.js";
+
+type UploadedImageFile = {
+  buffer: Buffer;
+  mimetype: string;
+  size: number;
+  originalname: string;
+};
 
 @ApiTags("auth")
 @Controller({ path: "auth", version: "1" })
@@ -144,5 +165,70 @@ export class AuthController {
   ): Promise<void> {
     const token = this.sessionCookie.read(request);
     await this.authService.changePassword(user.id, token, dto);
+  }
+
+  @Post("me/avatar")
+  @HttpCode(HttpStatus.OK)
+  @UseGuards(AuthGuard)
+  @UseInterceptors(
+    FileInterceptor("file", {
+      limits: { fileSize: MAX_IMAGE_BYTES },
+    }),
+  )
+  @ApiConsumes("multipart/form-data")
+  @ApiOperation({
+    summary: "Загрузить аватар",
+    description:
+      "Принимает JPEG, PNG, WebP, GIF или AVIF до 8 МБ, сохраняет новый аватар и удаляет предыдущий файл.",
+  })
+  @ApiBody({
+    schema: {
+      type: "object",
+      required: ["file"],
+      properties: {
+        file: { type: "string", format: "binary" },
+      },
+    },
+  })
+  @ApiOkResponse({ type: AuthUserDto })
+  @ApiBadRequestResponse({
+    description: "Пустой файл или неподдерживаемый формат",
+  })
+  @ApiPayloadTooLargeResponse({ description: "Файл больше 8 МБ" })
+  @ApiUnauthorizedResponse({ description: "Требуется авторизация" })
+  uploadAvatar(
+    @CurrentUser() user: AuthUserDto,
+    @UploadedFile(
+      new ParseFilePipe({
+        validators: [
+          new MaxFileSizeValidator({
+            maxSize: MAX_IMAGE_BYTES,
+            errorMessage: "Изображение больше 8 МБ",
+          }),
+          new FileTypeValidator({
+            fileType: IMAGE_MIME_PATTERN,
+            overrideMimeType: true,
+            errorMessage: "Поддерживаются JPEG, PNG, WebP, GIF и AVIF",
+          }),
+        ],
+      }),
+    )
+    file: UploadedImageFile,
+  ): Promise<AuthUserDto> {
+    return this.authService.updateAvatar(user.id, file);
+  }
+
+  @Delete("me/avatar")
+  @UseGuards(AuthGuard)
+  @ApiOperation({
+    summary: "Удалить аватар",
+    description: "Очищает аватар пользователя и удаляет файл из хранилища.",
+  })
+  @ApiOkResponse({ type: AuthUserDto })
+  @ApiUnauthorizedResponse({ description: "Требуется авторизация" })
+  async deleteAvatar(
+    @CurrentUser() user: AuthUserDto,
+  ): Promise<AuthUserDto> {
+    return this.authService.removeAvatar(user.id);
   }
 }

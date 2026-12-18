@@ -526,6 +526,122 @@
         ]
       }
     },
+    "/api/v1/auth/me/avatar": {
+      "post": {
+        "description": "Принимает JPEG, PNG, WebP, GIF или AVIF до 8 МБ, сохраняет новый аватар и удаляет предыдущий файл.",
+        "operationId": "AuthController_uploadAvatar_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthUserDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Пустой файл или неподдерживаемый формат"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          },
+          "413": {
+            "description": "Файл больше 8 МБ"
+          }
+        },
+        "summary": "Загрузить аватар",
+        "tags": [
+          "auth"
+        ]
+      },
+      "delete": {
+        "description": "Очищает аватар пользователя и удаляет файл из хранилища.",
+        "operationId": "AuthController_deleteAvatar_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthUserDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          }
+        },
+        "summary": "Удалить аватар",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/media/{folder}/{filename}": {
+      "get": {
+        "operationId": "MediaController_get_v1",
+        "parameters": [
+          {
+            "name": "folder",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "enum": [
+                "covers",
+                "characters",
+                "media"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "filename",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "example": "0c0a1e5e-0000-4000-8000-000000000000.jpg",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Файл изображения"
+          },
+          "404": {
+            "description": "Изображение не найдено"
+          }
+        },
+        "summary": "Публичное изображение из хранилища",
+        "tags": [
+          "media"
+        ]
+      }
+    },
     "/api/v1/admin/titles": {
       "get": {
         "description": "Возвращает все тайтлы, включая черновики и архивные записи. Доступно только роли ADMIN. Поиск идёт по названию, оригиналу, романизации и slug; можно отфильтровать по статусу публикации и типу медиа.",
@@ -935,47 +1051,6 @@
         "summary": "Удалить объект",
         "tags": [
           "admin"
-        ]
-      }
-    },
-    "/api/v1/media/{folder}/{filename}": {
-      "get": {
-        "operationId": "MediaController_get_v1",
-        "parameters": [
-          {
-            "name": "folder",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "enum": [
-                "covers",
-                "characters",
-                "media"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "filename",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "example": "0c0a1e5e-0000-4000-8000-000000000000.jpg",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Файл изображения"
-          },
-          "404": {
-            "description": "Изображение не найдено"
-          }
-        },
-        "summary": "Публичное изображение из хранилища",
-        "tags": [
-          "media"
         ]
       }
     },
@@ -2257,6 +2332,12 @@
             "type": "string",
             "example": "Аня"
           },
+          "avatarUrl": {
+            "type": "string",
+            "nullable": true,
+            "example": "/api/v1/media/avatars/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.png",
+            "description": "Публичный URL загруженного аватара"
+          },
           "email": {
             "type": "string",
             "nullable": true,
@@ -2281,6 +2362,7 @@
         "required": [
           "id",
           "displayName",
+          "avatarUrl",
           "email",
           "role",
           "emailVerifiedAt"

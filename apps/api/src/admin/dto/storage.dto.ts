@@ -2,19 +2,19 @@ import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 import { IsIn, IsOptional, IsString, MaxLength } from "class-validator";
 
 import {
-  IMAGE_FOLDERS,
-  type ImageFolder,
+  ADMIN_IMAGE_FOLDERS,
+  type AdminImageFolder,
 } from "../../storage/storage.constants.js";
 
 export class UploadImageQueryDto {
   @ApiPropertyOptional({
-    enum: IMAGE_FOLDERS,
+    enum: ADMIN_IMAGE_FOLDERS,
     default: "media",
     description: "Папка, в которую складывается изображение",
   })
   @IsOptional()
-  @IsIn(IMAGE_FOLDERS)
-  folder?: ImageFolder;
+  @IsIn(ADMIN_IMAGE_FOLDERS)
+  folder?: AdminImageFolder;
 }
 
 export class StoredImageDto {

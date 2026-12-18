@@ -13,6 +13,8 @@ import {
 } from "../generated/prisma/client.js";
 import { UserActionsService } from "../history/user-actions.service.js";
 import { PrismaService } from "../prisma/prisma.service.js";
+import { ObjectStorageService } from "../storage/object-storage.service.js";
+import type { UploadedImageBuffer } from "../storage/object-storage.service.js";
 import { AuthRateLimitService } from "./auth-rate-limit.service.js";
 import type { AuthSessionResult } from "./auth.types.js";
 import {
@@ -34,6 +36,7 @@ const REGISTER_WINDOW_MS = 60 * 60 * 1000;
 type UserLike = {
   id: string;
   displayName: string;
+  avatarUrl: string | null;
   role: UserRole;
 };
 
@@ -46,6 +49,7 @@ function toAuthUser(user: UserLike, identity: IdentityLike): AuthUserDto {
   return {
     id: user.id,
     displayName: user.displayName,
+    avatarUrl: user.avatarUrl,
     email: identity?.email ?? null,
     role: user.role,
     emailVerifiedAt: identity?.emailVerifiedAt?.toISOString() ?? null,
@@ -59,6 +63,7 @@ export class AuthService {
     private readonly sessionCookie: SessionCookieService,
     private readonly rateLimit: AuthRateLimitService,
     private readonly userActions: UserActionsService,
+    private readonly storage: ObjectStorageService,
   ) {}
 
   async register(dto: RegisterDto, ip: string): Promise<AuthSessionResult> {
@@ -237,6 +242,67 @@ export class AuthService {
     return toAuthUser(user, user.identities[0] ?? null);
   }
 
+  async updateAvatar(
+    userId: string,
+    file: UploadedImageBuffer,
+  ): Promise<AuthUserDto> {
+    const current = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { avatarUrl: true },
+    });
+
+    if (!current) {
+      throw new UnauthorizedException("Требуется авторизация");
+    }
+
+    const stored = await this.storage.uploadImage(file, "avatars");
+    let updated;
+
+    try {
+      updated = await this.prisma.user.update({
+        where: { id: userId },
+        data: { avatarUrl: stored.url },
+        include: {
+          identities: {
+            where: { provider: AuthProvider.LOCAL },
+            take: 1,
+          },
+        },
+      });
+    } catch (error) {
+      await this.storage.deleteObject(stored.key).catch(() => undefined);
+      throw error;
+    }
+
+    await this.removeStoredAvatar(current.avatarUrl);
+    return toAuthUser(updated, updated.identities[0] ?? null);
+  }
+
+  async removeAvatar(userId: string): Promise<AuthUserDto> {
+    const current = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { avatarUrl: true },
+    });
+
+    if (!current) {
+      throw new UnauthorizedException("Требуется авторизация");
+    }
+
+    const updated = await this.prisma.user.update({
+      where: { id: userId },
+      data: { avatarUrl: null },
+      include: {
+        identities: {
+          where: { provider: AuthProvider.LOCAL },
+          take: 1,
+        },
+      },
+    });
+
+    await this.removeStoredAvatar(current.avatarUrl);
+    return toAuthUser(updated, updated.identities[0] ?? null);
+  }
+
   async changePassword(
     userId: string,
     token: string | null,
@@ -317,6 +383,21 @@ export class AuthService {
         );
       }
     });
+  }
+
+  private async removeStoredAvatar(url: string | null): Promise<void> {
+    if (!url) return;
+
+    const prefix = "/api/v1/media/";
+    if (!url.startsWith(prefix)) return;
+
+    try {
+      const parsed = this.storage.parseKey(url.slice(prefix.length));
+      if (parsed.folder !== "avatars") return;
+      await this.storage.deleteObject(parsed.key);
+    } catch {
+      // Старый файл мог быть удалён вручную или не принадлежать хранилищу.
+    }
   }
 
   private sessionExpiresAt(): Date {

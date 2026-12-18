@@ -212,6 +212,7 @@ try {
   });
 
   let verifyDisplayName = "Читатель";
+  let verifyAvatarUrl = null;
   let changedPassword = null;
   await authPage.route("**/api/v1/auth/me", (route) => {
     if (route.request().method() === "PATCH") {
@@ -223,6 +224,7 @@ try {
         body: JSON.stringify({
           id: "verify-reader",
           displayName: verifyDisplayName,
+          avatarUrl: verifyAvatarUrl,
           email: "verify@kadroteka.local",
           role: "USER",
           emailVerifiedAt: null,
@@ -236,6 +238,27 @@ try {
       body: JSON.stringify({
         id: "verify-reader",
         displayName: verifyDisplayName,
+        avatarUrl: verifyAvatarUrl,
+        email: "verify@kadroteka.local",
+        role: "USER",
+        emailVerifiedAt: null,
+      }),
+    });
+  });
+  await authPage.route("**/api/v1/auth/me/avatar", (route) => {
+    if (route.request().method() === "POST") {
+      verifyAvatarUrl = "/api/v1/media/avatars/verify-avatar.png";
+    } else if (route.request().method() === "DELETE") {
+      verifyAvatarUrl = null;
+    }
+
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        id: "verify-reader",
+        displayName: verifyDisplayName,
+        avatarUrl: verifyAvatarUrl,
         email: "verify@kadroteka.local",
         role: "USER",
         emailVerifiedAt: null,
@@ -784,6 +807,37 @@ try {
     "поля пароля очищаются после смены",
   );
 
+  step = "settings/avatar";
+  await authPage.locator('input[type="file"]').setInputFiles({
+    name: "avatar.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl2nWQAAAAASUVORK5CYII=",
+      "base64",
+    ),
+  });
+  await authPage
+    .getByText("Аватар обновлён.", { exact: true })
+    .waitFor({ timeout: 15000 });
+  assert(
+    (await authPage
+      .locator('img[src="/api/v1/media/avatars/verify-avatar.png"]')
+      .count()) >= 2,
+    "аватар показывается в настройках и в шапке",
+  );
+  await authPage
+    .getByRole("button", { name: "Убрать", exact: true })
+    .click();
+  await authPage
+    .getByText("Аватар удалён.", { exact: true })
+    .waitFor({ timeout: 15000 });
+  assert(
+    (await authPage
+      .locator('img[src="/api/v1/media/avatars/verify-avatar.png"]')
+      .count()) === 0,
+    "аватар удаляется из настроек и шапки",
+  );
+
   page = publicPage;
   await authContext.close();
   authContext = null;
@@ -1317,6 +1371,22 @@ try {
   assert(
     passwordUnauthorized.status === 401,
     "POST /auth/change-password без сессии отвечает 401",
+  );
+  const avatarUploadUnauthorized = await fetch(
+    `${BASE}/api/v1/auth/me/avatar`,
+    { method: "POST" },
+  );
+  assert(
+    avatarUploadUnauthorized.status === 401,
+    "POST /auth/me/avatar без сессии отвечает 401",
+  );
+  const avatarDeleteUnauthorized = await fetch(
+    `${BASE}/api/v1/auth/me/avatar`,
+    { method: "DELETE" },
+  );
+  assert(
+    avatarDeleteUnauthorized.status === 401,
+    "DELETE /auth/me/avatar без сессии отвечает 401",
   );
 
   step = "api/title-ratings";

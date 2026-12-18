@@ -1,5 +1,7 @@
-export const IMAGE_FOLDERS = ["covers", "characters", "media"] as const;
+export const IMAGE_FOLDERS = ["covers", "characters", "media", "avatars"] as const;
+export const ADMIN_IMAGE_FOLDERS = ["covers", "characters", "media"] as const;
 export type ImageFolder = (typeof IMAGE_FOLDERS)[number];
+export type AdminImageFolder = (typeof ADMIN_IMAGE_FOLDERS)[number];
 
 export const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 

@@ -35,6 +35,8 @@ function messageFromError(
       return "Неверный email или пароль";
     case 409:
       return "Пользователь с таким email уже существует";
+    case 413:
+      return "Изображение больше 8 МБ";
     case 429:
       return "Слишком много попыток. Попробуйте позже.";
     default:
@@ -117,6 +119,48 @@ export async function updateProfile(
         error,
         response.status,
         "Не удалось сохранить изменения",
+      ),
+    };
+  }
+
+  return { ok: true, user: data };
+}
+
+export async function uploadAvatar(file: File): Promise<AuthResult> {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const { data, error, response } = await getBrowserApiClient().POST(
+    "/api/v1/auth/me/avatar",
+    { body: formData as unknown as { file: string } },
+  );
+
+  if (!response.ok || !data) {
+    return {
+      ok: false,
+      message: messageFromError(
+        error,
+        response.status,
+        "Не удалось загрузить аватар",
+      ),
+    };
+  }
+
+  return { ok: true, user: data };
+}
+
+export async function removeAvatar(): Promise<AuthResult> {
+  const { data, error, response } = await getBrowserApiClient().DELETE(
+    "/api/v1/auth/me/avatar",
+  );
+
+  if (!response.ok || !data) {
+    return {
+      ok: false,
+      message: messageFromError(
+        error,
+        response.status,
+        "Не удалось удалить аватар",
       ),
     };
   }

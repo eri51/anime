@@ -1,10 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
 
+import { UserAvatar } from "@/components/auth/UserAvatar";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { changePassword, updateProfile } from "@/lib/auth-client";
+import {
+  changePassword,
+  removeAvatar,
+  updateProfile,
+  uploadAvatar,
+} from "@/lib/auth-client";
 import { withNextPath } from "@/lib/next-path";
 import { notifyViewerUpdated, useViewer } from "@/lib/use-viewer";
 import styles from "./SettingsView.module.scss";
@@ -16,6 +29,12 @@ export function SettingsView() {
   const currentPasswordInputId = `${id}-current-password`;
   const newPasswordInputId = `${id}-new-password`;
   const confirmPasswordInputId = `${id}-confirm-password`;
+
+  const avatarInputRef = useRef<HTMLInputElement>(null);
+
+  const [avatarPending, setAvatarPending] = useState(false);
+  const [avatarError, setAvatarError] = useState<string | null>(null);
+  const [avatarSuccess, setAvatarSuccess] = useState<string | null>(null);
 
   const [displayName, setDisplayName] = useState("");
   const [profilePending, setProfilePending] = useState(false);
@@ -32,6 +51,61 @@ export function SettingsView() {
   useEffect(() => {
     if (viewer) setDisplayName(viewer.displayName);
   }, [viewer]);
+
+  async function handleAvatarFileChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    setAvatarError(null);
+    setAvatarSuccess(null);
+
+    if (file.size > 8 * 1024 * 1024) {
+      setAvatarError("Изображение больше 8 МБ");
+      event.target.value = "";
+      return;
+    }
+
+    setAvatarPending(true);
+
+    try {
+      const result = await uploadAvatar(file);
+
+      if (!result.ok) {
+        setAvatarError(result.message);
+        return;
+      }
+
+      notifyViewerUpdated(result.user);
+      setAvatarSuccess("Аватар обновлён.");
+    } catch {
+      setAvatarError("Не удалось связаться с сервером. Попробуйте ещё раз.");
+    } finally {
+      setAvatarPending(false);
+      event.target.value = "";
+    }
+  }
+
+  async function handleAvatarRemove() {
+    setAvatarError(null);
+    setAvatarSuccess(null);
+    setAvatarPending(true);
+
+    try {
+      const result = await removeAvatar();
+
+      if (!result.ok) {
+        setAvatarError(result.message);
+        return;
+      }
+
+      notifyViewerUpdated(result.user);
+      setAvatarSuccess("Аватар удалён.");
+    } catch {
+      setAvatarError("Не удалось связаться с сервером. Попробуйте ещё раз.");
+    } finally {
+      setAvatarPending(false);
+    }
+  }
 
   async function handleProfileSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -170,12 +244,72 @@ export function SettingsView() {
               <div className={styles.panelHead}>
                 <p className={styles.panelKicker}>Профиль</p>
                 <h2 className={styles.panelTitle} id="settings-profile-title">
-                  Никнейм
+                  Профиль
                 </h2>
               </div>
               <p className={styles.panelLead}>
-                Это имя показывается справа в шапке и в меню аккаунта.
+                Аватар и имя, которые показываются справа в шапке и в меню
+                аккаунта.
               </p>
+
+              <div className={styles.avatarEditor}>
+                <UserAvatar
+                  displayName={viewer.displayName}
+                  avatarUrl={viewer.avatarUrl}
+                  size="lg"
+                  alt={`Аватар ${viewer.displayName}`}
+                />
+                <div className={styles.avatarInfo}>
+                  <p className={styles.avatarTitle}>Аватар</p>
+                  <p className={styles.hint}>
+                    JPEG, PNG, WebP, GIF или AVIF до 8 МБ. Квадратное
+                    изображение выглядит аккуратнее.
+                  </p>
+                  <div className={styles.avatarActions}>
+                    <button
+                      type="button"
+                      className={styles.secondaryButton}
+                      onClick={() => avatarInputRef.current?.click()}
+                      disabled={avatarPending}
+                    >
+                      {avatarPending
+                        ? "Загружаем…"
+                        : viewer.avatarUrl
+                          ? "Заменить аватар"
+                          : "Загрузить аватар"}
+                    </button>
+                    {viewer.avatarUrl ? (
+                      <button
+                        type="button"
+                        className={styles.textButton}
+                        onClick={handleAvatarRemove}
+                        disabled={avatarPending}
+                      >
+                        Убрать
+                      </button>
+                    ) : null}
+                  </div>
+                  {avatarError ? (
+                    <p className={styles.error} role="alert">
+                      {avatarError}
+                    </p>
+                  ) : null}
+                  {avatarSuccess ? (
+                    <p className={styles.success} role="status">
+                      {avatarSuccess}
+                    </p>
+                  ) : null}
+                  <input
+                    ref={avatarInputRef}
+                    type="file"
+                    className={styles.fileInput}
+                    accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                    aria-label="Выбрать файл аватара"
+                    onChange={handleAvatarFileChange}
+                    tabIndex={-1}
+                  />
+                </div>
+              </div>
 
               {viewer.email ? (
                 <p className={styles.accountEmail}>

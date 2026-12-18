@@ -31,14 +31,15 @@ export class AdminStorageService {
   async deleteObject(key: string): Promise<void> {
     const parsed = this.storage.parseKey(key);
     const url = this.storage.objectUrl(parsed.key);
-    const [titleCount, characterCount] = await Promise.all([
+    const [titleCount, characterCount, avatarCount] = await Promise.all([
       this.prisma.title.count({ where: { coverImageUrl: url } }),
       this.prisma.titleCharacter.count({ where: { imageUrl: url } }),
+      this.prisma.user.count({ where: { avatarUrl: url } }),
     ]);
 
-    if (titleCount + characterCount > 0) {
+    if (titleCount + characterCount + avatarCount > 0) {
       throw new ConflictException(
-        "Изображение используется в карточках тайтлов или персонажей",
+        "Изображение используется в карточках или аватарах пользователей",
       );
     }
 

@@ -111,6 +111,78 @@
   gap: 16px;
 }
 
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--site-accent) 58%, transparent);
+  background: transparent;
+  color: var(--site-accent);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--site-accent);
+    background: color-mix(in srgb, var(--site-accent) 10%, transparent);
+    color: var(--site-ink);
+  }
+
+  &:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--site-accent) 40%, transparent);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.65;
+  }
+}
+
+.textButton {
+  padding: 0;
+  border: none;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    border-color: currentColor;
+    color: #ffc2bd;
+  }
+
+  &:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--site-accent) 40%, transparent);
+    outline-offset: 4px;
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.65;
+  }
+}
+
+.fileInput {
+  display: none;
+}
+
 .primaryLink,
 .submit {
   display: inline-flex;
@@ -194,6 +266,36 @@
   color: var(--site-muted);
   font-size: 0.88rem;
   line-height: 1.65;
+}
+
+.avatarEditor {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  border: 1px solid var(--site-line);
+  background: color-mix(in srgb, var(--site-ink) 1.5%, transparent);
+}
+
+.avatarInfo {
+  display: grid;
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
+}
+
+.avatarTitle {
+  @include kicker;
+  padding: 0;
+  color: var(--site-ink);
+  font-size: 0.58rem;
+}
+
+.avatarActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
 }
 
 .accountEmail {
@@ -329,6 +431,11 @@
 }
 
 @include down($bp-sm) {
+  .avatarEditor {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
   .footer {
     flex-wrap: wrap;
   }
