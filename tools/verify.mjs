@@ -67,11 +67,6 @@ try {
     (await page.getByRole("region", { name: "Колода истории" }).count()) === 0,
     "гостю история не показывается",
   );
-  assert(
-    (await page.getByRole("list", { name: "Популярные аниме" }).count()) === 0 &&
-      (await page.getByRole("list", { name: "Недавно обновлённые" }).count()) === 0,
-    "отдельных публичных подборок на главной нет",
-  );
   const homeHeader = page.locator("header").first();
   await homeHeader.getByRole("link", { name: "Войти", exact: true }).waitFor();
   assert(
@@ -85,6 +80,63 @@ try {
     "в шапке есть ссылка на каталог",
   );
   await shot("verify-home-guest");
+
+  step = "home/public-collections";
+  const popularFromApi = await (
+    await fetch(`${BASE}/api/v1/titles?kind=ANIME&sort=popularity&pageSize=6`)
+  ).json();
+  const recentFromApi = await (
+    await fetch(`${BASE}/api/v1/titles?kind=ANIME&sort=updated&pageSize=6`)
+  ).json();
+  const popularList = page.getByRole("list", { name: "Популярные аниме" });
+  const recentList = page.getByRole("list", { name: "Недавно обновлённые" });
+  await popularList.waitFor();
+  assert(
+    (await popularList.locator("> li").count()) === popularFromApi.items.length,
+    "популярных аниме столько же, сколько в API",
+  );
+  assert(
+    (await recentList.locator("> li").count()) === recentFromApi.items.length,
+    "недавно обновлённых столько же, сколько в API",
+  );
+  const popularFirst = (
+    await popularList.locator("> li").first().locator("h3").textContent()
+  )
+    ?.trim()
+    .toLowerCase();
+  const recentFirst = (
+    await recentList.locator("> li").first().locator("h3").textContent()
+  )
+    ?.trim()
+    .toLowerCase();
+  assert(
+    popularFirst === popularFromApi.items[0].title.toLowerCase(),
+    "популярные упорядочены по популярности",
+  );
+  assert(
+    recentFirst === recentFromApi.items[0].title.toLowerCase(),
+    "недавно обновлённые упорядочены по дате",
+  );
+
+  step = "home/section-order";
+  const publicOrder = await page.evaluate(() => {
+    const history = document.getElementById("history");
+    const popular = document.querySelector(
+      'section[aria-labelledby="home-popular-title"]',
+    );
+    const recent = document.querySelector(
+      'section[aria-labelledby="home-updated-title"]',
+    );
+    const top = (element) =>
+      element ? element.getBoundingClientRect().top + window.scrollY : null;
+    return [top(history), top(popular), top(recent)];
+  });
+  assert(
+    publicOrder.every((value) => typeof value === "number") &&
+      publicOrder[0] < publicOrder[1] &&
+      publicOrder[1] < publicOrder[2],
+    "порядок: история → популярные → недавно обновлённые",
+  );
 
   /* ————— История после входа ————— */
 
