@@ -1,0 +1,203 @@
+@use "../../../styles/mixins" as *;
+
+/* ——— Карточка записи коллекции ——— */
+
+.card {
+  display: grid;
+  grid-template-columns: clamp(92px, 9vw, 126px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(14px, 1.8vw, 20px);
+  width: 100%;
+  height: 100%;
+  padding: clamp(14px, 1.8vw, 20px);
+  border: 1px solid var(--site-line);
+  background: color-mix(in srgb, var(--site-ink) 2.5%, transparent);
+  color: var(--site-ink);
+}
+
+.cardCover {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid rgba(241, 236, 225, 0.16);
+  background: #0f0f10;
+  box-shadow: 0 20px 36px -28px rgba(0, 0, 0, 0.9);
+  container-type: inline-size;
+
+  > * {
+    width: 100%;
+    height: 100%;
+    transition: filter 0.4s ease;
+  }
+}
+
+.card:hover .cardCover > * {
+  filter: brightness(1.05) saturate(1.03);
+}
+
+.cardBody {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cardTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--site-muted);
+  @include kicker;
+  font-size: 0.51rem;
+  letter-spacing: 0.08em;
+}
+
+.cardTitle {
+  margin: 0;
+  color: var(--site-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.9vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 0.98;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.cardTitleLink {
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--site-accent);
+  }
+}
+
+.cardOriginal {
+  color: var(--site-muted);
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.cardPersonal {
+  display: grid;
+  gap: 9px;
+  margin-top: 3px;
+  padding-top: 10px;
+  border-top: 1px solid var(--site-line);
+}
+
+.personalHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.personalKicker {
+  @include kicker;
+  color: var(--site-accent);
+  font-size: 0.52rem;
+}
+
+.personalScore {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+
+  strong {
+    color: var(--site-accent);
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 0.85;
+  }
+}
+
+.personalMetrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 12px;
+  margin: 0;
+}
+
+.personalMetric {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.02em;
+
+  dt {
+    overflow: hidden;
+    color: var(--site-muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--site-ink);
+  }
+}
+
+.noRating {
+  color: var(--site-muted);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.51rem;
+  line-height: 1.4;
+}
+
+.statusPill {
+  padding: 3px 6px;
+  border: 1px solid color-mix(in srgb, var(--site-accent) 35%, transparent);
+  color: var(--site-ink);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  color: var(--site-accent);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+
+  span {
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  &:hover {
+    color: var(--site-ink);
+
+    span {
+      transform: translate(2px, -2px);
+    }
+  }
+}

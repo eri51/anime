@@ -3,7 +3,7 @@ import type { TitleDetailDto, TitleDto, TitleSummaryDto } from "./dto/title.dto.
 
 type TitleRecord = TitleSummaryRecord | TitleDetailRecord;
 
-function formatFinishedAt(date: Date): string {
+function formatDateOnly(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
 
@@ -25,6 +25,7 @@ function mapTitleBase(record: TitleRecord): TitleDto {
     ageRating: record.ageRating,
     source: record.source,
     popularity: record.popularity,
+    catalogUpdatedAt: formatDateOnly(record.catalogUpdatedAt),
     logline: record.logline,
     tags: record.tags.map(({ tag }) => tag.name),
     genres: record.genres.map(({ genre }) => genre.name),
@@ -68,7 +69,7 @@ export function toTitleDetail(record: TitleDetailRecord): TitleDetailDto {
       score: record.editorialReview.score,
       headline: record.editorialReview.headline,
       note: record.editorialReview.note,
-      finishedAt: formatFinishedAt(record.editorialReview.finishedAt),
+      finishedAt: formatDateOnly(record.editorialReview.finishedAt),
       axes: record.editorialReview.axes.map((axis) => ({
         label: axis.label,
         value: axis.value,

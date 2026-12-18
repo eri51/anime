@@ -14,7 +14,9 @@ const context = await browser.newContext({
   viewport: { width: 1440, height: 1000 },
   deviceScaleFactor: 1,
 });
-const page = await context.newPage();
+let page = await context.newPage();
+const publicPage = page;
+let authContext = null;
 
 const errors = [];
 page.on("console", (message) => {
@@ -56,15 +58,123 @@ async function open(path) {
 }
 
 try {
-  /* ————— Домашняя полка ————— */
+  /* ————— Домашняя страница для гостя ————— */
 
+  await open("/");
+  step = "home/public-gate";
+  await page.getByText("Колода доступна после входа", { exact: true }).waitFor();
+  assert(
+    (await page.getByRole("region", { name: "Полка тайтлов" }).count()) === 0,
+    "гостю колода не показывается",
+  );
+  const homeHeader = page.locator("header").first();
+  await homeHeader.getByRole("link", { name: "Войти", exact: true }).waitFor();
+  assert(
+    (await homeHeader.getByRole("link", { name: "Войти", exact: true }).count()) === 1,
+    "в шапке главной есть вход",
+  );
+  assert(
+    (await homeHeader
+      .getByRole("link", { name: "Каталог", exact: true })
+      .getAttribute("href")) === "/catalog",
+    "в шапке есть ссылка на каталог",
+  );
+  await shot("verify-home-guest");
+
+  step = "home/public-collections";
+  const popularFromApi = await (
+    await fetch(`${BASE}/api/v1/titles?kind=ANIME&sort=popularity&pageSize=6`)
+  ).json();
+  const recentFromApi = await (
+    await fetch(`${BASE}/api/v1/titles?kind=ANIME&sort=updated&pageSize=6`)
+  ).json();
+  const popularList = page.getByRole("list", { name: "Популярные аниме" });
+  const recentList = page.getByRole("list", { name: "Недавно обновлённые" });
+  await popularList.waitFor();
+  assert(
+    (await popularList.locator("> li").count()) === popularFromApi.items.length,
+    "популярных аниме столько же, сколько в API",
+  );
+  assert(
+    (await recentList.locator("> li").count()) === recentFromApi.items.length,
+    "недавно обновлённых столько же, сколько в API",
+  );
+  const popularFirst = (
+    await popularList.locator("> li").first().locator("h3").textContent()
+  )
+    ?.trim()
+    .toLowerCase();
+  const recentFirst = (
+    await recentList.locator("> li").first().locator("h3").textContent()
+  )
+    ?.trim()
+    .toLowerCase();
+  assert(
+    popularFirst === popularFromApi.items[0].title.toLowerCase(),
+    "популярные упорядочены по популярности",
+  );
+  assert(
+    recentFirst === recentFromApi.items[0].title.toLowerCase(),
+    "недавно обновлённые упорядочены по дате",
+  );
+
+  step = "home/section-order";
+  const publicOrder = await page.evaluate(() => {
+    const shelf = document.getElementById("shelf");
+    const popular = document.querySelector(
+      'section[aria-labelledby="home-popular-title"]',
+    );
+    const recent = document.querySelector(
+      'section[aria-labelledby="home-updated-title"]',
+    );
+    const top = (element) =>
+      element ? element.getBoundingClientRect().top + window.scrollY : null;
+    return [top(shelf), top(popular), top(recent)];
+  });
+  assert(
+    publicOrder.every((value) => typeof value === "number") &&
+      publicOrder[0] < publicOrder[1] &&
+      publicOrder[1] < publicOrder[2],
+    "порядок: колода → популярные → недавно обновлённые",
+  );
+
+  /* ————— Колода после входа ————— */
+
+  authContext = await browser.newContext({
+    viewport: { width: 1440, height: 1000 },
+    deviceScaleFactor: 1,
+  });
+  await authContext.addCookies([
+    { name: "kadroteka_session_hint", value: "1", url: BASE },
+  ]);
+  const authPage = await authContext.newPage();
+  authPage.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  authPage.on("pageerror", (error) => errors.push(error.message));
+  await authPage.route("**/api/v1/auth/me", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        id: "verify-reader",
+        displayName: "Читатель",
+        email: "verify@kadroteka.local",
+        role: "USER",
+        emailVerifiedAt: null,
+      }),
+    }),
+  );
+
+  page = authPage;
   await open("/");
   const infoTitle = page.locator("aside h3");
   const shelfDeck = page.getByRole("region", { name: "Полка тайтлов" });
+  await shelfDeck.waitFor({ timeout: 15000 });
 
-  step = "home/initial";
+  step = "home/deck-auth";
+  assert((await shelfDeck.count()) === 1, "колода доступна после входа");
   assert((await textOf(infoTitle)).includes("евангелион"), "активный тайтл — Евангелион");
-  assert((await shelfDeck.count()) === 1, "общая колода найдена");
   await shot("verify-home-initial");
 
   step = "home/shelf";
@@ -77,26 +187,13 @@ try {
     "на главной только кураторская полка",
   );
 
-  step = "home/catalog-link";
-  assert(
-    (await page.getByRole("link", { name: "Каталог", exact: true }).getAttribute("href")) === "/catalog",
-    "в шапке есть ссылка на каталог",
-  );
-
-  step = "home/login-link";
-  await page.getByRole("link", { name: "Войти", exact: true }).waitFor();
-  assert(
-    (await page.getByRole("link", { name: "Войти", exact: true }).count()) === 1,
-    "в шапке главной есть вход",
-  );
-
   step = "home/next";
   await page.getByRole("button", { name: "Следующий тайтл", exact: true }).click();
   await until(async () => (await textOf(infoTitle)).includes("фрирен"), "инфо переключилось на Фрирен");
   await page.waitForTimeout(750);
   assert(
-    (await page.getByRole("link", { name: /Открыть экспонат/ }).getAttribute("href")) === "/title/frieren",
-    "CTA ведёт на /title/frieren",
+    (await page.getByRole("link", { name: /Открыть экспонат/ }).getAttribute("href")) === "/exhibit/frieren",
+    "CTA ведёт на /exhibit/frieren",
   );
   await shot("verify-home-frieren");
 
@@ -139,10 +236,44 @@ try {
   step = "home/open-cta";
   await page.getByRole("button", { name: "Перейти к тайтлу 1: Евангелион", exact: true }).click();
   await until(async () => (await textOf(infoTitle)).includes("евангелион"), "снова Евангелион");
-  await page.getByRole("link", { name: /Открыть экспонат/ }).click();
-  await page.waitForURL("**/title/evangelion");
+  assert(
+    (await page.getByRole("link", { name: /Открыть экспонат/ }).getAttribute("href")) === "/exhibit/evangelion",
+    "CTA колоды ведёт на /exhibit/evangelion",
+  );
+
+  page = publicPage;
+  await authContext.close();
+  authContext = null;
+
+  /* ————— Шаблонная страница тайтла ————— */
+
+  await open("/title/evangelion");
+  step = "title/template";
+  const titleExhibitLink = page.getByRole("link", { name: /Открыть экспонат/ });
+  assert(
+    (await page.getByRole("heading", { level: 1, name: "Евангелион" }).count()) === 1,
+    "шаблонная страница тайтла открыта",
+  );
+  assert(
+    (await titleExhibitLink.getAttribute("href")) === "/exhibit/evangelion",
+    "со страницы тайтла можно открыть экспонат",
+  );
+  assert(
+    (await page
+      .getByRole("heading", { name: "Коллекция и оценка", exact: false })
+      .count()) === 1,
+    "на странице тайтла есть личный блок",
+  );
+  assert(
+    (await page
+      .getByRole("heading", { name: "Кто здесь важен", exact: true })
+      .count()) === 1,
+    "на шаблонной странице есть персонажи",
+  );
+  await shot("verify-title-template");
+  await titleExhibitLink.click();
+  await page.waitForURL("**/exhibit/evangelion");
   await page.waitForTimeout(700);
-  assert(page.url().endsWith("/title/evangelion"), "клик по CTA открыл страницу Евангелиона");
 
   /* ————— Евангелион ————— */
 
@@ -186,7 +317,7 @@ try {
 
   /* ————— Фрирен ————— */
 
-  await open("/title/frieren");
+  await open("/exhibit/frieren");
   step = "frieren/characters";
   const frierenInfo = page.locator(
     "section[aria-labelledby='characters-title'] h3",
@@ -198,7 +329,9 @@ try {
   await until(async () => (await textOf(frierenInfo)).includes("штарк"), "tick → Штарк");
 
   step = "frieren/time";
-  const status = page.getByRole("status").first();
+  const status = page
+    .locator("section[aria-labelledby='time-title'] [role='status']")
+    .first();
   await page.getByRole("button", { name: "100 лет", exact: true }).click();
   await until(async () => (await textOf(status)).includes("через 100 лет"), "статус обновился на 100 лет");
   await page.waitForTimeout(1100);
@@ -214,6 +347,51 @@ try {
   await until(async () => (await textOf(status)).includes("через 50 лет"), "статус обновился на 50 лет");
   await page.waitForTimeout(900);
   await timePanel.screenshot({ path: `${SHOTS}/verify-frieren-time-50.png` });
+
+  step = "exhibit/personal-panel";
+  const personalPanel = page.locator(
+    'section[aria-labelledby="personal-panel-title"]',
+  );
+  await personalPanel.getByRole("link", { name: "Войти", exact: true }).waitFor();
+  assert(
+    (await personalPanel
+      .getByRole("heading", { name: "Коллекция и оценка", exact: false })
+      .count()) === 1,
+    "на странице экспоната есть личный блок",
+  );
+  assert(
+    (await personalPanel.getByRole("link", { name: "Войти", exact: true }).count()) === 1,
+    "анонимному предлагают войти",
+  );
+  assert(
+    (await personalPanel
+      .getByRole("heading", { name: "Средняя оценка читателей", exact: true })
+      .count()) === 1,
+    "блок оценок сообщества присутствует",
+  );
+
+  /* ————— Шаблон без экспоната ————— */
+
+  await open("/title/death-note");
+  step = "title/template-in-progress";
+  assert(
+    (await page.getByRole("heading", { level: 1, name: "Тетрадь смерти" }).count()) === 1,
+    "шаблонная страница тайтла в работе открыта",
+  );
+  assert(
+    (await page.getByText("Экспонат в работе", { exact: true }).count()) === 1,
+    "для тайтла без сцены показан статус «Экспонат в работе»",
+  );
+  assert(
+    (await page.getByRole("link", { name: /Открыть экспонат/ }).count()) === 0,
+    "у тайтла без сцены нет ссылки на экспонат",
+  );
+  assert(
+    (await page
+      .getByRole("heading", { name: "Коллекция и оценка", exact: false })
+      .count()) === 1,
+    "шаблон тайтла в работе содержит личный блок",
+  );
 
   /* ————— Каталог ————— */
 
@@ -234,8 +412,8 @@ try {
     "новый тайтл есть в каталоге",
   );
   assert(
-    (await page.getByRole("link", { name: "Открыть экспонат «Евангелион»" }).count()) === 1,
-    "у готового экспоната есть ссылка",
+    (await page.getByRole("link", { name: "Открыть страницу «Евангелион»" }).count()) === 1,
+    "карточка ведёт на страницу тайтла",
   );
   await shot("verify-catalog");
 
@@ -269,7 +447,7 @@ try {
     "поиск оставил один тайтл",
   );
   assert(
-    (await page.getByRole("link", { name: "Открыть экспонат «Фрирен»" }).count()) === 1,
+    (await page.getByRole("link", { name: "Открыть страницу «Фрирен»" }).count()) === 1,
     "поиск нашёл Фрирен",
   );
 
@@ -280,8 +458,8 @@ try {
     "фильтр «Экспонат собран» оставил два тайтла",
   );
   assert(
-    (await page.getByRole("link", { name: "Открыть экспонат «Евангелион»" }).count()) === 1,
-    "готовые экспонаты открываются",
+    (await page.getByRole("link", { name: "Открыть страницу «Евангелион»" }).count()) === 1,
+    "карточки готовых тайтлов открывают страницу",
   );
 
   step = "catalog/tag";
@@ -444,6 +622,23 @@ try {
     "сортировка по числу серий ставит Ван-Пис первым",
   );
 
+  step = "catalog/sort-updated";
+  await open("/catalog?sort=updated");
+  await until(
+    async () => (await firstCatalogResult()) === "Стальной алхимик: Братство",
+    "результаты сортировки по обновлению загрузились",
+  );
+  assert(
+    (await firstCatalogResult()) === "Стальной алхимик: Братство",
+    "сортировка по обновлению ставит свежую карточку первой",
+  );
+  assert(
+    (await page.getByLabel("Сортировка").locator("option").allTextContents()).includes(
+      "по обновлению",
+    ),
+    "в сортировке есть вариант «по обновлению»",
+  );
+
   step = "catalog/empty";
   await open("/catalog?search=несуществующая-история");
   await until(
@@ -453,6 +648,13 @@ try {
   assert(
     (await page.getByRole("link", { name: "Показать весь каталог" }).count()) === 1,
     "есть ссылка на весь каталог",
+  );
+
+  step = "collection/login-gate";
+  await open("/me/collection");
+  assert(
+    (await page.getByRole("heading", { name: "Войдите, чтобы увидеть свою коллекцию", exact: true }).count()) === 1,
+    "анонимный видит приглашение войти в коллекцию",
   );
 
   step = "auth/login-page";
@@ -491,6 +693,25 @@ try {
     }),
   });
   assert(forbidden.status === 403, "запрос с чужим Origin отклоняется");
+
+  step = "api/me-unauthorized";
+  const libraryUnauthorized = await fetch(`${BASE}/api/v1/me/library`);
+  assert(libraryUnauthorized.status === 401, "GET /me/library без сессии отвечает 401");
+
+  step = "api/title-ratings";
+  const ratingSummary = await (
+    await fetch(`${BASE}/api/v1/titles/evangelion/ratings`)
+  ).json();
+  assert(
+    ratingSummary.metrics?.length === 5 &&
+      typeof ratingSummary.count === "number" &&
+      Array.isArray(ratingSummary.metrics),
+    "публичный агрегат оценок содержит пять метрик и счётчик",
+  );
+  const missingRatings = await fetch(
+    `${BASE}/api/v1/titles/unknown/ratings`,
+  );
+  assert(missingRatings.status === 404, "неизвестный тайтл в агрегате даёт 404");
 
   /* ————— API через прокси фронтенда ————— */
 
@@ -546,7 +767,7 @@ try {
   });
   assert((await response?.status()) === 404, "неизвестный slug отдаёт 404");
   assert(
-    (await page.getByText(/Такого/).count()) >= 1,
+    (await page.getByText(/Такой/).count()) >= 1,
     "кастомная страница 404 отрисована",
   );
 
@@ -564,8 +785,11 @@ try {
     "/catalog",
     "/login",
     "/register",
+    "/me/collection",
     "/title/evangelion",
-    "/title/frieren",
+    "/title/death-note",
+    "/exhibit/evangelion",
+    "/exhibit/frieren",
   ]) {
     await mobile.goto(`${BASE}${path}`, { waitUntil: "load", timeout: 60000 });
     await mobile.evaluate(() => document.fonts.ready);
@@ -599,6 +823,7 @@ try {
   if (errors.length) console.error("Console errors:", errors);
   process.exitCode = 1;
 } finally {
+  if (authContext) await authContext.close();
   await context.close();
   await browser.close();
 }

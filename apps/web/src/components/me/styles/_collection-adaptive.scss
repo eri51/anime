@@ -1,0 +1,49 @@
+@use "../../../styles/mixins" as *;
+
+@include down($bp-lg) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .heroSide {
+    justify-items: start;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@include down($bp-md) {
+  .header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .headerCenter {
+    display: none;
+  }
+
+  .heroTitle {
+    font-size: clamp(3.4rem, 15vw, 6rem);
+  }
+}
+
+@include down($bp-sm) {
+  .card {
+    grid-template-columns: 86px minmax(0, 1fr);
+  }
+
+  .gate,
+  .empty {
+    align-items: flex-start;
+  }
+
+  .hero {
+    padding-top: 38px;
+  }
+
+  .heroTitle {
+    font-size: clamp(2.8rem, 16vw, 4.8rem);
+  }
+}

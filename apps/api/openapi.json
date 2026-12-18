@@ -196,7 +196,7 @@
             "name": "sort",
             "required": false,
             "in": "query",
-            "description": "Сортировка: shelf — порядок полки, rating — по рейтингу, popularity — по популярности, title — по алфавиту, year — по году выхода (новые сначала), episodes — по числу серий",
+            "description": "Сортировка: shelf — порядок полки, rating — по рейтингу, popularity — по популярности, title — по алфавиту, year — по году выхода (новые сначала), episodes — по числу серий, updated — по дате обновления карточки (новые сначала)",
             "schema": {
               "default": "shelf",
               "type": "string",
@@ -206,7 +206,8 @@
                 "popularity",
                 "title",
                 "year",
-                "episodes"
+                "episodes",
+                "updated"
               ]
             }
           },
@@ -452,6 +453,313 @@
           "auth"
         ]
       }
+    },
+    "/api/v1/me/library": {
+      "get": {
+        "description": "Записи коллекции с данными тайтла и личной оценкой. Можно отфильтровать по статусу.",
+        "operationId": "MeLibraryController_list_v1",
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "Фильтр коллекции по статусу",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PLANNED",
+                "IN_PROGRESS",
+                "COMPLETED",
+                "ON_HOLD",
+                "DROPPED"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LibraryListResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Недопустимый статус"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          }
+        },
+        "summary": "Моя коллекция",
+        "tags": [
+          "library"
+        ]
+      }
+    },
+    "/api/v1/me/library/{titleId}": {
+      "get": {
+        "description": "Возвращает запись коллекции или entry: null, если тайтла в коллекции нет.",
+        "operationId": "MeLibraryController_getEntry_v1",
+        "parameters": [
+          {
+            "name": "titleId",
+            "required": true,
+            "in": "path",
+            "description": "ID тайтла",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LibraryEntryStateDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          }
+        },
+        "summary": "Моя запись коллекции по тайтлу",
+        "tags": [
+          "library"
+        ]
+      },
+      "put": {
+        "description": "Идемпотентно создаёт или заменяет запись. Обязателен статус; progress, startedAt и finishedAt необязательны и заменяют прежние значения (null или отсутствие поля очищает их).",
+        "operationId": "MeLibraryController_upsertEntry_v1",
+        "parameters": [
+          {
+            "name": "titleId",
+            "required": true,
+            "in": "path",
+            "description": "ID тайтла",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertLibraryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LibraryEntryDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные записи"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          },
+          "404": {
+            "description": "Тайтл не найден"
+          }
+        },
+        "summary": "Добавить или обновить тайтл в коллекции",
+        "tags": [
+          "library"
+        ]
+      },
+      "delete": {
+        "description": "Удаляет запись коллекции; личная оценка тайтла сохраняется.",
+        "operationId": "MeLibraryController_deleteEntry_v1",
+        "parameters": [
+          {
+            "name": "titleId",
+            "required": true,
+            "in": "path",
+            "description": "ID тайтла",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Запись удалена"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          }
+        },
+        "summary": "Убрать тайтл из коллекции",
+        "tags": [
+          "library"
+        ]
+      }
+    },
+    "/api/v1/me/ratings/{titleId}": {
+      "get": {
+        "description": "Возвращает личную многокомпонентную оценку или rating: null, если оценки ещё нет.",
+        "operationId": "MeRatingsController_getRating_v1",
+        "parameters": [
+          {
+            "name": "titleId",
+            "required": true,
+            "in": "path",
+            "description": "ID тайтла",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RatingStateDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          }
+        },
+        "summary": "Моя оценка тайтла",
+        "tags": [
+          "ratings"
+        ]
+      },
+      "put": {
+        "description": "Идемпотентно создаёт или заменяет оценку. Нужны все пять метрик: Атмосфера, Персонажи, Сюжет, Мир и Финал; каждая — целое число от 1 до 10. Общая оценка — среднее арифметическое.",
+        "operationId": "MeRatingsController_upsertRating_v1",
+        "parameters": [
+          {
+            "name": "titleId",
+            "required": true,
+            "in": "path",
+            "description": "ID тайтла",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertRatingDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RatingDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неполный набор метрик или неверное значение"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          },
+          "404": {
+            "description": "Тайтл не найден"
+          }
+        },
+        "summary": "Оценить тайтл",
+        "tags": [
+          "ratings"
+        ]
+      },
+      "delete": {
+        "operationId": "MeRatingsController_deleteRating_v1",
+        "parameters": [
+          {
+            "name": "titleId",
+            "required": true,
+            "in": "path",
+            "description": "ID тайтла",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Оценка удалена"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          }
+        },
+        "summary": "Удалить мою оценку тайтла",
+        "tags": [
+          "ratings"
+        ]
+      }
+    },
+    "/api/v1/titles/{slug}/ratings": {
+      "get": {
+        "description": "Средняя пользовательская оценка, количество оценок и средние по пяти метрикам.",
+        "operationId": "TitleRatingsController_getTitleRatings_v1",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "example": "evangelion",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TitleRatingsSummaryDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Тайтл не найден"
+          }
+        },
+        "summary": "Агрегат пользовательских оценок тайтла",
+        "tags": [
+          "ratings"
+        ]
+      }
     }
   },
   "info": {
@@ -673,6 +981,12 @@
             "description": "Условный показатель популярности для сортировки (демо-данные)",
             "example": 84
           },
+          "catalogUpdatedAt": {
+            "type": "string",
+            "description": "Дата последнего обновления карточки каталога (YYYY-MM-DD)",
+            "format": "date",
+            "example": "2026-12-18"
+          },
           "logline": {
             "type": "string",
             "example": "История о пилотах, ангелах и о том, как трудно подпустить кого-то ближе."
@@ -758,6 +1072,7 @@
           "ageRating",
           "source",
           "popularity",
+          "catalogUpdatedAt",
           "logline",
           "tags",
           "genres",
@@ -1018,6 +1333,12 @@
             "description": "Условный показатель популярности для сортировки (демо-данные)",
             "example": 84
           },
+          "catalogUpdatedAt": {
+            "type": "string",
+            "description": "Дата последнего обновления карточки каталога (YYYY-MM-DD)",
+            "format": "date",
+            "example": "2026-12-18"
+          },
           "logline": {
             "type": "string",
             "example": "История о пилотах, ангелах и о том, как трудно подпустить кого-то ближе."
@@ -1109,6 +1430,7 @@
           "ageRating",
           "source",
           "popularity",
+          "catalogUpdatedAt",
           "logline",
           "tags",
           "genres",
@@ -1423,6 +1745,328 @@
         "required": [
           "email",
           "password"
+        ]
+      },
+      "RatingMetricDto": {
+        "type": "object",
+        "properties": {
+          "metric": {
+            "type": "string",
+            "enum": [
+              "ATMOSPHERE",
+              "CHARACTERS",
+              "STORY",
+              "WORLD",
+              "ENDING"
+            ],
+            "example": "ATMOSPHERE",
+            "description": "Метрика оценки"
+          },
+          "value": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10,
+            "example": 9
+          }
+        },
+        "required": [
+          "metric",
+          "value"
+        ]
+      },
+      "RatingDto": {
+        "type": "object",
+        "properties": {
+          "titleId": {
+            "type": "string",
+            "example": "cm0title000000000000000000"
+          },
+          "overall": {
+            "type": "number",
+            "description": "Средняя оценка по пяти метрикам",
+            "example": 8.2
+          },
+          "metrics": {
+            "description": "Пять метрик в каноническом порядке",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RatingMetricDto"
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "titleId",
+          "overall",
+          "metrics",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "LibraryEntryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "cm0libraryentry000000000000"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PLANNED",
+              "IN_PROGRESS",
+              "COMPLETED",
+              "ON_HOLD",
+              "DROPPED"
+            ],
+            "example": "IN_PROGRESS"
+          },
+          "progress": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0,
+            "example": 12,
+            "description": "Просмотренные эпизоды или прочитанные главы"
+          },
+          "startedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2026-01-05",
+            "description": "Дата начала в формате YYYY-MM-DD"
+          },
+          "finishedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": null,
+            "description": "Дата завершения в формате YYYY-MM-DD"
+          },
+          "title": {
+            "$ref": "#/components/schemas/TitleSummaryDto"
+          },
+          "rating": {
+            "nullable": true,
+            "description": "Личная оценка тайтла, если она уже выставлена",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RatingDto"
+              }
+            ]
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "progress",
+          "startedAt",
+          "finishedAt",
+          "title",
+          "rating",
+          "updatedAt"
+        ]
+      },
+      "LibraryListResponseDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LibraryEntryDto"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "LibraryEntryStateDto": {
+        "type": "object",
+        "properties": {
+          "entry": {
+            "nullable": true,
+            "description": "Запись коллекции или null, если тайтла в коллекции нет",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LibraryEntryDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "entry"
+        ]
+      },
+      "UpsertLibraryDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "PLANNED",
+              "IN_PROGRESS",
+              "COMPLETED",
+              "ON_HOLD",
+              "DROPPED"
+            ],
+            "example": "IN_PROGRESS",
+            "description": "Статус тайтла в личной коллекции"
+          },
+          "progress": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0,
+            "example": 12,
+            "description": "Просмотренные эпизоды или прочитанные главы. null убирает значение."
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date",
+            "nullable": true,
+            "example": "2026-01-05",
+            "description": "Дата начала в формате YYYY-MM-DD. null убирает значение."
+          },
+          "finishedAt": {
+            "type": "string",
+            "format": "date",
+            "nullable": true,
+            "example": null,
+            "description": "Дата завершения в формате YYYY-MM-DD. null убирает значение."
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "RatingStateDto": {
+        "type": "object",
+        "properties": {
+          "rating": {
+            "nullable": true,
+            "description": "Личная оценка тайтла или null, если оценки ещё нет",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RatingDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "rating"
+        ]
+      },
+      "RatingMetricValueDto": {
+        "type": "object",
+        "properties": {
+          "metric": {
+            "type": "string",
+            "enum": [
+              "ATMOSPHERE",
+              "CHARACTERS",
+              "STORY",
+              "WORLD",
+              "ENDING"
+            ],
+            "example": "ATMOSPHERE"
+          },
+          "value": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10,
+            "example": 8
+          }
+        },
+        "required": [
+          "metric",
+          "value"
+        ]
+      },
+      "UpsertRatingDto": {
+        "type": "object",
+        "properties": {
+          "metrics": {
+            "description": "Ровно пять уникальных метрик: Атмосфера, Персонажи, Сюжет, Мир и Финал. Все значения — целые числа от 1 до 10.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RatingMetricValueDto"
+            }
+          }
+        },
+        "required": [
+          "metrics"
+        ]
+      },
+      "RatingMetricSummaryDto": {
+        "type": "object",
+        "properties": {
+          "metric": {
+            "type": "string",
+            "enum": [
+              "ATMOSPHERE",
+              "CHARACTERS",
+              "STORY",
+              "WORLD",
+              "ENDING"
+            ],
+            "example": "CHARACTERS"
+          },
+          "average": {
+            "type": "number",
+            "nullable": true,
+            "example": 8.7,
+            "description": "Средняя оценка по метрике"
+          },
+          "count": {
+            "type": "number",
+            "example": 3,
+            "description": "Сколько оценок содержит метрику"
+          }
+        },
+        "required": [
+          "metric",
+          "average",
+          "count"
+        ]
+      },
+      "TitleRatingsSummaryDto": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "number",
+            "example": 3
+          },
+          "average": {
+            "type": "number",
+            "nullable": true,
+            "example": 8.4,
+            "description": "Средняя оценка по всем пользовательским оценкам"
+          },
+          "metrics": {
+            "description": "Пять метрик в каноническом порядке",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RatingMetricSummaryDto"
+            }
+          }
+        },
+        "required": [
+          "count",
+          "average",
+          "metrics"
         ]
       }
     }

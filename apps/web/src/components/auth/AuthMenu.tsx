@@ -1,45 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
 
-import type { AuthUser } from "@/lib/api-types";
-import {
-  clearSessionHint,
-  fetchCurrentUser,
-  hasSessionHint,
-  logout,
-} from "@/lib/auth-client";
+import { logout } from "@/lib/auth-client";
+import { withNextPath } from "@/lib/next-path";
+import { useViewer } from "@/lib/use-viewer";
 import styles from "./AuthMenu.module.scss";
 
-export function AuthMenu() {
-  const [user, setUser] = useState<AuthUser | null | undefined>(undefined);
+type AuthMenuProps = {
+  showCollectionLink?: boolean;
+};
+
+export function AuthMenu({ showCollectionLink = true }: AuthMenuProps) {
+  const user = useViewer();
+  const pathname = usePathname();
   const [pending, setPending] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-
-    if (!hasSessionHint()) {
-      setUser(null);
-      return () => {
-        active = false;
-      };
-    }
-
-    fetchCurrentUser()
-      .then((currentUser) => {
-        if (!active) return;
-        if (!currentUser) clearSessionHint();
-        setUser(currentUser);
-      })
-      .catch(() => {
-        if (active) setUser(null);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
 
   async function handleLogout() {
     setPending(true);
@@ -62,7 +39,17 @@ export function AuthMenu() {
 
   if (!user) {
     return (
-      <Link href="/login" className={styles.link}>
+      <Link
+        href={withNextPath(
+          "/login",
+          pathname &&
+            pathname !== "/login" &&
+            pathname !== "/register"
+            ? pathname
+            : null,
+        )}
+        className={styles.link}
+      >
         Войти
       </Link>
     );
@@ -70,6 +57,11 @@ export function AuthMenu() {
 
   return (
     <span className={styles.account}>
+      {showCollectionLink ? (
+        <Link href="/me/collection" className={styles.collection}>
+          Коллекция
+        </Link>
+      ) : null}
       <span className={styles.name} title={user.displayName}>
         {user.displayName}
       </span>

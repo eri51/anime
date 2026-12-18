@@ -81,8 +81,8 @@ export function HomeHero({
           <p className={styles.heroLead}>
             Смотрю. Записываю. Пересматриваю.
             <span>
-              Не каталог, а альбом впечатлений: у каждой истории — свой
-              экспонат, своя палитра и своя механика.
+              Не каталог, а альбом впечатлений: у каждой истории — своя
+              страница, а у избранных — собственный экспонат.
             </span>
           </p>
         </Reveal>
@@ -104,7 +104,7 @@ export function HomeHero({
       </div>
 
       <p className={styles.heroScroll} aria-hidden="true">
-        <span>↓</span> листай колоду
+        <span>↓</span> листай альбом
       </p>
     </section>
   );

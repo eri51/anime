@@ -71,6 +71,13 @@ export class TitleDto {
   popularity!: number;
 
   @ApiProperty({
+    description: "Дата последнего обновления карточки каталога (YYYY-MM-DD)",
+    format: "date",
+    example: "2026-12-18",
+  })
+  catalogUpdatedAt!: string;
+
+  @ApiProperty({
     example: "История о пилотах, ангелах и о том, как трудно подпустить кого-то ближе.",
   })
   logline!: string;

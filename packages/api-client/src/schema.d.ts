@@ -155,6 +155,99 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/library": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Моя коллекция
+         * @description Записи коллекции с данными тайтла и личной оценкой. Можно отфильтровать по статусу.
+         */
+        get: operations["MeLibraryController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/library/{titleId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Моя запись коллекции по тайтлу
+         * @description Возвращает запись коллекции или entry: null, если тайтла в коллекции нет.
+         */
+        get: operations["MeLibraryController_getEntry_v1"];
+        /**
+         * Добавить или обновить тайтл в коллекции
+         * @description Идемпотентно создаёт или заменяет запись. Обязателен статус; progress, startedAt и finishedAt необязательны и заменяют прежние значения (null или отсутствие поля очищает их).
+         */
+        put: operations["MeLibraryController_upsertEntry_v1"];
+        post?: never;
+        /**
+         * Убрать тайтл из коллекции
+         * @description Удаляет запись коллекции; личная оценка тайтла сохраняется.
+         */
+        delete: operations["MeLibraryController_deleteEntry_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/ratings/{titleId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Моя оценка тайтла
+         * @description Возвращает личную многокомпонентную оценку или rating: null, если оценки ещё нет.
+         */
+        get: operations["MeRatingsController_getRating_v1"];
+        /**
+         * Оценить тайтл
+         * @description Идемпотентно создаёт или заменяет оценку. Нужны все пять метрик: Атмосфера, Персонажи, Сюжет, Мир и Финал; каждая — целое число от 1 до 10. Общая оценка — среднее арифметическое.
+         */
+        put: operations["MeRatingsController_upsertRating_v1"];
+        post?: never;
+        /** Удалить мою оценку тайтла */
+        delete: operations["MeRatingsController_deleteRating_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/titles/{slug}/ratings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Агрегат пользовательских оценок тайтла
+         * @description Средняя пользовательская оценка, количество оценок и средние по пяти метрикам.
+         */
+        get: operations["TitleRatingsController_getTitleRatings_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -258,6 +351,12 @@ export interface components {
              * @example 84
              */
             popularity: number;
+            /**
+             * Format: date
+             * @description Дата последнего обновления карточки каталога (YYYY-MM-DD)
+             * @example 2026-12-18
+             */
+            catalogUpdatedAt: string;
             /** @example История о пилотах, ангелах и о том, как трудно подпустить кого-то ближе. */
             logline: string;
             /**
@@ -409,6 +508,12 @@ export interface components {
              * @example 84
              */
             popularity: number;
+            /**
+             * Format: date
+             * @description Дата последнего обновления карточки каталога (YYYY-MM-DD)
+             * @example 2026-12-18
+             */
+            catalogUpdatedAt: string;
             /** @example История о пилотах, ангелах и о том, как трудно подпустить кого-то ближе. */
             logline: string;
             /**
@@ -561,6 +666,139 @@ export interface components {
              */
             password: string;
         };
+        RatingMetricDto: {
+            /**
+             * @description Метрика оценки
+             * @example ATMOSPHERE
+             * @enum {string}
+             */
+            metric: "ATMOSPHERE" | "CHARACTERS" | "STORY" | "WORLD" | "ENDING";
+            /** @example 9 */
+            value: number;
+        };
+        RatingDto: {
+            /** @example cm0title000000000000000000 */
+            titleId: string;
+            /**
+             * @description Средняя оценка по пяти метрикам
+             * @example 8.2
+             */
+            overall: number;
+            /** @description Пять метрик в каноническом порядке */
+            metrics: components["schemas"]["RatingMetricDto"][];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        LibraryEntryDto: {
+            /** @example cm0libraryentry000000000000 */
+            id: string;
+            /**
+             * @example IN_PROGRESS
+             * @enum {string}
+             */
+            status: "PLANNED" | "IN_PROGRESS" | "COMPLETED" | "ON_HOLD" | "DROPPED";
+            /**
+             * @description Просмотренные эпизоды или прочитанные главы
+             * @example 12
+             */
+            progress: number | null;
+            /**
+             * Format: date
+             * @description Дата начала в формате YYYY-MM-DD
+             * @example 2026-01-05
+             */
+            startedAt: string | null;
+            /**
+             * Format: date
+             * @description Дата завершения в формате YYYY-MM-DD
+             * @example null
+             */
+            finishedAt: string | null;
+            title: components["schemas"]["TitleSummaryDto"];
+            /** @description Личная оценка тайтла, если она уже выставлена */
+            rating: components["schemas"]["RatingDto"] | null;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        LibraryListResponseDto: {
+            items: components["schemas"]["LibraryEntryDto"][];
+        };
+        LibraryEntryStateDto: {
+            /** @description Запись коллекции или null, если тайтла в коллекции нет */
+            entry: components["schemas"]["LibraryEntryDto"] | null;
+        };
+        UpsertLibraryDto: {
+            /**
+             * @description Статус тайтла в личной коллекции
+             * @example IN_PROGRESS
+             * @enum {string}
+             */
+            status: "PLANNED" | "IN_PROGRESS" | "COMPLETED" | "ON_HOLD" | "DROPPED";
+            /**
+             * @description Просмотренные эпизоды или прочитанные главы. null убирает значение.
+             * @example 12
+             */
+            progress?: number | null;
+            /**
+             * Format: date
+             * @description Дата начала в формате YYYY-MM-DD. null убирает значение.
+             * @example 2026-01-05
+             */
+            startedAt?: string | null;
+            /**
+             * Format: date
+             * @description Дата завершения в формате YYYY-MM-DD. null убирает значение.
+             * @example null
+             */
+            finishedAt?: string | null;
+        };
+        RatingStateDto: {
+            /** @description Личная оценка тайтла или null, если оценки ещё нет */
+            rating: components["schemas"]["RatingDto"] | null;
+        };
+        RatingMetricValueDto: {
+            /**
+             * @example ATMOSPHERE
+             * @enum {string}
+             */
+            metric: "ATMOSPHERE" | "CHARACTERS" | "STORY" | "WORLD" | "ENDING";
+            /** @example 8 */
+            value: number;
+        };
+        UpsertRatingDto: {
+            /** @description Ровно пять уникальных метрик: Атмосфера, Персонажи, Сюжет, Мир и Финал. Все значения — целые числа от 1 до 10. */
+            metrics: components["schemas"]["RatingMetricValueDto"][];
+        };
+        RatingMetricSummaryDto: {
+            /**
+             * @example CHARACTERS
+             * @enum {string}
+             */
+            metric: "ATMOSPHERE" | "CHARACTERS" | "STORY" | "WORLD" | "ENDING";
+            /**
+             * @description Средняя оценка по метрике
+             * @example 8.7
+             */
+            average: number | null;
+            /**
+             * @description Сколько оценок содержит метрику
+             * @example 3
+             */
+            count: number;
+        };
+        TitleRatingsSummaryDto: {
+            /** @example 3 */
+            count: number;
+            /**
+             * @description Средняя оценка по всем пользовательским оценкам
+             * @example 8.4
+             */
+            average: number | null;
+            /** @description Пять метрик в каноническом порядке */
+            metrics: components["schemas"]["RatingMetricSummaryDto"][];
+        };
     };
     responses: never;
     parameters: never;
@@ -621,8 +859,8 @@ export interface operations {
                 exhibitStatus?: "READY" | "IN_PROGRESS";
                 /** @description Только тайтлы на кураторской полке главной страницы */
                 onShelf?: boolean;
-                /** @description Сортировка: shelf — порядок полки, rating — по рейтингу, popularity — по популярности, title — по алфавиту, year — по году выхода (новые сначала), episodes — по числу серий */
-                sort?: "shelf" | "rating" | "popularity" | "title" | "year" | "episodes";
+                /** @description Сортировка: shelf — порядок полки, rating — по рейтингу, popularity — по популярности, title — по алфавиту, year — по году выхода (новые сначала), episodes — по числу серий, updated — по дате обновления карточки (новые сначала) */
+                sort?: "shelf" | "rating" | "popularity" | "title" | "year" | "episodes" | "updated";
                 page?: number;
                 pageSize?: number;
             };
@@ -831,6 +1069,278 @@ export interface operations {
             };
             /** @description Требуется авторизация */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MeLibraryController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Фильтр коллекции по статусу */
+                status?: "PLANNED" | "IN_PROGRESS" | "COMPLETED" | "ON_HOLD" | "DROPPED";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LibraryListResponseDto"];
+                };
+            };
+            /** @description Недопустимый статус */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется авторизация */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MeLibraryController_getEntry_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ID тайтла */
+                titleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LibraryEntryStateDto"];
+                };
+            };
+            /** @description Требуется авторизация */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MeLibraryController_upsertEntry_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ID тайтла */
+                titleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertLibraryDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LibraryEntryDto"];
+                };
+            };
+            /** @description Некорректные данные записи */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется авторизация */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Тайтл не найден */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MeLibraryController_deleteEntry_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ID тайтла */
+                titleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Запись удалена */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется авторизация */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MeRatingsController_getRating_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ID тайтла */
+                titleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RatingStateDto"];
+                };
+            };
+            /** @description Требуется авторизация */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MeRatingsController_upsertRating_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ID тайтла */
+                titleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertRatingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RatingDto"];
+                };
+            };
+            /** @description Неполный набор метрик или неверное значение */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется авторизация */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Тайтл не найден */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MeRatingsController_deleteRating_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ID тайтла */
+                titleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Оценка удалена */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется авторизация */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TitleRatingsController_getTitleRatings_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TitleRatingsSummaryDto"];
+                };
+            };
+            /** @description Тайтл не найден */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -1,0 +1,208 @@
+@use "../../../styles/mixins" as *;
+
+/* ——— Поля и кнопки личного блока ——— */
+
+.blockKicker {
+  @include kicker;
+  color: var(--t-accent);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+}
+
+.blockHead {
+  display: grid;
+  gap: 4px;
+}
+
+.blockTitle {
+  color: var(--t-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.5vw, 1.45rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.label {
+  @include kicker;
+  padding: 0;
+  color: var(--t-muted);
+  font-size: 0.56rem;
+}
+
+.input,
+.select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--t-ink) 18%, transparent);
+  border-radius: 0;
+  outline: none;
+  background-color: color-mix(in srgb, var(--t-ink) 3%, transparent);
+  color: var(--t-ink);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  transition: border-color 0.2s ease;
+
+  &:focus-visible {
+    border-color: var(--t-accent);
+    outline: 2px solid color-mix(in srgb, var(--t-accent) 40%, transparent);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.55;
+  }
+}
+
+.input {
+  height: 42px;
+  padding: 0 12px;
+
+  &::placeholder {
+    color: color-mix(in srgb, var(--t-muted) 75%, transparent);
+  }
+}
+
+.select {
+  appearance: none;
+  height: 42px;
+  padding: 0 30px 0 12px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--t-muted) 50%),
+    linear-gradient(135deg, var(--t-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 15px) calc(50% - 2px),
+    calc(100% - 10px) calc(50% - 2px);
+  background-repeat: no-repeat;
+  background-size: 5px 5px;
+  cursor: pointer;
+
+  option {
+    background: var(--t-bg);
+    color: var(--t-ink);
+  }
+}
+
+.dateRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hint {
+  color: var(--t-muted);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+.notice {
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--t-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--t-accent) 8%, transparent);
+  color: var(--t-ink);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.error {
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--t-ink) 20%, #ff756b);
+  background: color-mix(in srgb, #ff756b 10%, transparent);
+  color: color-mix(in srgb, #ff756b 35%, var(--t-ink));
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 2px;
+}
+
+.primaryButton,
+.primaryLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--t-accent);
+  background: var(--t-accent);
+  color: var(--t-bg);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: transparent;
+    color: var(--t-ink);
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.55;
+  }
+}
+
+.quietButton {
+  padding: 0 0 3px;
+  border-bottom: 1px solid transparent;
+  color: var(--t-muted);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    border-color: currentColor;
+    color: var(--t-accent);
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.55;
+  }
+}
+
+.textLink {
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  color: var(--t-ink);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--t-accent);
+  }
+}

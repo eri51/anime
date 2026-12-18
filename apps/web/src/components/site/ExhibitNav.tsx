@@ -30,7 +30,7 @@ export function ExhibitNav({ index, total, next, title }: ExhibitNavProps) {
       </p>
 
       <Link
-        href={`/title/${next.slug}`}
+        href={`/exhibit/${next.slug}`}
         className={styles.next}
         aria-label={`Следующий экспонат: ${next.title}`}
       >

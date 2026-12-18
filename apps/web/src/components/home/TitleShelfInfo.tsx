@@ -77,7 +77,7 @@ export function TitleShelfInfo({ title, index, total }: TitleShelfInfoProps) {
 
           <div className={styles.ctaRow}>
             {isExhibitReady(title.exhibitStatus) ? (
-              <Link href={`/title/${title.slug}`} className={styles.cta}>
+              <Link href={`/exhibit/${title.slug}`} className={styles.cta}>
                 Открыть экспонат
                 <span aria-hidden="true">↗</span>
               </Link>

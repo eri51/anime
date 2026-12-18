@@ -1,4 +1,5 @@
 import type { TitleDetail as Title, TitleSummary } from "@/lib/api-types";
+import { TitlePersonalPanel } from "@/components/me/TitlePersonalPanel";
 import { ExhibitNav } from "@/components/site/ExhibitNav";
 import { themeVars } from "@/lib/theme";
 import { FrierenCharacters } from "./FrierenCharacters";
@@ -31,6 +32,7 @@ export function FrierenScene({
       />
       <FrierenHero title={title} exhibitIndex={exhibitIndex} />
       <FrierenVerdict title={title} />
+      <TitlePersonalPanel title={title} />
       <FrierenCharacters characters={title.characters} />
       <FrierenTime />
       <FrierenFinale

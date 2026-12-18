@@ -1,32 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { ComponentProps, ComponentType } from "react";
 
-import { getReadyExhibits, getTitleBySlug } from "@/lib/catalog-api";
-import { getExhibitSiblings } from "@/lib/exhibits";
-import { EvaScene } from "@/features/titles/evangelion/EvaScene";
-import { FrierenScene } from "@/features/titles/frieren/FrierenScene";
+import { TitlePageView } from "@/components/title/TitlePageView";
+import { getTitleBySlug } from "@/lib/catalog-api";
 
-type SceneProps = ComponentProps<typeof EvaScene>;
-
-/**
- * Реестр экспонатов. Каждая страница — отдельная рукописная сцена,
- * поэтому в реестре лежат компоненты, а не конфиги секций.
- */
-const SCENES: Record<string, ComponentType<SceneProps>> = {
-  evangelion: EvaScene,
-  frieren: FrierenScene,
-};
-
-export const dynamicParams = false;
-
-export async function generateStaticParams() {
-  const exhibits = await getReadyExhibits();
-
-  return exhibits
-    .filter((title) => title.slug in SCENES)
-    .map((title) => ({ slug: title.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -34,10 +12,10 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const title = await getTitleBySlug(slug);
+  const title = await getTitleBySlug(slug, { cache: "no-store" });
 
   if (!title) {
-    return { title: "Экспонат не найден" };
+    return { title: "Тайтл не найден" };
   }
 
   return {
@@ -52,27 +30,9 @@ export default async function TitlePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [title, readyExhibits] = await Promise.all([
-    getTitleBySlug(slug),
-    getReadyExhibits(),
-  ]);
+  const title = await getTitleBySlug(slug, { cache: "no-store" });
 
   if (!title) notFound();
 
-  const Scene = SCENES[title.slug];
-  if (!Scene) notFound();
-
-  const exhibits = readyExhibits.filter((item) => item.slug in SCENES);
-  const siblings = getExhibitSiblings(exhibits, slug);
-
-  if (!siblings) notFound();
-
-  return (
-    <Scene
-      title={title}
-      exhibitIndex={siblings.index}
-      exhibitTotal={siblings.total}
-      nextTitle={siblings.next}
-    />
-  );
+  return <TitlePageView title={title} />;
 }

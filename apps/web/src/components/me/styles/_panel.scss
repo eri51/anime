@@ -1,0 +1,169 @@
+@use "../../../styles/mixins" as *;
+
+/* ——— «Личный билет» на странице экспоната ——— */
+
+.panel {
+  position: relative;
+  padding: clamp(52px, 6vw, 96px) var(--page-x);
+  overflow: hidden;
+  border-block: 1px solid color-mix(in srgb, var(--t-ink) 11%, transparent);
+  background:
+    radial-gradient(
+      720px 380px at 88% 0%,
+      color-mix(in srgb, var(--t-accent) 11%, transparent),
+      transparent 72%
+    ),
+    var(--t-surface);
+  color: var(--t-ink);
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(22px, 2.8vw, 34px);
+  @include kicker;
+  color: var(--t-muted);
+  font-size: 0.61rem;
+  letter-spacing: 0.14em;
+}
+
+.kicker {
+  color: var(--t-accent);
+}
+
+.rule {
+  flex: 1;
+  height: 1px;
+  min-width: 20px;
+  background: color-mix(in srgb, var(--t-ink) 15%, transparent);
+}
+
+.meta {
+  white-space: nowrap;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  align-items: end;
+  gap: 18px clamp(24px, 4vw, 64px);
+  margin-bottom: clamp(26px, 3vw, 42px);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 5.2rem);
+  font-weight: 500;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+
+  span {
+    color: transparent;
+    -webkit-text-stroke: 1px
+      color-mix(in srgb, var(--t-ink) 46%, transparent);
+  }
+}
+
+.introSide {
+  display: grid;
+  justify-items: start;
+  justify-self: end;
+  gap: 12px;
+  max-width: 46ch;
+}
+
+.lead {
+  color: var(--t-muted);
+  font-size: clamp(0.92rem, 1.05vw, 1rem);
+  line-height: 1.65;
+}
+
+.collectionLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--t-accent);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+
+  span {
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  &:hover {
+    color: var(--t-ink);
+
+    span {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+.editors {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: stretch;
+  gap: clamp(18px, 2.4vw, 32px);
+}
+
+.editorBlock {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  min-width: 0;
+  padding: clamp(18px, 2.2vw, 28px);
+  border: 1px solid color-mix(in srgb, var(--t-ink) 11%, transparent);
+  background: color-mix(in srgb, var(--t-ink) 2.5%, transparent);
+}
+
+.gate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 22px 32px;
+  padding: clamp(20px, 2.4vw, 30px);
+  border: 1px solid color-mix(in srgb, var(--t-ink) 12%, transparent);
+  background: color-mix(in srgb, var(--t-ink) 3%, transparent);
+}
+
+.gateCopy {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.gateTitle {
+  max-width: 58ch;
+  color: var(--t-ink);
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  line-height: 1.42;
+}
+
+.gateActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.loading {
+  color: var(--t-muted);
+  @include kicker;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+}

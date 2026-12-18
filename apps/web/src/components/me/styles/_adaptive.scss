@@ -1,0 +1,53 @@
+@use "../../../styles/mixins" as *;
+
+@include down($bp-lg) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .introSide {
+    justify-self: start;
+  }
+
+  .editors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .communityMetrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+}
+
+@include down($bp-md) {
+  .metricGroup {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 9px;
+    padding-block: 14px;
+  }
+
+  .ratingHint {
+    max-width: 46ch;
+    text-align: left;
+  }
+}
+
+@include down($bp-sm) {
+  .title {
+    font-size: clamp(2.2rem, 12vw, 3.4rem);
+  }
+
+  .dateRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .communityMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gate {
+    align-items: flex-start;
+  }
+}

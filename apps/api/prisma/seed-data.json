@@ -118,7 +118,8 @@
       "source": "ORIGINAL",
       "episodesCount": 26,
       "popularity": 84,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-12-11"
     },
     {
       "slug": "frieren",
@@ -217,7 +218,8 @@
       "source": "MANGA",
       "episodesCount": 28,
       "popularity": 91,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-12-17"
     },
     {
       "slug": "steins-gate",
@@ -268,7 +270,8 @@
       "source": "VISUAL_NOVEL",
       "episodesCount": 24,
       "popularity": 87,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-12-15"
     },
     {
       "slug": "attack-on-titan",
@@ -320,7 +323,8 @@
       "source": "MANGA",
       "episodesCount": 89,
       "popularity": 98,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-12-12"
     },
     {
       "slug": "cowboy-bebop",
@@ -372,7 +376,8 @@
       "source": "ORIGINAL",
       "episodesCount": 26,
       "popularity": 85,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-12-09"
     },
     {
       "slug": "monster",
@@ -424,7 +429,8 @@
       "source": "MANGA",
       "episodesCount": 74,
       "popularity": 78,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-10-30"
     },
     {
       "slug": "fullmetal-alchemist-brotherhood",
@@ -477,7 +483,8 @@
       "source": "MANGA",
       "episodesCount": 64,
       "popularity": 94,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-12-18"
     },
     {
       "slug": "death-note",
@@ -529,7 +536,8 @@
       "source": "MANGA",
       "episodesCount": 37,
       "popularity": 97,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-12-07"
     },
     {
       "slug": "one-piece",
@@ -582,7 +590,8 @@
       "source": "MANGA",
       "episodesCount": 1000,
       "popularity": 100,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-12-16"
     },
     {
       "slug": "naruto",
@@ -633,7 +642,8 @@
       "source": "MANGA",
       "episodesCount": 220,
       "popularity": 96,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-11-28"
     },
     {
       "slug": "hunter-x-hunter",
@@ -685,7 +695,8 @@
       "source": "MANGA",
       "episodesCount": 148,
       "popularity": 92,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-11-22"
     },
     {
       "slug": "demon-slayer",
@@ -738,7 +749,8 @@
       "source": "MANGA",
       "episodesCount": 63,
       "popularity": 95,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-12-03"
     },
     {
       "slug": "jujutsu-kaisen",
@@ -791,7 +803,8 @@
       "source": "MANGA",
       "episodesCount": 47,
       "popularity": 93,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-12-13"
     },
     {
       "slug": "my-hero-academia",
@@ -843,7 +856,8 @@
       "source": "MANGA",
       "episodesCount": 159,
       "popularity": 90,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-11-25"
     },
     {
       "slug": "chainsaw-man",
@@ -894,7 +908,8 @@
       "source": "MANGA",
       "episodesCount": 12,
       "popularity": 83,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-12-01"
     },
     {
       "slug": "spy-x-family",
@@ -947,7 +962,8 @@
       "source": "MANGA",
       "episodesCount": 37,
       "popularity": 86,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-12-10"
     },
     {
       "slug": "code-geass",
@@ -999,7 +1015,8 @@
       "source": "ORIGINAL",
       "episodesCount": 50,
       "popularity": 82,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-11-18"
     },
     {
       "slug": "psycho-pass",
@@ -1051,7 +1068,8 @@
       "source": "ORIGINAL",
       "episodesCount": 22,
       "popularity": 75,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-11-15"
     },
     {
       "slug": "fate-zero",
@@ -1103,7 +1121,8 @@
       "source": "LIGHT_NOVEL",
       "episodesCount": 25,
       "popularity": 76,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-11-12"
     },
     {
       "slug": "mob-psycho-100",
@@ -1156,7 +1175,8 @@
       "source": "MANGA",
       "episodesCount": 37,
       "popularity": 77,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-11-08"
     },
     {
       "slug": "vinland-saga",
@@ -1209,7 +1229,8 @@
       "source": "MANGA",
       "episodesCount": 48,
       "popularity": 81,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-12-05"
     },
     {
       "slug": "made-in-abyss",
@@ -1262,7 +1283,8 @@
       "source": "MANGA",
       "episodesCount": 25,
       "popularity": 74,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-11-05"
     },
     {
       "slug": "dragon-ball-z",
@@ -1315,7 +1337,8 @@
       "source": "MANGA",
       "episodesCount": 291,
       "popularity": 80,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-10-20"
     },
     {
       "slug": "berserk",
@@ -1368,7 +1391,8 @@
       "source": "MANGA",
       "episodesCount": 25,
       "popularity": 79,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-11-02"
     },
     {
       "slug": "your-name",
@@ -1420,7 +1444,8 @@
       "source": "ORIGINAL",
       "episodesCount": 1,
       "popularity": 88,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-10-25"
     },
     {
       "slug": "spirited-away",
@@ -1472,7 +1497,8 @@
       "source": "ORIGINAL",
       "episodesCount": 1,
       "popularity": 89,
-      "kind": "ANIME"
+      "kind": "ANIME",
+      "catalogUpdatedAt": "2026-12-14"
     }
   ]
 }

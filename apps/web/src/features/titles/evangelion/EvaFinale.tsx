@@ -39,7 +39,7 @@ export function EvaFinale({
         </Reveal>
 
         <Reveal delay={0.08} className={styles.finalNextWrap}>
-          <Link href={`/title/${nextTitle.slug}`} className={styles.finalNext}>
+          <Link href={`/exhibit/${nextTitle.slug}`} className={styles.finalNext}>
             <span className={styles.finalNextKicker}>Следующий экспонат</span>
             <span className={styles.finalNextTitle}>
               {nextTitle.title}

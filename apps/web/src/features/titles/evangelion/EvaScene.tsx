@@ -1,4 +1,5 @@
 import type { TitleDetail as Title, TitleSummary } from "@/lib/api-types";
+import { TitlePersonalPanel } from "@/components/me/TitlePersonalPanel";
 import { ExhibitNav } from "@/components/site/ExhibitNav";
 import { themeVars } from "@/lib/theme";
 import { EvaCharacters } from "./EvaCharacters";
@@ -31,6 +32,7 @@ export function EvaScene({
       />
       <EvaHero title={title} exhibitIndex={exhibitIndex} />
       <EvaVerdict title={title} />
+      <TitlePersonalPanel title={title} />
       <EvaCharacters characters={title.characters} />
       <EvaEnvironment />
       <EvaFinale

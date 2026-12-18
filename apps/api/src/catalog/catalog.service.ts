@@ -415,6 +415,8 @@ export class CatalogService {
         return [{ year: "desc" }, { order: "asc" }];
       case "episodes":
         return [{ episodesCount: "desc" }, { order: "asc" }];
+      case "updated":
+        return [{ catalogUpdatedAt: "desc" }, { order: "asc" }];
       case "shelf":
       default:
         return [{ order: "asc" }, { title: "asc" }];

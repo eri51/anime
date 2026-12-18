@@ -17,6 +17,19 @@ export type PaginationMeta = components["schemas"]["PaginationMetaDto"];
 export type AuthUser = components["schemas"]["AuthUserDto"];
 export type LoginInput = components["schemas"]["LoginDto"];
 export type RegisterInput = components["schemas"]["RegisterDto"];
+export type LibraryEntry = components["schemas"]["LibraryEntryDto"];
+export type LibraryEntryState = components["schemas"]["LibraryEntryStateDto"];
+export type LibraryStatus = LibraryEntry["status"];
+export type UpsertLibraryInput = components["schemas"]["UpsertLibraryDto"];
+export type Rating = components["schemas"]["RatingDto"];
+export type RatingState = components["schemas"]["RatingStateDto"];
+export type RatingMetric = Rating["metrics"][number];
+export type RatingMetricKind = RatingMetric["metric"];
+export type UpsertRatingInput = components["schemas"]["UpsertRatingDto"];
+export type RatingMetricSummary =
+  components["schemas"]["RatingMetricSummaryDto"];
+export type TitleRatingsSummary =
+  components["schemas"]["TitleRatingsSummaryDto"];
 export type CatalogFacets = components["schemas"]["CatalogFacetsDto"];
 export type NamedFacet = components["schemas"]["NamedFacetDto"];
 export type YearFacet = components["schemas"]["YearFacetDto"];

@@ -19,6 +19,7 @@ export const CATALOG_SORT_LABELS: Record<CatalogSort, string> = {
   title: "по алфавиту",
   year: "по году",
   episodes: "по числу серий",
+  updated: "по обновлению",
 };
 
 export const CATALOG_SEASON_LABELS: Record<Season, string> = {

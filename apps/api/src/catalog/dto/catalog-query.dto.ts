@@ -29,6 +29,7 @@ export const CATALOG_SORTS = [
   "title",
   "year",
   "episodes",
+  "updated",
 ] as const;
 export type CatalogSort = (typeof CATALOG_SORTS)[number];
 
@@ -137,7 +138,7 @@ export class CatalogQueryDto {
     enum: [...CATALOG_SORTS],
     default: "shelf",
     description:
-      "Сортировка: shelf — порядок полки, rating — по рейтингу, popularity — по популярности, title — по алфавиту, year — по году выхода (новые сначала), episodes — по числу серий",
+      "Сортировка: shelf — порядок полки, rating — по рейтингу, popularity — по популярности, title — по алфавиту, year — по году выхода (новые сначала), episodes — по числу серий, updated — по дате обновления карточки (новые сначала)",
   })
   @IsOptional()
   @IsIn([...CATALOG_SORTS])

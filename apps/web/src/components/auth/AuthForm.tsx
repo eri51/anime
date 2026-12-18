@@ -1,9 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type FormEvent } from "react";
 
 import { login, register } from "@/lib/auth-client";
+import {
+  readNextPathFromLocation,
+  withNextPath,
+} from "@/lib/next-path";
 import styles from "./AuthView.module.scss";
 
 type AuthFormProps = {
@@ -22,6 +26,11 @@ export function AuthForm({ mode }: AuthFormProps) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [nextPath, setNextPath] = useState<string | null>(null);
+
+  useEffect(() => {
+    setNextPath(readNextPathFromLocation());
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -39,7 +48,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         return;
       }
 
-      window.location.assign("/");
+      window.location.assign(readNextPathFromLocation() ?? "/");
     } catch {
       setError("Не удалось связаться с сервером. Попробуйте ещё раз.");
       setPending(false);
@@ -129,7 +138,12 @@ export function AuthForm({ mode }: AuthFormProps) {
 
       <p className={styles.alt}>
         {isRegister ? "Уже есть аккаунт?" : "Нет аккаунта?"}{" "}
-        <Link href={isRegister ? "/login" : "/register"}>
+        <Link
+          href={withNextPath(
+            isRegister ? "/login" : "/register",
+            nextPath,
+          )}
+        >
           {isRegister ? "Войти" : "Зарегистрироваться"}
         </Link>
       </p>

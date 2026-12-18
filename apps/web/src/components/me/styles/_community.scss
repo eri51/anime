@@ -1,0 +1,103 @@
+/* ——— Агрегат оценок сообщества ——— */
+
+.community {
+  display: grid;
+  gap: 18px;
+  margin-top: clamp(32px, 4vw, 56px);
+  padding-top: clamp(24px, 2.6vw, 36px);
+  border-top: 1px solid color-mix(in srgb, var(--t-ink) 13%, transparent);
+}
+
+.communityHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+
+.communityTitle {
+  color: var(--t-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1.8vw, 1.7rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+}
+
+.communityCount {
+  color: var(--t-muted);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.communityScore {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--t-accent);
+
+  strong {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 0.85;
+  }
+
+  span {
+    color: var(--t-muted);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+.communityMetrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 26px);
+}
+
+.communityMetric {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.communityMetricHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--t-muted);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.04em;
+
+  span:last-child {
+    color: var(--t-ink);
+  }
+}
+
+.barTrack {
+  height: 2px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--t-ink) 12%, transparent);
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  background: var(--t-accent);
+  transition: width 0.45s ease;
+}
+
+.communityEmpty {
+  max-width: 62ch;
+  color: var(--t-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}

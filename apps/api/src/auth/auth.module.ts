@@ -16,5 +16,6 @@ import { SessionCookieService } from "./session-cookie.service.js";
     AuthRateLimitService,
     SessionCookieService,
   ],
+  exports: [AuthGuard, AuthService, SessionCookieService],
 })
 export class AuthModule {}

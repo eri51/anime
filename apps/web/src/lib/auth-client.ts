@@ -1,22 +1,10 @@
 "use client";
 
-import { createApiClient } from "@kadroteka/api-client";
-
 import type { AuthUser, LoginInput, RegisterInput } from "@/lib/api-types";
+import { readApiErrorMessage } from "@/lib/api-error";
+import { getBrowserApiClient } from "@/lib/browser-api";
 
 const SESSION_HINT_COOKIE = "kadroteka_session_hint";
-
-type ApiClient = ReturnType<typeof createApiClient>;
-
-let client: ApiClient | null = null;
-
-function getClient(): ApiClient {
-  if (!client) {
-    client = createApiClient(window.location.origin);
-  }
-
-  return client;
-}
 
 export type AuthResult =
   | { ok: true; user: AuthUser }
@@ -27,20 +15,8 @@ function messageFromError(
   status: number,
   fallback: string,
 ): string {
-  if (typeof error === "object" && error !== null && "message" in error) {
-    const value = (error as { message?: unknown }).message;
-
-    if (Array.isArray(value)) {
-      const text = value
-        .filter((item): item is string => typeof item === "string")
-        .join(" ");
-      if (text) return text;
-    }
-
-    if (typeof value === "string" && value.trim()) {
-      return value;
-    }
-  }
+  const message = readApiErrorMessage(error);
+  if (message) return message;
 
   switch (status) {
     case 400:
@@ -68,7 +44,7 @@ export function clearSessionHint(): void {
 }
 
 export async function fetchCurrentUser(): Promise<AuthUser | null> {
-  const { data, response } = await getClient().GET("/api/v1/auth/me", {
+  const { data, response } = await getBrowserApiClient().GET("/api/v1/auth/me", {
     cache: "no-store",
   });
 
@@ -81,7 +57,7 @@ export async function fetchCurrentUser(): Promise<AuthUser | null> {
 }
 
 export async function login(input: LoginInput): Promise<AuthResult> {
-  const { data, error, response } = await getClient().POST(
+  const { data, error, response } = await getBrowserApiClient().POST(
     "/api/v1/auth/login",
     { body: input },
   );
@@ -97,7 +73,7 @@ export async function login(input: LoginInput): Promise<AuthResult> {
 }
 
 export async function register(input: RegisterInput): Promise<AuthResult> {
-  const { data, error, response } = await getClient().POST(
+  const { data, error, response } = await getBrowserApiClient().POST(
     "/api/v1/auth/register",
     { body: input },
   );
@@ -117,7 +93,7 @@ export async function register(input: RegisterInput): Promise<AuthResult> {
 }
 
 export async function logout(): Promise<void> {
-  const { response } = await getClient().POST("/api/v1/auth/logout");
+  const { response } = await getBrowserApiClient().POST("/api/v1/auth/logout");
 
   if (!response.ok) {
     throw new Error(`Не удалось выйти: HTTP ${response.status}`);

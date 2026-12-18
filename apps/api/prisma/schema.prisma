@@ -39,6 +39,22 @@ enum AuthProvider {
   OIDC
 }
 
+enum LibraryStatus {
+  PLANNED
+  IN_PROGRESS
+  COMPLETED
+  ON_HOLD
+  DROPPED
+}
+
+enum RatingMetricKind {
+  ATMOSPHERE
+  CHARACTERS
+  STORY
+  WORLD
+  ENDING
+}
+
 enum Season {
   WINTER
   SPRING
@@ -79,47 +95,51 @@ enum CoverMotif {
 }
 
 model Title {
-  id             String        @id @default(cuid())
-  slug           String        @unique
-  kind           MediaKind     @default(ANIME)
-  title          String
-  original       String
-  romaji         String
-  year           Int
-  season         Season?
-  format         TitleFormat
-  episodes       String
-  episodesCount  Int           @default(0)
-  airingStatus   AiringStatus  @default(RELEASED)
-  ageRating      AgeRating     @default(PG13)
-  source         SourceType    @default(ORIGINAL)
-  popularity     Int           @default(0)
-  logline        String        @db.Text
-  order          Int
-  publishStatus  PublishStatus @default(DRAFT)
-  exhibitStatus  ExhibitStatus @default(IN_PROGRESS)
-  onShelf        Boolean       @default(false)
-  coverImageUrl  String?
-  coverMotif     CoverMotif
-  themeBg        String
-  themeInk       String
-  themeAccent    String
-  themeAccent2   String
-  themeSurface   String
-  themeMuted     String
-  createdAt      DateTime      @default(now())
-  updatedAt      DateTime      @updatedAt
-  editorialReview EditorialReview?
-  characters     TitleCharacter[]
-  tags           TitleTag[]
-  genres         TitleGenre[]
-  studios        TitleStudio[]
+  id               String           @id @default(cuid())
+  slug             String           @unique
+  kind             MediaKind        @default(ANIME)
+  title            String
+  original         String
+  romaji           String
+  year             Int
+  season           Season?
+  format           TitleFormat
+  episodes         String
+  episodesCount    Int              @default(0)
+  airingStatus     AiringStatus     @default(RELEASED)
+  ageRating        AgeRating        @default(PG13)
+  source           SourceType       @default(ORIGINAL)
+  popularity       Int              @default(0)
+  logline          String           @db.Text
+  order            Int
+  publishStatus    PublishStatus    @default(DRAFT)
+  exhibitStatus    ExhibitStatus    @default(IN_PROGRESS)
+  onShelf          Boolean          @default(false)
+  coverImageUrl    String?
+  coverMotif       CoverMotif
+  themeBg          String
+  themeInk         String
+  themeAccent      String
+  themeAccent2     String
+  themeSurface     String
+  themeMuted       String
+  catalogUpdatedAt DateTime         @default(now())
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  editorialReview  EditorialReview?
+  characters       TitleCharacter[]
+  tags             TitleTag[]
+  genres           TitleGenre[]
+  studios          TitleStudio[]
+  libraryEntries   LibraryEntry[]
+  ratings          Rating[]
 
   @@index([publishStatus, exhibitStatus, order])
   @@index([publishStatus, onShelf, order])
   @@index([publishStatus, season, year])
   @@index([publishStatus, kind, order])
   @@index([publishStatus, kind, onShelf, order])
+  @@index([publishStatus, kind, catalogUpdatedAt])
   @@index([slug])
 }
 
@@ -134,8 +154,8 @@ model TitleTag {
   titleId  String
   tagId    String
   position Int
-  title    Title @relation(fields: [titleId], references: [id], onDelete: Cascade)
-  tag      Tag   @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  title    Title  @relation(fields: [titleId], references: [id], onDelete: Cascade)
+  tag      Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
 
   @@id([titleId, tagId])
   @@unique([titleId, position])
@@ -198,15 +218,15 @@ model TitleCharacter {
 }
 
 model EditorialReview {
-  id         String                 @id @default(cuid())
-  titleId    String                 @unique
+  id         String                @id @default(cuid())
+  titleId    String                @unique
   score      Float
   headline   String
-  note       String                 @db.Text
-  finishedAt DateTime               @db.Date
-  createdAt  DateTime               @default(now())
-  updatedAt  DateTime               @updatedAt
-  title      Title                  @relation(fields: [titleId], references: [id], onDelete: Cascade)
+  note       String                @db.Text
+  finishedAt DateTime              @db.Date
+  createdAt  DateTime              @default(now())
+  updatedAt  DateTime              @updatedAt
+  title      Title                 @relation(fields: [titleId], references: [id], onDelete: Cascade)
   axes       EditorialReviewAxis[]
 }
 
@@ -222,13 +242,15 @@ model EditorialReviewAxis {
 }
 
 model User {
-  id          String         @id @default(cuid())
-  displayName String
-  role        UserRole       @default(USER)
-  createdAt   DateTime       @default(now())
-  updatedAt   DateTime       @updatedAt
-  identities  AuthIdentity[]
-  sessions    Session[]
+  id             String         @id @default(cuid())
+  displayName    String
+  role           UserRole       @default(USER)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  identities     AuthIdentity[]
+  sessions       Session[]
+  libraryEntries LibraryEntry[]
+  ratings        Rating[]
 }
 
 model AuthIdentity {
@@ -259,4 +281,48 @@ model Session {
 
   @@index([userId])
   @@index([expiresAt])
+}
+
+model LibraryEntry {
+  id         String        @id @default(cuid())
+  userId     String
+  titleId    String
+  status     LibraryStatus
+  progress   Int?
+  startedAt  DateTime?     @db.Date
+  finishedAt DateTime?     @db.Date
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title      Title         @relation(fields: [titleId], references: [id], onDelete: Restrict)
+
+  @@unique([userId, titleId])
+  @@index([userId, status])
+  @@index([titleId])
+}
+
+model Rating {
+  id        String         @id @default(cuid())
+  userId    String
+  titleId   String
+  overall   Float
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     Title          @relation(fields: [titleId], references: [id], onDelete: Restrict)
+  metrics   RatingMetric[]
+
+  @@unique([userId, titleId])
+  @@index([titleId])
+}
+
+model RatingMetric {
+  id       String           @id @default(cuid())
+  ratingId String
+  metric   RatingMetricKind
+  value    Int
+  rating   Rating           @relation(fields: [ratingId], references: [id], onDelete: Cascade)
+
+  @@unique([ratingId, metric])
+  @@index([metric])
 }

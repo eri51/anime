@@ -60,6 +60,7 @@ type SeedTitle = {
   source: "ORIGINAL" | "MANGA" | "LIGHT_NOVEL" | "VISUAL_NOVEL" | "NOVEL";
   popularity: number;
   logline: string;
+  catalogUpdatedAt: string;
   genres: string[];
   studios: string[];
   tags: string[];
@@ -107,6 +108,7 @@ function titleInput(title: SeedTitle) {
     onShelf: title.onShelf,
     coverImageUrl: title.coverImageUrl ?? null,
     coverMotif: title.coverMotif,
+    catalogUpdatedAt: new Date(`${title.catalogUpdatedAt}T00:00:00.000Z`),
     themeBg: title.theme.bg,
     themeInk: title.theme.ink,
     themeAccent: title.theme.accent,

@@ -1,0 +1,105 @@
+import Link from "next/link";
+
+import { CoverArt } from "@/components/media/CoverArt";
+import type { LibraryEntry } from "@/lib/api-types";
+import {
+  formatDate,
+  formatScore,
+  formatTitleFormat,
+  isExhibitReady,
+  padNumber,
+} from "@/lib/format";
+import {
+  libraryProgressUnit,
+  libraryStatusLabel,
+} from "@/lib/library";
+import { ratingMetricLabel } from "@/lib/rating-metrics";
+import styles from "./CollectionView.module.scss";
+
+type CollectionCardProps = {
+  entry: LibraryEntry;
+};
+
+export function CollectionCard({ entry }: CollectionCardProps) {
+  const title = entry.title;
+  const ready = isExhibitReady(title.exhibitStatus);
+  const progress =
+    entry.progress === null
+      ? null
+      : title.episodesCount > 0
+        ? `${entry.progress} / ${title.episodesCount} ${libraryProgressUnit(title.kind)}`
+        : `${entry.progress} ${libraryProgressUnit(title.kind)}`;
+
+  return (
+    <article className={styles.card}>
+      <div className={styles.cardCover}>
+        <CoverArt title={title} />
+      </div>
+
+      <div className={styles.cardBody}>
+        <div className={styles.cardTop}>
+          <span>№ {padNumber(title.order)}</span>
+          <span>
+            {formatTitleFormat(title.format)} · {title.year}
+          </span>
+        </div>
+
+        <h3 className={styles.cardTitle}>
+          <Link href={`/title/${title.slug}`} className={styles.cardTitleLink}>
+            {title.title}
+          </Link>
+        </h3>
+        <p className={styles.cardOriginal}>{title.original}</p>
+
+        <div className={styles.cardPersonal}>
+          {entry.rating ? (
+            <>
+              <div className={styles.personalHead}>
+                <span className={styles.personalKicker}>Моя оценка</span>
+                <span className={styles.personalScore}>
+                  <strong>{formatScore(entry.rating.overall)}</strong>
+                  <span>/ 10</span>
+                </span>
+              </div>
+              <dl className={styles.personalMetrics}>
+                {entry.rating.metrics.map((metric) => (
+                  <div className={styles.personalMetric} key={metric.metric}>
+                    <dt>{ratingMetricLabel(metric.metric)}</dt>
+                    <dd>{metric.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          ) : (
+            <p className={styles.noRating}>
+              Личная оценка ещё не выставлена.
+            </p>
+          )}
+        </div>
+
+        <div className={styles.cardMeta}>
+          <span className={styles.statusPill}>
+            {libraryStatusLabel(entry.status, title.kind)}
+          </span>
+          {progress ? <span>{progress}</span> : null}
+          {entry.startedAt ? (
+            <span>начато {formatDate(entry.startedAt)}</span>
+          ) : null}
+          {entry.finishedAt ? (
+            <span>завершено {formatDate(entry.finishedAt)}</span>
+          ) : null}
+        </div>
+
+        {ready ? (
+          <Link
+            href={`/exhibit/${title.slug}`}
+            className={styles.cardLink}
+            aria-label={`Открыть экспонат «${title.title}»`}
+          >
+            Открыть экспонат <span aria-hidden="true">↗</span>
+          </Link>
+        ) : null}
+      </div>
+    </article>
+  );
+}

@@ -6,6 +6,8 @@ import { AuthModule } from "./auth/auth.module.js";
 import { CsrfOriginGuard } from "./auth/csrf-origin.guard.js";
 import { CatalogModule } from "./catalog/catalog.module.js";
 import { HealthModule } from "./health/health.module.js";
+import { LibraryModule } from "./library/library.module.js";
+import { RatingsModule } from "./ratings/ratings.module.js";
 
 @Module({
   imports: [
@@ -16,6 +18,8 @@ import { HealthModule } from "./health/health.module.js";
     HealthModule,
     CatalogModule,
     AuthModule,
+    LibraryModule,
+    RatingsModule,
   ],
   providers: [
     {

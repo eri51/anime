@@ -17,8 +17,13 @@ type CatalogCardProps = {
 
 export function CatalogCard({ title }: CatalogCardProps) {
   const ready = isExhibitReady(title.exhibitStatus);
-  const content = (
-    <>
+
+  return (
+    <Link
+      href={`/title/${title.slug}`}
+      className={cx(styles.card, styles.cardLink)}
+      aria-label={`Открыть страницу «${title.title}»`}
+    >
       <div className={styles.cover}>
         <CoverArt title={title} />
       </div>
@@ -56,27 +61,11 @@ export function CatalogCard({ title }: CatalogCardProps) {
           >
             {ready ? "экспонат собран" : "в работе"}
           </span>
-          {ready ? (
-            <span className={styles.cardOpen}>
-              открыть <span aria-hidden="true">↗</span>
-            </span>
-          ) : null}
+          <span className={styles.cardOpen}>
+            открыть <span aria-hidden="true">↗</span>
+          </span>
         </div>
       </div>
-    </>
-  );
-
-  if (!ready) {
-    return <article className={styles.card}>{content}</article>;
-  }
-
-  return (
-    <Link
-      href={`/title/${title.slug}`}
-      className={cx(styles.card, styles.cardLink)}
-      aria-label={`Открыть экспонат «${title.title}»`}
-    >
-      {content}
     </Link>
   );
 }
