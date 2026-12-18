@@ -5,6 +5,7 @@ import {
   HttpCode,
   HttpStatus,
   Ip,
+  Patch,
   Post,
   Req,
   Res,
@@ -27,8 +28,10 @@ import { AuthGuard } from "./auth.guard.js";
 import { AuthService } from "./auth.service.js";
 import { CurrentUser } from "./current-user.decorator.js";
 import { AuthUserDto } from "./dto/auth-user.dto.js";
+import { ChangePasswordDto } from "./dto/change-password.dto.js";
 import { LoginDto } from "./dto/login.dto.js";
 import { RegisterDto } from "./dto/register.dto.js";
+import { UpdateProfileDto } from "./dto/update-profile.dto.js";
 import { SessionCookieService } from "./session-cookie.service.js";
 
 @ApiTags("auth")
@@ -102,5 +105,44 @@ export class AuthController {
   @ApiUnauthorizedResponse({ description: "Требуется авторизация" })
   me(@CurrentUser() user: AuthUserDto): AuthUserDto {
     return user;
+  }
+
+  @Patch("me")
+  @UseGuards(AuthGuard)
+  @ApiOperation({
+    summary: "Обновить профиль",
+    description: "Меняет отображаемое имя текущего пользователя.",
+  })
+  @ApiOkResponse({ type: AuthUserDto })
+  @ApiBadRequestResponse({ description: "Некорректное имя" })
+  @ApiUnauthorizedResponse({ description: "Требуется авторизация" })
+  async updateMe(
+    @CurrentUser() user: AuthUserDto,
+    @Body() dto: UpdateProfileDto,
+  ): Promise<AuthUserDto> {
+    return this.authService.updateProfile(user.id, dto);
+  }
+
+  @Post("change-password")
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @UseGuards(AuthGuard)
+  @ApiOperation({
+    summary: "Изменить пароль",
+    description:
+      "Проверяет текущий пароль, сохраняет новый и завершает остальные сессии пользователя.",
+  })
+  @ApiNoContentResponse({ description: "Пароль изменён" })
+  @ApiBadRequestResponse({
+    description: "Некорректный пароль или неверный текущий пароль",
+  })
+  @ApiUnauthorizedResponse({ description: "Требуется авторизация" })
+  @ApiTooManyRequestsResponse({ description: "Слишком много попыток" })
+  async changePassword(
+    @CurrentUser() user: AuthUserDto,
+    @Req() request: Request,
+    @Body() dto: ChangePasswordDto,
+  ): Promise<void> {
+    const token = this.sessionCookie.read(request);
+    await this.authService.changePassword(user.id, token, dto);
   }
 }

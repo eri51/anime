@@ -1,6 +1,12 @@
 "use client";
 
-import type { AuthUser, LoginInput, RegisterInput } from "@/lib/api-types";
+import type {
+  AuthUser,
+  ChangePasswordInput,
+  LoginInput,
+  RegisterInput,
+  UpdateProfileInput,
+} from "@/lib/api-types";
 import { readApiErrorMessage } from "@/lib/api-error";
 import { getBrowserApiClient } from "@/lib/browser-api";
 
@@ -8,6 +14,10 @@ const SESSION_HINT_COOKIE = "kadroteka_session_hint";
 
 export type AuthResult =
   | { ok: true; user: AuthUser }
+  | { ok: false; message: string };
+
+export type ChangePasswordResult =
+  | { ok: true }
   | { ok: false; message: string };
 
 function messageFromError(
@@ -90,6 +100,50 @@ export async function register(input: RegisterInput): Promise<AuthResult> {
   }
 
   return { ok: true, user: data };
+}
+
+export async function updateProfile(
+  input: UpdateProfileInput,
+): Promise<AuthResult> {
+  const { data, error, response } = await getBrowserApiClient().PATCH(
+    "/api/v1/auth/me",
+    { body: input },
+  );
+
+  if (!response.ok || !data) {
+    return {
+      ok: false,
+      message: messageFromError(
+        error,
+        response.status,
+        "Не удалось сохранить изменения",
+      ),
+    };
+  }
+
+  return { ok: true, user: data };
+}
+
+export async function changePassword(
+  input: ChangePasswordInput,
+): Promise<ChangePasswordResult> {
+  const { error, response } = await getBrowserApiClient().POST(
+    "/api/v1/auth/change-password",
+    { body: input },
+  );
+
+  if (!response.ok) {
+    return {
+      ok: false,
+      message: messageFromError(
+        error,
+        response.status,
+        "Не удалось изменить пароль",
+      ),
+    };
+  }
+
+  return { ok: true };
 }
 
 export async function logout(): Promise<void> {

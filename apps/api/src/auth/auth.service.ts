@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   UnauthorizedException,
@@ -20,8 +21,10 @@ import {
   normalizeEmail,
 } from "./auth.utils.js";
 import { AuthUserDto } from "./dto/auth-user.dto.js";
+import { ChangePasswordDto } from "./dto/change-password.dto.js";
 import { LoginDto } from "./dto/login.dto.js";
 import { RegisterDto } from "./dto/register.dto.js";
+import { UpdateProfileDto } from "./dto/update-profile.dto.js";
 import { hashPassword, verifyPassword } from "./password.js";
 import { SessionCookieService } from "./session-cookie.service.js";
 
@@ -214,6 +217,74 @@ export class AuthService {
     }
 
     return toAuthUser(session.user, session.user.identities[0] ?? null);
+  }
+
+  async updateProfile(
+    userId: string,
+    dto: UpdateProfileDto,
+  ): Promise<AuthUserDto> {
+    const user = await this.prisma.user.update({
+      where: { id: userId },
+      data: { displayName: dto.displayName },
+      include: {
+        identities: {
+          where: { provider: AuthProvider.LOCAL },
+          take: 1,
+        },
+      },
+    });
+
+    return toAuthUser(user, user.identities[0] ?? null);
+  }
+
+  async changePassword(
+    userId: string,
+    token: string | null,
+    dto: ChangePasswordDto,
+  ): Promise<void> {
+    this.rateLimit.consume(
+      `password-change:user:${userId}`,
+      10,
+      LOGIN_WINDOW_MS,
+    );
+
+    const identity = await this.prisma.authIdentity.findFirst({
+      where: { userId, provider: AuthProvider.LOCAL },
+      select: { id: true, passwordHash: true },
+    });
+
+    if (!identity?.passwordHash) {
+      throw new UnauthorizedException("У аккаунта нет локального пароля");
+    }
+
+    const isValid = await verifyPassword(
+      identity.passwordHash,
+      dto.currentPassword,
+    );
+    if (!isValid) {
+      throw new BadRequestException("Неверный текущий пароль");
+    }
+
+    const passwordHash = await hashPassword(dto.newPassword);
+    const currentTokenHash = token ? hashSessionToken(token) : null;
+
+    await this.prisma.$transaction(async (tx) => {
+      await tx.authIdentity.update({
+        where: { id: identity.id },
+        data: { passwordHash },
+      });
+
+      await tx.session.updateMany({
+        where: {
+          userId,
+          revokedAt: null,
+          ...(currentTokenHash
+            ? { tokenHash: { not: currentTokenHash } }
+            : {}),
+        },
+        data: { revokedAt: new Date() },
+      });
+    });
   }
 
   async logout(token: string | null): Promise<void> {

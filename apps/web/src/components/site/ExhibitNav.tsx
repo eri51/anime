@@ -32,7 +32,7 @@ export function ExhibitNav({ index, total, next, title }: ExhibitNavProps) {
       </p>
 
       <div className={styles.right}>
-        <AuthMenu linksOnly />
+        <AuthMenu compact />
         <Link
           href={`/exhibit/${next.slug}`}
           className={styles.next}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { SiteHeader } from "@/components/site/SiteHeader";
 import { AuthForm } from "./AuthForm";
 import styles from "./AuthView.module.scss";
 
@@ -27,19 +28,16 @@ export function AuthView({ mode }: AuthViewProps) {
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <Link href="/" className={styles.brand} aria-label="EDELWEISS — на главную">
-          <span className={styles.brandMark} aria-hidden="true" />
-          <span>EDELWEISS</span>
-        </Link>
-
-        <p className={styles.headerCenter}>Доступ / Том I</p>
-
-        <Link href="/" className={styles.headerBack}>
-          <span aria-hidden="true">←</span>
-          На полку
-        </Link>
-      </header>
+      <SiteHeader
+        center="Доступ / Том I"
+        account={false}
+        right={
+          <Link href="/" className={styles.headerBack}>
+            <span aria-hidden="true">←</span>
+            На полку
+          </Link>
+        }
+      />
 
       <section className={styles.body} aria-labelledby="auth-title">
         <div className={styles.intro}>

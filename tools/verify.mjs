@@ -65,6 +65,15 @@ async function chooseSelect(label, optionLabel) {
     .click();
 }
 
+async function openAccountMenu(target = page) {
+  const trigger = target.getByRole("button", {
+    name: /^Меню пользователя /,
+  });
+  await trigger.click();
+  await target.getByRole("menu", { name: "Меню пользователя" }).waitFor();
+  return trigger;
+}
+
 try {
   /* ————— Домашняя страница для гостя ————— */
 
@@ -202,19 +211,41 @@ try {
     };
   });
 
-  await authPage.route("**/api/v1/auth/me", (route) =>
-    route.fulfill({
+  let verifyDisplayName = "Читатель";
+  let changedPassword = null;
+  await authPage.route("**/api/v1/auth/me", (route) => {
+    if (route.request().method() === "PATCH") {
+      const body = route.request().postDataJSON();
+      verifyDisplayName = body.displayName;
+      return route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          id: "verify-reader",
+          displayName: verifyDisplayName,
+          email: "verify@kadroteka.local",
+          role: "USER",
+          emailVerifiedAt: null,
+        }),
+      });
+    }
+
+    return route.fulfill({
       status: 200,
       contentType: "application/json",
       body: JSON.stringify({
         id: "verify-reader",
-        displayName: "Читатель",
+        displayName: verifyDisplayName,
         email: "verify@kadroteka.local",
         role: "USER",
         emailVerifiedAt: null,
       }),
-    }),
-  );
+    });
+  });
+  await authPage.route("**/api/v1/auth/change-password", (route) => {
+    changedPassword = route.request().postDataJSON();
+    return route.fulfill({ status: 204 });
+  });
   await authPage.route("**/api/v1/me/library", (route) =>
     route.fulfill({
       status: 200,
@@ -593,18 +624,35 @@ try {
 
   step = "navigation/title";
   const titleHeader = page.locator("header").first();
+  await titleHeader
+    .getByRole("button", { name: "Меню пользователя Читатель", exact: true })
+    .waitFor({ timeout: 15000 });
+  await openAccountMenu(page);
   assert(
     (await titleHeader
-      .getByRole("link", { name: "Коллекция", exact: true })
+      .getByRole("menuitem", { name: "Коллекция", exact: true })
       .getAttribute("href")) === "/me/collection",
-    "на странице тайтла остаётся ссылка на коллекцию",
+    "в меню пользователя на странице тайтла есть коллекция",
   );
   assert(
     (await titleHeader
-      .getByRole("link", { name: "История", exact: true })
+      .getByRole("menuitem", { name: "История", exact: true })
       .getAttribute("href")) === "/me/history",
-    "на странице тайтла есть ссылка на историю",
+    "в меню пользователя на странице тайтла есть история",
   );
+  assert(
+    (await titleHeader
+      .getByRole("menuitem", { name: "Настройки", exact: true })
+      .getAttribute("href")) === "/me/settings",
+    "в меню пользователя есть настройки",
+  );
+  assert(
+    (await titleHeader
+      .getByRole("menuitem", { name: "Выйти", exact: true })
+      .count()) === 1,
+    "в меню пользователя есть выход",
+  );
+  await page.keyboard.press("Escape");
 
   step = "navigation/exhibit";
   await page.goto(`${BASE}/exhibit/evangelion`, {
@@ -613,14 +661,16 @@ try {
   });
   const exhibitHeader = page.locator("header").first();
   await exhibitHeader
-    .getByRole("link", { name: "Коллекция", exact: true })
+    .getByRole("button", { name: "Меню пользователя Читатель", exact: true })
     .waitFor({ timeout: 15000 });
+  await openAccountMenu(page);
   assert(
     (await exhibitHeader
-      .getByRole("link", { name: "Коллекция", exact: true })
+      .getByRole("menuitem", { name: "Коллекция", exact: true })
       .getAttribute("href")) === "/me/collection",
-    "на странице экспоната есть ссылка на коллекцию",
+    "на странице экспоната есть пункт коллекции",
   );
+  await page.keyboard.press("Escape");
 
   step = "cabinet/history-link";
   await page.goto(`${BASE}/me/collection`, {
@@ -671,6 +721,67 @@ try {
   assert(
     (await page.getByText("Оценка сохранена", { exact: true }).count()) === 1,
     "в истории видны действия с оценками",
+  );
+
+  step = "settings/profile";
+  await authPage.goto(`${BASE}/me/settings`, {
+    waitUntil: "load",
+    timeout: 60000,
+  });
+  await authPage
+    .getByRole("heading", { name: "Настройки профиля", exact: true })
+    .waitFor({ timeout: 15000 });
+  assert(
+    (await authPage
+      .getByRole("textbox", { name: "Никнейм", exact: true })
+      .inputValue()) === "Читатель",
+    "настройки показывают текущий никнейм",
+  );
+  await authPage
+    .getByRole("textbox", { name: "Никнейм", exact: true })
+    .fill("Новый читатель");
+  await authPage
+    .getByRole("button", { name: "Сохранить никнейм", exact: true })
+    .click();
+  await authPage
+    .getByText("Никнейм обновлён.", { exact: true })
+    .waitFor({ timeout: 15000 });
+  assert(
+    (await authPage.getByRole("button", {
+      name: "Меню пользователя Новый читатель",
+      exact: true,
+    }).count()) === 1,
+    "шапка обновляет никнейм после сохранения",
+  );
+
+  step = "settings/password";
+  await authPage
+    .getByLabel("Текущий пароль", { exact: true })
+    .fill("old-password");
+  await authPage
+    .getByLabel("Новый пароль", { exact: true })
+    .fill("new-password");
+  await authPage
+    .getByLabel("Повторите новый пароль", { exact: true })
+    .fill("new-password");
+  await authPage
+    .getByRole("button", { name: "Изменить пароль", exact: true })
+    .click();
+  await authPage
+    .getByText("Пароль изменён. Остальные сессии аккаунта завершены.", {
+      exact: true,
+    })
+    .waitFor({ timeout: 15000 });
+  assert(
+    changedPassword?.currentPassword === "old-password" &&
+      changedPassword?.newPassword === "new-password",
+    "форма пароля отправляет текущий и новый пароль",
+  );
+  assert(
+    (await authPage
+      .getByLabel("Текущий пароль", { exact: true })
+      .inputValue()) === "",
+    "поля пароля очищаются после смены",
   );
 
   page = publicPage;
@@ -1117,6 +1228,18 @@ try {
     "анонимный видит приглашение войти в историю действий",
   );
 
+  step = "settings/login-gate";
+  await open("/me/settings");
+  assert(
+    (await page
+      .getByRole("heading", {
+        name: "Войдите, чтобы открыть настройки",
+        exact: true,
+      })
+      .count()) === 1,
+    "анонимный видит приглашение войти в настройки",
+  );
+
   step = "auth/login-page";
   await open("/login");
   assert(
@@ -1170,6 +1293,30 @@ try {
   assert(
     adminStorageUnauthorized.status === 401,
     "GET /admin/storage/objects без сессии отвечает 401",
+  );
+  const profileUnauthorized = await fetch(`${BASE}/api/v1/auth/me`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ displayName: "Гость" }),
+  });
+  assert(
+    profileUnauthorized.status === 401,
+    "PATCH /auth/me без сессии отвечает 401",
+  );
+  const passwordUnauthorized = await fetch(
+    `${BASE}/api/v1/auth/change-password`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        currentPassword: "old-password",
+        newPassword: "new-password",
+      }),
+    },
+  );
+  assert(
+    passwordUnauthorized.status === 401,
+    "POST /auth/change-password без сессии отвечает 401",
   );
 
   step = "api/title-ratings";
@@ -1286,8 +1433,9 @@ try {
   await userGatePage
     .getByRole("heading", { name: "Нужны права администратора", exact: true })
     .waitFor();
+  await openAccountMenu(userGatePage);
   assert(
-    (await userGatePage.getByRole("link", { name: "Админка", exact: true }).count()) === 0,
+    (await userGatePage.getByRole("menuitem", { name: "Админка", exact: true }).count()) === 0,
     "обычный пользователь получает отказ без ссылки админки",
   );
   await userGateContext.close();
@@ -1375,10 +1523,12 @@ try {
     .getByRole("heading", { name: "Тайтлы каталога", exact: true })
     .waitFor();
   await adminPage.locator("li").filter({ hasText: "Евангелион" }).first().waitFor();
+  await openAccountMenu(adminPage);
   assert(
-    (await adminPage.getByRole("link", { name: "Админка", exact: true }).getAttribute("aria-current")) === "page",
-    "админ видит ссылку админки и список тайтлов",
+    (await adminPage.getByRole("menuitem", { name: "Админка", exact: true }).getAttribute("aria-current")) === "page",
+    "админ видит раздел админки в меню и список тайтлов",
   );
+  await adminPage.keyboard.press("Escape");
 
   await adminPage.getByRole("link", { name: "Новый тайтл", exact: true }).click();
   await adminPage.waitForURL(`${BASE}/admin/titles/new`, { timeout: 20000 });
@@ -1460,6 +1610,7 @@ try {
     "/register",
     "/me/collection",
     "/me/history",
+    "/me/settings",
     "/admin/titles",
     "/title/evangelion",
     "/title/death-note",

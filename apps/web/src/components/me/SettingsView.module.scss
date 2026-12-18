@@ -1,0 +1,335 @@
+@use "../../styles/mixins" as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  color: var(--site-ink);
+  background:
+    radial-gradient(
+      900px 520px at 84% -8%,
+      color-mix(in srgb, var(--site-accent) 14%, transparent),
+      transparent 68%
+    ),
+    var(--site-bg);
+}
+
+/* ——— Вступление ——— */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.7fr);
+  align-items: end;
+  gap: clamp(26px, 5vw, 72px);
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding: clamp(46px, 6vw, 86px) var(--page-x) clamp(30px, 4vw, 52px);
+  border-bottom: 1px solid var(--site-line);
+}
+
+.kicker,
+.panelKicker,
+.gateKicker {
+  @include kicker;
+  color: var(--site-accent);
+  font-size: 0.6rem;
+}
+
+.title {
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 7.5vw, 7.4rem);
+  font-weight: 500;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+
+  span {
+    color: transparent;
+    -webkit-text-stroke: 1px
+      color-mix(in srgb, var(--site-ink) 48%, transparent);
+  }
+}
+
+.lead {
+  max-width: 38ch;
+  color: var(--site-muted);
+  font-size: clamp(0.9rem, 1.05vw, 1rem);
+  line-height: 1.65;
+}
+
+/* ——— Содержимое ——— */
+
+.content {
+  flex: 1;
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding: clamp(30px, 4vw, 56px) var(--page-x) clamp(48px, 6vw, 84px);
+}
+
+.loadingState {
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.gate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid var(--site-line);
+  background: color-mix(in srgb, var(--site-ink) 2.5%, transparent);
+}
+
+.gateTitle {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 500;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.gateText {
+  max-width: 46ch;
+  margin-top: 16px;
+  color: var(--site-muted);
+  line-height: 1.65;
+}
+
+.gateActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.primaryLink,
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--site-accent);
+  background: var(--site-accent);
+  color: var(--site-accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: transparent;
+    color: var(--site-ink);
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.65;
+  }
+}
+
+.textLink {
+  color: var(--site-accent);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    border-color: currentColor;
+    color: var(--site-ink);
+  }
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(20px, 2.6vw, 34px);
+}
+
+.panel {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: clamp(22px, 2.8vw, 34px);
+  border: 1px solid var(--site-line);
+  background: color-mix(in srgb, var(--site-ink) 2.5%, transparent);
+  box-shadow:
+    0 32px 64px -42px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.panelHead {
+  display: grid;
+  gap: 10px;
+}
+
+.panelTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.panelLead {
+  max-width: 40ch;
+  color: var(--site-muted);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.accountEmail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 10px;
+  padding-top: 4px;
+  color: var(--site-ink);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  overflow-wrap: anywhere;
+
+  span {
+    @include kicker;
+    color: var(--site-muted);
+    font-size: 0.54rem;
+  }
+}
+
+/* ——— Формы ——— */
+
+.form {
+  display: grid;
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.label {
+  @include kicker;
+  padding: 0;
+  color: var(--site-muted);
+  font-size: 0.58rem;
+}
+
+.input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--site-line);
+  border-radius: 0;
+  outline: none;
+  background: color-mix(in srgb, var(--site-ink) 3%, transparent);
+  color: var(--site-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  transition: border-color 0.2s ease;
+
+  &:focus-visible {
+    border-color: var(--site-accent);
+    outline: 2px solid
+      color-mix(in srgb, var(--site-accent) 40%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+.hint {
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+.error,
+.success {
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.error {
+  border: 1px solid color-mix(in srgb, #ff9d95 40%, transparent);
+  background: color-mix(in srgb, #ff6b6b 8%, transparent);
+  color: #ffc2bd;
+}
+
+.success {
+  border: 1px solid color-mix(in srgb, var(--site-accent) 45%, transparent);
+  background: color-mix(in srgb, var(--site-accent) 9%, transparent);
+  color: var(--site-ink);
+}
+
+.submit {
+  justify-self: start;
+  padding-block: 0;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding: 18px var(--page-x);
+  border-top: 1px solid var(--site-line);
+  color: var(--site-muted);
+  @include kicker;
+  font-size: 0.54rem;
+
+  > span:first-child {
+    color: var(--site-ink);
+
+    span {
+      color: var(--site-accent);
+    }
+  }
+}
+
+@include down($bp-lg) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@include down($bp-md) {
+  .gate {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@include down($bp-sm) {
+  .footer {
+    flex-wrap: wrap;
+  }
+}

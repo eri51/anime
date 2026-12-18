@@ -1,0 +1,90 @@
+@use "../../styles/mixins" as *;
+
+.header {
+  position: relative;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 18px;
+  height: 64px;
+  padding-inline: var(--page-x);
+  border-bottom: 1px solid var(--site-line);
+  @include kicker;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+}
+
+.left {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  justify-self: start;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--site-ink);
+  white-space: nowrap;
+
+  &:hover .brandMark {
+    transform: rotate(135deg);
+  }
+}
+
+.brandMark {
+  width: 9px;
+  height: 9px;
+  background: var(--site-accent);
+  transform: rotate(45deg);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.catalog {
+  color: var(--site-ink);
+  transition: color 0.25s ease;
+
+  &:hover {
+    color: var(--site-accent);
+  }
+}
+
+.current {
+  color: var(--site-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.center {
+  color: var(--site-muted);
+  white-space: nowrap;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: end;
+  min-width: 0;
+}
+
+@include down($bp-md) {
+  .header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .center {
+    display: none;
+  }
+}
+
+@include down($bp-sm) {
+  .left {
+    gap: 16px;
+  }
+}

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
-import { AuthMenu } from "@/components/auth/AuthMenu";
+import { SiteHeader } from "@/components/site/SiteHeader";
 import type { UserAction } from "@/lib/api-types";
 import { pluralizeRu } from "@/lib/format";
 import {
@@ -90,26 +90,7 @@ export function HistoryView() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <Link
-          href="/"
-          className={styles.brand}
-          aria-label="EDELWEISS — на главную"
-        >
-          <span className={styles.brandMark} aria-hidden="true" />
-          <span>EDELWEISS</span>
-        </Link>
-
-        <p className={styles.headerCenter}>История / Том I</p>
-
-        <div className={styles.headerActions}>
-          <AuthMenu />
-          <Link href="/" className={styles.headerBack}>
-            <span aria-hidden="true">←</span>
-            На полку
-          </Link>
-        </div>
-      </header>
+      <SiteHeader center="История / Том I" />
 
       <section className={styles.hero} aria-labelledby="history-title">
         <div>

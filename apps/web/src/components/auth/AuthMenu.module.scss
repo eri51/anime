@@ -4,21 +4,17 @@
   visibility: hidden;
 }
 
-.link,
-.logout,
-.name {
+.login,
+.placeholder {
   font-family: var(--font-mono);
-  line-height: 1.2;
-}
-
-.link,
-.collection,
-.history,
-.admin {
-  color: var(--site-accent);
   font-size: 0.6rem;
   letter-spacing: 0.12em;
+  line-height: 1.2;
   text-transform: uppercase;
+}
+
+.login {
+  color: var(--site-accent);
   transition: color 0.25s ease;
 
   &:hover {
@@ -26,27 +22,69 @@
   }
 }
 
-.current {
-  color: var(--site-ink);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--site-accent) 70%, transparent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-
-  &:hover {
-    color: var(--site-accent);
-  }
-}
-
 .account {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   min-width: 0;
 }
 
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  color: var(--site-ink);
+  font-family: var(--font-mono);
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover .name {
+    color: var(--site-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--site-accent) 45%, transparent);
+    outline-offset: 5px;
+  }
+}
+
+.compact {
+  gap: 6px;
+}
+
+.avatar {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: 1px solid color-mix(in srgb, var(--site-accent) 58%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--site-accent) 16%, transparent);
+  color: var(--site-accent);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.trigger:hover .avatar {
+  border-color: var(--site-accent);
+  background: color-mix(in srgb, var(--site-accent) 24%, transparent);
+}
+
 .name {
-  max-width: 132px;
+  max-width: 138px;
   overflow: hidden;
   color: var(--site-ink);
   font-size: 0.6rem;
@@ -54,21 +92,66 @@
   text-overflow: ellipsis;
   text-transform: uppercase;
   white-space: nowrap;
+  transition: color 0.2s ease;
 }
 
-.logout {
-  border-bottom: 1px solid transparent;
-  color: var(--site-muted);
-  font-size: 0.58rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.chevron {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid var(--site-muted);
+  border-bottom: 1px solid var(--site-muted);
+  transform: translateY(-2px) rotate(45deg);
   transition:
-    color 0.2s ease,
-    border-color 0.2s ease;
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
 
-  &:hover:not(:disabled) {
-    border-color: currentColor;
-    color: var(--site-accent);
+.trigger[aria-expanded="true"] .chevron {
+  border-color: var(--site-accent);
+  transform: translateY(1px) rotate(225deg);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 80;
+  display: grid;
+  gap: 2px;
+  width: 224px;
+  max-width: calc(100vw - 32px);
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--site-ink) 20%, transparent);
+  background: #111114;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.48);
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 38px;
+  padding: 9px 10px;
+  border: none;
+  background: transparent;
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, var(--site-accent) 11%, transparent);
+    color: var(--site-ink);
+    outline: none;
   }
 
   &:disabled {
@@ -77,8 +160,27 @@
   }
 }
 
-@include down($bp-md) {
+.current {
+  color: var(--site-accent);
+}
+
+.separator {
+  height: 1px;
+  margin: 4px 0;
+  background: var(--site-line);
+}
+
+.logout {
+  color: color-mix(in srgb, var(--site-muted) 82%, transparent);
+
+  &:hover,
+  &:focus-visible {
+    color: #ffc2bd;
+  }
+}
+
+@include down($bp-sm) {
   .name {
-    display: none;
+    max-width: 78px;
   }
 }

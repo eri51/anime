@@ -1,9 +1,9 @@
 import Link from "next/link";
 
-import { AuthMenu } from "@/components/auth/AuthMenu";
 import { RatingAxes } from "@/components/kit/RatingAxes";
 import { CoverArt } from "@/components/media/CoverArt";
 import { TitlePersonalPanel } from "@/components/me/TitlePersonalPanel";
+import { SiteHeader } from "@/components/site/SiteHeader";
 import type { TitleDetail } from "@/lib/api-types";
 import {
   CATALOG_AGE_RATING_LABELS,
@@ -36,22 +36,7 @@ export function TitlePageView({ title }: TitlePageViewProps) {
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <Link href="/" className={styles.brand} aria-label="EDELWEISS — на главную">
-          <span className={styles.brandMark} aria-hidden="true" />
-          <span>EDELWEISS</span>
-        </Link>
-
-        <p className={styles.headerCenter}>Титул / Том I</p>
-
-        <div className={styles.headerActions}>
-          <AuthMenu />
-          <Link href="/catalog" className={styles.headerBack}>
-            <span aria-hidden="true">←</span>
-            В каталог
-          </Link>
-        </div>
-      </header>
+      <SiteHeader center="Титул / Том I" />
 
       <article>
         <section className={styles.hero} aria-labelledby="title-page-heading">
