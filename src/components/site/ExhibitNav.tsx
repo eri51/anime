@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Title } from "@/content/types";
+import { padNumber } from "@/lib/format";
 import styles from "./ExhibitNav.module.scss";
 
 type ExhibitNavProps = {
@@ -11,8 +12,8 @@ type ExhibitNavProps = {
 
 /** Общий «корешок» альбома для страниц-экспонатов. */
 export function ExhibitNav({ index, total, next, title }: ExhibitNavProps) {
-  const number = String(index).padStart(2, "0");
-  const totalLabel = String(total).padStart(2, "0");
+  const number = padNumber(index);
+  const totalLabel = padNumber(total);
 
   return (
     <header className={styles.nav}>

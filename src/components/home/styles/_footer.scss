@@ -1,0 +1,55 @@
+@use "../../../styles/mixins" as *;
+
+/* ——— Подвал ——— */
+
+.footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+  padding: 28px var(--page-x) 36px;
+  border-top: 1px solid var(--site-line);
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  line-height: 1.65;
+  text-transform: uppercase;
+}
+
+.footerBrand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--site-ink);
+  white-space: nowrap;
+
+  span {
+    color: var(--site-muted);
+  }
+}
+
+.footerNote {
+  max-width: 470px;
+}
+
+.footerLink {
+  color: var(--site-ink);
+  white-space: nowrap;
+
+  span {
+    display: inline-block;
+    margin-left: 4px;
+    color: var(--site-accent);
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  &:hover {
+    color: var(--site-accent);
+
+    span {
+      transform: translate(2px, -2px);
+    }
+  }
+}

@@ -9,7 +9,7 @@
   background:
     radial-gradient(
       ellipse at 75% 20%,
-      rgba(255, 91, 46, 0.16),
+      color-mix(in srgb, var(--site-accent) 16%, transparent),
       transparent 55%
     ),
     var(--site-bg);

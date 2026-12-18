@@ -1,0 +1,22 @@
+@use "../../../../styles/mixins" as *;
+
+.page {
+  /* Текстовые варианты палитры: темнее, чем в манифесте,
+     чтобы мелкий текст на бумаге проходил по контрасту.
+     Обложка при этом использует исходную палитру из данных. */
+  --t-accent: #7d5c25;
+  --t-accent2: #3f6956;
+  --t-muted: #586458;
+
+  position: relative;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: var(--t-bg);
+  color: var(--t-ink);
+  color-scheme: light;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}

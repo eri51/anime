@@ -1,0 +1,100 @@
+@use "../../../styles/mixins" as *;
+
+/* ——— «Ковбой Бибоп» ——— */
+
+.bebopCover {
+  background:
+    radial-gradient(
+      ellipse at 77% 24%,
+      color-mix(in srgb, var(--t-accent) 24%, transparent),
+      transparent 52%
+    ),
+    linear-gradient(165deg, #0d2034 0%, var(--t-bg) 55%, #040b14 100%);
+}
+
+.bebopCover::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 46%;
+  background: linear-gradient(
+    to top,
+    #040b14 0%,
+    color-mix(in srgb, #040b14 74%, transparent) 58%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.bebopDisc {
+  position: absolute;
+  z-index: 0;
+  top: 12cqw;
+  right: -17cqw;
+  width: 80cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle closest-side at 50% 50%,
+      var(--t-accent-2) 0 7%,
+      transparent 8%
+    ),
+    radial-gradient(
+      circle closest-side at 50% 50%,
+      #0d1a29 0 27%,
+      transparent 27.6%
+    ),
+    repeating-radial-gradient(
+      circle closest-side at 50% 50%,
+      #f1b338 0 2%,
+      rgba(13, 26, 41, 0.16) 2% 2.35%,
+      #f1b338 2.35% 5%
+    );
+  box-shadow:
+    0 0 0 0.4cqw color-mix(in srgb, var(--t-accent) 16%, transparent),
+    0 0 18cqw color-mix(in srgb, var(--t-accent) 18%, transparent);
+  opacity: 0.95;
+  pointer-events: none;
+}
+
+.bebopBody {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: auto;
+  padding-bottom: 4cqw;
+}
+
+.bebopKicker {
+  margin: 0 0 1.8cqw;
+  color: var(--t-accent-2);
+  font-family: var(--font-mono);
+  font-size: 2.9cqw;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.bebopTitle {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--t-ink);
+  font-family: var(--font-display);
+  font-size: 20cqw;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.82;
+  text-shadow: 0 0.8cqw 4cqw rgba(4, 11, 20, 0.5);
+  text-transform: uppercase;
+
+  span {
+    display: block;
+  }
+}

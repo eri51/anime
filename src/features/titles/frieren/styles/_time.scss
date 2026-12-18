@@ -1,0 +1,267 @@
+@use "../../../../styles/mixins" as *;
+
+/* ——— 04 / Время ——— */
+
+.time {
+  /* На тёмном фоне возвращаем светлое золото. */
+  --t-accent: #c7a15a;
+  --t-muted: #9aa79d;
+
+  position: relative;
+  padding: clamp(64px, 8vw, 124px) var(--page-x);
+  overflow: hidden;
+  background: var(--t-ink);
+  color: var(--t-surface);
+}
+
+.time::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 72% 0%,
+    color-mix(in srgb, var(--t-accent2) 30%, transparent),
+    transparent 55%
+  );
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.timeInner {
+  position: relative;
+  z-index: 1;
+}
+
+.timeHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+
+.timeTitle {
+  color: var(--t-surface);
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1;
+
+  span {
+    color: var(--t-accent);
+    font-style: italic;
+  }
+}
+
+.timeAside {
+  max-width: 360px;
+
+  p {
+    color: color-mix(in srgb, var(--t-surface) 68%, transparent);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+}
+
+.timeButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.timeButton {
+  position: relative;
+  padding: 8px 0 7px;
+  color: color-mix(in srgb, var(--t-surface) 55%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: color-mix(in srgb, var(--t-surface) 22%, transparent);
+    transition: background-color 0.3s ease, height 0.3s ease;
+  }
+
+  &:hover {
+    color: var(--t-surface);
+
+    &::after {
+      background: var(--t-accent);
+    }
+  }
+}
+
+.timeButton.timeButtonActive {
+  color: var(--t-accent);
+
+  &::after {
+    height: 2px;
+    background: var(--t-accent);
+  }
+}
+
+.timePanel {
+  position: relative;
+  min-height: clamp(460px, 62vh, 690px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--t-surface) 18%, transparent);
+  background: #0e1e1a;
+}
+
+.timeLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+}
+
+.timeLayerActive {
+  opacity: 1;
+}
+
+.timeLayer[data-tone="morning"] {
+  background: linear-gradient(180deg, #e6eee2 0%, #f1e9d6 55%, #e4d7bd 100%);
+}
+
+.timeLayer[data-tone="dusk"] {
+  background: linear-gradient(180deg, #e6c3a1 0%, #ebb18e 45%, #f0d0a1 100%);
+}
+
+.timeLayer[data-tone="night"] {
+  background: linear-gradient(180deg, #0d2030 0%, #163a44 54%, #223f3b 100%);
+}
+
+.timeOrb {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0.95;
+}
+
+.timeLayer[data-tone="morning"] .timeOrb {
+  top: 16%;
+  right: 13%;
+  width: clamp(130px, 18vw, 230px);
+  background: radial-gradient(circle at 35% 30%, #fff5d8 0%, #ecc980 55%, #cba259 100%);
+  box-shadow: 0 0 110px 40px rgba(236, 201, 128, 0.38);
+}
+
+.timeLayer[data-tone="dusk"] .timeOrb {
+  top: 37%;
+  right: 15%;
+  width: clamp(150px, 21vw, 260px);
+  background: radial-gradient(circle at 35% 30%, #ffe0b0 0%, #ea9f5e 55%, #b86a3c 100%);
+  box-shadow: 0 0 140px 50px rgba(234, 159, 94, 0.32);
+}
+
+.timeLayer[data-tone="night"] .timeOrb {
+  top: 10%;
+  right: 16%;
+  width: clamp(105px, 14vw, 185px);
+  background: radial-gradient(circle at 35% 30%, #fbf3de 0%, #e6ddc4 55%, #b7b09d 100%);
+  box-shadow: 0 0 100px 30px rgba(240, 229, 200, 0.22);
+}
+
+.timeLayer[data-tone="night"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.75;
+  background-image:
+    radial-gradient(circle at 12% 24%, rgba(245, 239, 225, 0.85) 0 1.1px, transparent 2px),
+    radial-gradient(circle at 22% 16%, rgba(245, 239, 225, 0.6) 0 1px, transparent 2px),
+    radial-gradient(circle at 31% 32%, rgba(245, 239, 225, 0.7) 0 1.3px, transparent 2.2px),
+    radial-gradient(circle at 44% 18%, rgba(245, 239, 225, 0.55) 0 1px, transparent 2px),
+    radial-gradient(circle at 54% 28%, rgba(245, 239, 225, 0.8) 0 1.2px, transparent 2.2px),
+    radial-gradient(circle at 61% 12%, rgba(245, 239, 225, 0.6) 0 1px, transparent 2px),
+    radial-gradient(circle at 72% 22%, rgba(245, 239, 225, 0.75) 0 1.1px, transparent 2px),
+    radial-gradient(circle at 86% 31%, rgba(245, 239, 225, 0.65) 0 1.2px, transparent 2.2px),
+    radial-gradient(circle at 92% 15%, rgba(245, 239, 225, 0.55) 0 1px, transparent 2px),
+    radial-gradient(circle at 18% 44%, rgba(245, 239, 225, 0.6) 0 1.1px, transparent 2px),
+    radial-gradient(circle at 41% 39%, rgba(245, 239, 225, 0.5) 0 1px, transparent 2px),
+    radial-gradient(circle at 69% 40%, rgba(245, 239, 225, 0.7) 0 1.1px, transparent 2px),
+    radial-gradient(circle at 91% 46%, rgba(245, 239, 225, 0.5) 0 1px, transparent 2px);
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.timeOverlay {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(20px, 3vw, 36px);
+  color: var(--t-surface);
+  background: linear-gradient(
+    to bottom,
+    rgba(8, 18, 15, 0.55) 0%,
+    transparent 30%,
+    transparent 55%,
+    rgba(8, 18, 15, 0.85) 100%
+  );
+  pointer-events: none;
+}
+
+.timeTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.timeCount {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+
+  strong {
+    font-family: var(--font-serif);
+    font-size: clamp(3.6rem, 7vw, 7rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 0.8;
+  }
+
+  span {
+    margin-bottom: 7px;
+    color: color-mix(in srgb, var(--t-surface) 78%, transparent);
+    font-family: var(--font-serif);
+    font-size: clamp(1rem, 1.5vw, 1.35rem);
+    font-style: italic;
+  }
+}
+
+.timeMark {
+  color: color-mix(in srgb, var(--t-surface) 62%, transparent);
+  @include kicker;
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+}
+
+.timeCaption {
+  max-width: 580px;
+  color: var(--t-surface);
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.2vw, 2.15rem);
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+  text-shadow: 0 2px 24px rgba(5, 12, 10, 0.45);
+  text-wrap: balance;
+}

@@ -9,10 +9,6 @@ export const titles: Title[] = [evangelion, frieren, ...upcoming].sort(
 
 export const exhibits = titles.filter((title) => title.status === "exhibit");
 
-export function getTitle(slug: string): Title | undefined {
-  return titles.find((title) => title.slug === slug);
-}
-
 export function getExhibitBySlug(slug: string): Title | undefined {
   return exhibits.find((title) => title.slug === slug);
 }
@@ -33,13 +29,3 @@ export function getExhibitSiblings(slug: string): {
     previous: exhibits[(index - 1 + total) % total],
   };
 }
-
-export const albumStats = {
-  count: titles.length,
-  exhibits: exhibits.length,
-  average: Number(
-    (
-      titles.reduce((sum, title) => sum + title.rating.score, 0) / titles.length
-    ).toFixed(1),
-  ),
-};

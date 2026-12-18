@@ -1,0 +1,28 @@
+@use "../../../../styles/mixins" as *;
+
+/* ——— Анимации ——— */
+
+@keyframes dustFloat {
+  0% {
+    opacity: 0.2;
+    transform: translate3d(0, 12px, 0);
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0.35;
+    transform: translate3d(16px, -22px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dust {
+    animation: none;
+    opacity: 0.35;
+  }
+
+  .timeLayer {
+    transition: none;
+  }
+}

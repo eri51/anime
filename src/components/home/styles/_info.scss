@@ -1,0 +1,229 @@
+@use "../../../styles/mixins" as *;
+
+/* ——— Информация об активном тайтле ——— */
+
+.info {
+  grid-area: info;
+  min-width: 0;
+}
+
+.infoMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: clamp(18px, 2vw, 26px);
+  color: var(--site-muted);
+  @include kicker;
+  font-size: 0.6rem;
+  letter-spacing: 0.13em;
+}
+
+.infoIndex {
+  color: var(--site-ink);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border: 1px solid var(--site-line);
+  font-size: 0.56rem;
+  line-height: 1;
+  white-space: nowrap;
+
+  &::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--site-muted);
+  }
+}
+
+.statusReady {
+  color: var(--site-ink);
+  border-color: color-mix(in srgb, var(--site-ink) 34%, transparent);
+
+  &::before {
+    background: var(--site-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--site-accent) 20%, transparent);
+  }
+}
+
+.statusSoon {
+  color: var(--site-muted);
+}
+
+.infoBody {
+  display: flex;
+  flex-direction: column;
+  min-height: 386px;
+
+  @include down($bp-lg) {
+    min-height: 0;
+  }
+}
+
+.infoOriginal {
+  margin-bottom: 9px;
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.infoTitle {
+  margin-bottom: 16px;
+  color: var(--site-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 3.8vw, 3.8rem);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 0.94;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.rating {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ratingValue {
+  color: var(--site-accent);
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 4.4vw, 4.2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 0.82;
+}
+
+.ratingDenom {
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.ratingLabel {
+  margin-left: auto;
+  color: var(--site-muted);
+  @include kicker;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+}
+
+.ratingBar {
+  height: 2px;
+  margin: 14px 0 clamp(18px, 2vw, 24px);
+  overflow: hidden;
+  background: var(--site-line);
+}
+
+.ratingBarFill {
+  display: block;
+  height: 100%;
+  background: var(--site-accent);
+}
+
+.infoLogline {
+  min-height: 4.7em;
+  margin-bottom: 16px;
+  color: color-mix(in srgb, var(--site-ink) 86%, transparent);
+  font-size: 0.96rem;
+  line-height: 1.55;
+
+  @include down($bp-lg) {
+    min-height: 0;
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: clamp(22px, 2.8vw, 32px);
+  color: var(--site-muted);
+  @include kicker;
+  font-size: 0.6rem;
+  letter-spacing: 0.11em;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+
+    &:not(:last-child)::after {
+      content: "/";
+      margin-inline: 8px;
+      color: var(--site-accent);
+    }
+  }
+}
+
+.ctaRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 14px;
+  margin-top: auto;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 20px;
+  background: var(--site-accent);
+  color: var(--site-accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease;
+
+  span {
+    display: inline-block;
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  &:hover {
+    background: color-mix(in srgb, var(--site-accent) 84%, white);
+    transform: translateY(-2px);
+
+    span {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+.ctaDisabled {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 19px;
+  border: 1px dashed color-mix(in srgb, var(--site-muted) 55%, transparent);
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.infoFormat {
+  margin-left: auto;
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  line-height: 1.45;
+  text-align: right;
+  text-transform: uppercase;
+}

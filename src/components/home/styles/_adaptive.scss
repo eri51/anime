@@ -1,0 +1,110 @@
+@use "../../../styles/mixins" as *;
+
+/* ——— Адаптив ——— */
+
+@include down($bp-md) {
+  .heroRow {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .stats {
+    width: 100%;
+    justify-content: space-between;
+    gap: 14px;
+
+    > div {
+      flex: 1;
+      padding-left: 14px;
+    }
+
+    dd {
+      font-size: clamp(1.8rem, 8vw, 2.5rem);
+    }
+  }
+
+  .seal {
+    width: clamp(72px, 12vw, 98px);
+  }
+
+  .infoTitle {
+    font-size: clamp(2.4rem, 9vw, 3.2rem);
+  }
+
+  .infoLogline {
+    font-size: 0.94rem;
+  }
+
+  .ratingValue {
+    font-size: clamp(3rem, 11vw, 4rem);
+  }
+}
+
+@include down($bp-sm) {
+  .topbar {
+    height: 56px;
+    font-size: 0.58rem;
+    gap: 10px;
+  }
+
+  .topbarMeta {
+    font-size: 0.55rem;
+  }
+
+  .heroTop {
+    padding-top: 26px;
+  }
+
+  .kicker {
+    font-size: 0.58rem;
+    letter-spacing: 0.11em;
+    gap: 9px;
+  }
+
+  .heroLead {
+    font-size: 0.98rem;
+  }
+
+  .shelfHint {
+    font-size: 0.82rem;
+  }
+
+  .controls {
+    gap: 10px;
+  }
+
+  .counter {
+    font-size: 0.62rem;
+    padding-left: 2px;
+  }
+
+  .arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  .tick {
+    width: 21px;
+  }
+
+  .infoMeta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .infoFormat {
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .note {
+    grid-template-columns: 30px minmax(0, 1fr);
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

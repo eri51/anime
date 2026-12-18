@@ -1,0 +1,127 @@
+@use "../../../styles/mixins" as *;
+
+/* ——— «Врата Штейна» ——— */
+
+.steinsCover {
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      color-mix(in srgb, var(--t-accent) 18%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(170deg, #121f17 0%, var(--t-bg) 58%, #040807 100%);
+}
+
+.steinsCover::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 0.55cqw,
+    rgba(241, 234, 216, 0.028) 0.55cqw 0.68cqw
+  );
+  pointer-events: none;
+}
+
+.steinsBody {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4.6cqw;
+  padding-block: 3cqw;
+}
+
+.stPanel {
+  padding: 4.4cqw 4.2cqw 4cqw;
+  border: 1px solid color-mix(in srgb, var(--t-ink) 18%, transparent);
+  border-radius: 1.6cqw;
+  background: color-mix(in srgb, #050b08 62%, transparent);
+  box-shadow:
+    0 0 0 0.4cqw color-mix(in srgb, var(--t-ink) 4%, transparent),
+    inset 0 0 5cqw rgba(102, 227, 194, 0.04);
+}
+
+.stMeter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  color: color-mix(in srgb, var(--t-accent) 86%, white);
+  font-family: var(--font-mono);
+  font-size: 2.6cqw;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+
+  span:last-child {
+    color: color-mix(in srgb, var(--t-ink) 54%, transparent);
+  }
+}
+
+.stNumber {
+  margin: 5.4cqw 0 2.4cqw;
+  color: var(--t-accent);
+  font-family: var(--font-mono);
+  font-size: 14cqw;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  text-align: center;
+  text-shadow: 0 0 6cqw color-mix(in srgb, var(--t-accent) 35%, transparent);
+}
+
+.stLine {
+  margin: 0;
+  color: var(--t-accent-2);
+  font-family: var(--font-mono);
+  font-size: 2.5cqw;
+  letter-spacing: 0.12em;
+  line-height: 1.35;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.stMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  margin-top: 4cqw;
+  color: color-mix(in srgb, var(--t-ink) 50%, transparent);
+  font-family: var(--font-mono);
+  font-size: 2.3cqw;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.stTitleBlock {
+  position: relative;
+  z-index: 2;
+}
+
+.stKicker {
+  margin: 0 0 1.8cqw;
+  color: var(--t-accent-2);
+  font-family: var(--font-mono);
+  font-size: 2.9cqw;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.stTitle {
+  margin: 0;
+  color: var(--t-ink);
+  font-family: var(--font-display);
+  font-size: 13.4cqw;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}

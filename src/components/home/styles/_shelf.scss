@@ -1,0 +1,192 @@
+@use "../../../styles/mixins" as *;
+
+/* ——— Полка ——— */
+
+.shelf {
+  padding: clamp(54px, 7.4vw, 104px) var(--page-x) clamp(54px, 7vw, 96px);
+}
+
+.shelfHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 32px;
+  margin-top: clamp(18px, 2.2vw, 30px);
+}
+
+.shelfTitle {
+  color: var(--site-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5.4vw, 5.4rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 0.94;
+  text-transform: uppercase;
+
+  span {
+    color: transparent;
+    -webkit-text-stroke: 1.3px var(--site-ink);
+  }
+}
+
+.shelfHint {
+  max-width: 330px;
+  margin-bottom: 4px;
+  color: var(--site-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  text-align: right;
+
+  @include down($bp-md) {
+    margin-bottom: 0;
+    text-align: left;
+  }
+}
+
+.shelfLayout {
+  display: grid;
+  grid-template-columns: minmax(280px, 350px) minmax(0, 1fr);
+  grid-template-areas: "info stage";
+  align-items: start;
+  column-gap: clamp(28px, 4vw, 64px);
+  margin-top: clamp(18px, 2vw, 30px);
+
+  @include down($bp-lg) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "stage"
+      "info";
+    row-gap: 30px;
+  }
+}
+
+.stage {
+  position: relative;
+  grid-area: stage;
+  min-width: 0;
+  isolation: isolate;
+}
+
+.stageGlow {
+  position: absolute;
+  z-index: 0;
+  inset: -8% -12%;
+  border-radius: 50%;
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.stageWatermark {
+  position: absolute;
+  z-index: 0;
+  top: 46%;
+  left: 50%;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(240px, 31vw, 440px);
+  font-weight: 700;
+  line-height: 0.8;
+  -webkit-text-stroke: 1px var(--site-line);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.deck {
+  position: relative;
+  z-index: 1;
+}
+
+.controls {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: clamp(2px, 0.6vw, 8px);
+  padding-top: 16px;
+  border-top: 1px solid var(--site-line);
+}
+
+.arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--site-line);
+  border-radius: 50%;
+  color: var(--site-ink);
+  font-size: 1.05rem;
+  line-height: 1;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    opacity 0.25s ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--site-ink);
+    background: var(--site-ink);
+    color: var(--site-bg);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.25;
+  }
+}
+
+.counter {
+  margin-right: auto;
+  padding-left: 8px;
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+
+  span {
+    color: var(--site-ink);
+  }
+}
+
+.ticks {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.tick {
+  position: relative;
+  width: 24px;
+  height: 28px;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 3px;
+    left: 3px;
+    height: 2px;
+    background: var(--site-line);
+    transition:
+      background-color 0.25s ease,
+      height 0.25s ease;
+  }
+
+  &:hover::after {
+    background: var(--site-muted);
+  }
+}
+
+.tickActive::after {
+  height: 4px;
+  background: var(--site-accent) !important;
+}

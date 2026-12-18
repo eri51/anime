@@ -1,0 +1,62 @@
+import Link from "next/link";
+
+import type { Title } from "@/content/types";
+import { Reveal } from "@/components/kit/Reveal";
+import { SectionLabel } from "@/components/kit/SectionLabel";
+import { formatScore, padNumber } from "@/lib/format";
+import styles from "./eva.module.scss";
+
+type EvaFinaleProps = {
+  title: Title;
+  exhibitIndex: number;
+  nextTitle: Title;
+};
+
+export function EvaFinale({
+  title,
+  exhibitIndex,
+  nextTitle,
+}: EvaFinaleProps) {
+  return (
+    <section className={styles.final} aria-labelledby="final-title">
+      <Reveal>
+        <SectionLabel number="05" label="Выход" meta="конец записи" />
+      </Reveal>
+
+      <Reveal>
+        <h2 className={styles.finalTitle} id="final-title">
+          Оценка остаётся.
+          <br />
+          <span>Впечатление — тоже.</span>
+        </h2>
+      </Reveal>
+
+      <div className={styles.finalRow}>
+        <Reveal className={styles.finalScore}>
+          <strong>{formatScore(title.rating.score)}</strong>
+          <span>/ 10</span>
+          <p>{title.rating.headline}</p>
+        </Reveal>
+
+        <Reveal delay={0.08} className={styles.finalNextWrap}>
+          <Link href={`/title/${nextTitle.slug}`} className={styles.finalNext}>
+            <span className={styles.finalNextKicker}>Следующий экспонат</span>
+            <span className={styles.finalNextTitle}>
+              {nextTitle.title}
+              <span aria-hidden="true"> ↗</span>
+            </span>
+          </Link>
+        </Reveal>
+      </div>
+
+      <div className={styles.finalBottom}>
+        <Link href="/" className={styles.finalBack}>
+          <span aria-hidden="true">←</span> Вернуться на полку
+        </Link>
+        <p>
+          Кадротека / экспонат {padNumber(exhibitIndex)} / {title.title}
+        </p>
+      </div>
+    </section>
+  );
+}

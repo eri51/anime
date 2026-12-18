@@ -1,0 +1,15 @@
+@use "../../../../styles/mixins" as *;
+
+.page {
+  position: relative;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: var(--t-bg);
+  color: var(--t-ink);
+  color-scheme: dark;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}

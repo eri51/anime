@@ -1,0 +1,168 @@
+@use "../../../../styles/mixins" as *;
+
+/* ——— Адаптив ——— */
+
+@include down($bp-md) {
+  .hero {
+    min-height: 100svh;
+  }
+
+  .heroFieldWrap {
+    top: 22%;
+    right: -40%;
+    width: min(104vw, 680px);
+    opacity: 0.32;
+  }
+
+  .heroContent {
+    gap: 48px;
+  }
+
+  .heroTitle {
+    font-size: clamp(3.2rem, 13vw, 6rem);
+  }
+
+  .heroBottom {
+    align-items: flex-start;
+  }
+
+  .heroBottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroFacts {
+    grid-column: 1;
+    justify-self: stretch;
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .verdictScoreValue {
+    font-size: clamp(6rem, 24vw, 9rem);
+  }
+
+  .charTitle {
+    font-size: clamp(2.2rem, 8.2vw, 3.5rem);
+  }
+
+  .charLayout {
+    gap: 30px;
+  }
+
+  .atCopy {
+    min-height: 380px;
+  }
+
+  .atWord {
+    font-size: clamp(2.6rem, 15vw, 4.4rem);
+  }
+}
+
+@include down($bp-sm) {
+  .hero {
+    padding-top: 64px;
+  }
+
+  .heroContent {
+    gap: 34px;
+  }
+
+  .heroKicker {
+    font-size: 0.54rem;
+    letter-spacing: 0.1em;
+
+    span:not(:last-child)::after {
+      margin-inline: 8px;
+    }
+  }
+
+  .heroOriginal {
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+  }
+
+  .heroLead {
+    font-size: 0.92rem;
+  }
+
+  .heroFacts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 14px;
+    border-top: 1px solid color-mix(in srgb, var(--t-ink) 22%, transparent);
+
+    > div {
+      padding: 12px 0 0 12px;
+      border-left: 1px solid color-mix(in srgb, var(--t-ink) 16%, transparent);
+    }
+
+    > div:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    > div:nth-child(n + 3) {
+      border-top: 1px solid color-mix(in srgb, var(--t-ink) 12%, transparent);
+    }
+
+    dt {
+      font-size: 0.5rem;
+    }
+
+    dd {
+      font-size: 1.45rem;
+    }
+  }
+
+  .verdictHeadline {
+    font-size: clamp(1.9rem, 8vw, 2.5rem);
+  }
+
+  .verdictNote p {
+    font-size: 0.93rem;
+  }
+
+  .charCardNumber {
+    font-size: 2.5rem;
+  }
+
+  .charCardMeta {
+    padding: 38px 13px 13px;
+  }
+
+  .charCardName {
+    font-size: 1.1rem;
+  }
+
+  .envTitle {
+    font-size: clamp(2.3rem, 11vw, 3.2rem);
+  }
+
+  .atPanel {
+    min-height: 420px;
+  }
+
+  .finalTitle {
+    font-size: clamp(2.2rem, 10vw, 3.2rem);
+  }
+
+  .finalNextWrap {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  .finalNext {
+    align-items: flex-start;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .finalNextTitle {
+    font-size: clamp(2.1rem, 10vw, 3rem);
+  }
+
+  .finalBottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

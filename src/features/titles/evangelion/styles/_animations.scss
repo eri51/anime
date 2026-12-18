@@ -1,0 +1,15 @@
+@use "../../../../styles/mixins" as *;
+
+/* ——— Анимации ——— */
+
+@keyframes fieldSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fieldTicks {
+    animation: none;
+  }
+}

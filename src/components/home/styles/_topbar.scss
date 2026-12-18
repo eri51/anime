@@ -1,0 +1,52 @@
+@use "../../../styles/mixins" as *;
+
+/* ——— Верхняя строка ——— */
+
+.topbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 18px;
+  height: 64px;
+  padding-inline: var(--page-x);
+  border-bottom: 1px solid var(--site-line);
+  @include kicker;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  color: var(--site-ink);
+  white-space: nowrap;
+
+  &:hover .brandMark {
+    transform: rotate(135deg);
+  }
+}
+
+.brandMark {
+  width: 9px;
+  height: 9px;
+  background: var(--site-accent);
+  transform: rotate(45deg);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.topbarCenter {
+  color: var(--site-muted);
+  white-space: nowrap;
+
+  @include down($bp-md) {
+    display: none;
+  }
+}
+
+.topbarMeta {
+  justify-self: end;
+  color: var(--site-muted);
+  white-space: nowrap;
+}

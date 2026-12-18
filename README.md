@@ -75,22 +75,25 @@ src/
 │  └─ globals.scss
 ├─ components/
 │  ├─ kit/
-│  │  ├─ deck/                 # useDeck, Deck, стили колоды
+│  │  ├─ deck/                 # useDeck, Deck, CharacterDeckControls
+│  │  ├─ RatingAxes.tsx        # общая разбивка оценки
+│  │  ├─ SectionLabel.tsx      # строка-разделитель секции
 │  │  └─ Reveal.tsx            # появление блока при въезде во вьюпорт
-│  ├─ home/                    # HomeView, CoverCard
-│  ├─ media/                   # CoverArt (6 CSS-обложек)
+│  ├─ home/                    # HomeView, HomeHero, TitleShelf, CoverCard
+│  ├─ media/                   # CoverArt, covers/*, styles/*.scss
 │  └─ site/ExhibitNav.tsx      # общий «корешок» альбома для экспонатов
 ├─ content/
 │  ├─ types.ts                 # Title, Character, тема, оценка...
+│  ├─ home.ts                  # тексты главной
 │  └─ titles/                  # evangelion.ts, frieren.ts, upcoming.ts, index.ts
 ├─ features/titles/
-│  ├─ evangelion/              # EvaScene.tsx, EvaSignal.tsx + eva.module.scss
-│  └─ frieren/                 # FrierenScene.tsx, FrierenEmblem.tsx + frieren.module.scss
-├─ lib/                        # motion-токены, themeVars, cx
+│  ├─ evangelion/              # EvaScene + секции, EvaSignal, useAtField, styles/*.scss
+│  └─ frieren/                 # FrierenScene + секции, FrierenEmblem, styles/*.scss
+├─ lib/                        # format, text, motion-токены, themeVars, cx
 └─ styles/_mixins.scss
 ```
 
-Правила проекта для AI-агентов — в [AGENTS.md](AGENTS.md): договорённости лежат в блоке `project-rules`, который Next.js не перезаписывает.
+Правила проекта для AI-агентов — в [AGENTS.md](AGENTS.md): договорённости лежат в блоке `project-rules`, который Next.js не перезаписывает. Архитектурный план развития — в [PLAN.md](PLAN.md), инженерные принципы и источники — в [NOTES.md](NOTES.md).
 
 Стек: **Next.js 16 (App Router, Turbopack)**, **React 19**, **TypeScript strict**, **Motion 15**, **Sass + CSS Modules**, локальные шрифты через `@fontsource-variable` (Oswald, Onest, JetBrains Mono, Playfair Display). UI-китов нет; вся графика и компоненты свои.
 

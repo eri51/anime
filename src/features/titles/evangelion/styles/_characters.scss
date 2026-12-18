@@ -1,0 +1,270 @@
+@use "../../../../styles/mixins" as *;
+
+/* ——— 03 / Персонажи ——— */
+
+.characters {
+  position: relative;
+  padding: clamp(64px, 8vw, 126px) var(--page-x);
+  overflow: hidden;
+  background: var(--t-bg);
+}
+
+.charGlow {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+}
+
+.charHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 32px;
+  margin-bottom: clamp(24px, 3vw, 44px);
+}
+
+.charTitle {
+  color: var(--t-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.8vw, 4.9rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 0.94;
+  text-transform: uppercase;
+
+  span {
+    color: transparent;
+    -webkit-text-stroke: 1.2px var(--t-accent);
+  }
+}
+
+.charHint {
+  max-width: 330px;
+  margin-bottom: 4px;
+  color: var(--t-muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  text-align: right;
+
+  @include down($bp-md) {
+    text-align: left;
+  }
+}
+
+.charLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  grid-template-areas: "stage info";
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+
+  @include down($bp-lg) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "stage"
+      "info";
+    align-items: start;
+  }
+}
+
+.charStage {
+  grid-area: stage;
+  min-width: 0;
+}
+
+.charDeck {
+  position: relative;
+  z-index: 1;
+}
+
+.charInfo {
+  grid-area: info;
+  min-width: 0;
+  align-self: center;
+}
+
+.charInfoBody {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 400px;
+
+  @include down($bp-lg) {
+    justify-content: flex-start;
+    min-height: 0;
+  }
+}
+
+.charInfoMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: clamp(18px, 2vw, 26px);
+  padding-bottom: 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--t-ink) 14%, transparent);
+  color: var(--t-muted);
+  @include kicker;
+  font-size: 0.57rem;
+  letter-spacing: 0.11em;
+
+  span:first-child {
+    color: var(--char, var(--t-accent));
+  }
+}
+
+.charNameBig {
+  margin-bottom: 10px;
+  color: var(--t-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 3.6vw, 3.7rem);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.charOriginal {
+  margin-bottom: 0;
+  color: var(--t-muted);
+  @include kicker;
+  font-size: 0.6rem;
+  letter-spacing: 0.11em;
+}
+
+.charQuote {
+  margin: clamp(20px, 2.2vw, 30px) 0 0;
+  padding-left: 18px;
+  border-left: 2px solid var(--char, var(--t-accent));
+  color: var(--t-ink);
+  font-size: clamp(1.05rem, 1.45vw, 1.36rem);
+  font-weight: 500;
+  line-height: 1.4;
+  transition: border-color 0.4s ease;
+}
+
+.charNote {
+  margin-top: 18px;
+  color: color-mix(in srgb, var(--t-ink) 72%, transparent);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.charCard {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--char-accent) 28%, transparent);
+  border-radius: 2px;
+  background: radial-gradient(
+    ellipse at 50% 44%,
+    color-mix(in srgb, var(--char-accent) 48%, #0b0812) 0%,
+    #0b0812 70%
+  );
+  box-shadow: 0 34px 64px -32px rgba(0, 0, 0, 0.95);
+  isolation: isolate;
+
+  &[data-active] {
+    border-color: color-mix(in srgb, var(--char-accent) 78%, transparent);
+  }
+
+  &[data-active] .charGlyphWrap {
+    filter:
+      drop-shadow(0 0 24px color-mix(in srgb, var(--char-accent) 35%, transparent))
+      drop-shadow(0 14px 28px rgba(0, 0, 0, 0.55));
+  }
+}
+
+.charCardNumber {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 14px;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 4.2vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.8;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--char-accent) 82%, #fff);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.charCardTag {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  right: 14px;
+  max-width: 56%;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--char-accent) 62%, #fff);
+  font-family: var(--font-mono);
+  font-size: 0.49rem;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-align: right;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.charGlyphWrap {
+  position: absolute;
+  z-index: 1;
+  top: 45%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 78%;
+  max-width: 260px;
+  aspect-ratio: 1;
+  color: color-mix(in srgb, var(--char-accent) 80%, #fff);
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: filter 0.4s ease;
+}
+
+.charGlyph {
+  width: 100%;
+  height: auto;
+}
+
+.charCardMeta {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 48px 16px 16px;
+  background: linear-gradient(
+    to top,
+    #05040a 0%,
+    rgba(5, 4, 10, 0.82) 45%,
+    transparent 100%
+  );
+}
+
+.charCardName {
+  color: var(--t-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.45vw, 1.42rem);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.charCardRole {
+  margin-top: 5px;
+  color: color-mix(in srgb, var(--char-accent) 68%, #fff);
+  font-family: var(--font-mono);
+  font-size: 0.53rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}

@@ -1,0 +1,52 @@
+@use "../../../styles/mixins" as *;
+
+/* ——— Бегущая строка ——— */
+
+.marquee {
+  position: relative;
+  overflow: hidden;
+  padding-block: 15px;
+  border-block: 1px solid var(--site-line);
+  background: #0c0c0d;
+
+  &:hover .marqueeTrack {
+    animation-play-state: paused;
+  }
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 38s linear infinite;
+  will-change: transform;
+}
+
+.marqueeGroup {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+}
+
+.marqueeItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  color: var(--site-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 2rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.marqueeStar {
+  color: var(--site-accent);
+  font-family: var(--font-body);
+  font-size: 0.8em;
+  line-height: 1;
+  transform: translateY(-0.06em);
+}

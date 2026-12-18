@@ -1,5 +1,6 @@
 import type { Title } from "@/content/types";
 import { CoverArt } from "@/components/media/CoverArt";
+import { formatScore } from "@/lib/format";
 import styles from "./CoverCard.module.scss";
 
 type CoverCardProps = {
@@ -8,7 +9,7 @@ type CoverCardProps = {
 };
 
 export function CoverCard({ title, active }: CoverCardProps) {
-  const score = title.rating.score.toFixed(1).replace(".", ",");
+  const score = formatScore(title.rating.score);
 
   return (
     <article

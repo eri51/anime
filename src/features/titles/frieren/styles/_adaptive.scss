@@ -1,0 +1,157 @@
+@use "../../../../styles/mixins" as *;
+
+/* ——— Адаптив ——— */
+
+@include down($bp-md) {
+  .heroGhost {
+    right: -2vw;
+    bottom: -44px;
+    font-size: clamp(14rem, 42vw, 26rem);
+  }
+
+  .heroTitle {
+    font-size: clamp(4.5rem, 20vw, 9rem);
+  }
+
+  .verdictScoreValue {
+    font-size: clamp(5.6rem, 23vw, 9rem);
+  }
+
+  .charTitle {
+    font-size: clamp(2.4rem, 9vw, 3.6rem);
+  }
+
+  .charLayout {
+    gap: 30px;
+  }
+
+  .timeTitle {
+    font-size: clamp(2.4rem, 9vw, 3.6rem);
+  }
+
+  .timeAside {
+    max-width: 100%;
+  }
+
+  .timePanel {
+    min-height: clamp(400px, 56vh, 560px);
+  }
+
+  .finalTitle {
+    font-size: clamp(2.5rem, 10vw, 4rem);
+  }
+}
+
+@include down($bp-sm) {
+  .hero {
+    min-height: auto;
+    padding-top: 64px;
+  }
+
+  .heroGhost {
+    right: -3vw;
+    bottom: -30px;
+    font-size: clamp(11rem, 52vw, 18rem);
+  }
+
+  .heroFoot {
+    margin-top: clamp(38px, 8vh, 64px);
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+  }
+
+  .heroKicker {
+    font-size: 0.54rem;
+    letter-spacing: 0.1em;
+
+    span:not(:last-child)::after {
+      margin-inline: 8px;
+    }
+  }
+
+  .heroOriginal {
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+  }
+
+  .heroTitle {
+    font-size: clamp(4rem, 20vw, 6rem);
+  }
+
+  .heroSubtitle {
+    font-size: 1.05rem;
+  }
+
+  .heroLead {
+    font-size: 0.92rem;
+  }
+
+  .verdictHeadline {
+    font-size: clamp(1.9rem, 8vw, 2.5rem);
+  }
+
+  .verdictNote p {
+    font-size: 0.93rem;
+  }
+
+  .charCardNumber {
+    font-size: 2.7rem;
+  }
+
+  .charCardMeta {
+    padding: 38px 13px 13px;
+  }
+
+  .charCardName {
+    font-size: 1.2rem;
+  }
+
+  .timeButtons {
+    gap: 20px;
+  }
+
+  .timeButton {
+    font-size: 0.6rem;
+  }
+
+  .timePanel {
+    min-height: 380px;
+  }
+
+  .timeOverlay {
+    padding: 16px;
+  }
+
+  .timeCount strong {
+    font-size: 3rem;
+  }
+
+  .timeCount span {
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+  }
+
+  .timeCaption {
+    font-size: 1.15rem;
+  }
+
+  .finalNextWrap {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  .finalNext {
+    align-items: flex-start;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .finalNextTitle {
+    font-size: clamp(2.2rem, 10vw, 3rem);
+  }
+
+  .finalBottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,88 @@
+@use "../../../styles/mixins" as *;
+
+/* ——— «Монстр» ——— */
+
+.monsterCover {
+  background:
+    radial-gradient(
+      ellipse at 82% 16%,
+      rgba(194, 42, 35, 0.08),
+      transparent 45%
+    ),
+    linear-gradient(170deg, #f2efe7 0%, var(--t-bg) 58%, #dfdacd 100%);
+}
+
+.monsterMark {
+  position: absolute;
+  z-index: 0;
+  top: 15cqw;
+  right: -4cqw;
+  color: transparent;
+  font-family: var(--font-serif);
+  font-size: 39cqw;
+  font-weight: 500;
+  letter-spacing: -0.07em;
+  line-height: 0.75;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--t-ink) 16%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+.monsterBody {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding-bottom: 4.4cqw;
+}
+
+.monsterAccent {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  width: 100%;
+  margin-bottom: 2.6cqw;
+
+  &::before {
+    content: "";
+    width: 18cqw;
+    height: 1px;
+    background: var(--t-accent);
+  }
+
+  &::after {
+    content: "";
+    width: 1.5cqw;
+    aspect-ratio: 1;
+    background: var(--t-accent);
+  }
+}
+
+.monsterKicker {
+  margin: 0 0 2.2cqw;
+  color: color-mix(in srgb, var(--t-ink) 55%, transparent);
+  font-family: var(--font-mono);
+  font-size: 2.8cqw;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.monsterTitle {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--t-ink);
+  font-family: var(--font-serif);
+  font-size: 23cqw;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.82;
+
+  span {
+    display: block;
+  }
+}

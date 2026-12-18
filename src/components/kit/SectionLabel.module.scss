@@ -1,0 +1,57 @@
+@use "../../styles/mixins" as *;
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  @include kicker;
+  line-height: 1.45;
+}
+
+.number {
+  flex: 0 0 auto;
+}
+
+.rule {
+  flex: 1;
+  height: 1px;
+  min-width: 20px;
+}
+
+.home {
+  color: var(--site-muted);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+
+  .number {
+    color: var(--site-accent);
+  }
+
+  .rule {
+    min-width: 24px;
+    background: var(--site-line);
+  }
+}
+
+.exhibit {
+  margin-bottom: clamp(24px, 3vw, 42px);
+  color: var(--t-muted);
+  font-size: 0.61rem;
+  letter-spacing: 0.14em;
+
+  .number {
+    color: var(--t-accent);
+  }
+
+  .rule {
+    background: color-mix(in srgb, var(--t-ink) 15%, transparent);
+  }
+}
+
+.onDark {
+  color: color-mix(in srgb, var(--t-surface) 62%, transparent);
+
+  .rule {
+    background: color-mix(in srgb, var(--t-surface) 22%, transparent);
+  }
+}

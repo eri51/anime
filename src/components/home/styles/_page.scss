@@ -1,0 +1,9 @@
+@use "../../../styles/mixins" as *;
+
+.page {
+  position: relative;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: var(--site-bg);
+  color: var(--site-ink);
+}

@@ -1,0 +1,227 @@
+@use "../../../styles/mixins" as *;
+
+/* ——— Обложка альбома ——— */
+
+.hero {
+  position: relative;
+  padding-inline: var(--page-x);
+  padding-bottom: clamp(26px, 4vw, 52px);
+}
+
+.heroGrid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(90deg, var(--site-line) 1px, transparent 1px);
+  background-size: calc(100% / 6) 100%;
+  opacity: 0.5;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 92%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.85),
+    transparent 92%
+  );
+}
+
+.heroTop {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: clamp(30px, 4.6vw, 62px);
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--site-ink);
+  @include kicker;
+  font-size: 0.68rem;
+}
+
+.kickerLine {
+  display: inline-block;
+  width: clamp(24px, 3vw, 48px);
+  height: 1px;
+  background: var(--site-accent);
+}
+
+.seal {
+  position: relative;
+  width: clamp(86px, 9vw, 132px);
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  margin-top: -8px;
+  margin-right: clamp(0px, 3vw, 44px);
+  color: var(--site-accent);
+  font-family: var(--font-mono);
+  font-size: clamp(4.6px, 0.68vw, 8.2px);
+  font-weight: 500;
+  line-height: 1;
+  animation: sealSpin 32s linear infinite;
+  pointer-events: none;
+  transform-origin: center;
+}
+
+.seal::before,
+.seal::after {
+  content: "";
+  position: absolute;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.seal::before {
+  inset: 0;
+  opacity: 0.24;
+}
+
+.seal::after {
+  inset: 23%;
+  opacity: 0.18;
+}
+
+.sealChar {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 1.15em;
+  height: 50%;
+  margin-left: -0.575em;
+  font-size: 0.72em;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  transform-origin: bottom center;
+}
+
+.sealStar {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 3.8em;
+  line-height: 1;
+}
+
+.masthead {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  margin-top: clamp(12px, 2.2vw, 28px);
+  color: var(--site-ink);
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 17.3vw, 16.4rem);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 0.8;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.mastheadClip {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.mastheadWord {
+  display: inline-block;
+  will-change: transform;
+}
+
+.mastheadOutline {
+  color: transparent;
+  -webkit-text-stroke: clamp(1px, 0.13vw, 2px) var(--site-ink);
+}
+
+.heroRow {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: clamp(22px, 3vw, 42px);
+}
+
+.leadWrap {
+  max-width: 660px;
+}
+
+.heroLead {
+  font-size: clamp(1.02rem, 1.3vw, 1.22rem);
+  font-weight: 500;
+  line-height: 1.42;
+
+  span {
+    display: block;
+    margin-top: 10px;
+    color: var(--site-muted);
+    font-weight: 400;
+  }
+}
+
+.stats {
+  display: flex;
+  flex: 0 0 auto;
+  gap: clamp(18px, 2.6vw, 42px);
+  margin: 0;
+
+  > div {
+    padding-left: clamp(14px, 1.6vw, 24px);
+    border-left: 1px solid var(--site-line);
+  }
+
+  dt {
+    color: var(--site-muted);
+    @include kicker;
+    font-size: 0.6rem;
+    letter-spacing: 0.13em;
+  }
+
+  dd {
+    margin: 7px 0 0;
+    color: var(--site-ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 2.6vw, 2.8rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 0.9;
+  }
+
+  > div:last-child dd {
+    color: var(--site-accent);
+  }
+}
+
+.heroScroll {
+  position: absolute;
+  right: var(--page-x);
+  bottom: 12px;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  color: var(--site-muted);
+  @include kicker;
+  font-size: 0.6rem;
+
+  span {
+    color: var(--site-accent);
+    font-size: 0.9rem;
+  }
+
+  @include up($bp-lg) {
+    display: flex;
+  }
+}

@@ -1,0 +1,76 @@
+@use "../../styles/mixins" as *;
+
+.axes {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.terminal {
+  margin-top: clamp(28px, 3.2vw, 44px);
+
+  .axisHead {
+    margin-bottom: 7px;
+    color: var(--t-muted);
+    @include kicker;
+    font-size: 0.57rem;
+    letter-spacing: 0.12em;
+
+    span:last-child {
+      color: var(--t-ink);
+    }
+  }
+
+  .axisTrack {
+    height: 2px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--t-ink) 14%, transparent);
+  }
+
+  .axisFill {
+    height: 100%;
+  }
+}
+
+.paper {
+  margin-top: clamp(28px, 3vw, 42px);
+
+  .axisHead {
+    margin-bottom: 7px;
+
+    span:first-child {
+      color: var(--t-muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.01em;
+    }
+
+    span:last-child {
+      color: var(--t-ink);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  .axisTrack {
+    height: 1px;
+    background: color-mix(in srgb, var(--t-ink) 18%, transparent);
+  }
+
+  .axisFill {
+    height: 2px;
+    margin-top: -0.5px;
+  }
+}
+
+.axisHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.axisFill {
+  display: block;
+  width: 100%;
+  background: var(--t-accent);
+}

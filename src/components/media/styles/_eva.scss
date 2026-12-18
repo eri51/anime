@@ -1,0 +1,114 @@
+@use "../../../styles/mixins" as *;
+
+/* ——— «Евангелион» ——— */
+
+.evaCover {
+  background:
+    radial-gradient(
+      ellipse at 72% 28%,
+      rgba(255, 74, 42, 0.2),
+      transparent 52%
+    ),
+    linear-gradient(160deg, #1c0b31 0%, var(--t-bg) 55%, #06030a 100%);
+}
+
+.evaCover::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 44%;
+  background: linear-gradient(
+    to top,
+    #06030a 0%,
+    color-mix(in srgb, #06030a 76%, transparent) 54%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.evaHazard {
+  position: absolute;
+  z-index: 3;
+  top: 12.6cqw;
+  left: 6cqw;
+  width: 34cqw;
+  height: 2.5cqw;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--t-accent-2) 0 1.2cqw,
+    #120815 1.2cqw 2.4cqw
+  );
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.evaSun {
+  position: absolute;
+  z-index: 0;
+  top: 15cqw;
+  right: -17cqw;
+  display: grid;
+  place-items: center;
+  width: 76cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #ff9a55 0%,
+    var(--t-accent) 44%,
+    #7d1c1f 78%,
+    #3a0f17 100%
+  );
+  box-shadow:
+    0 0 14cqw color-mix(in srgb, var(--t-accent) 26%, transparent),
+    0 0 0 0.35cqw color-mix(in srgb, var(--t-accent) 26%, transparent);
+  pointer-events: none;
+}
+
+.evaSun span {
+  position: relative;
+  z-index: 1;
+  color: var(--t-accent-2);
+  font-family: var(--font-display);
+  font-size: 30cqw;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.8;
+  text-shadow: 0 0 5cqw color-mix(in srgb, var(--t-accent-2) 35%, transparent);
+}
+
+.evaBody {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding-bottom: 4cqw;
+}
+
+.evaKicker {
+  margin: 0 0 2.4cqw;
+  color: var(--t-accent-2);
+  font-family: var(--font-mono);
+  font-size: 3.2cqw;
+  letter-spacing: 0.22em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.evaTitle {
+  margin: 0;
+  color: var(--t-ink);
+  font-family: var(--font-display);
+  font-size: 14.2cqw;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
