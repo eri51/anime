@@ -8,7 +8,6 @@ import {
 import {
   AgeRating,
   AiringStatus,
-  CoverMotif,
   ExhibitStatus,
   MediaKind,
   Prisma,
@@ -322,7 +321,6 @@ export class AdminTitlesService {
       publishStatus: dto.publishStatus ?? PublishStatus.DRAFT,
       exhibitStatus: dto.exhibitStatus ?? ExhibitStatus.IN_PROGRESS,
       coverImageUrl: dto.coverImageUrl ?? null,
-      coverMotif: dto.coverMotif ?? CoverMotif.DEFAULT,
       catalogUpdatedAt: new Date(),
       themeBg: dto.theme.bg,
       themeInk: dto.theme.ink,
@@ -366,7 +364,6 @@ export class AdminTitlesService {
     if (dto.coverImageUrl !== undefined) {
       data.coverImageUrl = dto.coverImageUrl;
     }
-    if (dto.coverMotif !== undefined) data.coverMotif = dto.coverMotif;
 
     if (dto.theme !== undefined) {
       data.themeBg = dto.theme.bg;

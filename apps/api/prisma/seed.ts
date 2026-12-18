@@ -64,14 +64,6 @@ type SeedTitle = {
   studios: string[];
   tags: string[];
   theme: SeedTheme;
-  coverMotif:
-    | "EVA"
-    | "FRIEREN"
-    | "STEINS"
-    | "AOT"
-    | "BEBOP"
-    | "MONSTER"
-    | "DEFAULT";
   editorialReview: SeedEditorialReview;
   characters: SeedCharacter[];
 };
@@ -104,7 +96,6 @@ function titleInput(title: SeedTitle) {
     publishStatus: title.publishStatus,
     exhibitStatus: title.exhibitStatus,
     coverImageUrl: title.coverImageUrl ?? null,
-    coverMotif: title.coverMotif,
     catalogUpdatedAt: new Date(`${title.catalogUpdatedAt}T00:00:00.000Z`),
     themeBg: title.theme.bg,
     themeInk: title.theme.ink,

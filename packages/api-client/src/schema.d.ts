@@ -235,7 +235,7 @@ export interface paths {
         put?: never;
         /**
          * Создать тайтл
-         * @description Создаёт запись каталога. По умолчанию новый тайтл получает статус черновика, экспонат «в работе», стандартный fallback-мотив обложки и placeholder редакционного вердикта, если вердикт не передан. Дата обновления карточки назначается сервером.
+         * @description Создаёт запись каталога. По умолчанию новый тайтл получает статус черновика, экспонат «в работе» и placeholder редакционного вердикта, если вердикт не передан. Дата обновления карточки назначается сервером.
          */
         post: operations["AdminTitlesController_create_v1"];
         delete?: never;
@@ -622,12 +622,7 @@ export interface components {
              */
             exhibitStatus: "READY" | "IN_PROGRESS";
             /**
-             * @example EVA
-             * @enum {string}
-             */
-            coverMotif: "EVA" | "FRIEREN" | "STEINS" | "AOT" | "BEBOP" | "MONSTER" | "DEFAULT";
-            /**
-             * @description URL обложки-изображения. Если не задан, используется авторская CSS-обложка или fallback.
+             * @description URL обложки-изображения. Если не задан, используется стандартный fallback.
              * @example /covers/evangelion.jpg
              */
             coverImageUrl: string | null;
@@ -782,12 +777,7 @@ export interface components {
              */
             exhibitStatus: "READY" | "IN_PROGRESS";
             /**
-             * @example EVA
-             * @enum {string}
-             */
-            coverMotif: "EVA" | "FRIEREN" | "STEINS" | "AOT" | "BEBOP" | "MONSTER" | "DEFAULT";
-            /**
-             * @description URL обложки-изображения. Если не задан, используется авторская CSS-обложка или fallback.
+             * @description URL обложки-изображения. Если не задан, используется стандартный fallback.
              * @example /covers/evangelion.jpg
              */
             coverImageUrl: string | null;
@@ -1094,12 +1084,7 @@ export interface components {
              */
             exhibitStatus: "READY" | "IN_PROGRESS";
             /**
-             * @example EVA
-             * @enum {string}
-             */
-            coverMotif: "EVA" | "FRIEREN" | "STEINS" | "AOT" | "BEBOP" | "MONSTER" | "DEFAULT";
-            /**
-             * @description URL обложки-изображения. Если не задан, используется авторская CSS-обложка или fallback.
+             * @description URL обложки-изображения. Если не задан, используется стандартный fallback.
              * @example /covers/evangelion.jpg
              */
             coverImageUrl: string | null;
@@ -1237,11 +1222,6 @@ export interface components {
             exhibitStatus: "READY" | "IN_PROGRESS";
             /** @example /covers/new-title.jpg */
             coverImageUrl?: string | null;
-            /**
-             * @default DEFAULT
-             * @enum {string}
-             */
-            coverMotif: "EVA" | "FRIEREN" | "STEINS" | "AOT" | "BEBOP" | "MONSTER" | "DEFAULT";
             theme: components["schemas"]["AdminTitleThemeInputDto"];
             /**
              * @example [
@@ -1329,11 +1309,6 @@ export interface components {
             exhibitStatus: "READY" | "IN_PROGRESS";
             /** @example /covers/new-title.jpg */
             coverImageUrl?: string | null;
-            /**
-             * @default DEFAULT
-             * @enum {string}
-             */
-            coverMotif: "EVA" | "FRIEREN" | "STEINS" | "AOT" | "BEBOP" | "MONSTER" | "DEFAULT";
             theme?: components["schemas"]["AdminTitleThemeInputDto"];
             /**
              * @example [

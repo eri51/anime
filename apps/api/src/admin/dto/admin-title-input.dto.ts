@@ -19,7 +19,6 @@ import {
 import {
   AgeRating,
   AiringStatus,
-  CoverMotif,
   ExhibitStatus,
   MediaKind,
   PublishStatus,
@@ -278,11 +277,6 @@ export class CreateAdminTitleDto {
   @IsString()
   @MaxLength(500)
   coverImageUrl?: string | null;
-
-  @ApiPropertyOptional({ enum: CoverMotif, default: CoverMotif.DEFAULT })
-  @IsOptional()
-  @IsEnum(CoverMotif)
-  coverMotif?: CoverMotif;
 
   @ApiProperty({ type: AdminTitleThemeInputDto })
   @ValidateNested()

@@ -3,7 +3,6 @@ import { ApiProperty } from "@nestjs/swagger";
 import {
   AgeRating,
   AiringStatus,
-  CoverMotif,
   ExhibitStatus,
   MediaKind,
   Season,
@@ -91,14 +90,11 @@ export class TitleDto {
   @ApiProperty({ enum: ExhibitStatus, example: "READY" })
   exhibitStatus!: ExhibitStatus;
 
-  @ApiProperty({ enum: CoverMotif, example: "EVA" })
-  coverMotif!: CoverMotif;
-
   @ApiProperty({
     type: String,
     nullable: true,
     description:
-      "URL обложки-изображения. Если не задан, используется авторская CSS-обложка или fallback.",
+      "URL обложки-изображения. Если не задан, используется стандартный fallback.",
     example: "/covers/evangelion.jpg",
   })
   coverImageUrl!: string | null;

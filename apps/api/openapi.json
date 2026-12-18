@@ -721,7 +721,7 @@
         ]
       },
       "post": {
-        "description": "Создаёт запись каталога. По умолчанию новый тайтл получает статус черновика, экспонат «в работе», стандартный fallback-мотив обложки и placeholder редакционного вердикта, если вердикт не передан. Дата обновления карточки назначается сервером.",
+        "description": "Создаёт запись каталога. По умолчанию новый тайтл получает статус черновика, экспонат «в работе» и placeholder редакционного вердикта, если вердикт не передан. Дата обновления карточки назначается сервером.",
         "operationId": "AdminTitlesController_create_v1",
         "parameters": [],
         "requestBody": {
@@ -1779,23 +1779,10 @@
             ],
             "example": "READY"
           },
-          "coverMotif": {
-            "type": "string",
-            "enum": [
-              "EVA",
-              "FRIEREN",
-              "STEINS",
-              "AOT",
-              "BEBOP",
-              "MONSTER",
-              "DEFAULT"
-            ],
-            "example": "EVA"
-          },
           "coverImageUrl": {
             "type": "string",
             "nullable": true,
-            "description": "URL обложки-изображения. Если не задан, используется авторская CSS-обложка или fallback.",
+            "description": "URL обложки-изображения. Если не задан, используется стандартный fallback.",
             "example": "/covers/evangelion.jpg"
           },
           "theme": {
@@ -1827,7 +1814,6 @@
           "genres",
           "studios",
           "exhibitStatus",
-          "coverMotif",
           "coverImageUrl",
           "theme",
           "editorialReview"
@@ -2133,23 +2119,10 @@
             ],
             "example": "READY"
           },
-          "coverMotif": {
-            "type": "string",
-            "enum": [
-              "EVA",
-              "FRIEREN",
-              "STEINS",
-              "AOT",
-              "BEBOP",
-              "MONSTER",
-              "DEFAULT"
-            ],
-            "example": "EVA"
-          },
           "coverImageUrl": {
             "type": "string",
             "nullable": true,
-            "description": "URL обложки-изображения. Если не задан, используется авторская CSS-обложка или fallback.",
+            "description": "URL обложки-изображения. Если не задан, используется стандартный fallback.",
             "example": "/covers/evangelion.jpg"
           },
           "theme": {
@@ -2187,7 +2160,6 @@
           "genres",
           "studios",
           "exhibitStatus",
-          "coverMotif",
           "coverImageUrl",
           "theme",
           "editorialReview",
@@ -2842,23 +2814,10 @@
             ],
             "example": "READY"
           },
-          "coverMotif": {
-            "type": "string",
-            "enum": [
-              "EVA",
-              "FRIEREN",
-              "STEINS",
-              "AOT",
-              "BEBOP",
-              "MONSTER",
-              "DEFAULT"
-            ],
-            "example": "EVA"
-          },
           "coverImageUrl": {
             "type": "string",
             "nullable": true,
-            "description": "URL обложки-изображения. Если не задан, используется авторская CSS-обложка или fallback.",
+            "description": "URL обложки-изображения. Если не задан, используется стандартный fallback.",
             "example": "/covers/evangelion.jpg"
           },
           "theme": {
@@ -2913,7 +2872,6 @@
           "genres",
           "studios",
           "exhibitStatus",
-          "coverMotif",
           "coverImageUrl",
           "theme",
           "editorialReview",
@@ -3189,19 +3147,6 @@
             "nullable": true,
             "example": "/covers/new-title.jpg"
           },
-          "coverMotif": {
-            "type": "string",
-            "enum": [
-              "EVA",
-              "FRIEREN",
-              "STEINS",
-              "AOT",
-              "BEBOP",
-              "MONSTER",
-              "DEFAULT"
-            ],
-            "default": "DEFAULT"
-          },
           "theme": {
             "$ref": "#/components/schemas/AdminTitleThemeInputDto"
           },
@@ -3380,19 +3325,6 @@
             "type": "string",
             "nullable": true,
             "example": "/covers/new-title.jpg"
-          },
-          "coverMotif": {
-            "type": "string",
-            "enum": [
-              "EVA",
-              "FRIEREN",
-              "STEINS",
-              "AOT",
-              "BEBOP",
-              "MONSTER",
-              "DEFAULT"
-            ],
-            "default": "DEFAULT"
           },
           "theme": {
             "$ref": "#/components/schemas/AdminTitleThemeInputDto"

@@ -30,7 +30,6 @@ function mapTitleBase(record: TitleRecord): TitleDto {
     genres: record.genres.map(({ genre }) => genre.name),
     studios: record.studios.map(({ studio }) => studio.name),
     exhibitStatus: record.exhibitStatus,
-    coverMotif: record.coverMotif,
     coverImageUrl: record.coverImageUrl,
     theme: {
       bg: record.themeBg,

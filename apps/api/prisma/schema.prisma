@@ -97,16 +97,6 @@ enum SourceType {
   NOVEL
 }
 
-enum CoverMotif {
-  EVA
-  FRIEREN
-  STEINS
-  AOT
-  BEBOP
-  MONSTER
-  DEFAULT
-}
-
 model Title {
   id               String           @id @default(cuid())
   slug             String           @unique
@@ -127,7 +117,6 @@ model Title {
   publishStatus    PublishStatus    @default(DRAFT)
   exhibitStatus    ExhibitStatus    @default(IN_PROGRESS)
   coverImageUrl    String?
-  coverMotif       CoverMotif
   themeBg          String
   themeInk         String
   themeAccent      String

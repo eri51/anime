@@ -23,7 +23,6 @@
         "surface": "#170d27",
         "muted": "#9e90b3"
       },
-      "coverMotif": "EVA",
       "editorialReview": {
         "score": 9.4,
         "headline": "Честнее, чем хочется, и нежнее, чем кажется.",
@@ -142,7 +141,6 @@
         "surface": "#f5efe1",
         "muted": "#6f796d"
       },
-      "coverMotif": "FRIEREN",
       "editorialReview": {
         "score": 9.1,
         "headline": "Тихая история о том, что память — это тоже продолжение пути.",
@@ -240,7 +238,6 @@
         "surface": "#0e1712",
         "muted": "#939382"
       },
-      "coverMotif": "STEINS",
       "editorialReview": {
         "score": 9,
         "headline": "Лучший сериал о том, что время не прощает мелких правок.",
@@ -290,7 +287,6 @@
         "surface": "#231111",
         "muted": "#a58e82"
       },
-      "coverMotif": "AOT",
       "editorialReview": {
         "score": 8.7,
         "headline": "История о цене свободы, рассказанная с размахом.",
@@ -342,7 +338,6 @@
         "surface": "#11243a",
         "muted": "#9aabba"
       },
-      "coverMotif": "BEBOP",
       "editorialReview": {
         "score": 9.2,
         "headline": "Джаз, космос и люди, которые не умеют оставаться.",
@@ -392,7 +387,6 @@
         "surface": "#f0ede4",
         "muted": "#77736a"
       },
-      "coverMotif": "MONSTER",
       "editorialReview": {
         "score": 9.3,
         "headline": "Самый тихий ужас — тот, что выглядит как разумный человек.",
@@ -445,7 +439,6 @@
         "surface": "#1b1824",
         "muted": "#9893a2"
       },
-      "coverMotif": "DEFAULT",
       "editorialReview": {
         "score": 8,
         "headline": "Новая запись каталога",
@@ -496,7 +489,6 @@
         "surface": "#1b1824",
         "muted": "#9893a2"
       },
-      "coverMotif": "DEFAULT",
       "editorialReview": {
         "score": 8,
         "headline": "Новая запись каталога",
@@ -548,7 +540,6 @@
         "surface": "#1b1824",
         "muted": "#9893a2"
       },
-      "coverMotif": "DEFAULT",
       "editorialReview": {
         "score": 8,
         "headline": "Новая запись каталога",
@@ -599,7 +590,6 @@
         "surface": "#1b1824",
         "muted": "#9893a2"
       },
-      "coverMotif": "DEFAULT",
       "editorialReview": {
         "score": 8,
         "headline": "Новая запись каталога",
@@ -650,7 +640,6 @@
         "surface": "#1b1824",
         "muted": "#9893a2"
       },
-      "coverMotif": "DEFAULT",
       "editorialReview": {
         "score": 8,
         "headline": "Новая запись каталога",
@@ -701,7 +690,6 @@
         "surface": "#1b1824",
         "muted": "#9893a2"
       },
-      "coverMotif": "DEFAULT",
       "editorialReview": {
         "score": 8,
         "headline": "Новая запись каталога",
@@ -753,7 +741,6 @@
         "surface": "#1b1824",
         "muted": "#9893a2"
       },
-      "coverMotif": "DEFAULT",
       "editorialReview": {
         "score": 8,
         "headline": "Новая запись каталога",
@@ -804,7 +791,6 @@
         "surface": "#1b1824",
         "muted": "#9893a2"
       },
-      "coverMotif": "DEFAULT",
       "editorialReview": {
         "score": 8,
         "headline": "Новая запись каталога",
@@ -855,7 +841,6 @@
         "surface": "#1b1824",
         "muted": "#9893a2"
       },
-      "coverMotif": "DEFAULT",
       "editorialReview": {
         "score": 8,
         "headline": "Новая запись каталога",
@@ -906,7 +891,6 @@
         "surface": "#1b1824",
         "muted": "#9893a2"
       },
-      "coverMotif": "DEFAULT",
       "editorialReview": {
         "score": 8,
         "headline": "Новая запись каталога",
@@ -957,7 +941,6 @@
         "surface": "#1b1824",
         "muted": "#9893a2"
       },
-      "coverMotif": "DEFAULT",
       "editorialReview": {
         "score": 8,
         "headline": "Новая запись каталога",
@@ -1008,7 +991,6 @@
         "surface": "#1b1824",
         "muted": "#9893a2"
       },
-      "coverMotif": "DEFAULT",
       "editorialReview": {
         "score": 8,
         "headline": "Новая запись каталога",
@@ -1060,7 +1042,6 @@
         "surface": "#1b1824",
         "muted": "#9893a2"
       },
-      "coverMotif": "DEFAULT",
       "editorialReview": {
         "score": 8,
         "headline": "Новая запись каталога",
@@ -1111,7 +1092,6 @@
         "surface": "#1b1824",
         "muted": "#9893a2"
       },
-      "coverMotif": "DEFAULT",
       "editorialReview": {
         "score": 8,
         "headline": "Новая запись каталога",
@@ -1163,7 +1143,6 @@
         "surface": "#1b1824",
         "muted": "#9893a2"
       },
-      "coverMotif": "DEFAULT",
       "editorialReview": {
         "score": 8,
         "headline": "Новая запись каталога",
@@ -1215,7 +1194,6 @@
         "surface": "#1b1824",
         "muted": "#9893a2"
       },
-      "coverMotif": "DEFAULT",
       "editorialReview": {
         "score": 8,
         "headline": "Новая запись каталога",
@@ -1267,7 +1245,6 @@
         "surface": "#1b1824",
         "muted": "#9893a2"
       },
-      "coverMotif": "DEFAULT",
       "editorialReview": {
         "score": 8,
         "headline": "Новая запись каталога",
@@ -1319,7 +1296,6 @@
         "surface": "#1b1824",
         "muted": "#9893a2"
       },
-      "coverMotif": "DEFAULT",
       "editorialReview": {
         "score": 8,
         "headline": "Новая запись каталога",
@@ -1371,7 +1347,6 @@
         "surface": "#1b1824",
         "muted": "#9893a2"
       },
-      "coverMotif": "DEFAULT",
       "editorialReview": {
         "score": 8,
         "headline": "Новая запись каталога",
@@ -1422,7 +1397,6 @@
         "surface": "#1b1824",
         "muted": "#9893a2"
       },
-      "coverMotif": "DEFAULT",
       "editorialReview": {
         "score": 8,
         "headline": "Новая запись каталога",

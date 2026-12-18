@@ -1102,7 +1102,7 @@ try {
   step = "catalog/covers";
   const expectedImages = catalogFromApi.items.filter((title) => title.coverImageUrl).length;
   const expectedFallbacks = catalogFromApi.items.filter(
-    (title) => !title.coverImageUrl && title.coverMotif === "DEFAULT",
+    (title) => !title.coverImageUrl,
   ).length;
   assert(
     (await page.locator('[data-cover="image"]').count()) === expectedImages,
@@ -1111,6 +1111,10 @@ try {
   assert(
     (await page.locator('[data-cover="fallback"]').count()) === expectedFallbacks,
     "у записей без обложки показан fallback",
+  );
+  assert(
+    catalogFromApi.items.every((title) => !("coverMotif" in title)),
+    "API больше не отдаёт мотив обложки",
   );
 
   step = "catalog/search";
@@ -2113,8 +2117,9 @@ try {
     (await adminPage.getByLabel("Slug", { exact: true }).count()) === 1 &&
       (await adminPage.getByRole("button", { name: "Создать тайтл", exact: true }).count()) === 1 &&
       (await adminPage.getByText("Кураторская полка", { exact: true }).count()) === 0 &&
-      (await adminPage.getByText("Порядок на полке", { exact: true }).count()) === 0,
-    "админская форма нового тайтла открывается без полки и ручного порядка",
+      (await adminPage.getByText("Порядок на полке", { exact: true }).count()) === 0 &&
+      (await adminPage.getByText("Мотив обложки", { exact: true }).count()) === 0,
+    "админская форма нового тайтла открывается без полки, ручного порядка и мотива обложки",
   );
 
   const genreInput = adminPage.getByRole("combobox", {

@@ -17,8 +17,6 @@ import {
   AGE_RATING_LABELS,
   AIRING_STATUSES,
   AIRING_STATUS_LABELS,
-  COVER_MOTIFS,
-  COVER_MOTIF_LABELS,
   EXHIBIT_STATUS_LABELS,
   EXHIBIT_STATUSES,
   MEDIA_KIND_LABELS,
@@ -71,14 +69,6 @@ type TitleFormState = {
   publishStatus: "DRAFT" | "PUBLISHED" | "ARCHIVED";
   exhibitStatus: "READY" | "IN_PROGRESS";
   coverImageUrl: string;
-  coverMotif:
-    | "DEFAULT"
-    | "EVA"
-    | "FRIEREN"
-    | "STEINS"
-    | "AOT"
-    | "BEBOP"
-    | "MONSTER";
   logline: string;
   theme: AdminTitleThemeInput;
   genres: string[];
@@ -155,11 +145,6 @@ const EXHIBIT_OPTIONS: SelectOption[] = EXHIBIT_STATUSES.map((value) => ({
   label: EXHIBIT_STATUS_LABELS[value],
 }));
 
-const COVER_MOTIF_OPTIONS: SelectOption[] = COVER_MOTIFS.map((value) => ({
-  value,
-  label: COVER_MOTIF_LABELS[value],
-}));
-
 function todayDateOnly(): string {
   return new Date().toISOString().slice(0, 10);
 }
@@ -183,7 +168,6 @@ function createEmptyForm(): TitleFormState {
     publishStatus: "DRAFT",
     exhibitStatus: "IN_PROGRESS",
     coverImageUrl: "",
-    coverMotif: "DEFAULT",
     logline: "",
     theme: { ...DEFAULT_THEME },
     genres: [],
@@ -219,7 +203,6 @@ function formFromTitle(title: AdminTitle): TitleFormState {
     publishStatus: title.publishStatus,
     exhibitStatus: title.exhibitStatus,
     coverImageUrl: title.coverImageUrl ?? "",
-    coverMotif: title.coverMotif,
     logline: title.logline,
     theme: { ...title.theme },
     genres: title.genres,
@@ -268,7 +251,6 @@ function buildPayload(form: TitleFormState): CreateAdminTitleInput {
     publishStatus: form.publishStatus,
     exhibitStatus: form.exhibitStatus,
     coverImageUrl: form.coverImageUrl.trim() || null,
-    coverMotif: form.coverMotif,
     logline: form.logline.trim(),
     theme: { ...form.theme },
     genres: form.genres,
@@ -826,21 +808,6 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                     setField(
                       "exhibitStatus",
                       nextValue as TitleFormState["exhibitStatus"],
-                    )
-                  }
-                />
-
-                <Select
-                  id="editor-cover-motif"
-                  label="Мотив обложки"
-                  labelClassName={styles.label}
-                  className={styles.field}
-                  options={COVER_MOTIF_OPTIONS}
-                  value={form.coverMotif}
-                  onChange={(nextValue) =>
-                    setField(
-                      "coverMotif",
-                      nextValue as TitleFormState["coverMotif"],
                     )
                   }
                 />

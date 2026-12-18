@@ -1,7 +1,6 @@
 import type {
   AgeRating,
   AiringStatus,
-  CoverMotif,
   ExhibitStatus,
   MediaKind,
   PublishStatus,
@@ -89,26 +88,6 @@ export const EXHIBIT_STATUSES: ExhibitStatus[] = ["READY", "IN_PROGRESS"];
 export const EXHIBIT_STATUS_LABELS: Record<ExhibitStatus, string> = {
   READY: "Готов",
   IN_PROGRESS: "В работе",
-};
-
-export const COVER_MOTIFS: CoverMotif[] = [
-  "DEFAULT",
-  "EVA",
-  "FRIEREN",
-  "STEINS",
-  "AOT",
-  "BEBOP",
-  "MONSTER",
-];
-
-export const COVER_MOTIF_LABELS: Record<CoverMotif, string> = {
-  DEFAULT: "Стандартный fallback",
-  EVA: "Евангелион",
-  FRIEREN: "Фрирен",
-  STEINS: "Steins;Gate",
-  AOT: "Атака титанов",
-  BEBOP: "Ковбой Бибоп",
-  MONSTER: "Монстр",
 };
 
 export function formatAdminDateTime(iso: string): string {
