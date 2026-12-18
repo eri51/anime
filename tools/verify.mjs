@@ -1325,6 +1325,45 @@ try {
   );
   await page.keyboard.press("Escape");
 
+  step = "catalog/views";
+  await open("/catalog");
+  const catalogColumns = async () =>
+    (await page
+      .getByRole("list", { name: "Результаты каталога" })
+      .evaluate((element) =>
+        getComputedStyle(element).gridTemplateColumns.split(" ").length,
+      ));
+  assert(
+    (await catalogColumns()) === 3,
+    "в каталоге по умолчанию три колонки карточек",
+  );
+  await page.getByRole("link", { name: "Компактные", exact: true }).click();
+  await page.waitForURL(/[?&]view=compact(?:&|$)/);
+  await until(
+    async () => (await catalogColumns()) === 4,
+    "компактный вид каталога включился",
+  );
+  assert(
+    (await catalogColumns()) === 4 &&
+      (await page
+        .getByRole("link", { name: "Компактные", exact: true })
+        .getAttribute("aria-current")) === "true",
+    "компактные карточки каталога включаются и отмечены в переключателе",
+  );
+  await page.getByRole("link", { name: "Список", exact: true }).click();
+  await page.waitForURL(/[?&]view=list(?:&|$)/);
+  await until(
+    async () => (await catalogColumns()) === 1,
+    "список каталога включился",
+  );
+  assert(
+    (await catalogColumns()) === 1 &&
+      (await page
+        .getByRole("link", { name: "Список", exact: true })
+        .getAttribute("aria-current")) === "true",
+    "список каталога включается и отмечен в переключателе",
+  );
+
   step = "catalog/empty";
   await open("/catalog?search=несуществующая-история");
   await until(
@@ -1335,6 +1374,330 @@ try {
     (await page.getByRole("link", { name: "Показать весь каталог" }).count()) === 1,
     "есть ссылка на весь каталог",
   );
+
+  /* ————— Коллекция: виды, сортировка, прогресс, drag-and-drop ————— */
+
+  step = "collection/views";
+  const collectionContext = await browser.newContext({
+    viewport: { width: 1440, height: 1600 },
+    deviceScaleFactor: 1,
+  });
+  await collectionContext.addCookies([
+    { name: "kadroteka_session_hint", value: "1", url: BASE },
+  ]);
+  const collectionPage = await collectionContext.newPage();
+  collectionPage.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  collectionPage.on("pageerror", (error) => errors.push(error.message));
+
+  const collectionRating = (slug, overall) => {
+    const title = titlesBySlug.get(slug);
+    return {
+      titleId: title.id,
+      overall,
+      metrics: ["ATMOSPHERE", "CHARACTERS", "STORY", "WORLD", "ENDING"].map(
+        (metric) => ({
+          metric,
+          value: Math.max(1, Math.min(10, Math.round(overall))),
+        }),
+      ),
+      createdAt: "2026-12-18T12:00:00.000Z",
+      updatedAt: "2026-12-18T12:00:00.000Z",
+    };
+  };
+  const collectionEntriesInit = [
+    ["spirited-away", "PLANNED", null, null, "2026-12-18T12:00:00.000Z"],
+    ["frieren", "PLANNED", null, 8.2, "2026-12-17T09:00:00.000Z"],
+    ["death-note", "IN_PROGRESS", 12, 9.2, "2026-12-18T11:00:00.000Z"],
+    ["evangelion", "IN_PROGRESS", 8, 8.8, "2026-12-18T10:00:00.000Z"],
+    ["attack-on-titan", "IN_PROGRESS", 5, 7.8, "2026-12-16T09:00:00.000Z"],
+    [
+      "fullmetal-alchemist-brotherhood",
+      "COMPLETED",
+      64,
+      9.4,
+      "2026-12-14T09:00:00.000Z",
+    ],
+    ["steins-gate", "ON_HOLD", 3, 9.0, "2026-12-15T09:00:00.000Z"],
+    ["naruto", "DROPPED", 4, 7.0, "2026-12-13T09:00:00.000Z"],
+  ].map(([slug, status, progress, rating, updatedAt]) => {
+    const title = titlesBySlug.get(slug);
+    if (!title) throw new Error(`Unknown collection title ${slug}`);
+    return {
+      id: `verify-collection-${slug}`,
+      status,
+      progress,
+      startedAt: null,
+      finishedAt: null,
+      title,
+      rating: rating === null ? null : collectionRating(slug, rating),
+      createdAt: updatedAt,
+      updatedAt,
+    };
+  });
+  let collectionEntries = [...collectionEntriesInit];
+  const collectionPutBodies = [];
+  await collectionPage.route("**/api/v1/auth/me", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        id: "verify-collection-reader",
+        displayName: "Демо-читатель",
+        avatarUrl: null,
+        username: "demo",
+        bio: null,
+        profilePublic: true,
+        email: "collection@kadroteka.local",
+        role: "USER",
+        emailVerifiedAt: null,
+      }),
+    }),
+  );
+  await collectionPage.route("**/api/v1/me/library", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ items: collectionEntries }),
+    }),
+  );
+  await collectionPage.route(/\/api\/v1\/me\/library\/[^/]+$/, async (route) => {
+    if (route.request().method() !== "PUT") {
+      await route.continue();
+      return;
+    }
+
+    const titleId = decodeURIComponent(
+      new URL(route.request().url()).pathname.split("/").pop(),
+    );
+    const input = route.request().postDataJSON();
+    const current = collectionEntries.find(
+      (entry) => entry.title.id === titleId,
+    );
+    if (!current) {
+      await route.fulfill({
+        status: 404,
+        contentType: "application/json",
+        body: "{}",
+      });
+      return;
+    }
+
+    collectionPutBodies.push({ titleId, body: input });
+    let nextStatus = input.status;
+    let nextProgress = input.progress ?? null;
+    const previousProgress = current.progress ?? 0;
+
+    if (
+      nextProgress !== null &&
+      current.title.episodesCount > 0 &&
+      nextProgress >= current.title.episodesCount &&
+      previousProgress < current.title.episodesCount
+    ) {
+      nextStatus = "COMPLETED";
+    }
+    if (nextStatus === "COMPLETED" && current.title.episodesCount > 0) {
+      nextProgress = current.title.episodesCount;
+    } else if (
+      nextStatus === "PLANNED" &&
+      nextProgress !== null &&
+      nextProgress > 0
+    ) {
+      nextStatus = "IN_PROGRESS";
+    }
+
+    const saved = {
+      ...current,
+      status: nextStatus,
+      progress: nextProgress,
+      startedAt: input.startedAt ?? null,
+      finishedAt: input.finishedAt ?? null,
+      updatedAt: new Date().toISOString(),
+    };
+    collectionEntries = collectionEntries.map((entry) =>
+      entry.title.id === titleId ? saved : entry,
+    );
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify(saved),
+    });
+  });
+
+  await collectionPage.goto(`${BASE}/me/collection`, {
+    waitUntil: "load",
+    timeout: 60000,
+  });
+  await collectionPage
+    .getByRole("heading", { name: "Моя коллекция", exact: true })
+    .waitFor({ timeout: 15000 });
+  await collectionPage
+    .getByRole("heading", { name: "В процессе", exact: true })
+    .waitFor({ timeout: 15000 });
+
+  const collectionGroup = (status) =>
+    collectionPage.locator(
+      `section[aria-labelledby="collection-group-${status}"]`,
+    );
+  const collectionColumns = async (status) =>
+    (await collectionGroup(status)
+      .locator("ul")
+      .evaluate((element) =>
+        getComputedStyle(element).gridTemplateColumns.split(" ").length,
+      ));
+  const collectionFirstTitle = async (status) =>
+    (
+      await collectionGroup(status).locator("article h3").first().textContent()
+    )?.trim();
+
+  assert(
+    (await collectionPage
+      .locator('section[aria-labelledby^="collection-group-"]')
+      .count()) === 5,
+    "коллекция показывает все пять категорий",
+  );
+  assert(
+    (await collectionColumns("IN_PROGRESS")) === 2,
+    "коллекция по умолчанию показывает две колонки карточек",
+  );
+  await collectionPage
+    .getByRole("button", { name: "Компактные", exact: true })
+    .click();
+  await until(
+    async () => (await collectionColumns("IN_PROGRESS")) === 3,
+    "компактный вид коллекции включился",
+  );
+  assert(
+    (await collectionColumns("IN_PROGRESS")) === 3,
+    "компактные карточки коллекции включаются",
+  );
+  await collectionPage
+    .getByRole("button", { name: "Список", exact: true })
+    .click();
+  await until(
+    async () => (await collectionColumns("IN_PROGRESS")) === 1,
+    "список коллекции включился",
+  );
+  assert(
+    (await collectionColumns("IN_PROGRESS")) === 1,
+    "список коллекции включается",
+  );
+
+  step = "collection/sort";
+  await collectionPage
+    .getByRole("button", { name: "По названию", exact: true })
+    .click();
+  await until(
+    async () => (await collectionFirstTitle("IN_PROGRESS")) === "Атака титанов",
+    "сортировка по названию в коллекции применилась",
+  );
+  assert(
+    (await collectionFirstTitle("IN_PROGRESS")) === "Атака титанов",
+    "сортировка по названию работает внутри категории",
+  );
+  await collectionPage
+    .getByRole("button", { name: "По оценке", exact: true })
+    .click();
+  await until(
+    async () => (await collectionFirstTitle("IN_PROGRESS")) === "Тетрадь смерти",
+    "сортировка по оценке в коллекции применилась",
+  );
+  assert(
+    (await collectionFirstTitle("IN_PROGRESS")) === "Тетрадь смерти",
+    "сортировка по оценке работает внутри категории",
+  );
+
+  step = "collection/progress";
+  const collectionProgressInput = collectionPage.getByRole("textbox", {
+    name: "Просмотрено эпизодов: Евангелион",
+  });
+  await collectionProgressInput.waitFor({ timeout: 15000 });
+  await collectionPage
+    .getByRole("button", {
+      name: "Увеличить прогресс «Евангелион» на 1",
+    })
+    .click();
+  await until(
+    async () => collectionPutBodies.at(-1)?.body?.progress === 9,
+    "кнопка +1 в коллекции сохраняет прогресс",
+  );
+  assert(
+    (await collectionPutBodies.at(-1)?.body?.progress) === 9,
+    "кнопка +1 в коллекции сохраняет прогресс",
+  );
+  await until(
+    async () => (await collectionProgressInput.inputValue()) === "9",
+    "поле прогресса в коллекции обновилось после +1",
+  );
+  assert(
+    (await collectionProgressInput.inputValue()) === "9",
+    "поле прогресса в коллекции обновилось после +1",
+  );
+  await collectionProgressInput.fill("11");
+  await collectionProgressInput.press("Enter");
+  await until(
+    async () => collectionPutBodies.at(-1)?.body?.progress === 11,
+    "ручной ввод прогресса в коллекции сохраняется",
+  );
+  assert(
+    (await collectionPutBodies.at(-1)?.body?.progress) === 11 &&
+      (await collectionProgressInput.inputValue()) === "11",
+    "ручной ввод прогресса в коллекции сохраняется",
+  );
+
+  step = "collection/drag";
+  const frieren = titlesBySlug.get("frieren");
+  if (!frieren) throw new Error("Unknown collection title frieren");
+  const dragHandle = collectionPage.getByRole("button", {
+    name: "Перетащить «Фрирен»",
+  });
+  await dragHandle.scrollIntoViewIfNeeded();
+  await collectionPage.waitForTimeout(300);
+  const inProgressGroup = collectionGroup("IN_PROGRESS");
+  const handleBox = await dragHandle.boundingBox();
+  const targetBox = await inProgressGroup.boundingBox();
+  assert(
+    handleBox !== null && targetBox !== null,
+    "ручка перетаскивания и целевая категория видны",
+  );
+  if (handleBox && targetBox) {
+    const startX = handleBox.x + handleBox.width / 2;
+    const startY = handleBox.y + handleBox.height / 2;
+    const endX = targetBox.x + targetBox.width / 2;
+    const endY = targetBox.y + Math.min(70, targetBox.height / 2);
+    await collectionPage.mouse.move(startX, startY);
+    await collectionPage.mouse.down();
+    await collectionPage.mouse.move(startX + 12, startY + 12, { steps: 4 });
+    await collectionPage.mouse.move(endX, endY, { steps: 30 });
+    await collectionPage.waitForTimeout(300);
+    await collectionPage.mouse.up();
+  }
+  await until(
+    async () =>
+      collectionPutBodies.some(
+        (item) =>
+          item.titleId === frieren.id && item.body.status === "IN_PROGRESS",
+      ),
+    "drag-and-drop сохраняет статус коллекции",
+  );
+  await until(
+    async () =>
+      (await inProgressGroup
+        .getByRole("heading", { name: "Фрирен", exact: true })
+        .count()) === 1,
+    "карточка переместилась в целевую категорию",
+  );
+  assert(
+    (await inProgressGroup
+      .getByRole("heading", { name: "Фрирен", exact: true })
+      .count()) === 1 &&
+      (await collectionGroup("PLANNED")
+        .getByRole("heading", { name: "Фрирен", exact: true })
+        .count()) === 0,
+    "drag-and-drop переносит тайтл между категориями",
+  );
+  await collectionContext.close();
 
   step = "collection/login-gate";
   await open("/me/collection");

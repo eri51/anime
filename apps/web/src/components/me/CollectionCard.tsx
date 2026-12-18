@@ -1,7 +1,10 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { CoverArt } from "@/components/media/CoverArt";
 import type { LibraryEntry } from "@/lib/api-types";
+import { cx } from "@/lib/cx";
+import type { DisplayMode } from "@/lib/display-mode";
 import {
   formatDate,
   formatScore,
@@ -18,11 +21,17 @@ import styles from "./CollectionView.module.scss";
 type CollectionCardProps = {
   entry: LibraryEntry;
   ratingLabel?: string;
+  variant?: DisplayMode;
+  dragHandle?: ReactNode;
+  progressEditor?: ReactNode;
 };
 
 export function CollectionCard({
   entry,
   ratingLabel = "Моя оценка",
+  variant = "cards",
+  dragHandle,
+  progressEditor,
 }: CollectionCardProps) {
   const title = entry.title;
   const ready = isExhibitReady(title.exhibitStatus);
@@ -34,7 +43,13 @@ export function CollectionCard({
         : `${entry.progress} ${libraryProgressUnit(title.kind)}`;
 
   return (
-    <article className={styles.card}>
+    <article
+      className={cx(
+        styles.card,
+        variant === "compact" && styles.cardCompact,
+        variant === "list" && styles.cardList,
+      )}
+    >
       <div className={styles.cardCover}>
         <CoverArt title={title} />
       </div>
@@ -44,6 +59,9 @@ export function CollectionCard({
           <span>
             {formatTitleFormat(title.format)} · {title.year}
           </span>
+          {dragHandle ? (
+            <span className={styles.dragSlot}>{dragHandle}</span>
+          ) : null}
         </div>
 
         <h3 className={styles.cardTitle}>
@@ -84,7 +102,7 @@ export function CollectionCard({
             {libraryStatusLabel(entry.status, title.kind)}
           </span>
           <span>добавлено {formatDate(entry.createdAt.slice(0, 10))}</span>
-          {progress ? <span>{progress}</span> : null}
+          {!progressEditor && progress ? <span>{progress}</span> : null}
           {entry.startedAt ? (
             <span>начато {formatDate(entry.startedAt)}</span>
           ) : null}
@@ -92,6 +110,10 @@ export function CollectionCard({
             <span>завершено {formatDate(entry.finishedAt)}</span>
           ) : null}
         </div>
+
+        {progressEditor ? (
+          <div className={styles.progressSlot}>{progressEditor}</div>
+        ) : null}
 
         {ready ? (
           <Link

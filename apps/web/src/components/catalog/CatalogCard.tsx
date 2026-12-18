@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CoverArt } from "@/components/media/CoverArt";
 import type { TitleSummary } from "@/lib/api-types";
 import { cx } from "@/lib/cx";
+import type { DisplayMode } from "@/lib/display-mode";
 import {
   formatScore,
   formatTitleFormat,
@@ -12,15 +13,21 @@ import styles from "./CatalogView.module.scss";
 
 type CatalogCardProps = {
   title: TitleSummary;
+  variant?: DisplayMode;
 };
 
-export function CatalogCard({ title }: CatalogCardProps) {
+export function CatalogCard({ title, variant = "cards" }: CatalogCardProps) {
   const ready = isExhibitReady(title.exhibitStatus);
 
   return (
     <Link
       href={`/title/${title.slug}`}
-      className={cx(styles.card, styles.cardLink)}
+      className={cx(
+        styles.card,
+        styles.cardLink,
+        variant === "compact" && styles.cardCompact,
+        variant === "list" && styles.cardList,
+      )}
       aria-label={`Открыть страницу «${title.title}»`}
     >
       <div className={styles.cover}>

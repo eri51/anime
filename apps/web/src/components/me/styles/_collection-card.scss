@@ -15,6 +15,74 @@
   color: var(--site-ink);
 }
 
+.cardCompact {
+  grid-template-columns: clamp(64px, 6.4vw, 84px) minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+}
+
+.cardCompact .cardBody {
+  gap: 6px;
+}
+
+.cardCompact .cardTitle {
+  font-size: clamp(1.05rem, 1.3vw, 1.3rem);
+}
+
+.cardCompact .cardOriginal,
+.cardCompact .personalMetrics {
+  display: none;
+}
+
+.cardCompact .cardPersonal {
+  gap: 6px;
+  margin-top: 0;
+  padding-top: 8px;
+}
+
+.cardCompact .personalScore strong {
+  font-size: 1.35rem;
+}
+
+.cardCompact .cardMeta {
+  gap: 4px 8px;
+}
+
+.cardCompact .progressLabel,
+.cardList .progressLabel {
+  display: none;
+}
+
+.cardList {
+  grid-template-columns: clamp(72px, 7vw, 96px) minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--site-line);
+  background: color-mix(in srgb, var(--site-ink) 2.5%, transparent);
+}
+
+.cardList .cardBody {
+  gap: 6px;
+}
+
+.cardList .cardTitle {
+  font-size: clamp(1.15rem, 1.5vw, 1.45rem);
+}
+
+.cardList .cardOriginal,
+.cardList .personalMetrics {
+  display: none;
+}
+
+.cardList .cardPersonal {
+  margin-top: 0;
+  padding-top: 8px;
+}
+
+.cardList .personalScore strong {
+  font-size: 1.45rem;
+}
+
 .cardCover {
   position: relative;
   aspect-ratio: 3 / 4;

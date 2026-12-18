@@ -6,6 +6,11 @@ import {
   buildCatalogHref,
   type CatalogQueryState,
 } from "@/lib/catalog-query";
+import { cx } from "@/lib/cx";
+import {
+  DISPLAY_MODES,
+  DISPLAY_MODE_LABELS,
+} from "@/lib/display-mode";
 import { padNumber } from "@/lib/format";
 import { CatalogCard } from "./CatalogCard";
 import { CatalogFilters } from "./CatalogFilters";
@@ -63,14 +68,41 @@ export function CatalogView({ titles, meta, facets, query }: CatalogViewProps) {
             <h2 className={styles.resultsTitle} id="catalog-results-title">
               Найдено <span>{padNumber(meta.total)}</span>
             </h2>
-            <p className={styles.resultsMeta}>{resultsMeta}</p>
+            <div className={styles.resultsSide}>
+              <p className={styles.resultsMeta}>{resultsMeta}</p>
+              <nav
+                className={styles.viewSwitch}
+                aria-label="Вид отображения каталога"
+              >
+                {DISPLAY_MODES.map((mode) => (
+                  <Link
+                    key={mode}
+                    href={buildCatalogHref(query, { view: mode })}
+                    className={cx(
+                      styles.viewLink,
+                      query.view === mode && styles.viewLinkActive,
+                    )}
+                    aria-current={query.view === mode ? "true" : undefined}
+                  >
+                    {DISPLAY_MODE_LABELS[mode]}
+                  </Link>
+                ))}
+              </nav>
+            </div>
           </div>
 
           {titles.length > 0 ? (
-            <ul className={styles.grid} aria-label="Результаты каталога">
+            <ul
+              className={cx(
+                styles.grid,
+                query.view === "compact" && styles.gridCompact,
+                query.view === "list" && styles.gridList,
+              )}
+              aria-label="Результаты каталога"
+            >
               {titles.map((title) => (
                 <li key={title.slug}>
-                  <CatalogCard title={title} />
+                  <CatalogCard title={title} variant={query.view} />
                 </li>
               ))}
             </ul>

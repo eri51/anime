@@ -7,6 +7,7 @@ import type {
   SourceType,
   TitleFormat,
 } from "@/lib/api-types";
+import { parseDisplayMode, type DisplayMode } from "@/lib/display-mode";
 
 export const CATALOG_PAGE_SIZE = 24;
 
@@ -69,6 +70,7 @@ export type CatalogQueryState = {
   ageRating: AgeRating | null;
   sort: CatalogSort;
   page: number;
+  view: DisplayMode;
 };
 
 type SearchParamValue = string | string[] | undefined;
@@ -124,6 +126,7 @@ export function parseCatalogQuery(
   const ageRating = AGE_RATINGS.find((item) => item === rawAgeRating) ?? null;
   const rawSort = firstParam(params.sort)?.toLowerCase();
   const sort = SORTS.find((item) => item === rawSort) ?? "popularity";
+  const view = parseDisplayMode(firstParam(params.view));
   const rawYear = Number.parseInt(firstParam(params.year) ?? "", 10);
   const year =
     Number.isFinite(rawYear) && rawYear >= 1900 && rawYear <= 2100
@@ -146,6 +149,7 @@ export function parseCatalogQuery(
     ageRating,
     sort,
     page,
+    view,
   };
 }
 
@@ -205,6 +209,7 @@ export function buildCatalogHref(
   if (next.format) params.set("format", next.format);
   if (next.sort !== "popularity") params.set("sort", next.sort);
   if (next.page > 1) params.set("page", String(next.page));
+  if (next.view !== "cards") params.set("view", next.view);
 
   const searchString = params.toString();
   return searchString ? `/catalog?${searchString}` : "/catalog";

@@ -1,0 +1,221 @@
+@use "../../../styles/mixins" as *;
+
+/* ——— Управление коллекцией, перетаскивание и быстрый прогресс ——— */
+
+.board {
+  display: grid;
+  gap: clamp(24px, 3vw, 40px);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--site-line);
+}
+
+.controlGroup {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.controlLabel {
+  @include kicker;
+  color: var(--site-muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--site-line);
+}
+
+.segment {
+  padding: 5px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--site-muted);
+  @include kicker;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+
+  &:hover {
+    color: var(--site-ink);
+  }
+}
+
+.segmentActive {
+  background: var(--site-accent);
+  color: var(--site-bg);
+
+  &:hover {
+    color: var(--site-bg);
+  }
+}
+
+.dragHint {
+  margin-left: auto;
+  color: var(--site-muted);
+  @include kicker;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.entry {
+  display: flex;
+  min-width: 0;
+}
+
+.entryDragging {
+  position: relative;
+  z-index: 20;
+  opacity: 0.88;
+}
+
+.dragSlot {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.dragHandle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--site-line);
+  background: color-mix(in srgb, var(--site-ink) 3%, transparent);
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1;
+  cursor: grab;
+  touch-action: none;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--site-accent);
+    color: var(--site-ink);
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.groupOver {
+  outline: 1px dashed color-mix(in srgb, var(--site-accent) 55%, transparent);
+  outline-offset: 12px;
+}
+
+.progressSlot {
+  min-width: 0;
+}
+
+.progressEditor {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--site-line);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.3;
+}
+
+.progressLabel {
+  @include kicker;
+  color: var(--site-muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.progressControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.progressButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--site-line);
+  background: transparent;
+  color: var(--site-ink);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--site-accent);
+    color: var(--site-accent);
+  }
+
+  &:disabled {
+    color: var(--site-muted);
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}
+
+.progressInput {
+  width: 4ch;
+  height: 24px;
+  padding: 0 4px;
+  border: 1px solid var(--site-line);
+  background: var(--site-bg);
+  color: var(--site-ink);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-align: center;
+  appearance: textfield;
+
+  &:focus {
+    border-color: var(--site-accent);
+    outline: none;
+  }
+
+  &:disabled {
+    color: var(--site-muted);
+    opacity: 0.65;
+  }
+}
+
+.progressTotal {
+  color: var(--site-muted);
+  white-space: nowrap;
+}
+
+.progressError {
+  width: 100%;
+  color: #ffc2bd;
+  font-size: 0.7rem;
+}

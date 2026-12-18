@@ -9,6 +9,7 @@ import {
   CATALOG_SORT_LABELS,
   CATALOG_SOURCE_LABELS,
   CATALOG_STATUS_LABELS,
+  buildCatalogHref,
   hasCatalogFilters,
   type CatalogQueryState,
 } from "@/lib/catalog-query";
@@ -107,6 +108,9 @@ export function CatalogFilters({ query, facets }: CatalogFiltersProps) {
       <h2 className={styles.filtersTitle}>Фильтры</h2>
 
       <CatalogFilterForm className={styles.filterForm}>
+        {query.view !== "cards" ? (
+          <input type="hidden" name="view" value={query.view} />
+        ) : null}
         <div className={styles.filterBlock}>
           <label className={styles.filterLabel} htmlFor="catalog-search">
             Поиск
@@ -259,7 +263,24 @@ export function CatalogFilters({ query, facets }: CatalogFiltersProps) {
             Применить
           </button>
           {hasFilters ? (
-            <Link href="/catalog" className={styles.resetLink}>
+            <Link
+              href={buildCatalogHref(query, {
+                search: "",
+                genres: [],
+                tags: [],
+                studios: [],
+                status: null,
+                season: null,
+                year: null,
+                format: null,
+                airingStatus: null,
+                source: null,
+                ageRating: null,
+                sort: "popularity",
+                page: 1,
+              })}
+              className={styles.resetLink}
+            >
               Сбросить всё
             </Link>
           ) : null}

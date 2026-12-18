@@ -30,10 +30,50 @@
   }
 }
 
+.resultsSide {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
 .resultsMeta {
   @include kicker;
   color: var(--site-muted);
   font-size: 0.7rem;
+}
+
+.viewSwitch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--site-line);
+}
+
+.viewLink {
+  padding: 5px 8px;
+  color: var(--site-muted);
+  @include kicker;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+
+  &:hover {
+    color: var(--site-ink);
+  }
+}
+
+.viewLinkActive {
+  background: var(--site-accent);
+  color: var(--site-bg);
+
+  &:hover {
+    color: var(--site-bg);
+  }
 }
 
 .grid {
@@ -49,6 +89,16 @@
 .grid > li {
   display: flex;
   min-width: 0;
+}
+
+.gridCompact {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 24px);
+}
+
+.gridList {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
 
 .card {
@@ -213,6 +263,72 @@
     color: var(--site-accent);
     transition: transform 0.25s var(--ease-out);
   }
+}
+
+.cardCompact {
+  gap: 10px;
+}
+
+.cardCompact .cardBody {
+  gap: 6px;
+}
+
+.cardCompact .cover {
+  box-shadow: 0 16px 30px -24px rgba(0, 0, 0, 0.9);
+}
+
+.cardCompact .cardTitle {
+  font-size: clamp(1.1rem, 1.35vw, 1.35rem);
+}
+
+.cardCompact .cardOriginal,
+.cardCompact .cardLogline,
+.cardCompact .cardTags {
+  display: none;
+}
+
+.cardCompact .cardScore {
+  margin-top: 0;
+}
+
+.cardCompact .cardScore > span {
+  font-size: 1.35rem;
+}
+
+.cardCompact .cardFooter {
+  margin-top: 0;
+  padding-top: 8px;
+}
+
+.cardList {
+  display: grid;
+  grid-template-columns: clamp(82px, 9vw, 116px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(14px, 1.8vw, 22px);
+  height: auto;
+  padding: 14px;
+  border: 1px solid var(--site-line);
+  background: color-mix(in srgb, var(--site-ink) 2.5%, transparent);
+}
+
+.cardList.cardLink:hover {
+  transform: none;
+}
+
+.cardList .cardBody {
+  gap: 6px;
+}
+
+.cardList .cardTitle {
+  font-size: clamp(1.25rem, 1.7vw, 1.55rem);
+}
+
+.cardList .cardTags {
+  margin-top: 0;
+}
+
+.cardList .cardFooter {
+  margin-top: 2px;
 }
 
 .empty {

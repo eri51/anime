@@ -9,6 +9,14 @@
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .gridCompact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gridList {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @include down($bp-md) {
@@ -44,11 +52,28 @@
     border-right: 0;
     border-bottom: 1px solid var(--site-line);
   }
+
+  .resultsSide {
+    justify-content: flex-start;
+  }
+
+  .gridCompact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @include down($bp-sm) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gridCompact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cardList {
+    grid-template-columns: 72px minmax(0, 1fr);
+    padding: 12px;
   }
 
   .heroTitle {

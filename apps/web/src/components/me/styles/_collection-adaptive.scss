@@ -13,6 +13,14 @@
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .gridCompact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gridList {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @include down($bp-md) {
@@ -27,11 +35,29 @@
   .heroTitle {
     font-size: clamp(3.4rem, 15vw, 6rem);
   }
+
+  .controls {
+    align-items: flex-start;
+  }
+
+  .dragHint {
+    width: 100%;
+    margin-left: 0;
+  }
 }
 
 @include down($bp-sm) {
   .card {
     grid-template-columns: 86px minmax(0, 1fr);
+  }
+
+  .cardCompact,
+  .cardList {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .gridCompact {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .gate,

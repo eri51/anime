@@ -40,6 +40,26 @@
   background: var(--site-line);
 }
 
+.groupEmpty {
+  display: grid;
+  place-items: center;
+  min-height: 76px;
+  padding: 18px;
+  border: 1px dashed var(--site-line);
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.groupOver .groupEmpty {
+  border-color: var(--site-accent);
+  color: var(--site-ink);
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -53,4 +73,14 @@
 .grid > li {
   display: flex;
   min-width: 0;
+}
+
+.gridCompact {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
+}
+
+.gridList {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
