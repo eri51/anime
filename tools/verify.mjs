@@ -695,6 +695,12 @@ try {
       .count()) === 1,
     "на шаблонной странице есть персонажи",
   );
+  assert(
+    (await page
+      .getByRole("link", { name: "Редактировать тайтл", exact: true })
+      .count()) === 0,
+    "гость не видит кнопку редактирования тайтла",
+  );
   await shot("verify-title-template");
   await titleExhibitLink.click();
   await page.waitForURL("**/exhibit/evangelion");
@@ -1386,6 +1392,39 @@ try {
       (await adminPage.locator("#title-cover").inputValue()) ===
         "/api/v1/media/covers/verify-cover.png",
     "загрузка изображения через админку обновляет URL постера",
+  );
+
+  step = "admin/title-quick-edit";
+  const evangelionAdminTitle = await (
+    await fetch(`${BASE}/api/v1/titles/evangelion`)
+  ).json();
+  await adminPage.route("**/api/v1/me/library/*", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ entry: null }),
+    }),
+  );
+  await adminPage.route("**/api/v1/me/ratings/*", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ rating: null }),
+    }),
+  );
+  await adminPage.goto(`${BASE}/title/evangelion`, {
+    waitUntil: "load",
+    timeout: 60000,
+  });
+  const quickEditLink = adminPage.getByRole("link", {
+    name: "Редактировать тайтл",
+    exact: true,
+  });
+  await quickEditLink.waitFor();
+  assert(
+    (await quickEditLink.getAttribute("href")) ===
+      `/admin/titles/${evangelionAdminTitle.id}`,
+    "админ видит кнопку быстрого редактирования на странице тайтла",
   );
 
   /* ————— Мобильный overflow ————— */

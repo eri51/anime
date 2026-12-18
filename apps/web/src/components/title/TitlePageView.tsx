@@ -20,6 +20,7 @@ import {
   pluralizeRu,
 } from "@/lib/format";
 import { splitParagraphs } from "@/lib/text";
+import { TitleAdminEditLink } from "./TitleAdminEditLink";
 import styles from "./TitlePageView.module.scss";
 
 type TitlePageViewProps = {
@@ -106,6 +107,7 @@ export function TitlePageView({ title }: TitlePageViewProps) {
                   ) : (
                     <span className={styles.exhibitSoon}>Экспонат в работе</span>
                   )}
+                  <TitleAdminEditLink titleId={title.id} />
                 </div>
               </div>
 
