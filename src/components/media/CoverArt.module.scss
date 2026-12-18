@@ -1,11 +1,652 @@
-.display {
-  font-family: var(--font-display);
+/* ——— Общая основа типографических обложек ——— */
+
+.poster {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 6cqw;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--t-ink);
 }
 
-.serif {
-  font-family: var(--font-serif);
-}
-
-.mono {
+.coverMeta {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  color: color-mix(in srgb, var(--t-ink) 70%, transparent);
   font-family: var(--font-mono);
+  font-size: 2.9cqw;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.coverFoot {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.4cqw 3cqw;
+  padding-top: 2.4cqw;
+  border-top: 1px solid color-mix(in srgb, var(--t-ink) 18%, transparent);
+  color: color-mix(in srgb, var(--t-ink) 62%, transparent);
+  font-family: var(--font-mono);
+  font-size: 2.65cqw;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+/* ——— «Евангелион» ——— */
+
+.evaCover {
+  background:
+    radial-gradient(
+      ellipse at 72% 28%,
+      rgba(255, 74, 42, 0.2),
+      transparent 52%
+    ),
+    linear-gradient(160deg, #1c0b31 0%, var(--t-bg) 55%, #06030a 100%);
+}
+
+.evaCover::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 44%;
+  background: linear-gradient(
+    to top,
+    #06030a 0%,
+    color-mix(in srgb, #06030a 76%, transparent) 54%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.evaHazard {
+  position: absolute;
+  z-index: 3;
+  top: 12.6cqw;
+  left: 6cqw;
+  width: 34cqw;
+  height: 2.5cqw;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--t-accent-2) 0 1.2cqw,
+    #120815 1.2cqw 2.4cqw
+  );
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.evaSun {
+  position: absolute;
+  z-index: 0;
+  top: 15cqw;
+  right: -17cqw;
+  display: grid;
+  place-items: center;
+  width: 76cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #ff9a55 0%,
+    var(--t-accent) 44%,
+    #7d1c1f 78%,
+    #3a0f17 100%
+  );
+  box-shadow:
+    0 0 14cqw color-mix(in srgb, var(--t-accent) 26%, transparent),
+    0 0 0 0.35cqw color-mix(in srgb, var(--t-accent) 26%, transparent);
+  pointer-events: none;
+}
+
+.evaSun span {
+  position: relative;
+  z-index: 1;
+  color: var(--t-accent-2);
+  font-family: var(--font-display);
+  font-size: 30cqw;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.8;
+  text-shadow: 0 0 5cqw color-mix(in srgb, var(--t-accent-2) 35%, transparent);
+}
+
+.evaBody {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding-bottom: 4cqw;
+}
+
+.evaKicker {
+  margin: 0 0 2.4cqw;
+  color: var(--t-accent-2);
+  font-family: var(--font-mono);
+  font-size: 3.2cqw;
+  letter-spacing: 0.22em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.evaTitle {
+  margin: 0;
+  color: var(--t-ink);
+  font-family: var(--font-display);
+  font-size: 14.2cqw;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* ——— «Врата Штейна» ——— */
+
+.steinsCover {
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      color-mix(in srgb, var(--t-accent) 18%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(170deg, #121f17 0%, var(--t-bg) 58%, #040807 100%);
+}
+
+.steinsCover::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 0.55cqw,
+    rgba(241, 234, 216, 0.028) 0.55cqw 0.68cqw
+  );
+  pointer-events: none;
+}
+
+.steinsBody {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4.6cqw;
+  padding-block: 3cqw;
+}
+
+.stPanel {
+  padding: 4.4cqw 4.2cqw 4cqw;
+  border: 1px solid color-mix(in srgb, var(--t-ink) 18%, transparent);
+  border-radius: 1.6cqw;
+  background: color-mix(in srgb, #050b08 62%, transparent);
+  box-shadow:
+    0 0 0 0.4cqw color-mix(in srgb, var(--t-ink) 4%, transparent),
+    inset 0 0 5cqw rgba(102, 227, 194, 0.04);
+}
+
+.stMeter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  color: color-mix(in srgb, var(--t-accent) 86%, white);
+  font-family: var(--font-mono);
+  font-size: 2.6cqw;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+
+  span:last-child {
+    color: color-mix(in srgb, var(--t-ink) 54%, transparent);
+  }
+}
+
+.stNumber {
+  margin: 5.4cqw 0 2.4cqw;
+  color: var(--t-accent);
+  font-family: var(--font-mono);
+  font-size: 14cqw;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  text-align: center;
+  text-shadow: 0 0 6cqw color-mix(in srgb, var(--t-accent) 35%, transparent);
+}
+
+.stLine {
+  margin: 0;
+  color: var(--t-accent-2);
+  font-family: var(--font-mono);
+  font-size: 2.5cqw;
+  letter-spacing: 0.12em;
+  line-height: 1.35;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.stMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  margin-top: 4cqw;
+  color: color-mix(in srgb, var(--t-ink) 50%, transparent);
+  font-family: var(--font-mono);
+  font-size: 2.3cqw;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.stTitleBlock {
+  position: relative;
+  z-index: 2;
+}
+
+.stKicker {
+  margin: 0 0 1.8cqw;
+  color: var(--t-accent-2);
+  font-family: var(--font-mono);
+  font-size: 2.9cqw;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.stTitle {
+  margin: 0;
+  color: var(--t-ink);
+  font-family: var(--font-display);
+  font-size: 13.4cqw;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+/* ——— «Атака титанов» ——— */
+
+.aotCover {
+  background:
+    radial-gradient(
+      ellipse at 82% 20%,
+      color-mix(in srgb, var(--t-accent) 26%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(160deg, #2a0f0e 0%, var(--t-bg) 58%, #090404 100%);
+}
+
+.aotField {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 34%;
+  border-left: 1px solid color-mix(in srgb, var(--t-ink) 16%, transparent);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(239, 228, 211, 0.06) 0 1.5cqw,
+      transparent 1.5cqw 4.4cqw
+    ),
+    linear-gradient(180deg, #7e1f18 0%, #4a1412 45%, #1b0a0a 100%);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.aotBody {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-right: 6cqw;
+}
+
+.aotKicker {
+  margin: 0 0 2.4cqw;
+  color: var(--t-accent-2);
+  font-family: var(--font-mono);
+  font-size: 3cqw;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.aotTitle {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--t-ink);
+  font-family: var(--font-display);
+  font-size: 19.4cqw;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.82;
+  text-transform: uppercase;
+
+  span {
+    display: block;
+  }
+}
+
+/* ——— «Ковбой Бибоп» ——— */
+
+.bebopCover {
+  background:
+    radial-gradient(
+      ellipse at 77% 24%,
+      color-mix(in srgb, var(--t-accent) 24%, transparent),
+      transparent 52%
+    ),
+    linear-gradient(165deg, #0d2034 0%, var(--t-bg) 55%, #040b14 100%);
+}
+
+.bebopCover::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 46%;
+  background: linear-gradient(
+    to top,
+    #040b14 0%,
+    color-mix(in srgb, #040b14 74%, transparent) 58%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.bebopDisc {
+  position: absolute;
+  z-index: 0;
+  top: 12cqw;
+  right: -17cqw;
+  width: 80cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle closest-side at 50% 50%,
+      var(--t-accent-2) 0 7%,
+      transparent 8%
+    ),
+    radial-gradient(
+      circle closest-side at 50% 50%,
+      #0d1a29 0 27%,
+      transparent 27.6%
+    ),
+    repeating-radial-gradient(
+      circle closest-side at 50% 50%,
+      #f1b338 0 2%,
+      rgba(13, 26, 41, 0.16) 2% 2.35%,
+      #f1b338 2.35% 5%
+    );
+  box-shadow:
+    0 0 0 0.4cqw color-mix(in srgb, var(--t-accent) 16%, transparent),
+    0 0 18cqw color-mix(in srgb, var(--t-accent) 18%, transparent);
+  opacity: 0.95;
+  pointer-events: none;
+}
+
+.bebopBody {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: auto;
+  padding-bottom: 4cqw;
+}
+
+.bebopKicker {
+  margin: 0 0 1.8cqw;
+  color: var(--t-accent-2);
+  font-family: var(--font-mono);
+  font-size: 2.9cqw;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.bebopTitle {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--t-ink);
+  font-family: var(--font-display);
+  font-size: 20cqw;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.82;
+  text-shadow: 0 0.8cqw 4cqw rgba(4, 11, 20, 0.5);
+  text-transform: uppercase;
+
+  span {
+    display: block;
+  }
+}
+
+/* ——— «Монстр» ——— */
+
+.monsterCover {
+  background:
+    radial-gradient(
+      ellipse at 82% 16%,
+      rgba(194, 42, 35, 0.08),
+      transparent 45%
+    ),
+    linear-gradient(170deg, #f2efe7 0%, var(--t-bg) 58%, #dfdacd 100%);
+}
+
+.monsterMark {
+  position: absolute;
+  z-index: 0;
+  top: 15cqw;
+  right: -4cqw;
+  color: transparent;
+  font-family: var(--font-serif);
+  font-size: 39cqw;
+  font-weight: 500;
+  letter-spacing: -0.07em;
+  line-height: 0.75;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--t-ink) 16%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+.monsterBody {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding-bottom: 4.4cqw;
+}
+
+.monsterAccent {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  width: 100%;
+  margin-bottom: 2.6cqw;
+
+  &::before {
+    content: "";
+    width: 18cqw;
+    height: 1px;
+    background: var(--t-accent);
+  }
+
+  &::after {
+    content: "";
+    width: 1.5cqw;
+    aspect-ratio: 1;
+    background: var(--t-accent);
+  }
+}
+
+.monsterKicker {
+  margin: 0 0 2.2cqw;
+  color: color-mix(in srgb, var(--t-ink) 55%, transparent);
+  font-family: var(--font-mono);
+  font-size: 2.8cqw;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.monsterTitle {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--t-ink);
+  font-family: var(--font-serif);
+  font-size: 23cqw;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.82;
+
+  span {
+    display: block;
+  }
+}
+
+/* ——— «Фрирен»: типографическая обложка без SVG-пейзажа ——— */
+
+.friCover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 6cqw;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--fri-ink);
+  background:
+    radial-gradient(
+      ellipse at 78% 20%,
+      rgba(228, 200, 148, 0.42),
+      rgba(228, 200, 148, 0) 45%
+    ),
+    linear-gradient(170deg, var(--fri-paper) 0%, #eee6d4 58%, #e2dbc8 100%);
+}
+
+.friTop {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  color: color-mix(in srgb, var(--fri-ink) 68%, transparent);
+  font-family: var(--font-mono);
+  font-size: 2.9cqw;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.friMark {
+  position: absolute;
+  z-index: 0;
+  top: 20%;
+  right: -2%;
+  color: transparent;
+  font-family: var(--font-serif);
+  font-size: 47cqw;
+  font-weight: 500;
+  letter-spacing: -0.07em;
+  line-height: 0.72;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--fri-ink) 20%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+.friBody {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: auto;
+  padding-bottom: 5cqw;
+}
+
+.friSubtitle {
+  margin: 0 0 1.6cqw 0.4cqw;
+  color: var(--fri-gold);
+  font-family: var(--font-serif);
+  font-size: 4.6cqw;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.friTitle {
+  margin: 0;
+  color: var(--fri-ink);
+  font-family: var(--font-serif);
+  font-size: 23.5cqw;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  white-space: nowrap;
+}
+
+.friRule {
+  display: block;
+  width: 32cqw;
+  height: 1px;
+  margin-top: 3.4cqw;
+  background: color-mix(in srgb, var(--fri-gold) 70%, transparent);
+}
+
+.friBand {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.4cqw 2.6cqw;
+  margin: 0 -6cqw -6cqw;
+  padding: 4.4cqw 6cqw;
+  color: color-mix(in srgb, var(--fri-paper) 80%, transparent);
+  background: var(--fri-deep);
+  font-family: var(--font-mono);
+  font-size: 2.8cqw;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+
+  span:first-child {
+    color: color-mix(in srgb, var(--fri-gold) 58%, white);
+  }
 }

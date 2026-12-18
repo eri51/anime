@@ -3,16 +3,6 @@ export type TitleStatus = "exhibit" | "soon";
 
 export type CoverMotif = "eva" | "frieren" | "steins" | "aot" | "bebop" | "monster";
 
-export type PortraitId =
-  | "shinji"
-  | "asuka"
-  | "rei"
-  | "misato"
-  | "kaworu"
-  | "frieren"
-  | "fern"
-  | "stark";
-
 export type TitleTheme = {
   bg: string;
   ink: string;
@@ -36,7 +26,6 @@ export type Character = {
   accent: string;
   quote: string;
   note: string;
-  portrait: PortraitId;
 };
 
 export type Title = {

@@ -62,23 +62,47 @@
   padding-top: 64px;
   overflow: hidden;
   isolation: isolate;
-  background: linear-gradient(180deg, #f7f1e4 0%, var(--t-bg) 52%, #dfe3d2 100%);
+  background:
+    radial-gradient(
+      ellipse at 78% 18%,
+      rgba(226, 196, 133, 0.34) 0%,
+      rgba(226, 196, 133, 0) 48%
+    ),
+    linear-gradient(180deg, #f8f2e6 0%, var(--t-bg) 58%, #e6dfcf 100%);
 }
 
-.heroArt {
+.heroGlow {
   position: absolute;
   z-index: 0;
-  right: 0;
-  bottom: -2px;
-  left: 0;
-  height: min(68vh, 700px);
-  opacity: 0.97;
+  top: -20%;
+  right: -8%;
+  width: min(66vw, 920px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(236, 212, 166, 0.55) 0%,
+    rgba(236, 212, 166, 0.16) 42%,
+    transparent 70%
+  );
   pointer-events: none;
+}
 
-  svg {
-    width: 100%;
-    height: 100%;
-  }
+.heroGhost {
+  position: absolute;
+  z-index: 0;
+  right: clamp(8px, 2vw, 28px);
+  bottom: clamp(-64px, -5vw, -18px);
+  color: transparent;
+  font-family: var(--font-serif);
+  font-size: clamp(17rem, 35vw, 37rem);
+  font-weight: 500;
+  letter-spacing: -0.07em;
+  line-height: 0.7;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--t-ink) 12%, transparent);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
 }
 
 .heroDust {
@@ -105,9 +129,9 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: clamp(38px, 8vh, 110px);
+  gap: clamp(24px, 4vh, 48px);
   width: 100%;
-  padding: clamp(26px, 4vw, 48px) var(--page-x) clamp(28px, 4vw, 48px);
+  padding: clamp(26px, 4vw, 48px) var(--page-x) clamp(24px, 3.4vw, 44px);
 }
 
 .heroTop {
@@ -178,6 +202,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  margin-top: clamp(32px, 7vh, 96px);
 }
 
 .heroOriginal {
@@ -227,6 +252,24 @@
   color: color-mix(in srgb, var(--t-ink) 78%, transparent);
   font-size: clamp(0.94rem, 1.08vw, 1.04rem);
   line-height: 1.65;
+}
+
+.heroFoot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--t-ink) 16%, transparent);
+  color: var(--t-muted);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
 /* ——— 02 / Вердикт ——— */
@@ -374,14 +417,6 @@
   p + p {
     margin-top: 1.1em;
   }
-}
-
-.sprig {
-  width: clamp(190px, 22vw, 290px);
-  height: auto;
-  margin-top: clamp(26px, 3vw, 40px);
-  color: var(--t-accent);
-  opacity: 0.8;
 }
 
 /* ——— 03 / Спутники ——— */
@@ -633,8 +668,8 @@
   border: 1px solid color-mix(in srgb, var(--char-accent) 30%, transparent);
   border-radius: 2px;
   background: radial-gradient(
-    ellipse at 50% 26%,
-    color-mix(in srgb, var(--char-accent) 54%, #11271f) 0%,
+    ellipse at 50% 44%,
+    color-mix(in srgb, var(--char-accent) 46%, #11271f) 0%,
     #12271f 68%
   );
   box-shadow: 0 34px 64px -34px rgba(17, 38, 29, 0.55);
@@ -642,6 +677,12 @@
 
   &[data-active] {
     border-color: color-mix(in srgb, var(--char-accent) 82%, white);
+  }
+
+  &[data-active] .charEmblemWrap {
+    filter:
+      drop-shadow(0 0 26px color-mix(in srgb, var(--char-accent) 30%, transparent))
+      drop-shadow(0 14px 28px rgba(4, 12, 9, 0.45));
   }
 }
 
@@ -679,16 +720,26 @@
   white-space: nowrap;
 }
 
-.charPortrait {
+.charEmblemWrap {
   position: absolute;
   z-index: 1;
-  bottom: -2%;
+  top: 45%;
   left: 50%;
-  width: 112%;
-  height: 108%;
-  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.35));
+  display: grid;
+  place-items: center;
+  width: 76%;
+  max-width: 250px;
+  aspect-ratio: 1;
+  color: color-mix(in srgb, var(--char-accent) 78%, #fff);
+  filter: drop-shadow(0 14px 28px rgba(4, 12, 9, 0.45));
   pointer-events: none;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
+  transition: filter 0.4s ease;
+}
+
+.charEmblem {
+  width: 100%;
+  height: auto;
 }
 
 .charCardMeta {
@@ -847,18 +898,81 @@
 .timeLayer {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.9s ease;
-
-  svg {
-    width: 100%;
-    height: 100%;
-  }
 }
 
 .timeLayerActive {
   opacity: 1;
+}
+
+.timeLayer[data-tone="morning"] {
+  background: linear-gradient(180deg, #e6eee2 0%, #f1e9d6 55%, #e4d7bd 100%);
+}
+
+.timeLayer[data-tone="dusk"] {
+  background: linear-gradient(180deg, #e6c3a1 0%, #ebb18e 45%, #f0d0a1 100%);
+}
+
+.timeLayer[data-tone="night"] {
+  background: linear-gradient(180deg, #0d2030 0%, #163a44 54%, #223f3b 100%);
+}
+
+.timeOrb {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0.95;
+}
+
+.timeLayer[data-tone="morning"] .timeOrb {
+  top: 16%;
+  right: 13%;
+  width: clamp(130px, 18vw, 230px);
+  background: radial-gradient(circle at 35% 30%, #fff5d8 0%, #ecc980 55%, #cba259 100%);
+  box-shadow: 0 0 110px 40px rgba(236, 201, 128, 0.38);
+}
+
+.timeLayer[data-tone="dusk"] .timeOrb {
+  top: 37%;
+  right: 15%;
+  width: clamp(150px, 21vw, 260px);
+  background: radial-gradient(circle at 35% 30%, #ffe0b0 0%, #ea9f5e 55%, #b86a3c 100%);
+  box-shadow: 0 0 140px 50px rgba(234, 159, 94, 0.32);
+}
+
+.timeLayer[data-tone="night"] .timeOrb {
+  top: 10%;
+  right: 16%;
+  width: clamp(105px, 14vw, 185px);
+  background: radial-gradient(circle at 35% 30%, #fbf3de 0%, #e6ddc4 55%, #b7b09d 100%);
+  box-shadow: 0 0 100px 30px rgba(240, 229, 200, 0.22);
+}
+
+.timeLayer[data-tone="night"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.75;
+  background-image:
+    radial-gradient(circle at 12% 24%, rgba(245, 239, 225, 0.85) 0 1.1px, transparent 2px),
+    radial-gradient(circle at 22% 16%, rgba(245, 239, 225, 0.6) 0 1px, transparent 2px),
+    radial-gradient(circle at 31% 32%, rgba(245, 239, 225, 0.7) 0 1.3px, transparent 2.2px),
+    radial-gradient(circle at 44% 18%, rgba(245, 239, 225, 0.55) 0 1px, transparent 2px),
+    radial-gradient(circle at 54% 28%, rgba(245, 239, 225, 0.8) 0 1.2px, transparent 2.2px),
+    radial-gradient(circle at 61% 12%, rgba(245, 239, 225, 0.6) 0 1px, transparent 2px),
+    radial-gradient(circle at 72% 22%, rgba(245, 239, 225, 0.75) 0 1.1px, transparent 2px),
+    radial-gradient(circle at 86% 31%, rgba(245, 239, 225, 0.65) 0 1.2px, transparent 2.2px),
+    radial-gradient(circle at 92% 15%, rgba(245, 239, 225, 0.55) 0 1px, transparent 2px),
+    radial-gradient(circle at 18% 44%, rgba(245, 239, 225, 0.6) 0 1.1px, transparent 2px),
+    radial-gradient(circle at 41% 39%, rgba(245, 239, 225, 0.5) 0 1px, transparent 2px),
+    radial-gradient(circle at 69% 40%, rgba(245, 239, 225, 0.7) 0 1.1px, transparent 2px),
+    radial-gradient(circle at 91% 46%, rgba(245, 239, 225, 0.5) 0 1px, transparent 2px);
+  background-repeat: no-repeat;
+  pointer-events: none;
 }
 
 .timeOverlay {
@@ -1108,12 +1222,10 @@
 /* ——— Адаптив ——— */
 
 @include down($bp-md) {
-  .heroArt {
-    height: min(58vh, 560px);
-  }
-
-  .heroContent {
-    gap: 38px;
+  .heroGhost {
+    right: -2vw;
+    bottom: -44px;
+    font-size: clamp(14rem, 42vw, 26rem);
   }
 
   .heroTitle {
@@ -1151,15 +1263,20 @@
 
 @include down($bp-sm) {
   .hero {
+    min-height: auto;
     padding-top: 64px;
   }
 
-  .heroArt {
-    height: 52vh;
+  .heroGhost {
+    right: -3vw;
+    bottom: -30px;
+    font-size: clamp(11rem, 52vw, 18rem);
   }
 
-  .heroContent {
-    gap: 30px;
+  .heroFoot {
+    margin-top: clamp(38px, 8vh, 64px);
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
   }
 
   .heroKicker {
@@ -1194,10 +1311,6 @@
 
   .verdictNote p {
     font-size: 0.93rem;
-  }
-
-  .sprig {
-    width: 180px;
   }
 
   .charControls {

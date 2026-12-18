@@ -104,23 +104,83 @@
 }
 
 .heroField {
+  position: relative;
   width: 100%;
   height: 100%;
   color: var(--t-accent-2);
   filter: drop-shadow(0 0 18px color-mix(in srgb, var(--t-accent-2) 28%, transparent));
 }
 
-.fieldSpin {
-  transform-box: fill-box;
-  transform-origin: center;
+.fieldTicks,
+.fieldRings {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.fieldTicks {
+  inset: -1%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in srgb, currentColor 58%, transparent) 0deg 0.65deg,
+    transparent 0.65deg 6deg
+  );
+  -webkit-mask-image: radial-gradient(
+    circle closest-side,
+    transparent 0 83%,
+    #000 83.3% 88%,
+    transparent 88.3% 100%
+  );
+  mask-image: radial-gradient(
+    circle closest-side,
+    transparent 0 83%,
+    #000 83.3% 88%,
+    transparent 88.3% 100%
+  );
   animation: fieldSpin 70s linear infinite;
 }
 
+.fieldRings {
+  inset: 0;
+  background: radial-gradient(
+    circle closest-side at 50% 50%,
+    transparent 0 26.4%,
+    color-mix(in srgb, currentColor 34%, transparent) 26.4% 26.9%,
+    transparent 26.9% 37.5%,
+    color-mix(in srgb, currentColor 52%, transparent) 37.5% 37.9%,
+    transparent 37.9% 54.5%,
+    color-mix(in srgb, currentColor 68%, transparent) 54.5% 55%,
+    transparent 55% 70.5%,
+    color-mix(in srgb, currentColor 78%, transparent) 70.5% 71.2%,
+    transparent 71.2% 78.5%,
+    color-mix(in srgb, currentColor 46%, transparent) 78.5% 79%,
+    transparent 79% 94.5%,
+    color-mix(in srgb, currentColor 38%, transparent) 94.5% 95.2%,
+    transparent 95.2% 100%
+  );
+}
+
+.fieldInner {
+  position: absolute;
+  inset: 22.8%;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 18px color-mix(in srgb, currentColor 6%, transparent);
+  pointer-events: none;
+}
+
 .fieldGlyph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: currentColor;
   font-family: var(--font-display);
-  font-size: 110px;
+  font-size: clamp(4.4rem, 11vw, 9.6rem);
   font-weight: 700;
-  letter-spacing: -2px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  pointer-events: none;
 }
 
 .heroVertical {
@@ -727,8 +787,8 @@
   border: 1px solid color-mix(in srgb, var(--char-accent) 28%, transparent);
   border-radius: 2px;
   background: radial-gradient(
-    ellipse at 50% 28%,
-    color-mix(in srgb, var(--char-accent) 58%, #0b0812) 0%,
+    ellipse at 50% 44%,
+    color-mix(in srgb, var(--char-accent) 48%, #0b0812) 0%,
     #0b0812 70%
   );
   box-shadow: 0 34px 64px -32px rgba(0, 0, 0, 0.95);
@@ -736,6 +796,12 @@
 
   &[data-active] {
     border-color: color-mix(in srgb, var(--char-accent) 78%, transparent);
+  }
+
+  &[data-active] .charGlyphWrap {
+    filter:
+      drop-shadow(0 0 24px color-mix(in srgb, var(--char-accent) 35%, transparent))
+      drop-shadow(0 14px 28px rgba(0, 0, 0, 0.55));
   }
 }
 
@@ -773,16 +839,26 @@
   white-space: nowrap;
 }
 
-.charPortrait {
+.charGlyphWrap {
   position: absolute;
   z-index: 1;
-  bottom: -2%;
+  top: 45%;
   left: 50%;
-  width: 112%;
-  height: 108%;
-  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.45));
+  display: grid;
+  place-items: center;
+  width: 78%;
+  max-width: 260px;
+  aspect-ratio: 1;
+  color: color-mix(in srgb, var(--char-accent) 80%, #fff);
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.55));
   pointer-events: none;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
+  transition: filter 0.4s ease;
+}
+
+.charGlyph {
+  width: 100%;
+  height: auto;
 }
 
 .charCardMeta {
@@ -930,6 +1006,14 @@
   width: 100%;
   height: 100%;
   color: var(--t-accent-2);
+  background-image: repeating-radial-gradient(
+    circle closest-side at 50% 50%,
+    transparent 0 6%,
+    color-mix(in srgb, currentColor 36%, transparent) 6% 6.3%,
+    transparent 6.3% 12%
+  );
+  background-position: center;
+  background-repeat: no-repeat;
   pointer-events: none;
 }
 
@@ -1170,7 +1254,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fieldSpin {
+  .fieldTicks {
     animation: none;
   }
 }

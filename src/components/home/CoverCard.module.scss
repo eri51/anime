@@ -18,15 +18,16 @@
 .art {
   position: absolute;
   inset: 0;
+  container-type: inline-size;
 
-  svg {
+  > * {
     width: 100%;
     height: 100%;
     transition: filter 0.4s ease;
   }
 }
 
-.card:hover .art svg {
+.card:hover .art > * {
   filter: brightness(1.05) saturate(1.03);
 }
 

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useId } from "react";
 
 import type { Title } from "@/content/types";
 import { Deck } from "@/components/kit/deck/Deck";
@@ -19,11 +18,13 @@ type HomeViewProps = {
 
 const MARQUEE_WORDS = ["Смотрю", "Оцениваю", "Записываю", "Пересматриваю"];
 
+const SEAL_RING = "СМОТРЕНО · ОЦЕНЕНО · ЗАПИСАНО · ПЕРЕСМОТРЕНО · ";
+
 const MANIFESTO = [
   {
     number: "01",
     title: "Один тайтл — один экспонат",
-    text: "У Евангелиона — терминал и AT-поле, у Фрирен — тихая панорама и счёт лет. Общее только одно: с любого экспоната можно вернуться на полку.",
+    text: "У Евангелиона — терминал и AT-поле, у Фрирен — бумага, типографика и счёт лет. Общее только одно: с любого экспоната можно вернуться на полку.",
   },
   {
     number: "02",
@@ -49,7 +50,6 @@ export function HomeView({ titles }: HomeViewProps) {
   const reduced = useReducedMotion();
   const deck = useDeck({ count: titles.length });
   const active = titles[deck.index] ?? titles[0];
-  const sealId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
 
   if (!active) return null;
 
@@ -81,43 +81,20 @@ export function HomeView({ titles }: HomeViewProps) {
             {titles.length} историй · личный архив
           </p>
 
-          <svg className={styles.seal} viewBox="0 0 160 160" aria-hidden="true">
-            <defs>
-              <path
-                id={sealId}
-                d="M 80,80 m -58,0 a 58,58 0 1,1 116,0 a 58,58 0 1,1 -116,0"
-              />
-            </defs>
-            <circle
-              cx="80"
-              cy="80"
-              r="78"
-              fill="none"
-              stroke="currentColor"
-              strokeOpacity="0.24"
-            />
-            <circle
-              cx="80"
-              cy="80"
-              r="40"
-              fill="none"
-              stroke="currentColor"
-              strokeOpacity="0.18"
-            />
-            <text className={styles.sealText}>
-              <textPath href={`#${sealId}`} startOffset="0">
-                СМОТРЕНО · ОЦЕНЕНО · ЗАПИСАНО · ПЕРЕСМОТРЕНО ·
-              </textPath>
-            </text>
-            <g
-              stroke="currentColor"
-              strokeWidth="3.6"
-              strokeLinecap="round"
-              fill="none"
-            >
-              <path d="M 80 60 V 100 M 60 80 H 100 M 66 66 L 94 94 M 94 66 L 66 94" />
-            </g>
-          </svg>
+          <div className={styles.seal} aria-hidden="true">
+            {Array.from(SEAL_RING).map((char, index) => (
+              <span
+                key={`${index}-${char}`}
+                className={styles.sealChar}
+                style={{
+                  transform: `rotate(${(360 / SEAL_RING.length) * index}deg)`,
+                }}
+              >
+                <span>{char === " " ? "\u00a0" : char}</span>
+              </span>
+            ))}
+            <span className={styles.sealStar}>✳</span>
+          </div>
         </div>
 
         <h1 className={styles.masthead} aria-label="Кадротека">

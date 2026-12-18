@@ -52,9 +52,10 @@ Thumbs.db
 Desktop.ini
 *.iml
 
-# Next.js генерирует этот файл при next dev
-AGENTS.md
-
 # Локальные скриншоты UI-проверок.
 # Нужные для README лежат в docs/screenshots и отслеживаются.
 /tools/shots/
+
+# Правила проекта для AI-агентов. Файл лежит вне управляемых блоков Next.js;
+# «!» нужен, потому что глобальный .gitignore может исключать AGENTS.md.
+!AGENTS.md

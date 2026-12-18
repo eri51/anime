@@ -8,11 +8,11 @@ import type { Character, Title } from "@/content/types";
 import { Deck } from "@/components/kit/deck/Deck";
 import { useDeck } from "@/components/kit/deck/useDeck";
 import { Reveal } from "@/components/kit/Reveal";
-import { Portrait } from "@/components/media/Portrait";
 import { ExhibitNav } from "@/components/site/ExhibitNav";
 import { cx } from "@/lib/cx";
 import { EASE_OUT } from "@/lib/motion";
 import { themeVars } from "@/lib/theme";
+import { EvaSignal, type EvaSignalVariant } from "./EvaSignal";
 import styles from "./eva.module.scss";
 
 type EvaSceneProps = {
@@ -39,121 +39,14 @@ function dateLabel(iso: string) {
   return `${day}.${month}.${year}`;
 }
 
-function hexPoints(cx: number, cy: number, radius: number) {
-  return Array.from({ length: 6 }, (_, step) => {
-    const angle = (Math.PI / 180) * (60 * step - 90);
-    return `${(cx + radius * Math.cos(angle)).toFixed(1)},${(
-      cy +
-      radius * Math.sin(angle)
-    ).toFixed(1)}`;
-  }).join(" ");
-}
-
-const HEX_GRID = Array.from({ length: 11 }, (_, row) =>
-  Array.from({ length: 14 }, (_, col) => {
-    const horizontal = Math.sqrt(3) * 54;
-    return {
-      key: `${row}-${col}`,
-      cx: -80 + col * horizontal + (row % 2 ? horizontal / 2 : 0),
-      cy: -70 + row * 54 * 1.5,
-    };
-  }),
-).flat();
-
-function HexGrid({ className, style }: { className?: string; style?: CSSProperties }) {
-  return (
-    <svg
-      className={className}
-      style={style}
-      viewBox="0 0 960 720"
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <g fill="none" stroke="currentColor" strokeWidth="1.15">
-        {HEX_GRID.map((cell) => (
-          <polygon key={cell.key} points={hexPoints(cell.cx, cell.cy, 54)} />
-        ))}
-      </g>
-    </svg>
-  );
-}
-
-function AtField({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 600 600"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <g className={styles.fieldSpin}>
-        <circle
-          cx="300"
-          cy="300"
-          r="286"
-          fill="none"
-          stroke="currentColor"
-          strokeOpacity="0.38"
-          strokeDasharray="2 10"
-        />
-        <polygon
-          points={hexPoints(300, 300, 214)}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeOpacity="0.9"
-        />
-        <polygon
-          points={hexPoints(300, 300, 164)}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeOpacity="0.62"
-        />
-        <polygon
-          points={hexPoints(300, 300, 114)}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.3"
-          strokeOpacity="0.45"
-        />
-        <path
-          d="M 300 26 V 80 M 300 520 V 574 M 26 300 H 80 M 520 300 H 574"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeOpacity="0.7"
-        />
-      </g>
-      <circle
-        cx="300"
-        cy="300"
-        r="238"
-        fill="none"
-        stroke="currentColor"
-        strokeOpacity="0.16"
-      />
-      <circle
-        cx="300"
-        cy="300"
-        r="82"
-        fill="none"
-        stroke="currentColor"
-        strokeOpacity="0.32"
-      />
-      <text
-        x="300"
-        y="337"
-        textAnchor="middle"
-        className={styles.fieldGlyph}
-        fill="currentColor"
-      >
-        01
-      </text>
-    </svg>
-  );
-}
+/** Вместо рисованных портретов — абстрактные сигналы пилотов и штаба. */
+const SIGNAL_BY_ID: Record<string, EvaSignalVariant> = {
+  shinji: "shinji",
+  asuka: "asuka",
+  rei: "rei",
+  misato: "misato",
+  kaworu: "kaworu",
+};
 
 function CharacterCard({
   character,
@@ -177,7 +70,12 @@ function CharacterCard({
       <span className={styles.charCardTag} aria-hidden="true">
         {character.originalName}
       </span>
-      <Portrait id={character.portrait} className={styles.charPortrait} />
+      <div className={styles.charGlyphWrap} aria-hidden="true">
+        <EvaSignal
+          variant={SIGNAL_BY_ID[character.id] ?? "shinji"}
+          className={styles.charGlyph}
+        />
+      </div>
       <div className={styles.charCardMeta}>
         <p className={styles.charCardName}>{character.name}</p>
         <p className={styles.charCardRole}>{character.role}</p>
@@ -252,7 +150,12 @@ export function EvaScene({
           transition={{ duration: reduced ? 0 : 1.7, ease: EASE_OUT }}
           aria-hidden="true"
         >
-          <AtField className={styles.heroField} />
+          <div className={styles.heroField}>
+            <span className={styles.fieldTicks} />
+            <span className={styles.fieldRings} />
+            <span className={styles.fieldInner} />
+            <span className={styles.fieldGlyph}>01</span>
+          </div>
         </motion.div>
 
         <p className={styles.heroVertical} aria-hidden="true">
@@ -605,8 +508,8 @@ export function EvaScene({
             onPointerLeave={handleFieldLeave}
           >
             <div className={styles.atAmbient} aria-hidden="true" />
-            <HexGrid className={styles.atBase} />
-            <HexGrid className={styles.atGlow} />
+            <div className={styles.atBase} aria-hidden="true" />
+            <div className={styles.atGlow} aria-hidden="true" />
             <div className={styles.atCopy}>
               <div className={styles.atTop}>
                 <span>AT FIELD / АКТИВНО</span>

@@ -18,7 +18,7 @@ export function CoverCard({ title, active }: CoverCardProps) {
       aria-label={`${title.title}, оценка ${score} из 10`}
     >
       <div className={styles.art}>
-        <CoverArt motif={title.motif} theme={title.theme} />
+        <CoverArt title={title} />
       </div>
 
       {title.status === "soon" ? (

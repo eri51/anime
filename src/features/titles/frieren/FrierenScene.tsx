@@ -8,12 +8,14 @@ import type { Character, Title } from "@/content/types";
 import { Deck } from "@/components/kit/deck/Deck";
 import { useDeck } from "@/components/kit/deck/useDeck";
 import { Reveal } from "@/components/kit/Reveal";
-import { Portrait } from "@/components/media/Portrait";
 import { ExhibitNav } from "@/components/site/ExhibitNav";
 import { cx } from "@/lib/cx";
 import { EASE_OUT } from "@/lib/motion";
 import { themeVars } from "@/lib/theme";
-import { FrierenLandscape, type LandscapePalette } from "./FrierenLandscape";
+import {
+  FrierenEmblem,
+  type FrierenEmblemVariant,
+} from "./FrierenEmblem";
 import styles from "./frieren.module.scss";
 
 type FrierenSceneProps = {
@@ -23,12 +25,13 @@ type FrierenSceneProps = {
   nextTitle: Title;
 };
 
+type TimeTone = "morning" | "dusk" | "night";
+
 type TimeStage = {
   years: number;
   label: string;
-  palette: LandscapePalette;
   caption: string;
-  stars?: boolean;
+  tone: TimeTone;
 };
 
 function score(value: number) {
@@ -48,91 +51,27 @@ function dateLabel(iso: string) {
   return `${day}.${month}.${year}`;
 }
 
-const HERO_PALETTE: LandscapePalette = {
-  skyTop: "#f7f1e4",
-  skyMid: "#eee6d4",
-  skyBottom: "#dde3d1",
-  sun: "#e6cc92",
-  sunGlow: "#efdcb0",
-  far: "#bcc7b3",
-  mid: "#8ea48d",
-  near: "#5f7f68",
-  foreground: "#2f4b3c",
-  path: "#d7c18c",
-  pathLight: "#f4ead1",
-  grass: "#ddd1af",
-  flower: "#fbf7ed",
-  flowerCenter: "#c29a4f",
-};
-
 const TIME_STAGES: TimeStage[] = [
   {
     years: 10,
     label: "10 лет",
+    tone: "morning",
     caption:
       "Ферн стала сильнее. Штарк всё ещё громко ест. Фрирен впервые замечает, что привыкла к их шагам.",
-    palette: {
-      skyTop: "#e4eee2",
-      skyMid: "#f1e9d6",
-      skyBottom: "#f4e7ca",
-      sun: "#ebc97d",
-      sunGlow: "#f1dca8",
-      far: "#aebda9",
-      mid: "#839c86",
-      near: "#54775f",
-      foreground: "#2f4d3d",
-      path: "#d9c18a",
-      pathLight: "#f8eed7",
-      grass: "#e4d8b8",
-      flower: "#fdf9ef",
-      flowerCenter: "#c59c4e",
-    },
   },
   {
     years: 50,
     label: "50 лет",
+    tone: "dusk",
     caption:
       "Города изменились, старые друзья постарели. Она всё ещё помнит, какой чай любил Химмель.",
-    palette: {
-      skyTop: "#e8c6a5",
-      skyMid: "#ebb08e",
-      skyBottom: "#f3d5a3",
-      sun: "#ee9e58",
-      sunGlow: "#f1bb78",
-      far: "#b49d84",
-      mid: "#8a7663",
-      near: "#5d5147",
-      foreground: "#322f2e",
-      path: "#d8b680",
-      pathLight: "#f6e4c2",
-      grass: "#d9c29a",
-      flower: "#f8e5c7",
-      flowerCenter: "#b16f44",
-    },
   },
   {
     years: 100,
     label: "100 лет",
+    tone: "night",
     caption:
       "Для неё век — короткая прогулка. Для людей — вся жизнь. Она идёт дальше и учится не забывать.",
-    stars: true,
-    palette: {
-      skyTop: "#0e2230",
-      skyMid: "#173a44",
-      skyBottom: "#3b5148",
-      sun: "#f0e5c8",
-      sunGlow: "#f5e8bd",
-      far: "#335053",
-      mid: "#294541",
-      near: "#1e3531",
-      foreground: "#0f1e1a",
-      path: "#7d927f",
-      pathLight: "#d8dcc8",
-      grass: "#9eb09d",
-      flower: "#e9e5d6",
-      flowerCenter: "#c3b072",
-      stars: "#f4efdf",
-    },
   },
 ];
 
@@ -149,37 +88,12 @@ const DUST = [
   { left: "62%", top: "52%", size: 2.2, delay: -10, duration: 19 },
 ];
 
-function Sprig({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 300 110"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M 8 96 C 72 82 140 62 292 12"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        opacity="0.65"
-      />
-      <g fill="currentColor" opacity="0.8">
-        <ellipse cx="62" cy="64" rx="20" ry="6" transform="rotate(-44 62 64)" />
-        <ellipse cx="94" cy="76" rx="18" ry="5.4" transform="rotate(28 94 76)" />
-        <ellipse cx="124" cy="44" rx="20" ry="6" transform="rotate(-42 124 44)" />
-        <ellipse cx="154" cy="58" rx="17" ry="5.2" transform="rotate(30 154 58)" />
-        <ellipse cx="188" cy="30" rx="19" ry="5.8" transform="rotate(-42 188 30)" />
-        <ellipse cx="216" cy="42" rx="16" ry="5" transform="rotate(30 216 42)" />
-        <ellipse cx="250" cy="18" rx="18" ry="5.4" transform="rotate(-40 250 18)" />
-        <ellipse cx="272" cy="28" rx="14" ry="4.4" transform="rotate(30 272 28)" />
-        <circle cx="276" cy="12" r="4.2" />
-        <circle cx="288" cy="18" r="2.6" opacity="0.7" />
-      </g>
-    </svg>
-  );
-}
+/** У Фрирен нет рисованных портретов: у каждого спутника свой знак. */
+const EMBLEM_BY_ID: Record<string, FrierenEmblemVariant> = {
+  frieren: "moon",
+  fern: "star",
+  stark: "sun",
+};
 
 function CompanionCard({
   character,
@@ -203,7 +117,12 @@ function CompanionCard({
       <span className={styles.charCardTag} aria-hidden="true">
         {character.originalName}
       </span>
-      <Portrait id={character.portrait} className={styles.charPortrait} />
+      <div className={styles.charEmblemWrap} aria-hidden="true">
+        <FrierenEmblem
+          variant={EMBLEM_BY_ID[character.id] ?? "star"}
+          className={styles.charEmblem}
+        />
+      </div>
       <div className={styles.charCardMeta}>
         <p className={styles.charCardName}>{character.name}</p>
         <p className={styles.charCardRole}>{character.role}</p>
@@ -248,8 +167,9 @@ export function FrierenScene({
 
       {/* ——— 01 / Открытие ——— */}
       <section className={styles.hero} aria-labelledby="frieren-title">
-        <div className={styles.heroArt} aria-hidden="true">
-          <FrierenLandscape palette={HERO_PALETTE} showFigures />
+        <div className={styles.heroGlow} aria-hidden="true" />
+        <div className={styles.heroGhost} aria-hidden="true">
+          100
         </div>
 
         <div className={styles.heroDust} aria-hidden="true">
@@ -329,6 +249,13 @@ export function FrierenScene({
               {title.logline}
             </motion.p>
           </div>
+
+          <div className={styles.heroFoot} aria-hidden="true">
+            <span>Личный экспонат</span>
+            <span>
+              {title.romaji} · {title.year}
+            </span>
+          </div>
         </div>
       </section>
 
@@ -393,7 +320,6 @@ export function FrierenScene({
                 <p key={paragraph.slice(0, 24)}>{paragraph}</p>
               ))}
             </div>
-            <Sprig className={styles.sprig} />
           </Reveal>
         </div>
       </section>
@@ -603,13 +529,10 @@ export function FrierenScene({
                     styles.timeLayer,
                     index === timeIndex && styles.timeLayerActive,
                   )}
+                  data-tone={stage.tone}
                   aria-hidden="true"
                 >
-                  <FrierenLandscape
-                    palette={stage.palette}
-                    showFigures
-                    stars={stage.stars}
-                  />
+                  <span className={styles.timeOrb} />
                 </div>
               ))}
 

@@ -27,10 +27,7 @@ export default function RootLayout({
 }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="ru">
-      <body>
-        {children}
-        <div className="grain" aria-hidden="true" />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
