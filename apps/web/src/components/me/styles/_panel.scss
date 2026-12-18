@@ -30,7 +30,7 @@
   margin-bottom: clamp(22px, 2.8vw, 34px);
   @include kicker;
   color: var(--t-muted);
-  font-size: 0.61rem;
+  font-size: 0.7rem;
   letter-spacing: 0.14em;
 }
 
@@ -93,7 +93,7 @@
   gap: 6px;
   color: var(--t-accent);
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -163,7 +163,7 @@
 .loading {
   color: var(--t-muted);
   @include kicker;
-  font-size: 0.58rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   line-height: 1.6;
 }

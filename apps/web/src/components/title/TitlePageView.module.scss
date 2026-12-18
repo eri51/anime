@@ -32,7 +32,7 @@
   padding-inline: var(--page-x);
   border-bottom: 1px solid var(--site-line);
   @include kicker;
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   letter-spacing: 0.14em;
 }
 
@@ -152,7 +152,7 @@
   margin-top: 12px;
   @include kicker;
   color: var(--site-muted);
-  font-size: 0.55rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
 }
 
@@ -169,7 +169,7 @@
   padding-bottom: 14px;
   border-bottom: 1px solid var(--site-line);
   @include kicker;
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   color: var(--site-muted);
 }
 
@@ -207,7 +207,7 @@
   margin-top: 6px;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   line-height: 1.5;
   text-transform: uppercase;
@@ -248,7 +248,7 @@
 .scoreDenom {
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   letter-spacing: 0.06em;
 }
 
@@ -256,7 +256,7 @@
   margin-left: 8px;
   @include kicker;
   color: var(--site-muted);
-  font-size: 0.54rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
 }
 
@@ -277,7 +277,7 @@
   border: 1px solid color-mix(in srgb, var(--site-accent) 58%, transparent);
   color: var(--site-accent);
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   line-height: 1.2;
   text-transform: uppercase;
@@ -309,7 +309,7 @@
   background: var(--site-accent);
   color: var(--site-accent-ink);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.1em;
   line-height: 1.2;
@@ -336,7 +336,7 @@
   border: 1px solid var(--site-line);
   color: var(--site-muted);
   @include kicker;
-  font-size: 0.54rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
 }
 
@@ -354,7 +354,7 @@
   dt {
     @include kicker;
     color: var(--site-muted);
-    font-size: 0.52rem;
+    font-size: 0.7rem;
     letter-spacing: 0.1em;
   }
 
@@ -381,7 +381,7 @@
 .taxLabel {
   @include kicker;
   color: var(--site-muted);
-  font-size: 0.52rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
 }
 
@@ -398,7 +398,7 @@
     border: 1px solid var(--site-line);
     color: var(--site-muted);
     font-family: var(--font-mono);
-    font-size: 0.52rem;
+    font-size: 0.7rem;
     letter-spacing: 0.06em;
     line-height: 1.2;
     text-transform: uppercase;
@@ -417,7 +417,7 @@
 .sectionKicker {
   @include kicker;
   color: var(--site-accent);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
   letter-spacing: 0.12em;
 }
 
@@ -458,7 +458,7 @@
   margin-top: 20px;
   @include kicker;
   color: var(--site-muted);
-  font-size: 0.54rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
 }
 
@@ -501,7 +501,7 @@
 .charactersMeta {
   @include kicker;
   color: var(--site-muted);
-  font-size: 0.55rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   white-space: nowrap;
 }
@@ -560,7 +560,7 @@
 .characterRole {
   @include kicker;
   color: var(--site-muted);
-  font-size: 0.52rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
 }
 
@@ -587,7 +587,7 @@
   margin-top: 7px;
   color: var(--site-accent);
   font-family: var(--font-mono);
-  font-size: 0.54rem;
+  font-size: 0.7rem;
   letter-spacing: 0.06em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -627,7 +627,7 @@
   padding: 24px var(--page-x);
   @include kicker;
   color: var(--site-muted);
-  font-size: 0.56rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
 }
 

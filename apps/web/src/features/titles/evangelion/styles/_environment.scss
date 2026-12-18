@@ -55,7 +55,7 @@
     padding: 12px 0;
     border-bottom: 1px solid color-mix(in srgb, var(--t-ink) 14%, transparent);
     font-family: var(--font-mono);
-    font-size: 0.57rem;
+    font-size: 0.7rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
@@ -164,7 +164,7 @@
   gap: 12px;
   color: var(--t-accent-2);
   @include kicker;
-  font-size: 0.55rem;
+  font-size: 0.7rem;
   letter-spacing: 0.12em;
   opacity: 0.85;
 

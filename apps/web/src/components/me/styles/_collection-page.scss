@@ -25,7 +25,7 @@
   padding-inline: var(--page-x);
   border-bottom: 1px solid var(--site-line);
   @include kicker;
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   letter-spacing: 0.14em;
 }
 
@@ -119,7 +119,7 @@
 .heroKicker {
   @include kicker;
   color: var(--site-accent);
-  font-size: 0.6rem;
+  font-size: 0.7rem;
 }
 
 .heroTitle {
@@ -169,7 +169,7 @@
 .statLabel {
   @include kicker;
   color: var(--site-muted);
-  font-size: 0.53rem;
+  font-size: 0.7rem;
 }
 
 .statValue {
@@ -195,7 +195,7 @@
 .loadingState {
   color: var(--site-muted);
   @include kicker;
-  font-size: 0.58rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   line-height: 1.6;
 }
@@ -222,7 +222,7 @@
 .emptyKicker {
   @include kicker;
   color: var(--site-accent);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
 }
 
 .gateTitle,
@@ -262,7 +262,7 @@
   background: var(--site-accent);
   color: var(--site-accent-ink);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   transition:
@@ -280,7 +280,7 @@
   border-bottom: 1px solid currentColor;
   color: var(--site-ink);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   transition: color 0.2s ease;
@@ -301,7 +301,7 @@
   border-bottom: 1px solid currentColor;
   color: var(--site-accent);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   transition: color 0.2s ease;
@@ -330,7 +330,7 @@
   border-top: 1px solid var(--site-line);
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
   line-height: 1.65;
   text-transform: uppercase;

@@ -28,7 +28,7 @@
 .shelfGateKicker {
   @include kicker;
   color: var(--site-accent);
-  font-size: 0.55rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
 }
 
@@ -68,7 +68,7 @@
   background: var(--site-accent);
   color: var(--site-accent-ink);
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   line-height: 1.2;
   text-transform: uppercase;
@@ -89,7 +89,7 @@
   min-height: 42px;
   color: var(--site-ink);
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   line-height: 1.2;
   text-transform: uppercase;
@@ -104,7 +104,7 @@
   grid-column: 1 / -1;
   @include kicker;
   color: var(--site-muted);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
 }
 

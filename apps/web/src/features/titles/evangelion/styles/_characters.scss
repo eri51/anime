@@ -106,7 +106,7 @@
   border-bottom: 1px solid color-mix(in srgb, var(--t-ink) 14%, transparent);
   color: var(--t-muted);
   @include kicker;
-  font-size: 0.57rem;
+  font-size: 0.7rem;
   letter-spacing: 0.11em;
 
   span:first-child {
@@ -130,7 +130,7 @@
   margin-bottom: 0;
   color: var(--t-muted);
   @include kicker;
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   letter-spacing: 0.11em;
 }
 
@@ -203,7 +203,7 @@
   overflow: hidden;
   color: color-mix(in srgb, var(--char-accent) 62%, #fff);
   font-family: var(--font-mono);
-  font-size: 0.49rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   line-height: 1.2;
   text-align: right;
@@ -264,7 +264,7 @@
   margin-top: 5px;
   color: color-mix(in srgb, var(--char-accent) 68%, #fff);
   font-family: var(--font-mono);
-  font-size: 0.53rem;
+  font-size: 0.7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }

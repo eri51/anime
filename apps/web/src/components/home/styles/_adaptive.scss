@@ -44,12 +44,12 @@
 @include down($bp-sm) {
   .topbar {
     height: 56px;
-    font-size: 0.58rem;
+    font-size: 0.7rem;
     gap: 10px;
   }
 
   .topbarMeta {
-    font-size: 0.55rem;
+    font-size: 0.7rem;
   }
 
   .heroTop {
@@ -57,7 +57,7 @@
   }
 
   .kicker {
-    font-size: 0.58rem;
+    font-size: 0.7rem;
     letter-spacing: 0.11em;
     gap: 9px;
   }
@@ -75,7 +75,7 @@
   }
 
   .counter {
-    font-size: 0.62rem;
+    font-size: 0.7rem;
     padding-left: 2px;
   }
 

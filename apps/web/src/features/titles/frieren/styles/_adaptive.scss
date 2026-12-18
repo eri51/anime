@@ -56,12 +56,12 @@
 
   .heroFoot {
     margin-top: clamp(38px, 8vh, 64px);
-    font-size: 0.5rem;
+    font-size: 0.7rem;
     letter-spacing: 0.1em;
   }
 
   .heroKicker {
-    font-size: 0.54rem;
+    font-size: 0.7rem;
     letter-spacing: 0.1em;
 
     span:not(:last-child)::after {
@@ -70,7 +70,7 @@
   }
 
   .heroOriginal {
-    font-size: 0.56rem;
+    font-size: 0.7rem;
     letter-spacing: 0.1em;
   }
 
@@ -111,7 +111,7 @@
   }
 
   .timeButton {
-    font-size: 0.6rem;
+    font-size: 0.7rem;
   }
 
   .timePanel {

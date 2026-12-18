@@ -25,7 +25,7 @@
   padding-inline: var(--page-x);
   border-bottom: 1px solid var(--site-line);
   @include kicker;
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   letter-spacing: 0.14em;
 }
 
@@ -98,7 +98,7 @@
 .panelKicker {
   @include kicker;
   color: var(--site-accent);
-  font-size: 0.6rem;
+  font-size: 0.7rem;
 }
 
 .title {
@@ -155,7 +155,7 @@
   @include kicker;
   padding: 0;
   color: var(--site-muted);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
 }
 
 .input {
@@ -182,7 +182,7 @@
 .hint {
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 0.52rem;
+  font-size: 0.7rem;
   letter-spacing: 0.04em;
   line-height: 1.5;
 }
@@ -202,7 +202,7 @@
   background: var(--site-accent);
   color: var(--site-accent-ink);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   transition:
@@ -250,7 +250,7 @@
   border-top: 1px solid var(--site-line);
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   line-height: 1.6;
   text-transform: uppercase;

@@ -51,7 +51,7 @@
 .listNote {
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
   letter-spacing: 0.05em;
   line-height: 1.5;
 }
@@ -84,7 +84,7 @@
 .rowKicker {
   @include kicker;
   color: var(--site-accent);
-  font-size: 0.53rem;
+  font-size: 0.7rem;
 }
 
 .rowTitle {
@@ -99,7 +99,7 @@
 .rowMeta {
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 0.57rem;
+  font-size: 0.7rem;
   letter-spacing: 0.03em;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -120,7 +120,7 @@
   min-height: 24px;
   padding: 0 8px;
   border: 1px solid var(--site-line);
-  font-size: 0.5rem;
+  font-size: 0.7rem;
   line-height: 1.4;
 }
 
@@ -145,7 +145,7 @@
 .rowSecondary {
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 0.54rem;
+  font-size: 0.7rem;
   letter-spacing: 0.04em;
   line-height: 1.5;
 }
@@ -167,14 +167,14 @@
 .rowNumbers dt {
   @include kicker;
   color: var(--site-muted);
-  font-size: 0.48rem;
+  font-size: 0.7rem;
 }
 
 .rowNumbers dd {
   margin: 0;
   color: var(--site-ink);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   line-height: 1.4;
   white-space: nowrap;
 }
@@ -191,7 +191,7 @@
 .rowOpenLink {
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   transition: color 0.2s ease;
@@ -213,7 +213,7 @@
 .paginationState {
   @include kicker;
   color: var(--site-muted);
-  font-size: 0.53rem;
+  font-size: 0.7rem;
   text-align: center;
 }
 

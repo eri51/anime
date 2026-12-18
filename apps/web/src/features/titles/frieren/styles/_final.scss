@@ -96,7 +96,7 @@
 .finalNextKicker {
   color: var(--t-muted);
   @include kicker;
-  font-size: 0.57rem;
+  font-size: 0.7rem;
   letter-spacing: 0.12em;
 }
 
@@ -125,7 +125,7 @@
   border-top: 1px solid color-mix(in srgb, var(--t-ink) 14%, transparent);
   color: var(--t-muted);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
   letter-spacing: 0.11em;
   line-height: 1.5;
   text-transform: uppercase;

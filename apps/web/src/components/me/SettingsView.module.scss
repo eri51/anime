@@ -33,7 +33,7 @@
 .gateKicker {
   @include kicker;
   color: var(--site-accent);
-  font-size: 0.6rem;
+  font-size: 0.7rem;
 }
 
 .title {
@@ -73,7 +73,7 @@
 .loadingState {
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -121,7 +121,7 @@
   background: transparent;
   color: var(--site-accent);
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
@@ -154,7 +154,7 @@
   background: transparent;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.72rem;
   letter-spacing: 0.1em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -194,7 +194,7 @@
   background: var(--site-accent);
   color: var(--site-accent-ink);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   transition:
@@ -215,7 +215,7 @@
 .textLink {
   color: var(--site-accent);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   border-bottom: 1px solid transparent;
@@ -288,7 +288,7 @@
   @include kicker;
   padding: 0;
   color: var(--site-ink);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
 }
 
 .avatarActions {
@@ -306,13 +306,13 @@
   padding-top: 4px;
   color: var(--site-ink);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   overflow-wrap: anywhere;
 
   span {
     @include kicker;
     color: var(--site-muted);
-    font-size: 0.54rem;
+    font-size: 0.7rem;
   }
 }
 
@@ -333,7 +333,7 @@
   @include kicker;
   padding: 0;
   color: var(--site-muted);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
 }
 
 .input {
@@ -360,7 +360,7 @@
 .hint {
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 0.52rem;
+  font-size: 0.7rem;
   letter-spacing: 0.04em;
   line-height: 1.5;
 }
@@ -401,7 +401,7 @@
   border-top: 1px solid var(--site-line);
   color: var(--site-muted);
   @include kicker;
-  font-size: 0.54rem;
+  font-size: 0.7rem;
 
   > span:first-child {
     color: var(--site-ink);

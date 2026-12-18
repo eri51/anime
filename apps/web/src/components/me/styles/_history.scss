@@ -26,7 +26,7 @@
 .time {
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
   line-height: 1.5;
   white-space: nowrap;
@@ -41,7 +41,7 @@
 .itemLabel {
   @include kicker;
   color: var(--site-accent);
-  font-size: 0.55rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
 }
 
@@ -75,7 +75,7 @@
 .itemDetail {
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 0.61rem;
+  font-size: 0.7rem;
   letter-spacing: 0.03em;
   line-height: 1.55;
   overflow-wrap: anywhere;
@@ -87,7 +87,7 @@
   border-bottom: 1px solid currentColor;
   color: var(--site-accent);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   transition: color 0.2s ease;

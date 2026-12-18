@@ -40,7 +40,7 @@
   margin-bottom: 4px;
   color: var(--site-ink);
   font-family: var(--font-mono);
-  font-size: 0.55rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -121,7 +121,7 @@
   margin-top: 12px;
   @include kicker;
   color: var(--site-muted);
-  font-size: 0.5rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
 }
 
@@ -152,7 +152,7 @@
   margin-top: 8px;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 0.5rem;
+  font-size: 0.7rem;
   letter-spacing: 0.06em;
   line-height: 1.4;
   text-transform: uppercase;

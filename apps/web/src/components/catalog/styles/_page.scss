@@ -25,7 +25,7 @@
   padding-inline: var(--page-x);
   border-bottom: 1px solid var(--site-line);
   @include kicker;
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   letter-spacing: 0.14em;
 }
 
@@ -116,7 +116,7 @@
 
 .heroKicker {
   @include kicker;
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   color: var(--site-accent);
 }
 
@@ -156,7 +156,7 @@
 .heroNote {
   @include kicker;
   color: var(--site-muted);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
   line-height: 1.7;
   text-align: right;
 }
@@ -173,7 +173,7 @@
   border-top: 1px solid var(--site-line);
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
   line-height: 1.65;
   text-transform: uppercase;

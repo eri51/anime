@@ -50,7 +50,7 @@
   gap: 4px 12px;
   color: var(--site-muted);
   @include kicker;
-  font-size: 0.51rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
 }
 
@@ -100,7 +100,7 @@
 .personalKicker {
   @include kicker;
   color: var(--site-accent);
-  font-size: 0.52rem;
+  font-size: 0.7rem;
 }
 
 .personalScore {
@@ -109,7 +109,7 @@
   gap: 5px;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 0.55rem;
+  font-size: 0.7rem;
 
   strong {
     color: var(--site-accent);
@@ -135,7 +135,7 @@
   gap: 8px;
   min-width: 0;
   font-family: var(--font-mono);
-  font-size: 0.5rem;
+  font-size: 0.7rem;
   letter-spacing: 0.02em;
 
   dt {
@@ -164,7 +164,7 @@
   gap: 6px 12px;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 0.51rem;
+  font-size: 0.7rem;
   line-height: 1.4;
 }
 
@@ -183,7 +183,7 @@
   justify-self: start;
   color: var(--site-accent);
   font-family: var(--font-mono);
-  font-size: 0.54rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   line-height: 1.4;
   text-transform: uppercase;

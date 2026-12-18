@@ -27,7 +27,7 @@
   margin-right: 4px;
   color: var(--t-muted);
   @include kicker;
-  font-size: 0.56rem;
+  font-size: 0.7rem;
 }
 
 .overallValue {
@@ -41,7 +41,7 @@
 .overallMax {
   color: var(--t-muted);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
 }
 
@@ -81,7 +81,7 @@
 
 .metricHint {
   color: var(--t-muted);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   line-height: 1.4;
 }
 
@@ -113,7 +113,7 @@
   border: 1px solid color-mix(in srgb, var(--t-ink) 15%, transparent);
   color: var(--t-muted);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
   line-height: 1;
   transition:
     background 0.2s ease,

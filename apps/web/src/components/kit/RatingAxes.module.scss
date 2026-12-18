@@ -13,7 +13,7 @@
     margin-bottom: 7px;
     color: var(--t-muted);
     @include kicker;
-    font-size: 0.57rem;
+    font-size: 0.7rem;
     letter-spacing: 0.12em;
 
     span:last-child {
@@ -47,7 +47,7 @@
     span:last-child {
       color: var(--t-ink);
       font-family: var(--font-mono);
-      font-size: 0.64rem;
+      font-size: 0.7rem;
       letter-spacing: 0.04em;
     }
   }

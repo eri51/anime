@@ -46,7 +46,7 @@
   margin-bottom: 18px;
   color: var(--t-ink);
   @include kicker;
-  font-size: 0.61rem;
+  font-size: 0.7rem;
 }
 
 .verdictScore {
@@ -76,7 +76,7 @@
   margin-top: 18px;
   color: var(--t-muted);
   @include kicker;
-  font-size: 0.58rem;
+  font-size: 0.7rem;
   letter-spacing: 0.12em;
 }
 
@@ -115,7 +115,7 @@
   border: 1px solid color-mix(in srgb, var(--t-accent-2) 45%, transparent);
   color: var(--t-accent-2);
   @include kicker;
-  font-size: 0.55rem;
+  font-size: 0.7rem;
   letter-spacing: 0.13em;
   transform: rotate(-2deg);
 
