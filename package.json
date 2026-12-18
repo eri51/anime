@@ -3,32 +3,33 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12.0"
   },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "next dev -p 3210",
-    "build": "next build",
-    "start": "next start -p 3210",
-    "typecheck": "tsc --noEmit",
-    "verify:ui": "node tools/verify.mjs"
-  },
-  "dependencies": {
-    "@fontsource-variable/jetbrains-mono": "5.3.1",
-    "@fontsource-variable/onest": "5.3.2",
-    "@fontsource-variable/oswald": "5.3.1",
-    "@fontsource-variable/playfair-display": "5.3.1",
-    "motion": "15.0.3",
-    "next": "16.5.3",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "dev:web": "npm run dev -w @kadroteka/web",
+    "build:web": "npm run build -w @kadroteka/web",
+    "start:web": "npm run start -w @kadroteka/web",
+    "dev:api": "npm run start:dev -w @kadroteka/api",
+    "build:api": "npm run build -w @kadroteka/api",
+    "start:api": "npm run start -w @kadroteka/api",
+    "start:api:prod": "npm run start:prod -w @kadroteka/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "verify:ui": "node tools/verify.mjs",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres",
+    "prisma:generate": "npm run prisma:generate -w @kadroteka/api",
+    "prisma:migrate": "npm run prisma:migrate -w @kadroteka/api",
+    "prisma:deploy": "npm run prisma:deploy -w @kadroteka/api",
+    "api:client": "npm run build -w @kadroteka/api && npm run openapi:write -w @kadroteka/api && npm run generate -w @kadroteka/api-client"
   },
   "devDependencies": {
-    "@types/node": "22.19.19",
-    "@types/react": "19.2.17",
-    "@types/react-dom": "19.2.7",
-    "playwright-core": "1.65.0",
-    "sass": "1.108.2",
-    "typescript": "5.9.3"
+    "playwright-core": "1.65.0"
   },
   "overrides": {
     "nanoid": "3.3.11"

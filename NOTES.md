@@ -36,9 +36,9 @@
 - Компоненты/сервисы не знают о внутренностях друг друга; взаимодействие — через явные интерфейсы и контракты.
 - Рефакторинг разбивается на небольшие шаги, после каждого сохраняется работоспособность.
 
-## NestJS (на будущее)
+## NestJS и backend
 
-Источники: [Modules](https://docs.nestjs.com/modules), [Validation](https://docs.nestjs.com/techniques/validation).
+Источники: [Modules](https://docs.nestjs.com/modules), [Validation](https://docs.nestjs.com/techniques/validation), [NestJS + Prisma 7](https://docs.nestjs.com/data/prisma).
 
 - **Модульный монолит.** Домены выделяются в модули (`auth`, `users`, `catalog`, `library`, `ratings`); модуль скрывает внутренности и экспортирует только нужный API.
 - **Тонкие контроллеры.** Контроллер принимает DTO и вызывает сервис; бизнес-логика и работа с БД — в сервисах/use-case-ах.
@@ -51,10 +51,20 @@
 - **Тесты.** Сервисы — unit-тестами, контроллеры и сценарии — e2e-тестами с тестовой БД; фронтенд — существующими Playwright-проверками.
 - **Контракт API.** OpenAPI — источник типов для клиента; версия API указывается в URL.
 
+### Что сделано в каркасе
+
+- npm-workspaces `apps/*` и `packages/*`; фронтенд перенесён в `apps/web`, API — в `apps/api`.
+- API использует ESM: `"type": "module"`, TypeScript с `module: "nodenext"`, относительные импорты с `.js`. В API установлен TypeScript 6 (требование Nest 12 CLI), фронтенд остаётся на TypeScript 5.9.
+- Prisma — стабильная ветка 7.10, а не тег `latest` (там сейчас Prisma 8 RC). Конфигурация — `prisma7.config.ts`, генератор `prisma-client` с явным `output`, драйвер `@prisma/adapter-pg`; сгенерированный клиент не коммитится и создаётся скриптами. Модели появятся на этапе каталога.
+- Nest: `ConfigModule` глобальный, глобальный `ValidationPipe` с `whitelist`/`forbidNonWhitelisted`, версионирование URI (`/api/v1/...`), Swagger на `/api/docs`, health-check `GET /api/v1/health` с `SELECT 1` через Prisma.
+- OpenAPI экспортируется из собранного приложения скриптом `apps/api/tools/write-openapi.mjs`; типы клиента генерирует `openapi-typescript`, рантайм-обёртка — `openapi-fetch`.
+- PostgreSQL в Docker Compose слушает хост-порт `5433`, чтобы не конфликтовать с локальной установкой на `5432`. Для проверки API без Docker использовался временный локальный кластер PostgreSQL 18 с отдельным портом.
+- `.env` в репозиторий не попадает; обязательные переменные описаны в `apps/api/.env.example`.
+
 ## Что сделано на фронтенде
 
 - крупные сцены разделены на секции, а главная — на самостоятельные компоненты;
-- общие форматтеры (`formatScore`, `padNumber`, даты) вынесены в `src/lib/format.ts`;
+- общие форматтеры (`formatScore`, `padNumber`, даты) вынесены в `apps/web/src/lib/format.ts`;
 - общие UI-примитивы — `SectionLabel`, `RatingAxes` и `CharacterDeckControls`;
 - клиентские границы сужены: страницы и сцены снова Server Components, `"use client"` остался только у интерактивных и анимированных секций;
 - монолитные SCSS-модули разбиты на partial-файлы по секциям, при этом CSS-модуль остаётся один на фичу;
@@ -69,3 +79,7 @@
 - [Next.js: Server and Client Components](https://nextjs.org/docs/app/getting-started/server-and-client-components)
 - [NestJS: Modules](https://docs.nestjs.com/modules)
 - [NestJS: Validation](https://docs.nestjs.com/techniques/validation)
+- [NestJS: Prisma](https://docs.nestjs.com/data/prisma)
+- [NestJS: Migration guide (v11 → v12, ESM)](https://docs.nestjs.com/migration-guide)
+- [Prisma ORM 7: Prisma Client setup](https://www.prisma.io/docs/orm/v7/prisma-client/setup-and-configuration/introduction)
+- [Prisma ORM 7: Generators](https://www.prisma.io/docs/orm/v7/prisma-schema/overview/generators)

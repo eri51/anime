@@ -1,5 +1,5 @@
 # Зависимости
-/node_modules/
+node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -9,15 +9,17 @@
 !.yarn/versions
 
 # Next.js
-/.next/
-/out/
+.next/
+out/
 next-env.d.ts
 
 # Сборка, тесты и кэш
-/build/
-/coverage/
-/.turbo/
+build/
+dist/
+coverage/
+.turbo/
 *.tsbuildinfo
+apps/api/src/generated/
 .eslintcache
 .stylelintcache
 

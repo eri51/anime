@@ -1,0 +1,23 @@
+name: kadroteka
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: kadroteka-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kadroteka
+      POSTGRES_USER: kadroteka
+      POSTGRES_PASSWORD: kadroteka
+    ports:
+      - "5433:5432"
+    volumes:
+      - kadroteka-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kadroteka -d kadroteka"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  kadroteka-postgres-data:

@@ -1,0 +1,100 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "operationId": "HealthController_check_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "API и база данных доступны",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponseDto"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "База данных недоступна",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Проверка доступности API и базы данных",
+        "tags": [
+          "health"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Kadroteka API",
+    "description": "API каталога и пользовательских коллекций «Кадротеки»",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "schemas": {
+      "DatabaseHealthDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down"
+            ],
+            "example": "up"
+          },
+          "latencyMs": {
+            "type": "number",
+            "description": "Время ответа базы данных в миллисекундах",
+            "example": 4
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "HealthResponseDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "error"
+            ],
+            "example": "ok"
+          },
+          "service": {
+            "type": "string",
+            "example": "kadroteka-api"
+          },
+          "database": {
+            "$ref": "#/components/schemas/DatabaseHealthDto"
+          },
+          "timestamp": {
+            "type": "string",
+            "example": "2026-12-18T10:00:00.000Z"
+          }
+        },
+        "required": [
+          "status",
+          "service",
+          "database",
+          "timestamp"
+        ]
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Кадротека
 
-Личный альбом аниме и манги: не каталог, а несколько «экспонатов», у каждого из которых своя страница, палитра, персонажи, эффекты и механика. Пока это **фронтенд-MVP без сервера**: контент лежит в репозитории, данных извне не приходит.
+Личный альбом аниме и манги: не каталог, а несколько «экспонатов», у каждого из которых своя страница, палитра, персонажи, эффекты и механика. Сейчас фронтенд работает на данных из репозитория, а каркас API (NestJS, PostgreSQL, Prisma) уже поднят; каталог и пользовательские данные переедут в него на следующих этапах.
 
 ![Главная страница](docs/screenshots/home-hero.png)
 
@@ -14,6 +14,7 @@
 - **Экспонат «Фрирен».** Светлая «бумажная» сцена на типографике и CSS-градиентах, без SVG-пейзажей: вердикт, колода спутников с эмблемами (полумесяц и цветок, звезда, солнце), перемотка времени «10 / 50 / 100 лет» с меняющимися цветовыми состояниями (утро → закат → ночь) и финальный экран.
 - **Четыре тайтла «в работе».** Они есть на полке, но их CTA отключён и помечен статусом — это честная заглушка для будущих экспонатов.
 - **404.** Неизвестный slug экспоната отдаёт кастомную страницу 404.
+- **Каркас API.** NestJS 12 (ESM), Prisma 7 и PostgreSQL: health-check с проверкой БД, Swagger/OpenAPI, экспорт спецификации и сгенерированные типы клиента `@kadroteka/api-client`.
 
 ### Скриншоты
 
@@ -41,22 +42,40 @@
 
 ## Запуск
 
-Нужен Node.js 22+ и npm.
+Нужны Node.js 22.12+ и npm. Все команды выполняются из корня репозитория.
 
 ```bash
 npm install
-npm run dev
+npm run dev:web
 ```
 
-Приложение откроется на [http://localhost:3210](http://localhost:3210).
+Фронтенд откроется на [http://localhost:3210](http://localhost:3210).
 
-Другие команды:
+### API и база данных
+
+Для API нужен PostgreSQL. `docker-compose.yml` поднимает PostgreSQL 17 на хосте `localhost:5433` — порт `5432` часто занят локальной установкой. Нужен запущенный Docker Desktop.
 
 ```bash
-npm run typecheck   # проверка типов
-npm run build       # production-сборка
-npm start           # запуск собранной версии на :3210
-npm run verify:ui   # интерактивные проверки (нужен запущенный сервер)
+# Windows PowerShell; в Unix: cp apps/api/.env.example apps/api/.env
+Copy-Item apps/api/.env.example apps/api/.env
+npm run db:up
+npm run dev:api
+```
+
+API будет на [http://localhost:4000/api/v1/health](http://localhost:4000/api/v1/health), Swagger — на [http://localhost:4000/api/docs](http://localhost:4000/api/docs). Для своей базы — в том числе локального PostgreSQL без Docker — поправьте `DATABASE_URL` в `apps/api/.env`.
+
+### Команды
+
+```bash
+npm run dev:web                # фронтенд :3210 в watch-режиме
+npm run dev:api                # API :4000 в watch-режиме
+npm run build                  # production-сборка всех workspace
+npm run typecheck              # проверка типов всех workspace
+npm run verify:ui              # UI-проверки при запущенном фронтенде на :3210
+npm run api:client             # собрать API, обновить openapi.json и типы клиента
+npm run prisma:migrate         # миграция Prisma (нужен PostgreSQL)
+npm run start:web              # собранный фронтенд на :3210
+npm run start:api:prod         # собранный API на :4000 (после build и с .env)
 ```
 
 `verify:ui` использует `playwright-core` и установленный Chrome по пути `C:/Program Files/Google/Chrome/Application/chrome.exe`. Если браузер лежит в другом месте, поправьте путь в начале `tools/verify.mjs` (и в `tools/shoot.mjs`).
@@ -66,36 +85,42 @@ npm run verify:ui   # интерактивные проверки (нужен з
 ## Архитектура
 
 ```
-src/
-├─ app/
-│  ├─ page.tsx                 # полка
-│  ├─ title/[slug]/page.tsx    # резолвит манифест → конкретную сцену
-│  ├─ not-found.tsx
-│  ├─ layout.tsx               # шрифты, метаданные
-│  └─ globals.scss
-├─ components/
-│  ├─ kit/
-│  │  ├─ deck/                 # useDeck, Deck, CharacterDeckControls
-│  │  ├─ RatingAxes.tsx        # общая разбивка оценки
-│  │  ├─ SectionLabel.tsx      # строка-разделитель секции
-│  │  └─ Reveal.tsx            # появление блока при въезде во вьюпорт
-│  ├─ home/                    # HomeView, HomeHero, TitleShelf, CoverCard
-│  ├─ media/                   # CoverArt, covers/*, styles/*.scss
-│  └─ site/ExhibitNav.tsx      # общий «корешок» альбома для экспонатов
-├─ content/
-│  ├─ types.ts                 # Title, Character, тема, оценка...
-│  ├─ home.ts                  # тексты главной
-│  └─ titles/                  # evangelion.ts, frieren.ts, upcoming.ts, index.ts
-├─ features/titles/
-│  ├─ evangelion/              # EvaScene + секции, EvaSignal, useAtField, styles/*.scss
-│  └─ frieren/                 # FrierenScene + секции, FrierenEmblem, styles/*.scss
-├─ lib/                        # format, text, motion-токены, themeVars, cx
-└─ styles/_mixins.scss
+apps/
+├─ web/
+│  ├─ src/
+│  │  ├─ app/                  # полка, маршрут /title/[slug], layout, 404
+│  │  ├─ components/           # kit, home, media, site
+│  │  ├─ content/              # типы, тексты главной, манифесты тайтлов
+│  │  ├─ features/titles/      # evangelion, frieren: сцены, секции, стили
+│  │  ├─ lib/                  # format, text, motion-токены, themeVars, cx
+│  │  └─ styles/_mixins.scss
+│  ├─ next.config.ts
+│  └─ package.json
+├─ api/
+│  ├─ src/
+│  │  ├─ main.ts               # bootstrap, Swagger UI
+│  │  ├─ app.module.ts
+│  │  ├─ app.setup.ts          # общая настройка Nest-приложения
+│  │  ├─ health/               # health-check, DTO, сервис
+│  │  └─ prisma/               # PrismaService и PrismaModule
+│  ├─ prisma/schema.prisma     # схема (модели появятся на этапе каталога)
+│  ├─ prisma7.config.ts        # конфиг Prisma 7
+│  ├─ tools/write-openapi.mjs  # экспорт OpenAPI без запуска сервера
+│  └─ openapi.json             # сгенерированная спецификация
+packages/
+└─ api-client/
+   ├─ src/index.ts             # createApiClient на openapi-fetch
+   └─ src/schema.d.ts          # типы, сгенерированные из OpenAPI
+tools/                         # verify, shoot, covers, sheet
+docs/screenshots/
+docker-compose.yml             # PostgreSQL 17 на localhost:5433
 ```
 
 Правила проекта для AI-агентов — в [AGENTS.md](AGENTS.md): договорённости лежат в блоке `project-rules`, который Next.js не перезаписывает. Архитектурный план развития — в [PLAN.md](PLAN.md), инженерные принципы и источники — в [NOTES.md](NOTES.md).
 
-Стек: **Next.js 16 (App Router, Turbopack)**, **React 19**, **TypeScript strict**, **Motion 15**, **Sass + CSS Modules**, локальные шрифты через `@fontsource-variable` (Oswald, Onest, JetBrains Mono, Playfair Display). UI-китов нет; вся графика и компоненты свои.
+Стек фронтенда: **Next.js 16 (App Router, Turbopack)**, **React 19**, **TypeScript strict**, **Motion 15**, **Sass + CSS Modules**, локальные шрифты через `@fontsource-variable` (Oswald, Onest, JetBrains Mono, Playfair Display). UI-китов нет; вся графика и компоненты свои.
+
+Стек backend-каркаса: **NestJS 12 (ESM)**, **TypeScript 6**, **Prisma 7.10** с драйвером `@prisma/adapter-pg`, **PostgreSQL 17** в Docker Compose, **Swagger/OpenAPI** и пакет **`@kadroteka/api-client`** на `openapi-fetch`. Пока в API есть только health-check; модели каталога и остальные эндпоинты — этап 2.
 
 ### Почему страницы разные, а не «шаблон с секциями»
 
@@ -116,17 +141,17 @@ src/
 
 ### Контент
 
-Каждый тайтл — типизированный объект в `src/content/titles/*.ts`: название, оригинал, год, формат, логлайн, теги, оценка с разбивкой, палитра, мотив обложки, персонажи. Добавление нового экспоната:
+Каждый тайтл — типизированный объект в `apps/web/src/content/titles/*.ts`: название, оригинал, год, формат, логлайн, теги, оценка с разбивкой, палитра, мотив обложки, персонажи. Добавление нового экспоната:
 
-1. Описать тайтл в `src/content/titles/<slug>.ts` и добавить в `src/content/titles/index.ts`.
-2. Создать сцену `src/features/titles/<slug>/Scene.tsx` (и её CSS-модуль). Сцена получает `title`, `exhibitIndex`, `exhibitTotal`, `nextTitle`.
-3. Зарегистрировать сцену в `SCENES` в `src/app/title/[slug]/page.tsx`.
+1. Описать тайтл в `apps/web/src/content/titles/<slug>.ts` и добавить в `apps/web/src/content/titles/index.ts`.
+2. Создать сцену `apps/web/src/features/titles/<slug>/Scene.tsx` (и её CSS-модуль). Сцена получает `title`, `exhibitIndex`, `exhibitTotal`, `nextTitle`.
+3. Зарегистрировать сцену в `SCENES` в `apps/web/src/app/title/[slug]/page.tsx`.
 
 Реестр сцен — единственное место, где нужно явно связать slug и компонент. Маршрут статический: страницы экспонатов пререндерятся на этапе сборки.
 
 ## Что демонстрационное и чего пока нет
 
-- **Нет сервера, базы, CMS и авторизации.** Это сознательный фронтенд-MVP: данные лежат в TypeScript-файлах, правки — через код.
+- **Каталог пока живёт в коде.** API-каркас и PostgreSQL уже есть, но данные по-прежнему берутся из TypeScript-манифестов, а схема Prisma пока без моделей. Перевод каталога на API — этап 2; CMS и авторизации пока нет.
 - **Оценки и тексты вымышлены.** Это не реальный список просмотренного; данные нужны, чтобы показать механику.
 - **Готовы два экспоната из шести.** Остальные четыре показывают статус «в работе».
 - **Нет звука.** Аудио не подключено; если добавлять, то только как опциональный слой с явным включением и паузой при уходе со страницы.
@@ -137,13 +162,12 @@ src/
 
 ## Проверки
 
-`npm run verify:ui` при запущенном dev- или production-сервере прогоняет 18 проверок в headless Chrome: переключение тайтлов кнопками, клавиатурой и перетаскиванием, CTA и статусы, открытие экспоната с полки, колоду персонажей (кнопки, тики, стрелки), реакцию AT-поля на курсор, перемотку времени, 404, отсутствие горизонтального переполнения на 390 px и ошибок в консоли. Все проверки проходят и на dev-, и на production-сборке (`next build`).
+`npm run verify:ui` при запущенном dev- или production-сервере прогоняет 18 проверок в headless Chrome: переключение тайтлов кнопками, клавиатурой и перетаскиванием, CTA и статусы, открытие экспоната с полки, колоду персонажей (кнопки, тики, стрелки), реакцию AT-поля на курсор, перемотку времени, 404, отсутствие горизонтального переполнения на 390 px и ошибок в консоли. Все проверки проходят и на dev-, и на production-сборке (`next build`). Для API сейчас доступна ручная проверка `GET /api/v1/health`; она возвращает `200` при доступной БД и `503` при недоступной.
 
 ## Ближайшие шаги
 
-1. Третий экспонат — проверить, что общий `useDeck` и примитивы не превращаются в шаблон.
-2. Общие мелкие контролы колоды (круглые стрелки/счётчик) вынести из сцен в кит.
-3. Морф обложки в героя экспоната: параллельный/intercepting route, `layoutId` или View Transitions; полка остаётся смонтированной.
-4. Валидация контента (например, Zod) и скрипт проверки манифестов на этапе сборки.
-5. Опциональный звук: только по явному включению, с паузой при уходе со страницы.
-6. Деплой и настоящие данные пользователя.
+1. **Этап 2 из [PLAN.md](PLAN.md):** модель каталога в Prisma, сид шести тайтлов, публичные эндпоинты, `/catalog`, перевод главной и экспонатов на API.
+2. **Этап 3:** регистрация, вход, сессии, роли и `/auth/me`.
+3. **Этап 4:** коллекции, оценки и агрегаты сообщества.
+
+Отдельные направления вне backend-плана: третий экспонат, морф обложки в героя экспоната, валидация контента, опциональный звук и деплой.

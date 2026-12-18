@@ -2,20 +2,21 @@
 
 Этот файл фиксирует архитектурное направление развития проекта. Он не заменяет `AGENTS.md`: в `AGENTS.md` лежат постоянные правила работы, в `NOTES.md` — инженерные заметки и источники, а здесь — план и принятые/предлагаемые решения.
 
-Статус: черновик, согласованный с пользователем на уровне направления. Детали, помеченные как «решение по умолчанию», можно поменять до начала реализации соответствующего этапа.
+Статус: этапы 0 и 1 выполнены; следующий — этап 2. Детали, помеченные как «решение по умолчанию», можно поменять до начала реализации соответствующего этапа.
 
 ## 1. Текущее состояние
 
-Сейчас в репозитории — только фронтенд:
+Сейчас в репозитории — npm-монорепа:
 
-- Next.js 16, App Router, React 19, TypeScript strict;
-- Motion, Sass + CSS Modules, без UI-китов;
-- данные лежат в типизированных манифестах `src/content/titles/*.ts`;
-- сервера, базы данных, пользователей и авторизации нет;
+- `apps/web` — Next.js 16, App Router, React 19, TypeScript strict, Motion, Sass + CSS Modules, без UI-китов;
+- `apps/api` — NestJS 12 (ESM), PostgreSQL и Prisma 7: health-check с проверкой БД, Swagger/OpenAPI, экспорт `openapi.json`;
+- `packages/api-client` — типизированный клиент на `openapi-fetch` с типами, сгенерированными из OpenAPI;
+- данные каталога пока лежат в типизированных манифестах `apps/web/src/content/titles/*.ts`;
+- схема Prisma пока без моделей; пользователей и авторизации нет;
 - обложки, фоны и интерактивные поля сделаны на CSS/HTML (SVG остался в карточках персонажей и favicon);
 - есть два готовых экспоната («Евангелион» и «Фрирен») и четыре тайтла «в работе».
 
-Перед началом backend-работы нужно привести фронтенд в аккуратный вид: разнести большие компоненты и стили, убрать мёртвый код и дублирование, зафиксировать границы ответственности.
+Фронтенд подготовлен к backend-работе (этап 0), каркас API поднят (этап 1). Дальше — каталог в БД и перевод фронтенда на API.
 
 ## 2. Целевая архитектура
 
@@ -63,7 +64,7 @@ Next.js (apps/web) ── /api/* ──▶ NestJS (apps/api) ──▶ PostgreSQ
 
 ### Презентация
 
-- рукописные сцены экспонатов остаются кодом фронтенда (`SCENES` в `src/app/title/[slug]/page.tsx`);
+- рукописные сцены экспонатов остаются кодом фронтенда (`SCENES` в `apps/web/src/app/title/[slug]/page.tsx`);
 - backend не генерирует вёрстку экспонатов, но отдаёт их данные;
 - новый тайтл может существовать в каталоге без готовой сцены.
 
@@ -175,7 +176,7 @@ Next.js (apps/web) ── /api/* ──▶ NestJS (apps/api) ──▶ PostgreSQ
 
 ## 8. Инфраструктура
 
-- локально: Docker Compose с PostgreSQL, Next.js на `:3210`, NestJS на отдельном порту;
+- локально: Docker Compose с PostgreSQL 17 на `localhost:5433`, Next.js на `:3210`, NestJS на `:4000`;
 - `/api` проксируется на NestJS через rewrites в dev и reverse proxy в продакшене;
 - один origin для браузера — без CORS и проблем с cookie;
 - миграции Prisma перед стартом API;
@@ -192,10 +193,14 @@ Next.js (apps/web) ── /api/* ──▶ NestJS (apps/api) ──▶ PostgreSQ
 - убраны мёртвые классы, неиспользуемые экспорты и дублирующиеся хелперы;
 - визуал и `verify:ui` сохранены.
 
-### Этап 1. Монорепа и каркас backend
+### Этап 1. Монорепа и каркас backend (сделано)
 
-- `apps/web`, `apps/api`, `packages/api-client`;
-- Docker Compose, PostgreSQL, Prisma, NestJS, OpenAPI, health-check.
+- npm-workspaces: `apps/web`, `apps/api`, `packages/api-client`;
+- Docker Compose с PostgreSQL 17, `prisma7.config.ts` и драйвер `@prisma/adapter-pg`;
+- NestJS 12 (ESM): `ConfigModule`, глобальный `ValidationPipe`, версия API в URL, Swagger на `/api/docs`;
+- health-check `GET /api/v1/health`, проверяющий соединение с БД через Prisma;
+- экспорт `apps/api/openapi.json` и генерация типов клиента `@kadroteka/api-client`;
+- фронтенд перенесён в `apps/web` и по-прежнему проходит сборку и UI-проверки.
 
 ### Этап 2. Каталог
 
