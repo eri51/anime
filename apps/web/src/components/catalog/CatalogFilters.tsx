@@ -2,8 +2,11 @@ import Link from "next/link";
 
 import type { CatalogFacets } from "@/lib/api-types";
 import {
+  CATALOG_AGE_RATING_LABELS,
+  CATALOG_AIRING_STATUS_LABELS,
   CATALOG_SEASON_LABELS,
   CATALOG_SORT_LABELS,
+  CATALOG_SOURCE_LABELS,
   CATALOG_STATUS_LABELS,
   hasCatalogFilters,
   type CatalogQueryState,
@@ -17,8 +20,94 @@ type CatalogFiltersProps = {
   facets: CatalogFacets;
 };
 
+type FilterOption = {
+  value: string;
+  label: string;
+};
+
+type FilterSelectProps = {
+  id: string;
+  name: string;
+  label: string;
+  value: string;
+  options: readonly FilterOption[];
+};
+
+function FilterSelect({
+  id,
+  name,
+  label,
+  value,
+  options,
+}: FilterSelectProps) {
+  return (
+    <div className={styles.filterBlock}>
+      <label className={styles.filterLabel} htmlFor={id}>
+        {label}
+      </label>
+      <select
+        id={id}
+        name={name}
+        className={styles.select}
+        defaultValue={value}
+      >
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+type FacetChecksProps = {
+  name: string;
+  title: string;
+  selected: readonly string[];
+  items: readonly { name: string; count: number }[];
+};
+
+function FacetChecks({ name, title, selected, items }: FacetChecksProps) {
+  return (
+    <details className={styles.filterGroup} open={selected.length > 0}>
+      <summary className={styles.filterLabel}>
+        {title}
+        {selected.length > 0 ? (
+          <span className={styles.filterCount}> · {selected.length}</span>
+        ) : null}
+      </summary>
+      <div className={styles.checkList}>
+        {items.map((item) => (
+          <label key={item.name} className={styles.checkItem}>
+            <input
+              type="checkbox"
+              name={name}
+              value={item.name}
+              aria-label={item.name}
+              defaultChecked={selected.includes(item.name)}
+            />
+            <span>{item.name}</span>
+            <span className={styles.checkCount} aria-hidden="true">
+              {item.count}
+            </span>
+          </label>
+        ))}
+      </div>
+    </details>
+  );
+}
+
 export function CatalogFilters({ query, facets }: CatalogFiltersProps) {
   const hasFilters = hasCatalogFilters(query);
+  const emptyOption: FilterOption = { value: "", label: "любой" };
+
+  const sortOptions = Object.entries(CATALOG_SORT_LABELS).map(
+    ([value, label]) => ({ value, label }),
+  );
+  const statusOptions = Object.entries(CATALOG_STATUS_LABELS).map(
+    ([value, label]) => ({ value, label }),
+  );
 
   return (
     <aside className={styles.filters} aria-label="Фильтры каталога">
@@ -36,7 +125,7 @@ export function CatalogFilters({ query, facets }: CatalogFiltersProps) {
               type="search"
               className={styles.searchInput}
               defaultValue={query.search}
-              placeholder="название или жанр"
+              placeholder="поиск по каталогу"
               enterKeyHint="search"
             />
             <button type="submit" className={styles.searchButton}>
@@ -45,168 +134,131 @@ export function CatalogFilters({ query, facets }: CatalogFiltersProps) {
           </div>
         </div>
 
-        <div className={styles.filterBlock}>
-          <label className={styles.filterLabel} htmlFor="catalog-sort">
-            Сортировка
-          </label>
-          <select
-            id="catalog-sort"
-            name="sort"
-            className={styles.select}
-            defaultValue={query.sort}
-          >
-            {Object.entries(CATALOG_SORT_LABELS).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
+        <FilterSelect
+          id="catalog-sort"
+          name="sort"
+          label="Сортировка"
+          value={query.sort}
+          options={sortOptions}
+        />
+
+        <div className={styles.selectPair}>
+          <FilterSelect
+            id="catalog-season"
+            name="season"
+            label="Сезон"
+            value={query.season ?? ""}
+            options={[
+              emptyOption,
+              ...facets.seasons.map(({ season }) => ({
+                value: season,
+                label: CATALOG_SEASON_LABELS[season],
+              })),
+            ]}
+          />
+          <FilterSelect
+            id="catalog-year"
+            name="year"
+            label="Год"
+            value={query.year ? String(query.year) : ""}
+            options={[
+              emptyOption,
+              ...facets.years.map(({ year }) => ({
+                value: String(year),
+                label: String(year),
+              })),
+            ]}
+          />
         </div>
 
         <div className={styles.selectPair}>
-          <div className={styles.filterBlock}>
-            <label className={styles.filterLabel} htmlFor="catalog-season">
-              Сезон
-            </label>
-            <select
-              id="catalog-season"
-              name="season"
-              className={styles.select}
-              defaultValue={query.season ?? ""}
-            >
-              <option value="">любой</option>
-              {facets.seasons.map(({ season }) => (
-                <option key={season} value={season}>
-                  {CATALOG_SEASON_LABELS[season]}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className={styles.filterBlock}>
-            <label className={styles.filterLabel} htmlFor="catalog-year">
-              Год
-            </label>
-            <select
-              id="catalog-year"
-              name="year"
-              className={styles.select}
-              defaultValue={query.year ? String(query.year) : ""}
-            >
-              <option value="">любой</option>
-              {facets.years.map(({ year }) => (
-                <option key={year} value={year}>
-                  {year}
-                </option>
-              ))}
-            </select>
-          </div>
+          <FilterSelect
+            id="catalog-format"
+            name="format"
+            label="Тип"
+            value={query.format ?? ""}
+            options={[
+              emptyOption,
+              ...facets.formats.map(({ format }) => ({
+                value: format,
+                label: formatTitleFormat(format),
+              })),
+            ]}
+          />
+          <FilterSelect
+            id="catalog-status"
+            name="status"
+            label="Экспонат"
+            value={query.status ?? ""}
+            options={[emptyOption, ...statusOptions]}
+          />
         </div>
 
         <div className={styles.selectPair}>
-          <div className={styles.filterBlock}>
-            <label className={styles.filterLabel} htmlFor="catalog-format">
-              Тип
-            </label>
-            <select
-              id="catalog-format"
-              name="format"
-              className={styles.select}
-              defaultValue={query.format ?? ""}
-            >
-              <option value="">любой</option>
-              {facets.formats.map(({ format }) => (
-                <option key={format} value={format}>
-                  {formatTitleFormat(format)}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className={styles.filterBlock}>
-            <label className={styles.filterLabel} htmlFor="catalog-status">
-              Экспонат
-            </label>
-            <select
-              id="catalog-status"
-              name="status"
-              className={styles.select}
-              defaultValue={query.status ?? ""}
-            >
-              <option value="">любой</option>
-              {Object.entries(CATALOG_STATUS_LABELS).map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </div>
+          <FilterSelect
+            id="catalog-airing-status"
+            name="airingStatus"
+            label="Статус"
+            value={query.airingStatus ?? ""}
+            options={[
+              emptyOption,
+              ...facets.airingStatuses.map(({ airingStatus }) => ({
+                value: airingStatus,
+                label: CATALOG_AIRING_STATUS_LABELS[airingStatus],
+              })),
+            ]}
+          />
+          <FilterSelect
+            id="catalog-age-rating"
+            name="ageRating"
+            label="Возрастной рейтинг"
+            value={query.ageRating ?? ""}
+            options={[
+              emptyOption,
+              ...facets.ageRatings.map(({ ageRating }) => ({
+                value: ageRating,
+                label: CATALOG_AGE_RATING_LABELS[ageRating],
+              })),
+            ]}
+          />
         </div>
 
-        <details
-          className={styles.filterGroup}
-          open={query.genres.length > 0}
-        >
-          <summary className={styles.filterLabel}>
-            Жанры
-            {query.genres.length > 0 ? (
-              <span className={styles.filterCount}>
-                {" "}
-                · {query.genres.length}
-              </span>
-            ) : null}
-          </summary>
-          <div className={styles.checkList}>
-            {facets.genres.map((genre) => (
-              <label key={genre.name} className={styles.checkItem}>
-                <input
-                  type="checkbox"
-                  name="genre"
-                  value={genre.name}
-                  aria-label={genre.name}
-                  defaultChecked={query.genres.includes(genre.name)}
-                />
-                <span>{genre.name}</span>
-                <span className={styles.checkCount} aria-hidden="true">
-                  {genre.count}
-                </span>
-              </label>
-            ))}
-          </div>
-        </details>
+        <FilterSelect
+          id="catalog-source"
+          name="source"
+          label="Первоисточник"
+          value={query.source ?? ""}
+          options={[
+            emptyOption,
+            ...facets.sources.map(({ source }) => ({
+              value: source,
+              label: CATALOG_SOURCE_LABELS[source],
+            })),
+          ]}
+        />
 
-        <details className={styles.filterGroup} open={query.tags.length > 0}>
-          <summary className={styles.filterLabel}>
-            Теги
-            {query.tags.length > 0 ? (
-              <span className={styles.filterCount}>
-                {" "}
-                · {query.tags.length}
-              </span>
-            ) : null}
-          </summary>
-          <div className={styles.checkList}>
-            {facets.tags.map((tag) => (
-              <label key={tag.name} className={styles.checkItem}>
-                <input
-                  type="checkbox"
-                  name="tag"
-                  value={tag.name}
-                  aria-label={tag.name}
-                  defaultChecked={query.tags.includes(tag.name)}
-                />
-                <span>{tag.name}</span>
-                <span className={styles.checkCount} aria-hidden="true">
-                  {tag.count}
-                </span>
-              </label>
-            ))}
-          </div>
-        </details>
+        <FacetChecks
+          name="studio"
+          title="Студии"
+          selected={query.studios}
+          items={facets.studios}
+        />
+        <FacetChecks
+          name="genre"
+          title="Жанры"
+          selected={query.genres}
+          items={facets.genres}
+        />
+        <FacetChecks
+          name="tag"
+          title="Теги"
+          selected={query.tags}
+          items={facets.tags}
+        />
 
         <p className={styles.filterHint}>
-          Внутри жанров и тегов подходит любой выбранный. Остальные условия
-          сужают выборку.
+          Внутри студий, жанров и тегов подходит любой выбранный. Остальные
+          условия сужают выборку.
         </p>
 
         <div className={styles.filterActions}>

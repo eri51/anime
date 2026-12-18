@@ -19,6 +19,9 @@ export type NamedFacet = components["schemas"]["NamedFacetDto"];
 export type YearFacet = components["schemas"]["YearFacetDto"];
 export type SeasonFacet = components["schemas"]["SeasonFacetDto"];
 export type FormatFacet = components["schemas"]["FormatFacetDto"];
+export type AiringStatusFacet = components["schemas"]["AiringStatusFacetDto"];
+export type AgeRatingFacet = components["schemas"]["AgeRatingFacetDto"];
+export type SourceFacet = components["schemas"]["SourceFacetDto"];
 
 type TitlesListQuery = NonNullable<
   operations["TitlesController_list_v1"]["parameters"]["query"]

@@ -1,6 +1,12 @@
 import { ApiProperty } from "@nestjs/swagger";
 
-import { Season, TitleFormat } from "../../generated/prisma/client.js";
+import {
+  AgeRating,
+  AiringStatus,
+  Season,
+  SourceType,
+  TitleFormat,
+} from "../../generated/prisma/client.js";
 
 export class NamedFacetDto {
   @ApiProperty({ example: "приключения" })
@@ -37,6 +43,30 @@ export class FormatFacetDto {
   count!: number;
 }
 
+export class AiringStatusFacetDto {
+  @ApiProperty({ enum: AiringStatus, example: "RELEASED" })
+  airingStatus!: AiringStatus;
+
+  @ApiProperty({ example: 22 })
+  count!: number;
+}
+
+export class AgeRatingFacetDto {
+  @ApiProperty({ enum: AgeRating, example: "R" })
+  ageRating!: AgeRating;
+
+  @ApiProperty({ example: 15 })
+  count!: number;
+}
+
+export class SourceFacetDto {
+  @ApiProperty({ enum: SourceType, example: "MANGA" })
+  source!: SourceType;
+
+  @ApiProperty({ example: 18 })
+  count!: number;
+}
+
 export class CatalogFacetsDto {
   @ApiProperty({ type: [NamedFacetDto] })
   genres!: NamedFacetDto[];
@@ -52,4 +82,16 @@ export class CatalogFacetsDto {
 
   @ApiProperty({ type: [FormatFacetDto] })
   formats!: FormatFacetDto[];
+
+  @ApiProperty({ type: [NamedFacetDto] })
+  studios!: NamedFacetDto[];
+
+  @ApiProperty({ type: [AiringStatusFacetDto] })
+  airingStatuses!: AiringStatusFacetDto[];
+
+  @ApiProperty({ type: [AgeRatingFacetDto] })
+  ageRatings!: AgeRatingFacetDto[];
+
+  @ApiProperty({ type: [SourceFacetDto] })
+  sources!: SourceFacetDto[];
 }

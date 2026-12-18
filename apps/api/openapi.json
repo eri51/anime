@@ -35,14 +35,14 @@
     },
     "/api/v1/titles": {
       "get": {
-        "description": "Поиск, фильтры по жанрам, тегам, сезону, году и формату, сортировка и пагинация.",
+        "description": "Поиск, фильтры по жанрам, тегам, студиям, сезону, году, формату, статусу, первоисточнику и возрастному рейтингу, сортировка и пагинация.",
         "operationId": "TitlesController_list_v1",
         "parameters": [
           {
             "name": "search",
             "required": false,
             "in": "query",
-            "description": "Поиск по названию, оригинальному названию, романизации, жанру или тегу",
+            "description": "Поиск по названию, оригинальному названию, романизации, жанру, тегу или студии",
             "schema": {
               "maxLength": 120,
               "type": "string"
@@ -93,6 +93,59 @@
             }
           },
           {
+            "name": "studio",
+            "required": false,
+            "in": "query",
+            "description": "Названия студий через запятую. Совпадение по любой из выбранных студий.",
+            "schema": {
+              "maxLength": 300,
+              "type": "string"
+            }
+          },
+          {
+            "name": "airingStatus",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "RELEASED",
+                "ONGOING",
+                "ANNOUNCED"
+              ]
+            }
+          },
+          {
+            "name": "source",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ORIGINAL",
+                "MANGA",
+                "LIGHT_NOVEL",
+                "VISUAL_NOVEL",
+                "NOVEL"
+              ]
+            }
+          },
+          {
+            "name": "ageRating",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "G",
+                "PG",
+                "PG13",
+                "R",
+                "R18"
+              ]
+            }
+          },
+          {
             "name": "format",
             "required": false,
             "in": "query",
@@ -130,15 +183,17 @@
             "name": "sort",
             "required": false,
             "in": "query",
-            "description": "Сортировка: shelf — порядок полки, rating — по рейтингу, title — по алфавиту, year — по году выхода (новые сначала)",
+            "description": "Сортировка: shelf — порядок полки, rating — по рейтингу, popularity — по популярности, title — по алфавиту, year — по году выхода (новые сначала), episodes — по числу серий",
             "schema": {
               "default": "shelf",
               "type": "string",
               "enum": [
                 "shelf",
                 "rating",
+                "popularity",
                 "title",
-                "year"
+                "year",
+                "episodes"
               ]
             }
           },
@@ -222,7 +277,7 @@
     },
     "/api/v1/catalog/facets": {
       "get": {
-        "description": "Жанры, теги, годы, сезоны и форматы опубликованных тайтлов с количеством для фильтров каталога.",
+        "description": "Жанры, теги, студии, годы, сезоны, форматы, статусы, возрастные рейтинги и первоисточники опубликованных тайтлов с количеством для фильтров каталога.",
         "operationId": "CatalogController_facets_v1",
         "parameters": [],
         "responses": {
@@ -414,6 +469,46 @@
             "type": "string",
             "example": "26 эпизодов"
           },
+          "episodesCount": {
+            "type": "number",
+            "example": 26
+          },
+          "airingStatus": {
+            "type": "string",
+            "enum": [
+              "RELEASED",
+              "ONGOING",
+              "ANNOUNCED"
+            ],
+            "example": "RELEASED"
+          },
+          "ageRating": {
+            "type": "string",
+            "enum": [
+              "G",
+              "PG",
+              "PG13",
+              "R",
+              "R18"
+            ],
+            "example": "R"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "ORIGINAL",
+              "MANGA",
+              "LIGHT_NOVEL",
+              "VISUAL_NOVEL",
+              "NOVEL"
+            ],
+            "example": "ORIGINAL"
+          },
+          "popularity": {
+            "type": "number",
+            "description": "Условный показатель популярности для сортировки (демо-данные)",
+            "example": 84
+          },
           "logline": {
             "type": "string",
             "example": "История о пилотах, ангелах и о том, как трудно подпустить кого-то ближе."
@@ -433,6 +528,15 @@
               "меха",
               "психология",
               "драма"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "studios": {
+            "example": [
+              "Gainax"
             ],
             "type": "array",
             "items": {
@@ -484,9 +588,15 @@
           "season",
           "format",
           "episodes",
+          "episodesCount",
+          "airingStatus",
+          "ageRating",
+          "source",
+          "popularity",
           "logline",
           "tags",
           "genres",
+          "studios",
           "exhibitStatus",
           "coverMotif",
           "coverImageUrl",
@@ -694,6 +804,46 @@
             "type": "string",
             "example": "26 эпизодов"
           },
+          "episodesCount": {
+            "type": "number",
+            "example": 26
+          },
+          "airingStatus": {
+            "type": "string",
+            "enum": [
+              "RELEASED",
+              "ONGOING",
+              "ANNOUNCED"
+            ],
+            "example": "RELEASED"
+          },
+          "ageRating": {
+            "type": "string",
+            "enum": [
+              "G",
+              "PG",
+              "PG13",
+              "R",
+              "R18"
+            ],
+            "example": "R"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "ORIGINAL",
+              "MANGA",
+              "LIGHT_NOVEL",
+              "VISUAL_NOVEL",
+              "NOVEL"
+            ],
+            "example": "ORIGINAL"
+          },
+          "popularity": {
+            "type": "number",
+            "description": "Условный показатель популярности для сортировки (демо-данные)",
+            "example": 84
+          },
           "logline": {
             "type": "string",
             "example": "История о пилотах, ангелах и о том, как трудно подпустить кого-то ближе."
@@ -713,6 +863,15 @@
               "меха",
               "психология",
               "драма"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "studios": {
+            "example": [
+              "Gainax"
             ],
             "type": "array",
             "items": {
@@ -770,9 +929,15 @@
           "season",
           "format",
           "episodes",
+          "episodesCount",
+          "airingStatus",
+          "ageRating",
+          "source",
+          "popularity",
           "logline",
           "tags",
           "genres",
+          "studios",
           "exhibitStatus",
           "coverMotif",
           "coverImageUrl",
@@ -861,6 +1026,76 @@
           "count"
         ]
       },
+      "AiringStatusFacetDto": {
+        "type": "object",
+        "properties": {
+          "airingStatus": {
+            "type": "string",
+            "enum": [
+              "RELEASED",
+              "ONGOING",
+              "ANNOUNCED"
+            ],
+            "example": "RELEASED"
+          },
+          "count": {
+            "type": "number",
+            "example": 22
+          }
+        },
+        "required": [
+          "airingStatus",
+          "count"
+        ]
+      },
+      "AgeRatingFacetDto": {
+        "type": "object",
+        "properties": {
+          "ageRating": {
+            "type": "string",
+            "enum": [
+              "G",
+              "PG",
+              "PG13",
+              "R",
+              "R18"
+            ],
+            "example": "R"
+          },
+          "count": {
+            "type": "number",
+            "example": 15
+          }
+        },
+        "required": [
+          "ageRating",
+          "count"
+        ]
+      },
+      "SourceFacetDto": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "ORIGINAL",
+              "MANGA",
+              "LIGHT_NOVEL",
+              "VISUAL_NOVEL",
+              "NOVEL"
+            ],
+            "example": "MANGA"
+          },
+          "count": {
+            "type": "number",
+            "example": 18
+          }
+        },
+        "required": [
+          "source",
+          "count"
+        ]
+      },
       "CatalogFacetsDto": {
         "type": "object",
         "properties": {
@@ -893,6 +1128,30 @@
             "items": {
               "$ref": "#/components/schemas/FormatFacetDto"
             }
+          },
+          "studios": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NamedFacetDto"
+            }
+          },
+          "airingStatuses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiringStatusFacetDto"
+            }
+          },
+          "ageRatings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgeRatingFacetDto"
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SourceFacetDto"
+            }
           }
         },
         "required": [
@@ -900,7 +1159,11 @@
           "tags",
           "years",
           "seasons",
-          "formats"
+          "formats",
+          "studios",
+          "airingStatuses",
+          "ageRatings",
+          "sources"
         ]
       }
     }

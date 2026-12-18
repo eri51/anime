@@ -1,6 +1,8 @@
 import type { TitleDetail } from "@kadroteka/api-client";
 
 export type {
+  AgeRatingFacet,
+  AiringStatusFacet,
   CatalogFacets,
   CatalogSort,
   EditorialAxis,
@@ -10,6 +12,7 @@ export type {
   NamedFacet,
   PaginationMeta,
   SeasonFacet,
+  SourceFacet,
   TitleCharacter,
   TitleDetail,
   TitleListResponse,
@@ -22,3 +25,6 @@ export type TitleFormat = TitleDetail["format"];
 export type ExhibitStatus = TitleDetail["exhibitStatus"];
 export type CoverMotif = TitleDetail["coverMotif"];
 export type Season = NonNullable<TitleDetail["season"]>;
+export type AiringStatus = TitleDetail["airingStatus"];
+export type AgeRating = TitleDetail["ageRating"];
+export type SourceType = TitleDetail["source"];

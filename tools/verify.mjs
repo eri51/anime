@@ -315,9 +315,58 @@ try {
     "фильтр по типу находит фильмы",
   );
 
+  step = "catalog/studio";
+  await open("/catalog?studio=MAPPA");
+  await until(
+    async () => (await page.getByRole("list", { name: "Результаты каталога" }).locator("> li").count()) === 2,
+    "фильтр по студии оставил два тайтла",
+  );
+  assert(
+    (await page.getByRole("heading", { name: "Магическая битва", exact: true }).count()) === 1 &&
+      (await page.getByRole("heading", { name: "Человек-бензопила", exact: true }).count()) === 1,
+    "студия MAPPA находит свои тайтлы",
+  );
+
+  step = "catalog/airing-status-form";
+  await open("/catalog");
+  await page.getByLabel("Статус").selectOption("ONGOING");
+  await page.getByRole("button", { name: "Применить", exact: true }).click();
+  await page.waitForURL(/[?&]airingStatus=ONGOING(?:&|$)/);
+  await until(
+    async () => (await page.getByRole("list", { name: "Результаты каталога" }).locator("> li").count()) === 4,
+    "фильтр по статусу оставил четыре тайтла",
+  );
+  assert(
+    (await page.getByRole("heading", { name: "Ван-Пис", exact: true }).count()) === 1,
+    "статус «онгоинг» находит Ван-Пис",
+  );
+
+  step = "catalog/source";
+  await open("/catalog?source=VISUAL_NOVEL");
+  await until(
+    async () => (await page.getByRole("list", { name: "Результаты каталога" }).locator("> li").count()) === 1,
+    "фильтр по первоисточнику оставил один тайтл",
+  );
+  assert(
+    (await page.getByRole("heading", { name: "Врата Штейна", exact: true }).count()) === 1,
+    "первоисточник «визуальная новелла» находит Врата Штейна",
+  );
+
+  step = "catalog/age-rating";
+  await open("/catalog?ageRating=PG");
+  await until(
+    async () => (await page.getByRole("list", { name: "Результаты каталога" }).locator("> li").count()) === 2,
+    "фильтр по возрастному рейтингу оставил два тайтла",
+  );
+  assert(
+    (await page.getByRole("heading", { name: "Твоё имя", exact: true }).count()) === 1 &&
+      (await page.getByRole("heading", { name: "Унесённые призраками", exact: true }).count()) === 1,
+    "рейтинг PG находит оба фильма",
+  );
+
   step = "catalog/genre-form";
   await open("/catalog");
-  await page.locator("details").first().locator("summary").click();
+  await page.locator("summary").filter({ hasText: "Жанры" }).click();
   await page.getByRole("checkbox", { name: "меха", exact: true }).check();
   await page.getByRole("button", { name: "Применить", exact: true }).click();
   await page.waitForURL(/[?&]genre=/);
@@ -356,6 +405,31 @@ try {
     "сортировка по алфавиту ставит Атаку титанов первой",
   );
 
+  step = "catalog/sort-popularity";
+  await open("/catalog");
+  await page.getByLabel("Сортировка").selectOption("popularity");
+  await page.getByRole("button", { name: "Применить", exact: true }).click();
+  await page.waitForURL(/[?&]sort=popularity(?:&|$)/);
+  await until(
+    async () => (await firstCatalogResult()) === "Ван-Пис",
+    "результаты сортировки по популярности загрузились",
+  );
+  assert(
+    (await firstCatalogResult()) === "Ван-Пис",
+    "сортировка по популярности ставит Ван-Пис первым",
+  );
+
+  step = "catalog/sort-episodes";
+  await open("/catalog?sort=episodes");
+  await until(
+    async () => (await firstCatalogResult()) === "Ван-Пис",
+    "результаты сортировки по числу серий загрузились",
+  );
+  assert(
+    (await firstCatalogResult()) === "Ван-Пис",
+    "сортировка по числу серий ставит Ван-Пис первым",
+  );
+
   step = "catalog/empty";
   await open("/catalog?search=несуществующая-история");
   await until(
@@ -378,10 +452,14 @@ try {
   assert(
     facets.genres.length >= 10 &&
       facets.tags.length >= 20 &&
+      facets.studios.length >= 10 &&
       facets.years.length >= 10 &&
       facets.seasons.some((item) => item.season === "SUMMER") &&
-      facets.formats.some((item) => item.format === "MOVIE"),
-    "API отдаёт жанры, теги, годы, сезоны и типы",
+      facets.formats.some((item) => item.format === "MOVIE") &&
+      facets.airingStatuses.some((item) => item.airingStatus === "ONGOING") &&
+      facets.ageRatings.some((item) => item.ageRating === "PG") &&
+      facets.sources.some((item) => item.source === "MANGA"),
+    "API отдаёт жанры, теги, студии, годы, сезоны, типы, статусы, рейтинги и первоисточники",
   );
 
   /* ————— 404 ————— */

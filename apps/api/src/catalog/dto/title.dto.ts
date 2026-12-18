@@ -1,9 +1,12 @@
 import { ApiProperty } from "@nestjs/swagger";
 
 import {
+  AgeRating,
+  AiringStatus,
   CoverMotif,
   ExhibitStatus,
   Season,
+  SourceType,
   TitleFormat,
 } from "../../generated/prisma/client.js";
 import { EditorialReviewDto, EditorialReviewSummaryDto } from "./editorial-review.dto.js";
@@ -41,6 +44,24 @@ export class TitleDto {
   @ApiProperty({ example: "26 эпизодов" })
   episodes!: string;
 
+  @ApiProperty({ example: 26 })
+  episodesCount!: number;
+
+  @ApiProperty({ enum: AiringStatus, example: "RELEASED" })
+  airingStatus!: AiringStatus;
+
+  @ApiProperty({ enum: AgeRating, example: "R" })
+  ageRating!: AgeRating;
+
+  @ApiProperty({ enum: SourceType, example: "ORIGINAL" })
+  source!: SourceType;
+
+  @ApiProperty({
+    description: "Условный показатель популярности для сортировки (демо-данные)",
+    example: 84,
+  })
+  popularity!: number;
+
   @ApiProperty({
     example: "История о пилотах, ангелах и о том, как трудно подпустить кого-то ближе.",
   })
@@ -51,6 +72,9 @@ export class TitleDto {
 
   @ApiProperty({ type: [String], example: ["меха", "психология", "драма"] })
   genres!: string[];
+
+  @ApiProperty({ type: [String], example: ["Gainax"] })
+  studios!: string[];
 
   @ApiProperty({ enum: ExhibitStatus, example: "READY" })
   exhibitStatus!: ExhibitStatus;

@@ -1,10 +1,13 @@
 import { createApiClient } from "@kadroteka/api-client";
 
 import type {
+  AgeRating,
+  AiringStatus,
   CatalogFacets,
   CatalogSort,
   ExhibitStatus,
   Season,
+  SourceType,
   TitleDetail,
   TitleFormat,
   TitleListResponse,
@@ -29,6 +32,10 @@ export type TitlesQuery = {
   search?: string;
   genres?: string[];
   tags?: string[];
+  studios?: string[];
+  airingStatus?: AiringStatus;
+  source?: SourceType;
+  ageRating?: AgeRating;
   exhibitStatus?: ExhibitStatus;
   onShelf?: boolean;
   season?: Season;
@@ -60,6 +67,10 @@ export async function getTitles(
         search: query.search,
         genre: joinList(query.genres),
         tag: joinList(query.tags),
+        studio: joinList(query.studios),
+        airingStatus: query.airingStatus,
+        source: query.source,
+        ageRating: query.ageRating,
         exhibitStatus: query.exhibitStatus,
         onShelf: query.onShelf,
         season: query.season,

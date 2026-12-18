@@ -31,6 +31,28 @@ enum Season {
   FALL
 }
 
+enum AiringStatus {
+  RELEASED
+  ONGOING
+  ANNOUNCED
+}
+
+enum AgeRating {
+  G
+  PG
+  PG13
+  R
+  R18
+}
+
+enum SourceType {
+  ORIGINAL
+  MANGA
+  LIGHT_NOVEL
+  VISUAL_NOVEL
+  NOVEL
+}
+
 enum CoverMotif {
   EVA
   FRIEREN
@@ -51,6 +73,11 @@ model Title {
   season         Season?
   format         TitleFormat
   episodes       String
+  episodesCount  Int           @default(0)
+  airingStatus   AiringStatus  @default(RELEASED)
+  ageRating      AgeRating     @default(PG13)
+  source         SourceType    @default(ORIGINAL)
+  popularity     Int           @default(0)
   logline        String        @db.Text
   order          Int
   publishStatus  PublishStatus @default(DRAFT)
@@ -70,6 +97,7 @@ model Title {
   characters     TitleCharacter[]
   tags           TitleTag[]
   genres         TitleGenre[]
+  studios        TitleStudio[]
 
   @@index([publishStatus, exhibitStatus, order])
   @@index([publishStatus, onShelf, order])
@@ -113,6 +141,25 @@ model TitleGenre {
   @@id([titleId, genreId])
   @@unique([titleId, position])
   @@index([genreId])
+}
+
+model Studio {
+  id        String        @id @default(cuid())
+  name      String        @unique
+  createdAt DateTime      @default(now())
+  titles    TitleStudio[]
+}
+
+model TitleStudio {
+  titleId  String
+  studioId String
+  position Int
+  title    Title  @relation(fields: [titleId], references: [id], onDelete: Cascade)
+  studio   Studio @relation(fields: [studioId], references: [id], onDelete: Cascade)
+
+  @@id([titleId, studioId])
+  @@unique([titleId, position])
+  @@index([studioId])
 }
 
 model TitleCharacter {

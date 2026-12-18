@@ -13,7 +13,7 @@ export class CatalogController {
   @ApiOperation({
     summary: "Фасеты каталога",
     description:
-      "Жанры, теги, годы, сезоны и форматы опубликованных тайтлов с количеством для фильтров каталога.",
+      "Жанры, теги, студии, годы, сезоны, форматы, статусы, возрастные рейтинги и первоисточники опубликованных тайтлов с количеством для фильтров каталога.",
   })
   @ApiOkResponse({ type: CatalogFacetsDto })
   facets(): Promise<CatalogFacetsDto> {

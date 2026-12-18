@@ -1,9 +1,12 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 
 import {
+  AgeRating,
+  AiringStatus,
   Prisma,
   PublishStatus,
   Season,
+  SourceType,
   TitleFormat,
 } from "../generated/prisma/client.js";
 import { PrismaService } from "../prisma/prisma.service.js";
@@ -28,6 +31,28 @@ const FORMAT_ORDER: TitleFormat[] = [
   TitleFormat.TV_SERIES,
   TitleFormat.MOVIE,
   TitleFormat.MANGA,
+];
+
+const AIRING_STATUS_ORDER: AiringStatus[] = [
+  AiringStatus.ONGOING,
+  AiringStatus.RELEASED,
+  AiringStatus.ANNOUNCED,
+];
+
+const AGE_RATING_ORDER: AgeRating[] = [
+  AgeRating.G,
+  AgeRating.PG,
+  AgeRating.PG13,
+  AgeRating.R,
+  AgeRating.R18,
+];
+
+const SOURCE_ORDER: SourceType[] = [
+  SourceType.ORIGINAL,
+  SourceType.MANGA,
+  SourceType.LIGHT_NOVEL,
+  SourceType.VISUAL_NOVEL,
+  SourceType.NOVEL,
 ];
 
 @Injectable()
@@ -83,7 +108,17 @@ export class CatalogService {
       publishStatus: PublishStatus.PUBLISHED,
     };
 
-    const [genres, tags, years, seasons, formats] = await Promise.all([
+    const [
+      genres,
+      tags,
+      studios,
+      years,
+      seasons,
+      formats,
+      airingStatuses,
+      ageRatings,
+      sources,
+    ] = await Promise.all([
       this.prisma.genre.findMany({
         where: {
           titles: {
@@ -124,6 +159,26 @@ export class CatalogService {
         },
         orderBy: { name: "asc" },
       }),
+      this.prisma.studio.findMany({
+        where: {
+          titles: {
+            some: {
+              title: publishedTitle,
+            },
+          },
+        },
+        select: {
+          name: true,
+          _count: {
+            select: {
+              titles: {
+                where: { title: publishedTitle },
+              },
+            },
+          },
+        },
+        orderBy: { name: "asc" },
+      }),
       this.prisma.title.groupBy({
         by: ["year"],
         where: publishedTitle,
@@ -140,6 +195,21 @@ export class CatalogService {
         where: publishedTitle,
         _count: { _all: true },
       }),
+      this.prisma.title.groupBy({
+        by: ["airingStatus"],
+        where: publishedTitle,
+        _count: { _all: true },
+      }),
+      this.prisma.title.groupBy({
+        by: ["ageRating"],
+        where: publishedTitle,
+        _count: { _all: true },
+      }),
+      this.prisma.title.groupBy({
+        by: ["source"],
+        where: publishedTitle,
+        _count: { _all: true },
+      }),
     ]);
 
     return {
@@ -148,6 +218,10 @@ export class CatalogService {
         count: _count.titles,
       })),
       tags: tags.map(({ name, _count }) => ({
+        name,
+        count: _count.titles,
+      })),
+      studios: studios.map(({ name, _count }) => ({
         name,
         count: _count.titles,
       })),
@@ -171,6 +245,34 @@ export class CatalogService {
         }))
         .sort(
           (a, b) => FORMAT_ORDER.indexOf(a.format) - FORMAT_ORDER.indexOf(b.format),
+        ),
+      airingStatuses: airingStatuses
+        .map(({ airingStatus, _count }) => ({
+          airingStatus,
+          count: _count._all,
+        }))
+        .sort(
+          (a, b) =>
+            AIRING_STATUS_ORDER.indexOf(a.airingStatus) -
+            AIRING_STATUS_ORDER.indexOf(b.airingStatus),
+        ),
+      ageRatings: ageRatings
+        .map(({ ageRating, _count }) => ({
+          ageRating,
+          count: _count._all,
+        }))
+        .sort(
+          (a, b) =>
+            AGE_RATING_ORDER.indexOf(a.ageRating) -
+            AGE_RATING_ORDER.indexOf(b.ageRating),
+        ),
+      sources: sources
+        .map(({ source, _count }) => ({
+          source,
+          count: _count._all,
+        }))
+        .sort(
+          (a, b) => SOURCE_ORDER.indexOf(a.source) - SOURCE_ORDER.indexOf(b.source),
         ),
     };
   }
@@ -200,6 +302,18 @@ export class CatalogService {
       where.format = query.format;
     }
 
+    if (query.airingStatus) {
+      where.airingStatus = query.airingStatus;
+    }
+
+    if (query.source) {
+      where.source = query.source;
+    }
+
+    if (query.ageRating) {
+      where.ageRating = query.ageRating;
+    }
+
     const genres = this.parseList(query.genre);
     if (genres.length > 0) {
       where.genres = {
@@ -221,6 +335,20 @@ export class CatalogService {
           tag: {
             name: {
               in: tags,
+              mode: "insensitive",
+            },
+          },
+        },
+      };
+    }
+
+    const studios = this.parseList(query.studio);
+    if (studios.length > 0) {
+      where.studios = {
+        some: {
+          studio: {
+            name: {
+              in: studios,
               mode: "insensitive",
             },
           },
@@ -252,6 +380,15 @@ export class CatalogService {
             },
           },
         },
+        {
+          studios: {
+            some: {
+              studio: {
+                name: { contains: search, mode: "insensitive" },
+              },
+            },
+          },
+        },
       ];
     }
 
@@ -264,10 +401,14 @@ export class CatalogService {
     switch (sort) {
       case "rating":
         return [{ editorialReview: { score: "desc" } }, { order: "asc" }];
+      case "popularity":
+        return [{ popularity: "desc" }, { order: "asc" }];
       case "title":
         return [{ title: "asc" }];
       case "year":
         return [{ year: "desc" }, { order: "asc" }];
+      case "episodes":
+        return [{ episodesCount: "desc" }, { order: "asc" }];
       case "shelf":
       default:
         return [{ order: "asc" }, { title: "asc" }];

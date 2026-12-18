@@ -22,7 +22,7 @@ export class TitlesController {
   @ApiOperation({
     summary: "Список опубликованных тайтлов",
     description:
-      "Поиск, фильтры по жанрам, тегам, сезону, году и формату, сортировка и пагинация.",
+      "Поиск, фильтры по жанрам, тегам, студиям, сезону, году, формату, статусу, первоисточнику и возрастному рейтингу, сортировка и пагинация.",
   })
   @ApiOkResponse({ type: TitleListResponseDto })
   @ApiBadRequestResponse({ description: "Некорректные параметры запроса" })

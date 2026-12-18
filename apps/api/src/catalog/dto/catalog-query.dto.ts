@@ -13,18 +13,28 @@ import {
 } from "class-validator";
 
 import {
+  AgeRating,
+  AiringStatus,
   ExhibitStatus,
   Season,
+  SourceType,
   TitleFormat,
 } from "../../generated/prisma/client.js";
 
-export const CATALOG_SORTS = ["shelf", "rating", "title", "year"] as const;
+export const CATALOG_SORTS = [
+  "shelf",
+  "rating",
+  "popularity",
+  "title",
+  "year",
+  "episodes",
+] as const;
 export type CatalogSort = (typeof CATALOG_SORTS)[number];
 
 export class CatalogQueryDto {
   @ApiPropertyOptional({
     description:
-      "Поиск по названию, оригинальному названию, романизации, жанру или тегу",
+      "Поиск по названию, оригинальному названию, романизации, жанру, тегу или студии",
     maxLength: 120,
   })
   @IsOptional()
@@ -65,6 +75,31 @@ export class CatalogQueryDto {
   @Max(2100)
   year?: number;
 
+  @ApiPropertyOptional({
+    description:
+      "Названия студий через запятую. Совпадение по любой из выбранных студий.",
+    maxLength: 300,
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(300)
+  studio?: string;
+
+  @ApiPropertyOptional({ enum: AiringStatus })
+  @IsOptional()
+  @IsEnum(AiringStatus)
+  airingStatus?: AiringStatus;
+
+  @ApiPropertyOptional({ enum: SourceType })
+  @IsOptional()
+  @IsEnum(SourceType)
+  source?: SourceType;
+
+  @ApiPropertyOptional({ enum: AgeRating })
+  @IsOptional()
+  @IsEnum(AgeRating)
+  ageRating?: AgeRating;
+
   @ApiPropertyOptional({ enum: TitleFormat })
   @IsOptional()
   @IsEnum(TitleFormat)
@@ -92,7 +127,7 @@ export class CatalogQueryDto {
     enum: [...CATALOG_SORTS],
     default: "shelf",
     description:
-      "Сортировка: shelf — порядок полки, rating — по рейтингу, title — по алфавиту, year — по году выхода (новые сначала)",
+      "Сортировка: shelf — порядок полки, rating — по рейтингу, popularity — по популярности, title — по алфавиту, year — по году выхода (новые сначала), episodes — по числу серий",
   })
   @IsOptional()
   @IsIn([...CATALOG_SORTS])

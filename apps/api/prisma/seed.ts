@@ -53,8 +53,14 @@ type SeedTitle = {
   season: "WINTER" | "SPRING" | "SUMMER" | "FALL" | null;
   format: "TV_SERIES" | "MOVIE" | "MANGA";
   episodes: string;
+  episodesCount: number;
+  airingStatus: "RELEASED" | "ONGOING" | "ANNOUNCED";
+  ageRating: "G" | "PG" | "PG13" | "R" | "R18";
+  source: "ORIGINAL" | "MANGA" | "LIGHT_NOVEL" | "VISUAL_NOVEL" | "NOVEL";
+  popularity: number;
   logline: string;
   genres: string[];
+  studios: string[];
   tags: string[];
   theme: SeedTheme;
   coverMotif:
@@ -87,6 +93,11 @@ function titleInput(title: SeedTitle) {
     season: title.season,
     format: title.format,
     episodes: title.episodes,
+    episodesCount: title.episodesCount,
+    airingStatus: title.airingStatus,
+    ageRating: title.ageRating,
+    source: title.source,
+    popularity: title.popularity,
     logline: title.logline,
     order: title.order,
     publishStatus: title.publishStatus,
@@ -129,6 +140,7 @@ async function seed(): Promise<void> {
 
         await tx.titleTag.deleteMany({ where: { titleId: savedTitle.id } });
         await tx.titleGenre.deleteMany({ where: { titleId: savedTitle.id } });
+        await tx.titleStudio.deleteMany({ where: { titleId: savedTitle.id } });
         await tx.titleCharacter.deleteMany({
           where: { titleId: savedTitle.id },
         });
@@ -147,6 +159,22 @@ async function seed(): Promise<void> {
             data: {
               titleId: savedTitle.id,
               genreId: genre.id,
+              position,
+            },
+          });
+        }
+
+        for (const [position, name] of title.studios.entries()) {
+          const studio = await tx.studio.upsert({
+            where: { name },
+            create: { name },
+            update: {},
+          });
+
+          await tx.titleStudio.create({
+            data: {
+              titleId: savedTitle.id,
+              studioId: studio.id,
               position,
             },
           });
@@ -200,12 +228,14 @@ async function seed(): Promise<void> {
 
     await prisma.tag.deleteMany({ where: { titles: { none: {} } } });
     await prisma.genre.deleteMany({ where: { titles: { none: {} } } });
+    await prisma.studio.deleteMany({ where: { titles: { none: {} } } });
 
     const titleCount = await prisma.title.count();
     const tagCount = await prisma.tag.count();
     const genreCount = await prisma.genre.count();
+    const studioCount = await prisma.studio.count();
     console.log(
-      `Seeded ${seedData.titles.length} titles (${titleCount} in database, ${tagCount} tags, ${genreCount} genres).`,
+      `Seeded ${seedData.titles.length} titles (${titleCount} in database, ${tagCount} tags, ${genreCount} genres, ${studioCount} studios).`,
     );
   } finally {
     await prisma.$disconnect();

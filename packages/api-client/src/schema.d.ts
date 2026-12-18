@@ -30,7 +30,7 @@ export interface paths {
         };
         /**
          * Список опубликованных тайтлов
-         * @description Поиск, фильтры по жанрам, тегам, сезону, году и формату, сортировка и пагинация.
+         * @description Поиск, фильтры по жанрам, тегам, студиям, сезону, году, формату, статусу, первоисточнику и возрастному рейтингу, сортировка и пагинация.
          */
         get: operations["TitlesController_list_v1"];
         put?: never;
@@ -67,7 +67,7 @@ export interface paths {
         };
         /**
          * Фасеты каталога
-         * @description Жанры, теги, годы, сезоны и форматы опубликованных тайтлов с количеством для фильтров каталога.
+         * @description Жанры, теги, студии, годы, сезоны, форматы, статусы, возрастные рейтинги и первоисточники опубликованных тайтлов с количеством для фильтров каталога.
          */
         get: operations["CatalogController_facets_v1"];
         put?: never;
@@ -153,6 +153,28 @@ export interface components {
             format: "TV_SERIES" | "MOVIE" | "MANGA";
             /** @example 26 эпизодов */
             episodes: string;
+            /** @example 26 */
+            episodesCount: number;
+            /**
+             * @example RELEASED
+             * @enum {string}
+             */
+            airingStatus: "RELEASED" | "ONGOING" | "ANNOUNCED";
+            /**
+             * @example R
+             * @enum {string}
+             */
+            ageRating: "G" | "PG" | "PG13" | "R" | "R18";
+            /**
+             * @example ORIGINAL
+             * @enum {string}
+             */
+            source: "ORIGINAL" | "MANGA" | "LIGHT_NOVEL" | "VISUAL_NOVEL" | "NOVEL";
+            /**
+             * @description Условный показатель популярности для сортировки (демо-данные)
+             * @example 84
+             */
+            popularity: number;
             /** @example История о пилотах, ангелах и о том, как трудно подпустить кого-то ближе. */
             logline: string;
             /**
@@ -170,6 +192,12 @@ export interface components {
              *     ]
              */
             genres: string[];
+            /**
+             * @example [
+             *       "Gainax"
+             *     ]
+             */
+            studios: string[];
             /**
              * @example READY
              * @enum {string}
@@ -270,6 +298,28 @@ export interface components {
             format: "TV_SERIES" | "MOVIE" | "MANGA";
             /** @example 26 эпизодов */
             episodes: string;
+            /** @example 26 */
+            episodesCount: number;
+            /**
+             * @example RELEASED
+             * @enum {string}
+             */
+            airingStatus: "RELEASED" | "ONGOING" | "ANNOUNCED";
+            /**
+             * @example R
+             * @enum {string}
+             */
+            ageRating: "G" | "PG" | "PG13" | "R" | "R18";
+            /**
+             * @example ORIGINAL
+             * @enum {string}
+             */
+            source: "ORIGINAL" | "MANGA" | "LIGHT_NOVEL" | "VISUAL_NOVEL" | "NOVEL";
+            /**
+             * @description Условный показатель популярности для сортировки (демо-данные)
+             * @example 84
+             */
+            popularity: number;
             /** @example История о пилотах, ангелах и о том, как трудно подпустить кого-то ближе. */
             logline: string;
             /**
@@ -287,6 +337,12 @@ export interface components {
              *     ]
              */
             genres: string[];
+            /**
+             * @example [
+             *       "Gainax"
+             *     ]
+             */
+            studios: string[];
             /**
              * @example READY
              * @enum {string}
@@ -339,12 +395,43 @@ export interface components {
             /** @example 24 */
             count: number;
         };
+        AiringStatusFacetDto: {
+            /**
+             * @example RELEASED
+             * @enum {string}
+             */
+            airingStatus: "RELEASED" | "ONGOING" | "ANNOUNCED";
+            /** @example 22 */
+            count: number;
+        };
+        AgeRatingFacetDto: {
+            /**
+             * @example R
+             * @enum {string}
+             */
+            ageRating: "G" | "PG" | "PG13" | "R" | "R18";
+            /** @example 15 */
+            count: number;
+        };
+        SourceFacetDto: {
+            /**
+             * @example MANGA
+             * @enum {string}
+             */
+            source: "ORIGINAL" | "MANGA" | "LIGHT_NOVEL" | "VISUAL_NOVEL" | "NOVEL";
+            /** @example 18 */
+            count: number;
+        };
         CatalogFacetsDto: {
             genres: components["schemas"]["NamedFacetDto"][];
             tags: components["schemas"]["NamedFacetDto"][];
             years: components["schemas"]["YearFacetDto"][];
             seasons: components["schemas"]["SeasonFacetDto"][];
             formats: components["schemas"]["FormatFacetDto"][];
+            studios: components["schemas"]["NamedFacetDto"][];
+            airingStatuses: components["schemas"]["AiringStatusFacetDto"][];
+            ageRatings: components["schemas"]["AgeRatingFacetDto"][];
+            sources: components["schemas"]["SourceFacetDto"][];
         };
     };
     responses: never;
@@ -387,7 +474,7 @@ export interface operations {
     TitlesController_list_v1: {
         parameters: {
             query?: {
-                /** @description Поиск по названию, оригинальному названию, романизации, жанру или тегу */
+                /** @description Поиск по названию, оригинальному названию, романизации, жанру, тегу или студии */
                 search?: string;
                 /** @description Названия жанров через запятую. Совпадение по любому из выбранных жанров. */
                 genre?: string;
@@ -395,12 +482,17 @@ export interface operations {
                 tag?: string;
                 season?: "WINTER" | "SPRING" | "SUMMER" | "FALL";
                 year?: number;
+                /** @description Названия студий через запятую. Совпадение по любой из выбранных студий. */
+                studio?: string;
+                airingStatus?: "RELEASED" | "ONGOING" | "ANNOUNCED";
+                source?: "ORIGINAL" | "MANGA" | "LIGHT_NOVEL" | "VISUAL_NOVEL" | "NOVEL";
+                ageRating?: "G" | "PG" | "PG13" | "R" | "R18";
                 format?: "TV_SERIES" | "MOVIE" | "MANGA";
                 exhibitStatus?: "READY" | "IN_PROGRESS";
                 /** @description Только тайтлы на кураторской полке главной страницы */
                 onShelf?: boolean;
-                /** @description Сортировка: shelf — порядок полки, rating — по рейтингу, title — по алфавиту, year — по году выхода (новые сначала) */
-                sort?: "shelf" | "rating" | "title" | "year";
+                /** @description Сортировка: shelf — порядок полки, rating — по рейтингу, popularity — по популярности, title — по алфавиту, year — по году выхода (новые сначала), episodes — по числу серий */
+                sort?: "shelf" | "rating" | "popularity" | "title" | "year" | "episodes";
                 page?: number;
                 pageSize?: number;
             };

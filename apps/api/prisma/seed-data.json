@@ -109,7 +109,15 @@
         "психология",
         "фантастика",
         "драма"
-      ]
+      ],
+      "studios": [
+        "Gainax"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "R",
+      "source": "ORIGINAL",
+      "episodesCount": 26,
+      "popularity": 84
     },
     {
       "slug": "frieren",
@@ -199,7 +207,15 @@
         "фэнтези",
         "приключения",
         "драма"
-      ]
+      ],
+      "studios": [
+        "Madhouse"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "PG13",
+      "source": "MANGA",
+      "episodesCount": 28,
+      "popularity": 91
     },
     {
       "slug": "steins-gate",
@@ -241,7 +257,15 @@
         "фантастика",
         "триллер",
         "драма"
-      ]
+      ],
+      "studios": [
+        "White Fox"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "PG13",
+      "source": "VISUAL_NOVEL",
+      "episodesCount": 24,
+      "popularity": 87
     },
     {
       "slug": "attack-on-titan",
@@ -284,7 +308,15 @@
         "тёмное фэнтези",
         "драма",
         "военное"
-      ]
+      ],
+      "studios": [
+        "Wit Studio"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "R",
+      "source": "MANGA",
+      "episodesCount": 89,
+      "popularity": 98
     },
     {
       "slug": "cowboy-bebop",
@@ -327,7 +359,15 @@
         "экшен",
         "фантастика",
         "драма"
-      ]
+      ],
+      "studios": [
+        "Sunrise"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "R",
+      "source": "ORIGINAL",
+      "episodesCount": 26,
+      "popularity": 85
     },
     {
       "slug": "monster",
@@ -370,7 +410,15 @@
         "драма",
         "психология",
         "детектив"
-      ]
+      ],
+      "studios": [
+        "Madhouse"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "R",
+      "source": "MANGA",
+      "episodesCount": 74,
+      "popularity": 78
     },
     {
       "slug": "fullmetal-alchemist-brotherhood",
@@ -414,7 +462,15 @@
         "фэнтези",
         "драма",
         "военное"
-      ]
+      ],
+      "studios": [
+        "Bones"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "PG13",
+      "source": "MANGA",
+      "episodesCount": 64,
+      "popularity": 94
     },
     {
       "slug": "death-note",
@@ -457,7 +513,15 @@
         "психология",
         "мистика",
         "детектив"
-      ]
+      ],
+      "studios": [
+        "Madhouse"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "R",
+      "source": "MANGA",
+      "episodesCount": 37,
+      "popularity": 97
     },
     {
       "slug": "one-piece",
@@ -501,7 +565,15 @@
         "комедия",
         "фэнтези",
         "экшен"
-      ]
+      ],
+      "studios": [
+        "Toei Animation"
+      ],
+      "airingStatus": "ONGOING",
+      "ageRating": "PG13",
+      "source": "MANGA",
+      "episodesCount": 1000,
+      "popularity": 100
     },
     {
       "slug": "naruto",
@@ -543,7 +615,15 @@
         "приключения",
         "экшен",
         "фэнтези"
-      ]
+      ],
+      "studios": [
+        "Pierrot"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "PG13",
+      "source": "MANGA",
+      "episodesCount": 220,
+      "popularity": 96
     },
     {
       "slug": "hunter-x-hunter",
@@ -586,7 +666,15 @@
         "приключения",
         "фэнтези",
         "экшен"
-      ]
+      ],
+      "studios": [
+        "Madhouse"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "PG13",
+      "source": "MANGA",
+      "episodesCount": 148,
+      "popularity": 92
     },
     {
       "slug": "demon-slayer",
@@ -630,7 +718,15 @@
         "фэнтези",
         "драма",
         "тёмное фэнтези"
-      ]
+      ],
+      "studios": [
+        "ufotable"
+      ],
+      "airingStatus": "ONGOING",
+      "ageRating": "R",
+      "source": "MANGA",
+      "episodesCount": 63,
+      "popularity": 95
     },
     {
       "slug": "jujutsu-kaisen",
@@ -674,7 +770,15 @@
         "мистика",
         "фэнтези",
         "психология"
-      ]
+      ],
+      "studios": [
+        "MAPPA"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "R",
+      "source": "MANGA",
+      "episodesCount": 47,
+      "popularity": 93
     },
     {
       "slug": "my-hero-academia",
@@ -717,7 +821,15 @@
         "супергерои",
         "комедия",
         "драма"
-      ]
+      ],
+      "studios": [
+        "Bones"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "PG13",
+      "source": "MANGA",
+      "episodesCount": 159,
+      "popularity": 90
     },
     {
       "slug": "chainsaw-man",
@@ -759,7 +871,15 @@
         "экшен",
         "мистика",
         "триллер"
-      ]
+      ],
+      "studios": [
+        "MAPPA"
+      ],
+      "airingStatus": "ONGOING",
+      "ageRating": "R",
+      "source": "MANGA",
+      "episodesCount": 12,
+      "popularity": 83
     },
     {
       "slug": "spy-x-family",
@@ -802,7 +922,16 @@
         "комедия",
         "романтика",
         "экшен"
-      ]
+      ],
+      "studios": [
+        "Wit Studio",
+        "CloverWorks"
+      ],
+      "airingStatus": "ONGOING",
+      "ageRating": "PG13",
+      "source": "MANGA",
+      "episodesCount": 37,
+      "popularity": 86
     },
     {
       "slug": "code-geass",
@@ -845,7 +974,15 @@
         "драма",
         "фантастика",
         "военное"
-      ]
+      ],
+      "studios": [
+        "Sunrise"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "R",
+      "source": "ORIGINAL",
+      "episodesCount": 50,
+      "popularity": 82
     },
     {
       "slug": "psycho-pass",
@@ -888,7 +1025,15 @@
         "триллер",
         "психология",
         "детектив"
-      ]
+      ],
+      "studios": [
+        "Production I.G"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "R",
+      "source": "ORIGINAL",
+      "episodesCount": 22,
+      "popularity": 75
     },
     {
       "slug": "fate-zero",
@@ -931,7 +1076,15 @@
         "фэнтези",
         "экшен",
         "драма"
-      ]
+      ],
+      "studios": [
+        "ufotable"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "R",
+      "source": "LIGHT_NOVEL",
+      "episodesCount": 25,
+      "popularity": 76
     },
     {
       "slug": "mob-psycho-100",
@@ -975,7 +1128,15 @@
         "комедия",
         "психология",
         "мистика"
-      ]
+      ],
+      "studios": [
+        "Bones"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "PG13",
+      "source": "MANGA",
+      "episodesCount": 37,
+      "popularity": 77
     },
     {
       "slug": "vinland-saga",
@@ -1019,7 +1180,15 @@
         "драма",
         "экшен",
         "военное"
-      ]
+      ],
+      "studios": [
+        "Wit Studio"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "R",
+      "source": "MANGA",
+      "episodesCount": 48,
+      "popularity": 81
     },
     {
       "slug": "made-in-abyss",
@@ -1063,7 +1232,15 @@
         "приключения",
         "мистика",
         "драма"
-      ]
+      ],
+      "studios": [
+        "Kinema Citrus"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "R",
+      "source": "MANGA",
+      "episodesCount": 25,
+      "popularity": 74
     },
     {
       "slug": "dragon-ball-z",
@@ -1107,7 +1284,15 @@
         "приключения",
         "комедия",
         "фантастика"
-      ]
+      ],
+      "studios": [
+        "Toei Animation"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "PG13",
+      "source": "MANGA",
+      "episodesCount": 291,
+      "popularity": 80
     },
     {
       "slug": "berserk",
@@ -1151,7 +1336,15 @@
         "экшен",
         "драма",
         "психология"
-      ]
+      ],
+      "studios": [
+        "OLM"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "R",
+      "source": "MANGA",
+      "episodesCount": 25,
+      "popularity": 79
     },
     {
       "slug": "your-name",
@@ -1194,7 +1387,15 @@
         "романтика",
         "драма",
         "мистика"
-      ]
+      ],
+      "studios": [
+        "CoMix Wave Films"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "PG",
+      "source": "ORIGINAL",
+      "episodesCount": 1,
+      "popularity": 88
     },
     {
       "slug": "spirited-away",
@@ -1237,7 +1438,15 @@
         "фэнтези",
         "приключения",
         "драма"
-      ]
+      ],
+      "studios": [
+        "Studio Ghibli"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "PG",
+      "source": "ORIGINAL",
+      "episodesCount": 1,
+      "popularity": 89
     }
   ]
 }
