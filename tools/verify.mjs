@@ -1256,6 +1256,7 @@ try {
       (element) =>
         getComputedStyle(element, "::details-content").transitionDuration,
     );
+  await page.locator("summary").filter({ hasText: "Студии" }).click();
   await page.locator("summary").filter({ hasText: "Жанры" }).click();
   const genreCheckbox = page.getByRole("checkbox", {
     name: "меха",
@@ -1265,18 +1266,31 @@ try {
     (element) => getComputedStyle(element).opacity,
   );
   await genreCheckbox.check();
-  await page.getByRole("button", { name: "Применить", exact: true }).click();
+  await page.evaluate(() => window.scrollTo(0, 700));
+  await page.waitForTimeout(150);
+  const applyButton = page.getByRole("button", {
+    name: "Применить",
+    exact: true,
+  });
+  const applyButtonBox = await applyButton.boundingBox();
+  const viewportHeight = page.viewportSize()?.height ?? 0;
+  const stickyApplyVisible =
+    applyButtonBox !== null &&
+    applyButtonBox.y >= 0 &&
+    applyButtonBox.y + applyButtonBox.height <= viewportHeight + 1;
+  await applyButton.click();
   await page.waitForURL(/[?&]genre=/);
   await until(
     async () => (await page.getByRole("list", { name: "Результаты каталога" }).locator("> li").count()) === 2,
     "форма с жанром оставила два тайтла",
   );
   assert(
-    genreCheckboxOpacity === "0" &&
+    stickyApplyVisible &&
+      genreCheckboxOpacity === "0" &&
       genreGroupTransition.includes("0.32s") &&
       (await page.getByRole("heading", { name: "Евангелион", exact: true }).count()) === 1 &&
       (await page.getByRole("heading", { name: "Код Гиас: Восставший Лелуш", exact: true }).count()) === 1,
-    "чекбоксы в каталоге скрыты, группы фильтров анимированы, форма с жанром находит оба тайтла",
+    "кнопка «Применить» закреплена, чекбоксы в каталоге скрыты, группы фильтров анимированы, форма с жанром находит оба тайтла",
   );
 
   step = "catalog/sort-rating";
