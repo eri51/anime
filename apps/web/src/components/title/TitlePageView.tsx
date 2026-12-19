@@ -137,10 +137,6 @@ export function TitlePageView({ title }: TitlePageViewProps) {
                   <dt>Студии</dt>
                   <dd>{title.studios.join(", ") || "—"}</dd>
                 </div>
-                <div className={styles.fact}>
-                  <dt>Популярность</dt>
-                  <dd>{title.popularity}</dd>
-                </div>
               </dl>
 
               <div className={styles.taxonomy}>

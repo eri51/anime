@@ -107,9 +107,7 @@ export function HomeCatalogSection({
               <h3 className={styles.catalogCardTitle}>{title.title}</h3>
               <p className={styles.catalogCardOriginal}>{title.original}</p>
               <p className={styles.catalogCardFoot}>
-                {variant === "popular"
-                  ? `популярность ${title.popularity}`
-                  : `${formatTitleFormat(title.format)} · ${title.year}`}
+                {formatTitleFormat(title.format)} · {title.year}
               </p>
             </Link>
           </li>

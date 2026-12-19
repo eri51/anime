@@ -108,8 +108,9 @@ try {
         .getByRole("link", { name: "Начать с Евангелиона", exact: true })
         .count()) === 0 &&
       (await page.getByText("Личный альбом аниме и манги", { exact: true }).count()) === 0 &&
-      (await page.getByText("личный архив", { exact: false }).count()) === 0,
-    "на главной нет устаревших подписей, манифеста и CTA к Евангелиону",
+      (await page.getByText("личный архив", { exact: false }).count()) === 0 &&
+      (await page.getByText(/^популярность \d+$/i).count()) === 0,
+    "на главной нет устаревших подписей, манифеста, CTA к Евангелиону и числовой популярности",
   );
   await shot("verify-home-guest");
 
@@ -916,8 +917,9 @@ try {
   step = "title/template";
   const titleExhibitLink = page.getByRole("link", { name: /Открыть экспонат/ });
   assert(
-    (await page.getByRole("heading", { level: 1, name: "Евангелион" }).count()) === 1,
-    "шаблонная страница тайтла открыта",
+    (await page.getByRole("heading", { level: 1, name: "Евангелион" }).count()) === 1 &&
+      (await page.getByText("Популярность", { exact: true }).count()) === 0,
+    "шаблонная страница тайтла открыта, внутренняя популярность не показывается",
   );
   assert(
     (await titleExhibitLink.getAttribute("href")) === "/exhibit/evangelion",
