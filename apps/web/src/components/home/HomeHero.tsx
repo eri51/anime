@@ -3,7 +3,6 @@
 import { motion, useReducedMotion } from "motion/react";
 
 import { Reveal } from "@/components/kit/Reveal";
-import { HOME_SEAL_TEXT } from "@/content/home";
 import { cx } from "@/lib/cx";
 import { padNumber, pluralizeRu } from "@/lib/format";
 import { EASE_OUT } from "@/lib/motion";
@@ -14,25 +13,6 @@ type HomeHeroProps = {
   exhibitCount: number;
   averageScore: string;
 };
-
-function HomeSeal() {
-  return (
-    <div className={styles.seal} aria-hidden="true">
-      {Array.from(HOME_SEAL_TEXT).map((char, index) => (
-        <span
-          key={`${index}-${char}`}
-          className={styles.sealChar}
-          style={{
-            transform: `rotate(${(360 / HOME_SEAL_TEXT.length) * index}deg)`,
-          }}
-        >
-          <span>{char === " " ? "\u00a0" : char}</span>
-        </span>
-      ))}
-      <span className={styles.sealStar}>✳</span>
-    </div>
-  );
-}
 
 export function HomeHero({
   titleCount,
@@ -51,7 +31,6 @@ export function HomeHero({
           {titleCount}{" "}
           {pluralizeRu(titleCount, "история", "истории", "историй")}
         </p>
-        <HomeSeal />
       </div>
 
       <h1 className={styles.masthead} aria-label="EDELWEISS">

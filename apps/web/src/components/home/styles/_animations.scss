@@ -2,12 +2,6 @@
 
 /* ——— Анимации ——— */
 
-@keyframes sealSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @keyframes marqueeScroll {
   to {
     transform: translateX(-50%);
@@ -15,7 +9,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .seal,
   .marqueeTrack {
     animation: none;
   }

@@ -4,6 +4,3 @@ export const HOME_MARQUEE_WORDS = [
   "Записываю",
   "Пересматриваю",
 ] as const;
-
-export const HOME_SEAL_TEXT =
-  "СМОТРЕНО · ОЦЕНЕНО · ЗАПИСАНО · ПЕРЕСМОТРЕНО · ";
