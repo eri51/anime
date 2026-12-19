@@ -2369,6 +2369,22 @@ try {
       );
     }
   }
+
+  await mobile.goto(`${BASE}/catalog?view=compact`, {
+    waitUntil: "load",
+    timeout: 60000,
+  });
+  const mobileCompactColumns = await mobile
+    .getByRole("list", { name: "Результаты каталога" })
+    .evaluate((element) =>
+      getComputedStyle(element)
+        .gridTemplateColumns.split(" ")
+        .filter(Boolean).length,
+    );
+  assert(
+    mobileCompactColumns >= 2,
+    "в компактном каталоге на мобильном не меньше двух карточек в ряд",
+  );
   await mobile.close();
 
   step = "console";
