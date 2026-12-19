@@ -2350,6 +2350,24 @@ try {
       metrics.scrollWidth <= metrics.innerWidth + 1,
       `${path}: нет горизонтального переполнения (${metrics.scrollWidth} ≤ ${metrics.innerWidth})`,
     );
+
+    if (path === "/me/history") {
+      const historyLayout = await mobile.evaluate(() => {
+        const hero = document.querySelector(
+          'section[aria-labelledby="history-title"]',
+        );
+        const title = hero?.children[0]?.getBoundingClientRect();
+        const side = hero?.children[1]?.getBoundingClientRect();
+        return title && side
+          ? { titleBottom: title.bottom, sideTop: side.top }
+          : null;
+      });
+      assert(
+        historyLayout !== null &&
+          historyLayout.sideTop >= historyLayout.titleBottom - 1,
+        "/me/history: шапка не накладывается на описание на мобильном",
+      );
+    }
   }
   await mobile.close();
 
