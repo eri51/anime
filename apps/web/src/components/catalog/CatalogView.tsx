@@ -207,7 +207,7 @@ export function CatalogView({ titles, meta, facets, query }: CatalogViewProps) {
           уже готова.
         </p>
         <Link href="/" className={styles.footerLink}>
-          На полку <span aria-hidden="true">↗</span>
+          На главную <span aria-hidden="true">↗</span>
         </Link>
       </footer>
     </main>

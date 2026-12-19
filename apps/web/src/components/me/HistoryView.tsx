@@ -259,7 +259,7 @@ export function HistoryView() {
           Личный архив: история действий с коллекцией, оценками и аккаунтом.
         </p>
         <Link href="/" className={styles.footerLink}>
-          На полку <span aria-hidden="true">↗</span>
+          На главную <span aria-hidden="true">↗</span>
         </Link>
       </footer>
     </main>

@@ -42,7 +42,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 Войти
               </Link>
               <Link href="/" className={styles.textLink}>
-                На полку
+                На главную
               </Link>
             </div>
           </section>
@@ -60,12 +60,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
               </h1>
               <p className={styles.gateText}>
                 У текущего аккаунта нет роли ADMIN. Смените аккаунт в меню
-                справа или вернитесь на полку.
+                справа или вернитесь на главную.
               </p>
             </div>
             <div className={styles.gateActions}>
               <Link href="/" className={styles.primaryLink}>
-                На полку
+                На главную
               </Link>
             </div>
           </section>

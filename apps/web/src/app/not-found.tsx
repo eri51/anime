@@ -13,7 +13,7 @@ export default function NotFound() {
         дороге в архив.
       </p>
       <Link href="/" className={styles.link}>
-        <span aria-hidden="true">←</span> Вернуться на полку
+        <span aria-hidden="true">←</span> Вернуться на главную
       </Link>
     </main>
   );

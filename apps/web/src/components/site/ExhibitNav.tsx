@@ -19,9 +19,9 @@ export function ExhibitNav({ index, total, next, title }: ExhibitNavProps) {
 
   return (
     <header className={styles.nav}>
-      <Link href="/" className={styles.back} aria-label="Вернуться на полку">
+      <Link href="/" className={styles.back} aria-label="Вернуться на главную">
         <span aria-hidden="true">←</span>
-        <span>Полка</span>
+        <span>Главная</span>
       </Link>
 
       <p className={styles.center}>

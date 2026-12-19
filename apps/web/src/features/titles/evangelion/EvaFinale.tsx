@@ -60,7 +60,7 @@ export function EvaFinale({
 
       <div className={styles.finalBottom}>
         <Link href="/" className={styles.finalBack}>
-          <span aria-hidden="true">←</span> Вернуться на полку
+          <span aria-hidden="true">←</span> Вернуться на главную
         </Link>
         <p>
           EDELWEISS / экспонат {padNumber(exhibitIndex)} / {title.title}

@@ -14,12 +14,12 @@ const COPY: Record<AuthMode, { titleLead: string; titleAccent: string; lead: str
   login: {
     titleLead: "Вход",
     titleAccent: "читателя",
-    lead: "Войдите в личный аккаунт EDELWEISS, чтобы вернуться на полку.",
+    lead: "Войдите в личный аккаунт EDELWEISS, чтобы вернуться на главную.",
   },
   register: {
     titleLead: "Новый",
     titleAccent: "читатель",
-    lead: "Создайте аккаунт — после регистрации вы сразу войдёте и вернётесь на полку.",
+    lead: "Создайте аккаунт — после регистрации вы сразу войдёте и вернётесь на главную.",
   },
 };
 
@@ -34,7 +34,7 @@ export function AuthView({ mode }: AuthViewProps) {
         right={
           <Link href="/" className={styles.headerBack}>
             <span aria-hidden="true">←</span>
-            На полку
+            На главную
           </Link>
         }
       />

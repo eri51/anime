@@ -493,7 +493,7 @@ export function CollectionView() {
           Личный архив: статусы, прогресс и оценки из пяти метрик.
         </p>
         <Link href="/" className={styles.footerLink}>
-          На полку <span aria-hidden="true">↗</span>
+          На главную <span aria-hidden="true">↗</span>
         </Link>
       </footer>
     </main>
