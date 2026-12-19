@@ -24,6 +24,24 @@ type CatalogViewProps = {
   query: CatalogQueryState;
 };
 
+type PageItem = number | "ellipsis";
+
+function getPageItems(current: number, total: number): PageItem[] {
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, index) => index + 1);
+  }
+
+  if (current <= 3) {
+    return [1, 2, 3, 4, "ellipsis", total];
+  }
+
+  if (current >= total - 2) {
+    return [1, "ellipsis", total - 3, total - 2, total - 1, total];
+  }
+
+  return [1, "ellipsis", current - 1, current, current + 1, "ellipsis", total];
+}
+
 export function CatalogView({ titles, meta, facets, query }: CatalogViewProps) {
   const pageLabel =
     meta.totalPages > 1
@@ -32,6 +50,7 @@ export function CatalogView({ titles, meta, facets, query }: CatalogViewProps) {
   const resultsMeta = pageLabel
     ? `${CATALOG_SORT_LABELS[query.sort]} · ${pageLabel}`
     : CATALOG_SORT_LABELS[query.sort];
+  const pageItems = getPageItems(meta.page, meta.totalPages);
 
   return (
     <main className={styles.page}>
@@ -134,9 +153,36 @@ export function CatalogView({ titles, meta, facets, query }: CatalogViewProps) {
               ) : (
                 <span className={styles.pageDisabled}>← Назад</span>
               )}
-              <span className={styles.pageInfo}>
-                {padNumber(meta.page)} / {padNumber(meta.totalPages)}
-              </span>
+              <div className={styles.pageNumbers}>
+                {pageItems.map((item, index) =>
+                  item === "ellipsis" ? (
+                    <span
+                      key={`ellipsis-${index}`}
+                      className={styles.pageEllipsis}
+                      aria-hidden="true"
+                    >
+                      …
+                    </span>
+                  ) : item === meta.page ? (
+                    <span
+                      key={item}
+                      className={cx(styles.pageNumber, styles.pageNumberActive)}
+                      aria-current="page"
+                    >
+                      {padNumber(item)}
+                    </span>
+                  ) : (
+                    <Link
+                      key={item}
+                      href={buildCatalogHref(query, { page: item })}
+                      className={styles.pageNumber}
+                      aria-label={`Страница ${item}`}
+                    >
+                      {padNumber(item)}
+                    </Link>
+                  ),
+                )}
+              </div>
               {meta.page < meta.totalPages ? (
                 <Link
                   href={buildCatalogHref(query, { page: meta.page + 1 })}

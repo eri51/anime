@@ -1427,6 +1427,35 @@ try {
     "удалённый список каталога сбрасывается на карточки",
   );
 
+  step = "catalog/pagination";
+  await open("/catalog?page=2");
+  const catalogPagination = page.getByRole("navigation", {
+    name: "Страницы каталога",
+  });
+  const activeCatalogPage = catalogPagination.locator(
+    '[aria-current="page"]',
+  );
+  await until(
+    async () => (await activeCatalogPage.textContent()) === "02",
+    "вторая страница каталога отмечена",
+  );
+  const firstCatalogPageLink = catalogPagination.getByRole("link", {
+    name: "Страница 1",
+    exact: true,
+  });
+  await firstCatalogPageLink.click();
+  await page.waitForURL(
+    (url) => url.pathname === "/catalog" && !url.searchParams.has("page"),
+  );
+  await until(
+    async () => (await activeCatalogPage.textContent()) === "01",
+    "первая страница каталога отмечена",
+  );
+  assert(
+    (await activeCatalogPage.textContent()) === "01",
+    "пагинация каталога показывает номера страниц и переключает их",
+  );
+
   step = "catalog/empty";
   await open("/catalog?search=несуществующая-история");
   await until(
