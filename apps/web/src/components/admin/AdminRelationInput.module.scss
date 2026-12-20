@@ -147,6 +147,16 @@
   color: var(--site-accent);
 }
 
+.optionMeta {
+  min-width: 0;
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
 .panelState {
   color: var(--site-muted);
 }

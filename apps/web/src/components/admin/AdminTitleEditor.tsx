@@ -6,6 +6,8 @@ import { FormEvent, useEffect, useState } from "react";
 
 import { Select, type SelectOption } from "@/components/kit/Select";
 import type {
+  AdminAuthor,
+  AdminFranchise,
   AdminTitle,
   AdminTitleAuthorInput,
   AdminTitleCharacterInput,
@@ -35,11 +37,14 @@ import {
 import {
   createAdminTitle,
   deleteAdminTitle,
+  fetchAdminAuthors,
+  fetchAdminFranchises,
   fetchAdminTitle,
   updateAdminTitle,
 } from "@/lib/admin-client";
 import { cx } from "@/lib/cx";
 import { AdminImageField } from "./AdminImageField";
+import { AdminLookupInput } from "./AdminLookupInput";
 import { AdminRelationInput } from "./AdminRelationInput";
 import { AdminShell } from "./AdminShell";
 import styles from "./AdminView.module.scss";
@@ -281,6 +286,12 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
+  const [authorOptions, setAuthorOptions] = useState<AdminAuthor[]>([]);
+  const [franchiseOptions, setFranchiseOptions] = useState<AdminFranchise[]>(
+    [],
+  );
+  const [lookupLoading, setLookupLoading] = useState(true);
+  const [lookupError, setLookupError] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -317,6 +328,34 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
       active = false;
     };
   }, [titleId, reloadKey]);
+
+  useEffect(() => {
+    let active = true;
+    setLookupLoading(true);
+    setLookupError(null);
+
+    Promise.all([fetchAdminAuthors(), fetchAdminFranchises()])
+      .then(([authors, franchises]) => {
+        if (!active) return;
+        setAuthorOptions(authors.items);
+        setFranchiseOptions(franchises.items);
+      })
+      .catch((loadError: unknown) => {
+        if (!active) return;
+        setLookupError(
+          loadError instanceof Error
+            ? loadError.message
+            : "Не удалось загрузить авторов и франшизы",
+        );
+      })
+      .finally(() => {
+        if (active) setLookupLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   function mutateForm(updater: (current: TitleFormState) => TitleFormState) {
     setNotice(null);
@@ -396,6 +435,20 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
     }));
   }
 
+  function addAuthorBySlug(slug: string) {
+    mutateForm((current) =>
+      current.authors.some((author) => author.slug === slug)
+        ? current
+        : {
+            ...current,
+            authors: [
+              ...current.authors,
+              { slug, role: "AUTHOR" },
+            ],
+          },
+    );
+  }
+
   function removeAuthor(index: number) {
     mutateForm((current) => ({
       ...current,
@@ -427,6 +480,20 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
         { slug: "", partLabel: "" },
       ],
     }));
+  }
+
+  function addFranchiseBySlug(slug: string) {
+    mutateForm((current) =>
+      current.franchises.some((franchise) => franchise.slug === slug)
+        ? current
+        : {
+            ...current,
+            franchises: [
+              ...current.franchises,
+              { slug, partLabel: "" },
+            ],
+          },
+    );
   }
 
   function removeFranchise(index: number) {
@@ -1113,9 +1180,25 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                 </div>
                 <p className={styles.sectionNote}>
                   Связи с авторами из раздела «Авторы». Новых авторов создавайте
-                  там, затем укажите их slug здесь.
+                  там, затем находите их здесь по имени или slug.
                 </p>
               </div>
+
+              <AdminLookupInput
+                id="title-author-lookup"
+                label="Найти автора"
+                placeholder="Имя, оригинал или slug"
+                options={authorOptions.map((author) => ({
+                  value: author.slug,
+                  label: author.name,
+                  description: author.originalName,
+                }))}
+                selectedValues={form.authors.map((author) => author.slug)}
+                loading={lookupLoading}
+                error={lookupError}
+                onSelect={addAuthorBySlug}
+                hint="Начните вводить имя или slug. Выбранный автор добавится строкой ниже; роль можно изменить."
+              />
 
               <div className={styles.repeater}>
                 <div className={styles.repeaterHead}>
@@ -1129,7 +1212,7 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                     className={styles.secondaryButton}
                     onClick={addAuthor}
                   >
-                    Добавить автора
+                    Добавить вручную
                   </button>
                 </div>
 
@@ -1206,6 +1289,24 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                 </p>
               </div>
 
+              <AdminLookupInput
+                id="title-franchise-lookup"
+                label="Найти франшизу"
+                placeholder="Название, оригинал или slug"
+                options={franchiseOptions.map((franchise) => ({
+                  value: franchise.slug,
+                  label: franchise.title,
+                  description: franchise.original,
+                }))}
+                selectedValues={form.franchises.map(
+                  (franchise) => franchise.slug,
+                )}
+                loading={lookupLoading}
+                error={lookupError}
+                onSelect={addFranchiseBySlug}
+                hint="Выберите франшизу из справочника — строка добавится ниже; подпись и позицию можно уточнить."
+              />
+
               <div className={styles.repeater}>
                 <div className={styles.repeaterHead}>
                   <p className={styles.repeaterNote}>
@@ -1218,7 +1319,7 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                     className={styles.secondaryButton}
                     onClick={addFranchise}
                   >
-                    Добавить франшизу
+                    Добавить вручную
                   </button>
                 </div>
 

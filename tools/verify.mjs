@@ -2268,6 +2268,58 @@ try {
     }
     return route.continue();
   });
+  await adminPage.route("**/api/v1/admin/authors**", (route) => {
+    const url = new URL(route.request().url());
+    if (url.pathname === "/api/v1/admin/authors") {
+      return route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          items: [
+            {
+              id: "verify-admin-author",
+              slug: "hideaki-anno",
+              name: "Хидэаки Анно",
+              originalName: "Hideaki Anno",
+              bio: "Режиссёр",
+              birthDate: "1960-05-22",
+              deathDate: null,
+              imageUrl: null,
+              worksCount: 2,
+              createdAt: "2026-12-19T00:00:00.000Z",
+              updatedAt: "2026-12-19T00:00:00.000Z",
+            },
+          ],
+        }),
+      });
+    }
+    return route.continue();
+  });
+  await adminPage.route("**/api/v1/admin/franchises**", (route) => {
+    const url = new URL(route.request().url());
+    if (url.pathname === "/api/v1/admin/franchises") {
+      return route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          items: [
+            {
+              id: "verify-admin-franchise",
+              slug: "evangelion",
+              title: "Евангелион",
+              original: "Neon Genesis Evangelion",
+              description: "Франшиза",
+              coverImageUrl: null,
+              partsCount: 2,
+              createdAt: "2026-12-19T00:00:00.000Z",
+              updatedAt: "2026-12-19T00:00:00.000Z",
+            },
+          ],
+        }),
+      });
+    }
+    return route.continue();
+  });
   await adminPage.route("**/api/v1/admin/storage/images**", (route) => {
     uploadedFolder = new URL(route.request().url()).searchParams.get("folder");
     return route.fulfill({
@@ -2316,6 +2368,28 @@ try {
       (await adminPage.getByRole("heading", { name: "Франшиза", exact: true }).count()) === 1 &&
       (await adminPage.getByText("Популярность", { exact: true }).count()) === 0,
     "в редакторе тайтла есть авторы и франшиза, но нет ручной популярности",
+  );
+  await adminPage
+    .getByRole("combobox", { name: "Найти автора", exact: true })
+    .focus();
+  await adminPage
+    .getByRole("option", { name: /Хидэаки Анно/ })
+    .click();
+  await adminPage
+    .getByRole("combobox", { name: "Найти франшизу", exact: true })
+    .focus();
+  await adminPage
+    .getByRole("option", { name: /Евангелион/ })
+    .click();
+  assert(
+    (await adminPage.getByText("Автор 1", { exact: true }).count()) === 1 &&
+      (await adminPage.getByText("Франшиза 1", { exact: true }).count()) === 1 &&
+      (await adminPage.getByLabel("Slug автора", { exact: true }).inputValue()) ===
+        "hideaki-anno" &&
+      (await adminPage
+        .getByLabel("Slug франшизы", { exact: true })
+        .inputValue()) === "evangelion",
+    "существующие автор и франшиза добавляются из подсказок",
   );
   assert(
     (await adminPage
