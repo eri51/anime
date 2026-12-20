@@ -7,6 +7,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { Select, type SelectOption } from "@/components/kit/Select";
 import type {
   AdminAuthor,
+  AdminCharacter,
   AdminFranchise,
   AdminTitle,
   AdminTitleAuthorInput,
@@ -38,6 +39,7 @@ import {
   createAdminTitle,
   deleteAdminTitle,
   fetchAdminAuthors,
+  fetchAdminCharacters,
   fetchAdminFranchises,
   fetchAdminTitle,
   updateAdminTitle,
@@ -287,6 +289,9 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
   const [notice, setNotice] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
   const [authorOptions, setAuthorOptions] = useState<AdminAuthor[]>([]);
+  const [characterOptions, setCharacterOptions] = useState<AdminCharacter[]>(
+    [],
+  );
   const [franchiseOptions, setFranchiseOptions] = useState<AdminFranchise[]>(
     [],
   );
@@ -334,10 +339,15 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
     setLookupLoading(true);
     setLookupError(null);
 
-    Promise.all([fetchAdminAuthors(), fetchAdminFranchises()])
-      .then(([authors, franchises]) => {
+    Promise.all([
+      fetchAdminAuthors(),
+      fetchAdminCharacters(),
+      fetchAdminFranchises(),
+    ])
+      .then(([authors, characters, franchises]) => {
         if (!active) return;
         setAuthorOptions(authors.items);
+        setCharacterOptions(characters.items);
         setFranchiseOptions(franchises.items);
       })
       .catch((loadError: unknown) => {
@@ -345,7 +355,7 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
         setLookupError(
           loadError instanceof Error
             ? loadError.message
-            : "Не удалось загрузить авторов и франшизы",
+            : "Не удалось загрузить авторов, персонажей и франшизы",
         );
       })
       .finally(() => {
@@ -414,6 +424,33 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
         (_, characterIndex) => characterIndex !== index,
       ),
     }));
+  }
+
+  function addCharacterBySlug(slug: string) {
+    const character = characterOptions.find((item) => item.slug === slug);
+    if (!character) return;
+
+    mutateForm((current) =>
+      current.characters.some((item) => item.slug === slug)
+        ? current
+        : {
+            ...current,
+            characters: [
+              ...current.characters,
+              {
+                slug: character.slug,
+                name: character.name,
+                originalName: character.originalName,
+                role: "",
+                spec: "",
+                accent: "#b6a0ff",
+                quote: "",
+                note: "",
+                imageUrl: character.imageUrl ?? "",
+              },
+            ],
+          },
+    );
   }
 
   function updateAuthor(index: number, patch: Partial<AdminTitleAuthorInput>) {
@@ -992,9 +1029,27 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                   </h2>
                 </div>
                 <p className={styles.sectionNote}>
-                  Необязательный блок карточек персонажей на странице тайтла.
+                  Глобальные персонажи: одна и та же карточка может быть в аниме,
+                  манге и разных сезонах. Имя, описание и изображение общие для
+                  всех тайтлов.
                 </p>
               </div>
+
+              <AdminLookupInput
+                id="title-character-lookup"
+                label="Найти персонажа"
+                placeholder="Имя, оригинал или slug"
+                options={characterOptions.map((character) => ({
+                  value: character.slug,
+                  label: character.name,
+                  description: character.originalName,
+                }))}
+                selectedValues={form.characters.map((character) => character.slug)}
+                loading={lookupLoading}
+                error={lookupError}
+                onSelect={addCharacterBySlug}
+                hint="Выберите существующего персонажа — строка добавится ниже; роль и остальные поля уточняются для этого тайтла."
+              />
 
               <div className={styles.repeater}>
                 <div className={styles.repeaterHead}>
@@ -1008,7 +1063,7 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                     className={styles.secondaryButton}
                     onClick={addCharacter}
                   >
-                    Добавить персонажа
+                    Добавить вручную
                   </button>
                 </div>
 
@@ -1043,7 +1098,7 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
 
                         <div className={styles.characterGrid}>
                           <label className={styles.field}>
-                            <span className={styles.label}>Slug</span>
+                            <span className={styles.label}>Slug персонажа</span>
                             <input
                               className={styles.input}
                               required

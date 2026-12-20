@@ -2295,6 +2295,31 @@ try {
     }
     return route.continue();
   });
+  await adminPage.route("**/api/v1/admin/characters**", (route) => {
+    const url = new URL(route.request().url());
+    if (url.pathname === "/api/v1/admin/characters") {
+      return route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          items: [
+            {
+              id: "verify-admin-character",
+              slug: "shinji",
+              name: "Синдзи Икари",
+              originalName: "Shinji Ikari",
+              bio: "Пилот Евы-01",
+              imageUrl: null,
+              appearancesCount: 2,
+              createdAt: "2026-12-19T00:00:00.000Z",
+              updatedAt: "2026-12-19T00:00:00.000Z",
+            },
+          ],
+        }),
+      });
+    }
+    return route.continue();
+  });
   await adminPage.route("**/api/v1/admin/franchises**", (route) => {
     const url = new URL(route.request().url());
     if (url.pathname === "/api/v1/admin/franchises") {
@@ -2381,15 +2406,25 @@ try {
   await adminPage
     .getByRole("option", { name: /Евангелион/ })
     .click();
+  await adminPage
+    .getByRole("combobox", { name: "Найти персонажа", exact: true })
+    .focus();
+  await adminPage
+    .getByRole("option", { name: /Синдзи Икари/ })
+    .click();
   assert(
     (await adminPage.getByText("Автор 1", { exact: true }).count()) === 1 &&
       (await adminPage.getByText("Франшиза 1", { exact: true }).count()) === 1 &&
+      (await adminPage.getByText("Персонаж 1", { exact: true }).count()) === 1 &&
       (await adminPage.getByLabel("Slug автора", { exact: true }).inputValue()) ===
         "hideaki-anno" &&
       (await adminPage
         .getByLabel("Slug франшизы", { exact: true })
-        .inputValue()) === "evangelion",
-    "существующие автор и франшиза добавляются из подсказок",
+        .inputValue()) === "evangelion" &&
+      (await adminPage
+        .getByLabel("Slug персонажа", { exact: true })
+        .inputValue()) === "shinji",
+    "существующие автор, франшиза и персонаж добавляются из подсказок",
   );
   assert(
     (await adminPage
