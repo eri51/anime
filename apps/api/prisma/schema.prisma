@@ -97,6 +97,14 @@ enum SourceType {
   NOVEL
 }
 
+enum AuthorRole {
+  AUTHOR
+  ARTIST
+  ORIGINAL_CREATOR
+  DIRECTOR
+  SCREENWRITER
+}
+
 model Title {
   id               String           @id @default(cuid())
   slug             String           @unique
@@ -127,6 +135,8 @@ model Title {
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
   characters       TitleCharacter[]
+  authors          TitleAuthor[]
+  franchises       TitleFranchise[]
   tags             TitleTag[]
   genres           TitleGenre[]
   studios          TitleStudio[]
@@ -199,21 +209,84 @@ model TitleStudio {
 }
 
 model TitleCharacter {
-  titleId      String
-  slug         String
+  titleId     String
+  characterId String
+  role        String
+  spec        String
+  accent      String
+  quote       String @db.Text
+  note        String @db.Text
+  position    Int
+  title       Title     @relation(fields: [titleId], references: [id], onDelete: Cascade)
+  character   Character @relation(fields: [characterId], references: [id], onDelete: Cascade)
+
+  @@id([titleId, characterId])
+  @@unique([titleId, position])
+  @@index([characterId])
+}
+
+model Character {
+  id           String           @id @default(cuid())
+  slug         String           @unique
   name         String
   originalName String
-  role         String
-  spec         String
-  accent       String
-  quote        String @db.Text
-  note         String @db.Text
+  bio          String?          @db.Text
   imageUrl     String?
-  position     Int
-  title        Title  @relation(fields: [titleId], references: [id], onDelete: Cascade)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  titles       TitleCharacter[]
+}
 
-  @@id([titleId, slug])
+model Franchise {
+  id            String           @id @default(cuid())
+  slug          String           @unique
+  title         String
+  original      String
+  description   String?          @db.Text
+  coverImageUrl String?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  titles        TitleFranchise[]
+}
+
+model TitleFranchise {
+  titleId     String
+  franchiseId String
+  position    Int
+  partLabel   String?
+  title       Title     @relation(fields: [titleId], references: [id], onDelete: Cascade)
+  franchise   Franchise @relation(fields: [franchiseId], references: [id], onDelete: Cascade)
+
+  @@id([titleId, franchiseId])
+  @@unique([franchiseId, position])
+  @@index([titleId])
+}
+
+model Author {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  name         String
+  originalName String
+  bio          String?       @db.Text
+  birthDate    DateTime?     @db.Date
+  deathDate    DateTime?     @db.Date
+  imageUrl     String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  titles       TitleAuthor[]
+}
+
+model TitleAuthor {
+  titleId  String
+  authorId String
+  role     AuthorRole
+  position Int
+  title    Title  @relation(fields: [titleId], references: [id], onDelete: Cascade)
+  author   Author @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@id([titleId, authorId, role])
   @@unique([titleId, position])
+  @@index([authorId])
 }
 
 model User {

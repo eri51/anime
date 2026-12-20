@@ -427,13 +427,34 @@ export class AdminTitlesService {
 
     await tx.titleCharacter.deleteMany({ where: { titleId } });
 
-    if (characters.length > 0) {
-      await tx.titleCharacter.createMany({
-        data: characters.map((character, position) => ({
+    for (const [position, character] of characters.entries()) {
+      const globalCharacter = await tx.character.upsert({
+        where: { slug: character.slug },
+        create: {
+          slug: character.slug,
+          name: character.name,
+          originalName: character.originalName,
+          bio: character.note,
+          imageUrl: character.imageUrl ?? null,
+        },
+        update: {
+          name: character.name,
+          originalName: character.originalName,
+          imageUrl: character.imageUrl ?? null,
+        },
+      });
+
+      await tx.titleCharacter.create({
+        data: {
           titleId,
-          ...character,
+          characterId: globalCharacter.id,
+          role: character.role,
+          spec: character.spec,
+          accent: character.accent,
+          quote: character.quote,
+          note: character.note,
           position,
-        })),
+        },
       });
     }
   }

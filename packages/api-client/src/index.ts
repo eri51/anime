@@ -9,6 +9,21 @@ export type TitleDetail = components["schemas"]["TitleDetailDto"];
 export type TitleListResponse = components["schemas"]["TitleListResponseDto"];
 export type TitleTheme = components["schemas"]["TitleThemeDto"];
 export type TitleCharacter = components["schemas"]["TitleCharacterDto"];
+export type TitleAuthor = components["schemas"]["TitleAuthorDto"];
+export type TitleFranchise = components["schemas"]["TitleFranchiseDto"];
+export type TitleFranchisePart =
+  components["schemas"]["TitleFranchisePartDto"];
+export type AuthorSummary = components["schemas"]["AuthorSummaryDto"];
+export type AuthorDetail = components["schemas"]["AuthorDetailDto"];
+export type AuthorWork = components["schemas"]["AuthorWorkDto"];
+export type AuthorRole = AuthorWork["role"];
+export type CharacterSummary = components["schemas"]["CharacterSummaryDto"];
+export type CharacterDetail = components["schemas"]["CharacterDetailDto"];
+export type CharacterAppearance =
+  components["schemas"]["CharacterAppearanceDto"];
+export type FranchiseSummary = components["schemas"]["FranchiseSummaryDto"];
+export type FranchiseDetail = components["schemas"]["FranchiseDetailDto"];
+export type FranchisePart = components["schemas"]["FranchisePartDto"];
 export type ReaderRating = components["schemas"]["ReaderRatingDto"];
 export type PaginationMeta = components["schemas"]["PaginationMetaDto"];
 export type AuthUser = components["schemas"]["AuthUserDto"];

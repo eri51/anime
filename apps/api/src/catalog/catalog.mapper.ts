@@ -51,16 +51,46 @@ export function toTitleSummary(record: TitleSummaryRecord): TitleSummaryDto {
 export function toTitleDetail(record: TitleDetailRecord): TitleDetailDto {
   return {
     ...mapTitleBase(record),
-    characters: record.characters.map((character) => ({
-      id: character.slug,
-      name: character.name,
-      originalName: character.originalName,
-      role: character.role,
-      spec: character.spec,
-      accent: character.accent,
-      quote: character.quote,
-      note: character.note,
-      imageUrl: character.imageUrl,
+    characters: record.characters.map((entry) => ({
+      id: entry.character.slug,
+      name: entry.character.name,
+      originalName: entry.character.originalName,
+      role: entry.role,
+      spec: entry.spec,
+      accent: entry.accent,
+      quote: entry.quote,
+      note: entry.note,
+      imageUrl: entry.character.imageUrl,
+    })),
+    authors: record.authors.map(({ author, role }) => ({
+      id: author.id,
+      slug: author.slug,
+      name: author.name,
+      originalName: author.originalName,
+      role,
+    })),
+    franchises: record.franchises.map(({ franchise, partLabel, position }) => ({
+      id: franchise.id,
+      slug: franchise.slug,
+      title: franchise.title,
+      original: franchise.original,
+      description: franchise.description,
+      coverImageUrl: franchise.coverImageUrl,
+      partLabel,
+      position,
+      parts: franchise.titles
+        .filter((part) => part.title.publishStatus === "PUBLISHED")
+        .map((part) => ({
+          id: part.title.id,
+          slug: part.title.slug,
+          title: part.title.title,
+          original: part.title.original,
+          kind: part.title.kind,
+          year: part.title.year,
+          partLabel: part.partLabel,
+          position: part.position,
+          coverImageUrl: part.title.coverImageUrl,
+        })),
     })),
   };
 }

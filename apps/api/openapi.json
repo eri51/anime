@@ -319,6 +319,180 @@
         ]
       }
     },
+    "/api/v1/authors": {
+      "get": {
+        "operationId": "AuthorsController_list_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorListDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Список авторов",
+        "tags": [
+          "authors"
+        ]
+      }
+    },
+    "/api/v1/authors/{slug}": {
+      "get": {
+        "description": "Возвращает автора, биографию и опубликованные аниме и мангу с его участием.",
+        "operationId": "AuthorsController_getBySlug_v1",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "example": "hideaki-anno",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorDetailDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Автор не найден"
+          }
+        },
+        "summary": "Автор и его работы",
+        "tags": [
+          "authors"
+        ]
+      }
+    },
+    "/api/v1/characters": {
+      "get": {
+        "operationId": "CharactersController_list_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CharacterListDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Список персонажей",
+        "tags": [
+          "characters"
+        ]
+      }
+    },
+    "/api/v1/characters/{slug}": {
+      "get": {
+        "description": "Возвращает персонажа, описание и опубликованные аниме и мангу с его участием.",
+        "operationId": "CharactersController_getBySlug_v1",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "example": "shinji",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CharacterDetailDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Персонаж не найден"
+          }
+        },
+        "summary": "Персонаж и его появления",
+        "tags": [
+          "characters"
+        ]
+      }
+    },
+    "/api/v1/franchises": {
+      "get": {
+        "operationId": "FranchisesController_list_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FranchiseListDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Список франшиз",
+        "tags": [
+          "franchises"
+        ]
+      }
+    },
+    "/api/v1/franchises/{slug}": {
+      "get": {
+        "description": "Возвращает франшизу и опубликованные тайтлы в правильном порядке.",
+        "operationId": "FranchisesController_getBySlug_v1",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "example": "evangelion",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FranchiseDetailDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Франшиза не найдена"
+          }
+        },
+        "summary": "Франшиза и её части",
+        "tags": [
+          "franchises"
+        ]
+      }
+    },
     "/api/v1/auth/register": {
       "post": {
         "description": "Создаёт пользователя с ролью USER, открывает серверную сессию и устанавливает HttpOnly-cookie.",
@@ -1922,6 +2096,157 @@
           "imageUrl"
         ]
       },
+      "TitleAuthorDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "cmauthor000000000000000000"
+          },
+          "slug": {
+            "type": "string",
+            "example": "hideaki-anno"
+          },
+          "name": {
+            "type": "string",
+            "example": "Хидэаки Анно"
+          },
+          "originalName": {
+            "type": "string",
+            "example": "Hideaki Anno"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "AUTHOR",
+              "ARTIST",
+              "ORIGINAL_CREATOR",
+              "DIRECTOR",
+              "SCREENWRITER"
+            ],
+            "example": "DIRECTOR"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "originalName",
+          "role"
+        ]
+      },
+      "TitleFranchisePartDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "cm0title000000000000000000"
+          },
+          "slug": {
+            "type": "string",
+            "example": "evangelion"
+          },
+          "title": {
+            "type": "string",
+            "example": "Евангелион"
+          },
+          "original": {
+            "type": "string",
+            "example": "Neon Genesis Evangelion"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ANIME",
+              "MANGA"
+            ],
+            "example": "ANIME"
+          },
+          "year": {
+            "type": "number",
+            "example": 1995
+          },
+          "partLabel": {
+            "type": "string",
+            "nullable": true,
+            "example": "ТВ-сериал"
+          },
+          "position": {
+            "type": "number",
+            "example": 0
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "original",
+          "kind",
+          "year",
+          "partLabel",
+          "position",
+          "coverImageUrl"
+        ]
+      },
+      "TitleFranchiseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "cmfranchise000000000000000"
+          },
+          "slug": {
+            "type": "string",
+            "example": "evangelion"
+          },
+          "title": {
+            "type": "string",
+            "example": "Евангелион"
+          },
+          "original": {
+            "type": "string",
+            "example": "Neon Genesis Evangelion"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "partLabel": {
+            "type": "string",
+            "nullable": true,
+            "example": "ТВ-сериал"
+          },
+          "position": {
+            "type": "number",
+            "example": 0
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TitleFranchisePartDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "original",
+          "description",
+          "coverImageUrl",
+          "partLabel",
+          "position",
+          "parts"
+        ]
+      },
       "TitleDetailDto": {
         "type": "object",
         "properties": {
@@ -2087,6 +2412,18 @@
             "items": {
               "$ref": "#/components/schemas/TitleCharacterDto"
             }
+          },
+          "authors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TitleAuthorDto"
+            }
+          },
+          "franchises": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TitleFranchiseDto"
+            }
           }
         },
         "required": [
@@ -2114,7 +2451,9 @@
           "readerRating",
           "coverImageUrl",
           "theme",
-          "characters"
+          "characters",
+          "authors",
+          "franchises"
         ]
       },
       "NamedFacetDto": {
@@ -2335,6 +2674,488 @@
           "airingStatuses",
           "ageRatings",
           "sources"
+        ]
+      },
+      "AuthorSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "cmauthor000000000000000000"
+          },
+          "slug": {
+            "type": "string",
+            "example": "hideaki-anno"
+          },
+          "name": {
+            "type": "string",
+            "example": "Хидэаки Анно"
+          },
+          "originalName": {
+            "type": "string",
+            "example": "Hideaki Anno"
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "worksCount": {
+            "type": "number",
+            "example": 2
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "originalName",
+          "imageUrl",
+          "worksCount"
+        ]
+      },
+      "AuthorListDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuthorSummaryDto"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "AuthorWorkDto": {
+        "type": "object",
+        "properties": {
+          "titleId": {
+            "type": "string",
+            "example": "cm0title000000000000000000"
+          },
+          "titleSlug": {
+            "type": "string",
+            "example": "evangelion"
+          },
+          "title": {
+            "type": "string",
+            "example": "Евангелион"
+          },
+          "original": {
+            "type": "string",
+            "example": "Neon Genesis Evangelion"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ANIME",
+              "MANGA"
+            ],
+            "example": "ANIME"
+          },
+          "year": {
+            "type": "number",
+            "example": 1995
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "AUTHOR",
+              "ARTIST",
+              "ORIGINAL_CREATOR",
+              "DIRECTOR",
+              "SCREENWRITER"
+            ],
+            "example": "DIRECTOR"
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "titleId",
+          "titleSlug",
+          "title",
+          "original",
+          "kind",
+          "year",
+          "role",
+          "coverImageUrl"
+        ]
+      },
+      "AuthorDetailDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "cmauthor000000000000000000"
+          },
+          "slug": {
+            "type": "string",
+            "example": "hideaki-anno"
+          },
+          "name": {
+            "type": "string",
+            "example": "Хидэаки Анно"
+          },
+          "originalName": {
+            "type": "string",
+            "example": "Hideaki Anno"
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "worksCount": {
+            "type": "number",
+            "example": 2
+          },
+          "bio": {
+            "type": "string",
+            "nullable": true
+          },
+          "birthDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "1960-05-22"
+          },
+          "deathDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "works": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuthorWorkDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "originalName",
+          "imageUrl",
+          "worksCount",
+          "bio",
+          "birthDate",
+          "deathDate",
+          "works"
+        ]
+      },
+      "CharacterSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "cmcharacter00000000000000"
+          },
+          "slug": {
+            "type": "string",
+            "example": "shinji"
+          },
+          "name": {
+            "type": "string",
+            "example": "Синдзи Икари"
+          },
+          "originalName": {
+            "type": "string",
+            "example": "Shinji Ikari"
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "appearancesCount": {
+            "type": "number",
+            "example": 1
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "originalName",
+          "imageUrl",
+          "appearancesCount"
+        ]
+      },
+      "CharacterListDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CharacterSummaryDto"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "CharacterAppearanceDto": {
+        "type": "object",
+        "properties": {
+          "titleId": {
+            "type": "string",
+            "example": "cm0title000000000000000000"
+          },
+          "titleSlug": {
+            "type": "string",
+            "example": "evangelion"
+          },
+          "title": {
+            "type": "string",
+            "example": "Евангелион"
+          },
+          "original": {
+            "type": "string",
+            "example": "Neon Genesis Evangelion"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ANIME",
+              "MANGA"
+            ],
+            "example": "ANIME"
+          },
+          "year": {
+            "type": "number",
+            "example": 1995
+          },
+          "role": {
+            "type": "string",
+            "example": "Пилот Евы-01"
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "titleId",
+          "titleSlug",
+          "title",
+          "original",
+          "kind",
+          "year",
+          "role",
+          "coverImageUrl"
+        ]
+      },
+      "CharacterDetailDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "cmcharacter00000000000000"
+          },
+          "slug": {
+            "type": "string",
+            "example": "shinji"
+          },
+          "name": {
+            "type": "string",
+            "example": "Синдзи Икари"
+          },
+          "originalName": {
+            "type": "string",
+            "example": "Shinji Ikari"
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "appearancesCount": {
+            "type": "number",
+            "example": 1
+          },
+          "bio": {
+            "type": "string",
+            "nullable": true
+          },
+          "appearances": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CharacterAppearanceDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "originalName",
+          "imageUrl",
+          "appearancesCount",
+          "bio",
+          "appearances"
+        ]
+      },
+      "FranchiseSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "cmfranchise000000000000000"
+          },
+          "slug": {
+            "type": "string",
+            "example": "evangelion"
+          },
+          "title": {
+            "type": "string",
+            "example": "Евангелион"
+          },
+          "original": {
+            "type": "string",
+            "example": "Neon Genesis Evangelion"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "partsCount": {
+            "type": "number",
+            "example": 2
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "original",
+          "description",
+          "coverImageUrl",
+          "partsCount"
+        ]
+      },
+      "FranchiseListDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FranchiseSummaryDto"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "FranchisePartDto": {
+        "type": "object",
+        "properties": {
+          "titleId": {
+            "type": "string",
+            "example": "cm0title000000000000000000"
+          },
+          "titleSlug": {
+            "type": "string",
+            "example": "evangelion"
+          },
+          "title": {
+            "type": "string",
+            "example": "Евангелион"
+          },
+          "original": {
+            "type": "string",
+            "example": "Neon Genesis Evangelion"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ANIME",
+              "MANGA"
+            ],
+            "example": "ANIME"
+          },
+          "year": {
+            "type": "number",
+            "example": 1995
+          },
+          "partLabel": {
+            "type": "string",
+            "nullable": true,
+            "example": "ТВ-сериал"
+          },
+          "position": {
+            "type": "number",
+            "example": 0
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "titleId",
+          "titleSlug",
+          "title",
+          "original",
+          "kind",
+          "year",
+          "partLabel",
+          "position",
+          "coverImageUrl"
+        ]
+      },
+      "FranchiseDetailDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "cmfranchise000000000000000"
+          },
+          "slug": {
+            "type": "string",
+            "example": "evangelion"
+          },
+          "title": {
+            "type": "string",
+            "example": "Евангелион"
+          },
+          "original": {
+            "type": "string",
+            "example": "Neon Genesis Evangelion"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "partsCount": {
+            "type": "number",
+            "example": 2
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FranchisePartDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "original",
+          "description",
+          "coverImageUrl",
+          "partsCount",
+          "parts"
         ]
       },
       "RegisterDto": {
@@ -2780,6 +3601,18 @@
               "$ref": "#/components/schemas/TitleCharacterDto"
             }
           },
+          "authors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TitleAuthorDto"
+            }
+          },
+          "franchises": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TitleFranchiseDto"
+            }
+          },
           "publishStatus": {
             "type": "string",
             "enum": [
@@ -2824,6 +3657,8 @@
           "coverImageUrl",
           "theme",
           "characters",
+          "authors",
+          "franchises",
           "publishStatus",
           "createdAt",
           "updatedAt"

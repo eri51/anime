@@ -10,6 +10,7 @@ import {
   CATALOG_SEASON_LABELS,
   CATALOG_SOURCE_LABELS,
 } from "@/lib/catalog-query";
+import { formatAuthorRole, formatMediaKind } from "@/lib/entities";
 import {
   formatDate,
   formatScore,
@@ -137,6 +138,23 @@ export function TitlePageView({ title }: TitlePageViewProps) {
                   <dt>Студии</dt>
                   <dd>{title.studios.join(", ") || "—"}</dd>
                 </div>
+                {title.authors.length > 0 ? (
+                  <div className={styles.fact}>
+                    <dt>Авторы</dt>
+                    <dd>
+                      {title.authors.map((author, index) => (
+                        <span key={`${author.id}-${author.role}`}>
+                          {index > 0 ? ", " : null}
+                          <Link href={`/author/${author.slug}`}>
+                            {author.name}
+                          </Link>
+                          {" — "}
+                          {formatAuthorRole(author.role)}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                ) : null}
               </dl>
 
               <div className={styles.taxonomy}>
@@ -166,6 +184,71 @@ export function TitlePageView({ title }: TitlePageViewProps) {
         </section>
 
         <TitlePersonalPanel title={title} />
+
+        {title.franchises.length > 0 ? (
+          <section
+            className={styles.franchises}
+            aria-labelledby="franchises-heading"
+          >
+            <div className={styles.sectionInner}>
+              <div className={styles.charactersHead}>
+                <div>
+                  <p className={styles.sectionKicker}>Франшиза</p>
+                  <h2 className={styles.charactersTitle} id="franchises-heading">
+                    Сезоны и <span>части</span>
+                  </h2>
+                </div>
+              </div>
+
+              <div className={styles.franchiseList}>
+                {title.franchises.map((franchise) => (
+                  <div className={styles.franchiseCard} key={franchise.id}>
+                    <div className={styles.franchiseHead}>
+                      <p className={styles.franchiseKicker}>
+                        {franchise.partLabel ?? "Франшиза"}
+                      </p>
+                      <Link
+                        href={`/franchise/${franchise.slug}`}
+                        className={styles.franchiseTitle}
+                      >
+                        {franchise.title}
+                        <span aria-hidden="true"> ↗</span>
+                      </Link>
+                      <p className={styles.franchiseOriginal}>
+                        {franchise.original}
+                      </p>
+                    </div>
+
+                    <ol className={styles.franchiseParts}>
+                      {franchise.parts.map((part) => {
+                        const current = part.id === title.id;
+                        return (
+                          <li key={part.id}>
+                            <Link
+                              href={`/title/${part.slug}`}
+                              className={styles.franchisePart}
+                              aria-current={current ? "page" : undefined}
+                            >
+                              <span className={styles.franchisePartLabel}>
+                                {part.partLabel ?? formatMediaKind(part.kind)}
+                              </span>
+                              <span className={styles.franchisePartName}>
+                                {part.title}
+                              </span>
+                              <span className={styles.franchisePartMeta}>
+                                {formatMediaKind(part.kind)} · {part.year}
+                              </span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         {title.characters.length > 0 ? (
           <section
@@ -207,7 +290,11 @@ export function TitlePageView({ title }: TitlePageViewProps) {
                     ) : null}
                     <div className={styles.characterBody}>
                       <p className={styles.characterRole}>{character.role}</p>
-                      <h3 className={styles.characterName}>{character.name}</h3>
+                      <h3 className={styles.characterName}>
+                        <Link href={`/character/${character.id}`}>
+                          {character.name}
+                        </Link>
+                      </h3>
                       <p className={styles.characterOriginal}>
                         {character.originalName}
                       </p>

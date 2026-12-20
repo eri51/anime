@@ -32,6 +32,37 @@ export const titleDetailInclude = {
   },
   characters: {
     orderBy: { position: "asc" },
+    include: { character: true },
+  },
+  authors: {
+    orderBy: { position: "asc" },
+    include: { author: true },
+  },
+  franchises: {
+    orderBy: { position: "asc" },
+    include: {
+      franchise: {
+        include: {
+          titles: {
+            orderBy: { position: "asc" },
+            include: {
+              title: {
+                select: {
+                  id: true,
+                  slug: true,
+                  title: true,
+                  original: true,
+                  kind: true,
+                  year: true,
+                  coverImageUrl: true,
+                  publishStatus: true,
+                },
+              },
+            },
+          },
+        },
+      },
+    },
   },
 } satisfies Prisma.TitleInclude;
 

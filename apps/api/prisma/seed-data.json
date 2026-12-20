@@ -92,7 +92,17 @@
       "episodesCount": 26,
       "popularity": 84,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-12-11"
+      "catalogUpdatedAt": "2026-12-11",
+      "authors": [
+        {
+          "slug": "hideaki-anno",
+          "role": "ORIGINAL_CREATOR"
+        },
+        {
+          "slug": "hideaki-anno",
+          "role": "DIRECTOR"
+        }
+      ]
     },
     {
       "slug": "frieren",
@@ -165,7 +175,17 @@
       "episodesCount": 28,
       "popularity": 91,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-12-17"
+      "catalogUpdatedAt": "2026-12-17",
+      "authors": [
+        {
+          "slug": "kanehito-yamada",
+          "role": "ORIGINAL_CREATOR"
+        },
+        {
+          "slug": "tsukasa-abe",
+          "role": "ORIGINAL_CREATOR"
+        }
+      ]
     },
     {
       "slug": "steins-gate",
@@ -207,7 +227,13 @@
       "episodesCount": 24,
       "popularity": 87,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-12-15"
+      "catalogUpdatedAt": "2026-12-15",
+      "authors": [
+        {
+          "slug": "chiyomaru-shikura",
+          "role": "ORIGINAL_CREATOR"
+        }
+      ]
     },
     {
       "slug": "attack-on-titan",
@@ -250,7 +276,17 @@
       "episodesCount": 89,
       "popularity": 98,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-12-12"
+      "catalogUpdatedAt": "2026-12-12",
+      "authors": [
+        {
+          "slug": "hajime-isayama",
+          "role": "AUTHOR"
+        },
+        {
+          "slug": "hajime-isayama",
+          "role": "ARTIST"
+        }
+      ]
     },
     {
       "slug": "cowboy-bebop",
@@ -293,7 +329,13 @@
       "episodesCount": 26,
       "popularity": 85,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-12-09"
+      "catalogUpdatedAt": "2026-12-09",
+      "authors": [
+        {
+          "slug": "shinichiro-watanabe",
+          "role": "DIRECTOR"
+        }
+      ]
     },
     {
       "slug": "monster",
@@ -336,7 +378,17 @@
       "episodesCount": 74,
       "popularity": 78,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-10-30"
+      "catalogUpdatedAt": "2026-10-30",
+      "authors": [
+        {
+          "slug": "naoki-urasawa",
+          "role": "AUTHOR"
+        },
+        {
+          "slug": "naoki-urasawa",
+          "role": "ARTIST"
+        }
+      ]
     },
     {
       "slug": "fullmetal-alchemist-brotherhood",
@@ -380,7 +432,17 @@
       "episodesCount": 64,
       "popularity": 94,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-12-18"
+      "catalogUpdatedAt": "2026-12-18",
+      "authors": [
+        {
+          "slug": "hiromu-arakawa",
+          "role": "AUTHOR"
+        },
+        {
+          "slug": "hiromu-arakawa",
+          "role": "ARTIST"
+        }
+      ]
     },
     {
       "slug": "death-note",
@@ -423,7 +485,17 @@
       "episodesCount": 37,
       "popularity": 97,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-12-07"
+      "catalogUpdatedAt": "2026-12-07",
+      "authors": [
+        {
+          "slug": "tsugumi-ohba",
+          "role": "AUTHOR"
+        },
+        {
+          "slug": "takeshi-obata",
+          "role": "ARTIST"
+        }
+      ]
     },
     {
       "slug": "one-piece",
@@ -467,7 +539,17 @@
       "episodesCount": 1000,
       "popularity": 100,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-12-16"
+      "catalogUpdatedAt": "2026-12-16",
+      "authors": [
+        {
+          "slug": "eiichiro-oda",
+          "role": "AUTHOR"
+        },
+        {
+          "slug": "eiichiro-oda",
+          "role": "ARTIST"
+        }
+      ]
     },
     {
       "slug": "naruto",
@@ -509,7 +591,17 @@
       "episodesCount": 220,
       "popularity": 96,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-11-28"
+      "catalogUpdatedAt": "2026-11-28",
+      "authors": [
+        {
+          "slug": "masashi-kishimoto",
+          "role": "AUTHOR"
+        },
+        {
+          "slug": "masashi-kishimoto",
+          "role": "ARTIST"
+        }
+      ]
     },
     {
       "slug": "hunter-x-hunter",
@@ -552,7 +644,17 @@
       "episodesCount": 148,
       "popularity": 92,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-11-22"
+      "catalogUpdatedAt": "2026-11-22",
+      "authors": [
+        {
+          "slug": "yoshihiro-togashi",
+          "role": "AUTHOR"
+        },
+        {
+          "slug": "yoshihiro-togashi",
+          "role": "ARTIST"
+        }
+      ]
     },
     {
       "slug": "demon-slayer",
@@ -596,7 +698,17 @@
       "episodesCount": 63,
       "popularity": 95,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-12-03"
+      "catalogUpdatedAt": "2026-12-03",
+      "authors": [
+        {
+          "slug": "koyoharu-gotoge",
+          "role": "AUTHOR"
+        },
+        {
+          "slug": "koyoharu-gotoge",
+          "role": "ARTIST"
+        }
+      ]
     },
     {
       "slug": "jujutsu-kaisen",
@@ -640,7 +752,17 @@
       "episodesCount": 47,
       "popularity": 93,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-12-13"
+      "catalogUpdatedAt": "2026-12-13",
+      "authors": [
+        {
+          "slug": "gege-akutami",
+          "role": "AUTHOR"
+        },
+        {
+          "slug": "gege-akutami",
+          "role": "ARTIST"
+        }
+      ]
     },
     {
       "slug": "my-hero-academia",
@@ -683,7 +805,17 @@
       "episodesCount": 159,
       "popularity": 90,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-11-25"
+      "catalogUpdatedAt": "2026-11-25",
+      "authors": [
+        {
+          "slug": "kohei-horikoshi",
+          "role": "AUTHOR"
+        },
+        {
+          "slug": "kohei-horikoshi",
+          "role": "ARTIST"
+        }
+      ]
     },
     {
       "slug": "chainsaw-man",
@@ -725,7 +857,17 @@
       "episodesCount": 12,
       "popularity": 83,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-12-01"
+      "catalogUpdatedAt": "2026-12-01",
+      "authors": [
+        {
+          "slug": "tatsuki-fujimoto",
+          "role": "AUTHOR"
+        },
+        {
+          "slug": "tatsuki-fujimoto",
+          "role": "ARTIST"
+        }
+      ]
     },
     {
       "slug": "spy-x-family",
@@ -769,7 +911,17 @@
       "episodesCount": 37,
       "popularity": 86,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-12-10"
+      "catalogUpdatedAt": "2026-12-10",
+      "authors": [
+        {
+          "slug": "tatsuya-endo",
+          "role": "AUTHOR"
+        },
+        {
+          "slug": "tatsuya-endo",
+          "role": "ARTIST"
+        }
+      ]
     },
     {
       "slug": "code-geass",
@@ -812,7 +964,17 @@
       "episodesCount": 50,
       "popularity": 82,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-11-18"
+      "catalogUpdatedAt": "2026-11-18",
+      "authors": [
+        {
+          "slug": "ichiro-ohkouchi",
+          "role": "SCREENWRITER"
+        },
+        {
+          "slug": "ichiro-ohkouchi",
+          "role": "ORIGINAL_CREATOR"
+        }
+      ]
     },
     {
       "slug": "psycho-pass",
@@ -855,7 +1017,13 @@
       "episodesCount": 22,
       "popularity": 75,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-11-15"
+      "catalogUpdatedAt": "2026-11-15",
+      "authors": [
+        {
+          "slug": "gen-urobuchi",
+          "role": "SCREENWRITER"
+        }
+      ]
     },
     {
       "slug": "fate-zero",
@@ -942,7 +1110,17 @@
       "episodesCount": 37,
       "popularity": 77,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-11-08"
+      "catalogUpdatedAt": "2026-11-08",
+      "authors": [
+        {
+          "slug": "one",
+          "role": "AUTHOR"
+        },
+        {
+          "slug": "yusuke-murata",
+          "role": "ARTIST"
+        }
+      ]
     },
     {
       "slug": "vinland-saga",
@@ -986,7 +1164,17 @@
       "episodesCount": 48,
       "popularity": 81,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-12-05"
+      "catalogUpdatedAt": "2026-12-05",
+      "authors": [
+        {
+          "slug": "makoto-yukimura",
+          "role": "AUTHOR"
+        },
+        {
+          "slug": "makoto-yukimura",
+          "role": "ARTIST"
+        }
+      ]
     },
     {
       "slug": "made-in-abyss",
@@ -1030,7 +1218,17 @@
       "episodesCount": 25,
       "popularity": 74,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-11-05"
+      "catalogUpdatedAt": "2026-11-05",
+      "authors": [
+        {
+          "slug": "akihito-tsukushi",
+          "role": "AUTHOR"
+        },
+        {
+          "slug": "akihito-tsukushi",
+          "role": "ARTIST"
+        }
+      ]
     },
     {
       "slug": "dragon-ball-z",
@@ -1074,7 +1272,17 @@
       "episodesCount": 291,
       "popularity": 80,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-10-20"
+      "catalogUpdatedAt": "2026-10-20",
+      "authors": [
+        {
+          "slug": "akira-toriyama",
+          "role": "AUTHOR"
+        },
+        {
+          "slug": "akira-toriyama",
+          "role": "ARTIST"
+        }
+      ]
     },
     {
       "slug": "berserk",
@@ -1118,7 +1326,17 @@
       "episodesCount": 25,
       "popularity": 79,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-11-02"
+      "catalogUpdatedAt": "2026-11-02",
+      "authors": [
+        {
+          "slug": "kentaro-miura",
+          "role": "AUTHOR"
+        },
+        {
+          "slug": "kentaro-miura",
+          "role": "ARTIST"
+        }
+      ]
     },
     {
       "slug": "your-name",
@@ -1161,7 +1379,21 @@
       "episodesCount": 1,
       "popularity": 88,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-10-25"
+      "catalogUpdatedAt": "2026-10-25",
+      "authors": [
+        {
+          "slug": "makoto-shinkai",
+          "role": "DIRECTOR"
+        },
+        {
+          "slug": "makoto-shinkai",
+          "role": "SCREENWRITER"
+        },
+        {
+          "slug": "makoto-shinkai",
+          "role": "ORIGINAL_CREATOR"
+        }
+      ]
     },
     {
       "slug": "spirited-away",
@@ -1204,7 +1436,511 @@
       "episodesCount": 1,
       "popularity": 89,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-12-14"
+      "catalogUpdatedAt": "2026-12-14",
+      "authors": [
+        {
+          "slug": "hayao-miyazaki",
+          "role": "DIRECTOR"
+        },
+        {
+          "slug": "hayao-miyazaki",
+          "role": "SCREENWRITER"
+        },
+        {
+          "slug": "hayao-miyazaki",
+          "role": "ORIGINAL_CREATOR"
+        }
+      ]
+    },
+    {
+      "slug": "evangelion-manga",
+      "publishStatus": "PUBLISHED",
+      "exhibitStatus": "READY",
+      "title": "Евангелион. Манга",
+      "original": "Neon Genesis Evangelion",
+      "romaji": "Shinsei Evangelion",
+      "year": 1994,
+      "format": "MANGA",
+      "episodes": "112 глав",
+      "logline": "Манга-адаптация «Евангелиона»: история тех же пилотов и ангелов в рисунке Ёсиюки Садамото.",
+      "tags": [
+        "апокалипсис",
+        "религия"
+      ],
+      "theme": {
+        "bg": "#0c0613",
+        "ink": "#f2ede2",
+        "accent": "#ff4a2a",
+        "accent2": "#c6ff33",
+        "surface": "#170d27",
+        "muted": "#9e90b3"
+      },
+      "characters": [
+        {
+          "slug": "shinji",
+          "name": "Синдзи Икари",
+          "originalName": "Shinji Ikari",
+          "role": "Пилот Евы-01",
+          "spec": "СИНХРОНИЗАЦИЯ 41 → 79%",
+          "accent": "#6aa8ff",
+          "quote": "«Я не хочу быть нужным. Но, наверное, всё-таки хочу».",
+          "note": "Громче всех говорит, что не хочет никуда идти, — и при этом каждый раз садится в кабину. Его страх написан не в крике, а в том, как он смотрит в сторону."
+        },
+        {
+          "slug": "asuka",
+          "name": "Аска Лэнгли Сорью",
+          "originalName": "Asuka Langley Soryu",
+          "role": "Пилот Евы-02",
+          "spec": "СИНХРОНИЗАЦИЯ 64%",
+          "accent": "#ff4b35",
+          "quote": "«Смотри на меня. Я справлюсь сама».",
+          "note": "Её гордость — не характер, а броня поверх страха остаться одной. Чем громче Аска злится, тем сильнее ей нужен кто-то рядом."
+        },
+        {
+          "slug": "rei",
+          "name": "Рэй Аянами",
+          "originalName": "Rei Ayanami",
+          "role": "Пилот Евы-00",
+          "spec": "СИНХРОНИЗАЦИЯ 39%",
+          "accent": "#b9e4ff",
+          "quote": "«Я могу стать кем угодно. Но кто я сейчас?»",
+          "note": "Она тише всех и оттого тревожнее: в её спокойствии нет обычной человеческой суеты. Рэй задаёт вопрос, который остальные старательно обходят."
+        },
+        {
+          "slug": "misato",
+          "name": "Мисато Кацураги",
+          "originalName": "Misato Katsuragi",
+          "role": "Капитан NERV",
+          "spec": "ОПЕРАТИВНЫЙ ШТАБ · 01",
+          "accent": "#b17bff",
+          "quote": "«Взрослый — это тот, кто всё равно идёт вперёд».",
+          "note": "Она держит на себе штаб, квартиру и всех, кто в ней живёт. Её улыбка — привычка, за которой прячется умение собирать себя по частям."
+        },
+        {
+          "slug": "kaworu",
+          "name": "Каору Нагиса",
+          "originalName": "Kaworu Nagisa",
+          "role": "Пятый пилот",
+          "spec": "ПРОЕКЦИЯ · 05",
+          "accent": "#d9d4c9",
+          "quote": "«Смерть — это тоже способ быть выбранным».",
+          "note": "Появляется как пауза между боями и говорит то, что остальные боятся сформулировать. Каору — не романтический спаситель, а зеркало."
+        }
+      ],
+      "coverImageUrl": null,
+      "season": null,
+      "genres": [
+        "меха",
+        "психология",
+        "фантастика",
+        "драма"
+      ],
+      "studios": [
+        "Gainax"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "R",
+      "source": "MANGA",
+      "episodesCount": 112,
+      "popularity": 44,
+      "kind": "MANGA",
+      "catalogUpdatedAt": "2026-12-10",
+      "authors": [
+        {
+          "slug": "hideaki-anno",
+          "role": "ORIGINAL_CREATOR"
+        },
+        {
+          "slug": "yoshiyuki-sadamoto",
+          "role": "ARTIST"
+        }
+      ]
+    },
+    {
+      "slug": "frieren-manga",
+      "publishStatus": "PUBLISHED",
+      "exhibitStatus": "READY",
+      "title": "Фрирен. Манга",
+      "original": "Frieren: Beyond Journey's End",
+      "romaji": "Sousou no Frieren",
+      "year": 2020,
+      "format": "MANGA",
+      "episodes": "140 глав",
+      "logline": "Манга о путешествии эльфийки Фрирен: та же история, но в оригинальном рисунке Цукаса Абэ.",
+      "tags": [
+        "путешествие",
+        "меланхолия"
+      ],
+      "theme": {
+        "bg": "#ebe4d2",
+        "ink": "#203126",
+        "accent": "#b28944",
+        "accent2": "#44705b",
+        "surface": "#f5efe1",
+        "muted": "#6f796d"
+      },
+      "characters": [
+        {
+          "slug": "frieren",
+          "name": "Фрирен",
+          "originalName": "Frieren",
+          "role": "Маг, эльфийка",
+          "spec": "ПУТЕШЕСТВИЕ · 100 ЛЕТ",
+          "accent": "#c39a4f",
+          "quote": "«Люди умирают так быстро. Я хочу успеть запомнить».",
+          "note": "Для неё век — почти ничего. История Фрирен — о том, как научиться замечать короткие жизни рядом и не превращать вечность в оправдание."
+        },
+        {
+          "slug": "fern",
+          "name": "Ферн",
+          "originalName": "Fern",
+          "role": "Ученица Фрирен",
+          "spec": "МАГИЯ · 01",
+          "accent": "#8a6cb5",
+          "quote": "«Я всё ещё злюсь. Но чай всё равно заварю».",
+          "note": "Спокойная снаружи, упрямая внутри. Ферн — доказательство, что забота иногда выглядит как ворчание и вовремя поставленная кружка."
+        },
+        {
+          "slug": "stark",
+          "name": "Штарк",
+          "originalName": "Stark",
+          "role": "Воин",
+          "spec": "МЕЧ · 02",
+          "accent": "#d06444",
+          "quote": "«Страшно. Значит, иду».",
+          "note": "Он не самый смелый, а самый честный про страх. Его сила начинается там, где заканчиваются красивые слова."
+        }
+      ],
+      "coverImageUrl": null,
+      "season": null,
+      "genres": [
+        "фэнтези",
+        "приключения",
+        "драма"
+      ],
+      "studios": [
+        "Madhouse"
+      ],
+      "airingStatus": "RELEASED",
+      "ageRating": "PG13",
+      "source": "MANGA",
+      "episodesCount": 140,
+      "popularity": 51,
+      "kind": "MANGA",
+      "catalogUpdatedAt": "2026-12-10",
+      "authors": [
+        {
+          "slug": "kanehito-yamada",
+          "role": "AUTHOR"
+        },
+        {
+          "slug": "tsukasa-abe",
+          "role": "ARTIST"
+        }
+      ]
+    }
+  ],
+  "authors": [
+    {
+      "slug": "hideaki-anno",
+      "name": "Хидэаки Анно",
+      "originalName": "Hideaki Anno",
+      "bio": "Японский режиссёр, сценарист и аниматор, автор «Евангелиона» и один из основателей Gainax.",
+      "birthDate": "1960-05-22",
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "yoshiyuki-sadamoto",
+      "name": "Ёсиюки Садамото",
+      "originalName": "Yoshiyuki Sadamoto",
+      "bio": "Мангака и дизайнер персонажей, автор манга-адаптации «Евангелиона».",
+      "birthDate": "1962-01-29",
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "kanehito-yamada",
+      "name": "Канэхито Ямада",
+      "originalName": "Kanehito Yamada",
+      "bio": "Японский сценарист, автор истории «Фрирен».",
+      "birthDate": null,
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "tsukasa-abe",
+      "name": "Цукаса Абэ",
+      "originalName": "Tsukasa Abe",
+      "bio": "Мангака, иллюстратор «Фрирен».",
+      "birthDate": null,
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "hayao-miyazaki",
+      "name": "Хаяо Миядзаки",
+      "originalName": "Hayao Miyazaki",
+      "bio": "Режиссёр и аниматор студии Ghibli, автор «Унесённых призраками».",
+      "birthDate": "1941-01-05",
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "makoto-shinkai",
+      "name": "Макото Синкай",
+      "originalName": "Makoto Shinkai",
+      "bio": "Режиссёр, сценарист и аниматор, автор «Твоего имени».",
+      "birthDate": "1973-02-09",
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "shinichiro-watanabe",
+      "name": "Синъитиро Ватанабэ",
+      "originalName": "Shinichiro Watanabe",
+      "bio": "Режиссёр, известный работами над «Ковбоем Бибопом».",
+      "birthDate": "1965-05-12",
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "tsugumi-ohba",
+      "name": "Цугуми Ооба",
+      "originalName": "Tsugumi Ohba",
+      "bio": "Японский мангака, автор истории «Тетради смерти».",
+      "birthDate": null,
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "takeshi-obata",
+      "name": "Такэси Обата",
+      "originalName": "Takeshi Obata",
+      "bio": "Мангака и иллюстратор, художник «Тетради смерти».",
+      "birthDate": "1969-02-11",
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "naoki-urasawa",
+      "name": "Наоки Урасава",
+      "originalName": "Naoki Urasawa",
+      "bio": "Мангака, автор «Монстра» и других психологических триллеров.",
+      "birthDate": "1960-01-02",
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "eiichiro-oda",
+      "name": "Эйитиро Ода",
+      "originalName": "Eiichiro Oda",
+      "bio": "Мангака, автор «Ван-Писа».",
+      "birthDate": "1975-01-01",
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "masashi-kishimoto",
+      "name": "Масаси Кисимото",
+      "originalName": "Masashi Kishimoto",
+      "bio": "Мангака, автор «Наруто».",
+      "birthDate": "1974-11-08",
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "yoshihiro-togashi",
+      "name": "Ёсихиро Тогаси",
+      "originalName": "Yoshihiro Togashi",
+      "bio": "Мангака, автор «Охотника × Охотника».",
+      "birthDate": "1966-04-27",
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "koyoharu-gotoge",
+      "name": "Коёхару Готоге",
+      "originalName": "Koyoharu Gotoge",
+      "bio": "Мангака, автор «Клинка, рассекающего демонов».",
+      "birthDate": null,
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "gege-akutami",
+      "name": "Гэгэ Акутами",
+      "originalName": "Gege Akutami",
+      "bio": "Мангака, автор «Магической битвы».",
+      "birthDate": "1992-02-26",
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "kohei-horikoshi",
+      "name": "Кохэй Хорикоси",
+      "originalName": "Kohei Horikoshi",
+      "bio": "Мангака, автор «Моей геройской академии».",
+      "birthDate": "1986-11-20",
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "tatsuki-fujimoto",
+      "name": "Тацуки Фудзимото",
+      "originalName": "Tatsuki Fujimoto",
+      "bio": "Мангака, автор «Человека-бензопилы».",
+      "birthDate": "1992-10-10",
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "tatsuya-endo",
+      "name": "Тацуя Эндо",
+      "originalName": "Tatsuya Endo",
+      "bio": "Мангака, автор «Семьи шпиона».",
+      "birthDate": "1980-07-23",
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "hajime-isayama",
+      "name": "Хадзимэ Исаяма",
+      "originalName": "Hajime Isayama",
+      "bio": "Мангака, автор «Атаки титанов».",
+      "birthDate": "1986-08-29",
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "ichiro-ohkouchi",
+      "name": "Итиро Окоути",
+      "originalName": "Ichiro Okouchi",
+      "bio": "Сценарист и автор «Кода Гиаса».",
+      "birthDate": null,
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "gen-urobuchi",
+      "name": "Гэн Уробути",
+      "originalName": "Gen Urobuchi",
+      "bio": "Сценарист, автор «Психопаспорта» и других мрачных историй.",
+      "birthDate": "1972-12-20",
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "hiromu-arakawa",
+      "name": "Хироку Аракава",
+      "originalName": "Hiromu Arakawa",
+      "bio": "Мангака, автор «Стального алхимика».",
+      "birthDate": "1973-05-08",
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "akihito-tsukushi",
+      "name": "Акихито Цукуси",
+      "originalName": "Akihito Tsukushi",
+      "bio": "Мангака и иллюстратор, автор «Созданного в Бездне».",
+      "birthDate": null,
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "makoto-yukimura",
+      "name": "Макото Юкимура",
+      "originalName": "Makoto Yukimura",
+      "bio": "Мангака, автор «Саги о Винланде».",
+      "birthDate": null,
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "akira-toriyama",
+      "name": "Акира Торияма",
+      "originalName": "Akira Toriyama",
+      "bio": "Мангака, автор «Драконьего жемчуга».",
+      "birthDate": "1955-04-05",
+      "deathDate": "2024-03-01",
+      "imageUrl": null
+    },
+    {
+      "slug": "kentaro-miura",
+      "name": "Кэнтаро Миура",
+      "originalName": "Kentaro Miura",
+      "bio": "Мангака, автор «Берсерка».",
+      "birthDate": "1966-07-11",
+      "deathDate": "2021-05-06",
+      "imageUrl": null
+    },
+    {
+      "slug": "one",
+      "name": "ONE",
+      "originalName": "ONE",
+      "bio": "Мангака, автор «Моб Психо 100».",
+      "birthDate": null,
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "yusuke-murata",
+      "name": "Юсукэ Мурата",
+      "originalName": "Yusuke Murata",
+      "bio": "Мангака и иллюстратор, художник «Моб Психо 100».",
+      "birthDate": "1978-07-04",
+      "deathDate": null,
+      "imageUrl": null
+    },
+    {
+      "slug": "chiyomaru-shikura",
+      "name": "Тиёмару Сикура",
+      "originalName": "Chiyomaru Shikura",
+      "bio": "Сценарист и продюсер, один из авторов «Врат Штейна».",
+      "birthDate": "1969-07-29",
+      "deathDate": null,
+      "imageUrl": null
+    }
+  ],
+  "franchises": [
+    {
+      "slug": "evangelion",
+      "title": "Евангелион",
+      "original": "Neon Genesis Evangelion",
+      "description": "Франшиза о пилотах Евангелионов, ангелах и людях, которые пытаются пережить конец света.",
+      "coverImageUrl": null,
+      "parts": [
+        {
+          "titleSlug": "evangelion",
+          "partLabel": "ТВ-сериал",
+          "position": 0
+        },
+        {
+          "titleSlug": "evangelion-manga",
+          "partLabel": "Манга",
+          "position": 1
+        }
+      ]
+    },
+    {
+      "slug": "frieren",
+      "title": "Фрирен",
+      "original": "Sousou no Frieren",
+      "description": "История эльфийки-мага, которая учится понимать короткие человеческие жизни.",
+      "coverImageUrl": null,
+      "parts": [
+        {
+          "titleSlug": "frieren",
+          "partLabel": "Аниме",
+          "position": 0
+        },
+        {
+          "titleSlug": "frieren-manga",
+          "partLabel": "Манга",
+          "position": 1
+        }
+      ]
     }
   ]
 }

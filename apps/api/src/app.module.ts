@@ -5,7 +5,10 @@ import { APP_GUARD } from "@nestjs/core";
 import { AdminModule } from "./admin/admin.module.js";
 import { AuthModule } from "./auth/auth.module.js";
 import { CsrfOriginGuard } from "./auth/csrf-origin.guard.js";
+import { AuthorsModule } from "./authors/authors.module.js";
 import { CatalogModule } from "./catalog/catalog.module.js";
+import { CharactersModule } from "./characters/characters.module.js";
+import { FranchisesModule } from "./franchises/franchises.module.js";
 import { HealthModule } from "./health/health.module.js";
 import { HistoryModule } from "./history/history.module.js";
 import { LibraryModule } from "./library/library.module.js";
@@ -20,6 +23,9 @@ import { RatingsModule } from "./ratings/ratings.module.js";
     }),
     HealthModule,
     CatalogModule,
+    AuthorsModule,
+    CharactersModule,
+    FranchisesModule,
     AuthModule,
     AdminModule,
     LibraryModule,

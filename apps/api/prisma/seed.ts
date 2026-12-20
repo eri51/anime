@@ -27,6 +27,34 @@ type SeedCharacter = {
   imageUrl?: string | null;
 };
 
+type SeedAuthor = {
+  slug: string;
+  name: string;
+  originalName: string;
+  bio?: string | null;
+  birthDate?: string | null;
+  deathDate?: string | null;
+  imageUrl?: string | null;
+};
+
+type SeedAuthorLink = {
+  slug: string;
+  role: "AUTHOR" | "ARTIST" | "ORIGINAL_CREATOR" | "DIRECTOR" | "SCREENWRITER";
+};
+
+type SeedFranchise = {
+  slug: string;
+  title: string;
+  original: string;
+  description?: string | null;
+  coverImageUrl?: string | null;
+  parts: Array<{
+    titleSlug: string;
+    partLabel?: string | null;
+    position: number;
+  }>;
+};
+
 type SeedTitle = {
   slug: string;
   kind: "ANIME" | "MANGA";
@@ -52,10 +80,13 @@ type SeedTitle = {
   tags: string[];
   theme: SeedTheme;
   characters: SeedCharacter[];
+  authors?: SeedAuthorLink[];
 };
 
 type SeedData = {
   titles: SeedTitle[];
+  authors?: SeedAuthor[];
+  franchises?: SeedFranchise[];
 };
 
 const seedData = JSON.parse(
@@ -108,6 +139,28 @@ async function seed(): Promise<void> {
   const prisma = createSeedClient();
 
   try {
+    for (const author of seedData.authors ?? []) {
+      const data = {
+        slug: author.slug,
+        name: author.name,
+        originalName: author.originalName,
+        bio: author.bio ?? null,
+        birthDate: author.birthDate
+          ? new Date(`${author.birthDate}T00:00:00.000Z`)
+          : null,
+        deathDate: author.deathDate
+          ? new Date(`${author.deathDate}T00:00:00.000Z`)
+          : null,
+        imageUrl: author.imageUrl ?? null,
+      };
+
+      await prisma.author.upsert({
+        where: { slug: author.slug },
+        create: data,
+        update: data,
+      });
+    }
+
     for (const title of seedData.titles) {
       await prisma.$transaction(async (tx) => {
         const savedTitle = await tx.title.upsert({
@@ -120,6 +173,9 @@ async function seed(): Promise<void> {
         await tx.titleGenre.deleteMany({ where: { titleId: savedTitle.id } });
         await tx.titleStudio.deleteMany({ where: { titleId: savedTitle.id } });
         await tx.titleCharacter.deleteMany({
+          where: { titleId: savedTitle.id },
+        });
+        await tx.titleAuthor.deleteMany({
           where: { titleId: savedTitle.id },
         });
 
@@ -171,17 +227,98 @@ async function seed(): Promise<void> {
           });
         }
 
-        if (title.characters.length > 0) {
-          await tx.titleCharacter.createMany({
-            data: title.characters.map((character, position) => ({
-              titleId: savedTitle.id,
-              ...character,
+        for (const [position, character] of title.characters.entries()) {
+          const globalCharacter = await tx.character.upsert({
+            where: { slug: character.slug },
+            create: {
+              slug: character.slug,
+              name: character.name,
+              originalName: character.originalName,
+              bio: character.note,
               imageUrl: character.imageUrl ?? null,
+            },
+            update: {
+              name: character.name,
+              originalName: character.originalName,
+              imageUrl: character.imageUrl ?? null,
+            },
+          });
+
+          await tx.titleCharacter.create({
+            data: {
+              titleId: savedTitle.id,
+              characterId: globalCharacter.id,
+              role: character.role,
+              spec: character.spec,
+              accent: character.accent,
+              quote: character.quote,
+              note: character.note,
               position,
-            })),
+            },
+          });
+        }
+
+        for (const [position, link] of (title.authors ?? []).entries()) {
+          const author = await tx.author.findUnique({
+            where: { slug: link.slug },
+          });
+
+          if (!author) {
+            throw new Error(`Unknown seed author ${link.slug}`);
+          }
+
+          await tx.titleAuthor.create({
+            data: {
+              titleId: savedTitle.id,
+              authorId: author.id,
+              role: link.role,
+              position,
+            },
           });
         }
       });
+    }
+
+    for (const franchise of seedData.franchises ?? []) {
+      const savedFranchise = await prisma.franchise.upsert({
+        where: { slug: franchise.slug },
+        create: {
+          slug: franchise.slug,
+          title: franchise.title,
+          original: franchise.original,
+          description: franchise.description ?? null,
+          coverImageUrl: franchise.coverImageUrl ?? null,
+        },
+        update: {
+          title: franchise.title,
+          original: franchise.original,
+          description: franchise.description ?? null,
+          coverImageUrl: franchise.coverImageUrl ?? null,
+        },
+      });
+
+      await prisma.titleFranchise.deleteMany({
+        where: { franchiseId: savedFranchise.id },
+      });
+
+      for (const part of franchise.parts) {
+        const title = await prisma.title.findUnique({
+          where: { slug: part.titleSlug },
+        });
+
+        if (!title) {
+          throw new Error(`Unknown seed franchise title ${part.titleSlug}`);
+        }
+
+        await prisma.titleFranchise.create({
+          data: {
+            titleId: title.id,
+            franchiseId: savedFranchise.id,
+            position: part.position,
+            partLabel: part.partLabel ?? null,
+          },
+        });
+      }
     }
 
     await prisma.tag.deleteMany({ where: { titles: { none: {} } } });
@@ -192,8 +329,11 @@ async function seed(): Promise<void> {
     const tagCount = await prisma.tag.count();
     const genreCount = await prisma.genre.count();
     const studioCount = await prisma.studio.count();
+    const authorCount = await prisma.author.count();
+    const characterCount = await prisma.character.count();
+    const franchiseCount = await prisma.franchise.count();
     console.log(
-      `Seeded ${seedData.titles.length} titles (${titleCount} in database, ${tagCount} tags, ${genreCount} genres, ${studioCount} studios).`,
+      `Seeded ${seedData.titles.length} titles (${titleCount} in database, ${tagCount} tags, ${genreCount} genres, ${studioCount} studios, ${authorCount} authors, ${characterCount} characters, ${franchiseCount} franchises).`,
     );
   } finally {
     await prisma.$disconnect();

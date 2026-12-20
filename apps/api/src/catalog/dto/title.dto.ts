@@ -11,6 +11,7 @@ import {
 } from "../../generated/prisma/client.js";
 import { ReaderRatingDto } from "./reader-rating.dto.js";
 import { TitleCharacterDto } from "./title-character.dto.js";
+import { TitleAuthorDto, TitleFranchiseDto } from "./title-relations.dto.js";
 import { TitleThemeDto } from "./title-theme.dto.js";
 
 export class TitleDto {
@@ -111,4 +112,10 @@ export class TitleSummaryDto extends TitleDto {}
 export class TitleDetailDto extends TitleDto {
   @ApiProperty({ type: [TitleCharacterDto] })
   characters!: TitleCharacterDto[];
+
+  @ApiProperty({ type: [TitleAuthorDto] })
+  authors!: TitleAuthorDto[];
+
+  @ApiProperty({ type: [TitleFranchiseDto] })
+  franchises!: TitleFranchiseDto[];
 }

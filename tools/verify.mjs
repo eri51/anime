@@ -943,7 +943,45 @@ try {
       .count()) === 0,
     "гость не видит кнопку редактирования тайтла",
   );
+  assert(
+    (await page.locator('a[href="/author/hideaki-anno"]').count()) >= 1 &&
+      (await page.locator('a[href="/character/shinji"]').count()) >= 1 &&
+      (await page.locator('a[href="/franchise/evangelion"]').count()) >= 1,
+    "на странице тайтла есть ссылки на автора, персонажа и франшизу",
+  );
   await shot("verify-title-template");
+
+  step = "entities/author";
+  await open("/author/hideaki-anno");
+  assert(
+    (await page.getByRole("heading", { level: 1, name: "Хидэаки Анно" }).count()) === 1 &&
+      (await page.locator('a[href="/title/evangelion"]').count()) >= 1 &&
+      (await page.locator('a[href="/title/evangelion-manga"]').count()) >= 1,
+    "страница автора показывает аниме и мангу с его участием",
+  );
+
+  step = "entities/character";
+  await open("/character/shinji");
+  assert(
+    (await page.getByRole("heading", { level: 1, name: "Синдзи Икари" }).count()) === 1 &&
+      (await page.getByRole("heading", { name: "Аниме", exact: true }).count()) === 1 &&
+      (await page.getByRole("heading", { name: "Манга", exact: true }).count()) === 1 &&
+      (await page.locator('a[href="/title/evangelion"]').count()) >= 1 &&
+      (await page.locator('a[href="/title/evangelion-manga"]').count()) >= 1,
+    "страница персонажа показывает описание, аниме и мангу с его участием",
+  );
+
+  step = "entities/franchise";
+  await open("/franchise/evangelion");
+  assert(
+    (await page.getByRole("heading", { level: 1, name: "Евангелион" }).count()) === 1 &&
+      (await page.getByRole("heading", { name: "Части франшизы", exact: true }).count()) === 1 &&
+      (await page.locator('a[href="/title/evangelion"]').count()) >= 1 &&
+      (await page.locator('a[href="/title/evangelion-manga"]').count()) >= 1,
+    "страница франшизы показывает упорядоченные части",
+  );
+
+  await open("/title/evangelion");
   await titleExhibitLink.click();
   await page.waitForURL("**/exhibit/evangelion");
   await page.waitForTimeout(700);
@@ -2037,12 +2075,15 @@ try {
     await fetch(`${BASE}/api/v1/catalog/facets?kind=MANGA`)
   ).json();
   assert(
-    allTitles.items.every((title) => title.kind === "ANIME") &&
-      animeTitles.meta.total === allTitles.meta.total &&
-      mangaTitles.meta.total === 0 &&
-      mangaFacets.genres.length === 0 &&
-      mangaFacets.formats.length === 0,
-    "API разделяет медиа по kind; раздел манги пока пуст",
+    allTitles.items.some((title) => title.kind === "ANIME") &&
+      allTitles.items.some((title) => title.kind === "MANGA") &&
+      animeTitles.items.every((title) => title.kind === "ANIME") &&
+      mangaTitles.items.every((title) => title.kind === "MANGA") &&
+      animeTitles.meta.total + mangaTitles.meta.total === allTitles.meta.total &&
+      mangaTitles.meta.total > 0 &&
+      mangaFacets.genres.length > 0 &&
+      mangaFacets.formats.some((item) => item.format === "MANGA"),
+    "API разделяет медиа по kind; манга отделена от аниме",
   );
 
   /* ————— 404 ————— */
