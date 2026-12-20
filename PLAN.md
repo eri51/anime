@@ -79,6 +79,8 @@ Next.js (apps/web) ── /api/* ──▶ NestJS (apps/api) ──▶ PostgreSQ
 
 Ключевое разделение: общий каталог и личный опыт пользователя — разные сущности.
 
+Визуальная карта текущей схемы: [SVG](docs/data-model.svg) · [PNG](docs/data-model.png).
+
 ### Каталог
 
 - `Title`: `id`, `slug`, `kind` (`ANIME` / `MANGA`), названия, год, сезон, формат, количество эпизодов/глав, `episodesCount`, `airingStatus`, `ageRating`, `source`, `catalogUpdatedAt`, логлайн, `publishStatus`, `exhibitStatus`, `coverImageUrl`, `theme`. Общие поля для манги — названия, год, логлайн, теги, жанры, рейтинг, обложка; манга-специфичные поля (тома, главы, авторы, журнал/издательство, демография) добавляются отдельными полями/связями при запуске раздела.

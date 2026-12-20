@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1260" viewBox="0 0 2200 1260">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7e768f"/></marker></defs>
+<rect width="2200" height="1260" fill="#0b0b10"/>
+<text x="50" y="52" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600">EDELWEISS — структура данных</text>
+<text x="50" y="80" fill="#948da3" font-family="Consolas, 'Cascadia Mono', monospace" font-size="12">Текущая схема PostgreSQL / Prisma. Поля показаны сокращённо; N:M-связи идут через join-таблицы.</text>
+<path d="M 280 270 L 520 380" fill="none" stroke="#7e768f" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="310" y="292" text-anchor="start" fill="#a99cff" font-family="Consolas, 'Cascadia Mono', monospace" font-size="10.5" style="paint-order:stroke;stroke:#0b0b10;stroke-width:4px;stroke-linejoin:round">TitleGenre (position)</text>
+<path d="M 280 380 L 520 410" fill="none" stroke="#7e768f" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="310" y="402" text-anchor="start" fill="#a99cff" font-family="Consolas, 'Cascadia Mono', monospace" font-size="10.5" style="paint-order:stroke;stroke:#0b0b10;stroke-width:4px;stroke-linejoin:round">TitleTag (position)</text>
+<path d="M 280 490 L 520 440" fill="none" stroke="#7e768f" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="310" y="512" text-anchor="start" fill="#a99cff" font-family="Consolas, 'Cascadia Mono', monospace" font-size="10.5" style="paint-order:stroke;stroke:#0b0b10;stroke-width:4px;stroke-linejoin:round">TitleStudio (position)</text>
+<path d="M 770 290 L 770 320" fill="none" stroke="#7e768f" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="792" y="305" text-anchor="start" fill="#a99cff" font-family="Consolas, 'Cascadia Mono', monospace" font-size="10.5" style="paint-order:stroke;stroke:#0b0b10;stroke-width:4px;stroke-linejoin:round">TitleFranchise (position, partLabel)</text>
+<path d="M 610 580 L 360 680" fill="none" stroke="#7e768f" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="385" y="646" text-anchor="start" fill="#a99cff" font-family="Consolas, 'Cascadia Mono', monospace" font-size="10.5" style="paint-order:stroke;stroke:#0b0b10;stroke-width:4px;stroke-linejoin:round">TitleAuthor (role, position)</text>
+<path d="M 830 580 L 830 680" fill="none" stroke="#7e768f" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="858" y="626" text-anchor="start" fill="#a99cff" font-family="Consolas, 'Cascadia Mono', monospace" font-size="10.5" style="paint-order:stroke;stroke:#0b0b10;stroke-width:4px;stroke-linejoin:round">TitleCharacter</text>
+<text x="858" y="640" text-anchor="start" fill="#a99cff" font-family="Consolas, 'Cascadia Mono', monospace" font-size="10.5" style="paint-order:stroke;stroke:#0b0b10;stroke-width:4px;stroke-linejoin:round">role, spec, accent,</text>
+<text x="858" y="654" text-anchor="start" fill="#a99cff" font-family="Consolas, 'Cascadia Mono', monospace" font-size="10.5" style="paint-order:stroke;stroke:#0b0b10;stroke-width:4px;stroke-linejoin:round">quote, note, position</text>
+<path d="M 1080 390 L 1150 410" fill="none" stroke="#7e768f" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1116" y="390" text-anchor="start" fill="#a99cff" font-family="Consolas, 'Cascadia Mono', monospace" font-size="10.5" style="paint-order:stroke;stroke:#0b0b10;stroke-width:4px;stroke-linejoin:round">1:N</text>
+<path d="M 1080 520 L 1150 580" fill="none" stroke="#7e768f" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1114" y="540" text-anchor="start" fill="#a99cff" font-family="Consolas, 'Cascadia Mono', monospace" font-size="10.5" style="paint-order:stroke;stroke:#0b0b10;stroke-width:4px;stroke-linejoin:round">1:N</text>
+<path d="M 1080 600 L 1120 600 L 1120 940 L 1150 940" fill="none" stroke="#7e768f" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1130" y="760" text-anchor="start" fill="#a99cff" font-family="Consolas, 'Cascadia Mono', monospace" font-size="10.5" style="paint-order:stroke;stroke:#0b0b10;stroke-width:4px;stroke-linejoin:round">1:N</text>
+<path d="M 1335 680 L 1335 720" fill="none" stroke="#7e768f" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1350" y="703" text-anchor="start" fill="#a99cff" font-family="Consolas, 'Cascadia Mono', monospace" font-size="10.5" style="paint-order:stroke;stroke:#0b0b10;stroke-width:4px;stroke-linejoin:round">1:N</text>
+<path d="M 1760 280 L 1600 280 L 1600 980" fill="none" stroke="#7e768f" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 1600 410 L 1520 410" fill="none" stroke="#7e768f" stroke-width="1.5"/>
+<path d="M 1600 580 L 1520 580" fill="none" stroke="#7e768f" stroke-width="1.5"/>
+<path d="M 1600 960 L 1520 960" fill="none" stroke="#7e768f" stroke-width="1.5"/>
+<text x="1618" y="270" fill="#a99cff" font-family="Consolas, 'Cascadia Mono', monospace" font-size="10.5" style="paint-order:stroke;stroke:#0b0b10;stroke-width:4px">1:N</text>
+<path d="M 1880 350 L 1880 410" fill="none" stroke="#7e768f" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1895" y="386" text-anchor="start" fill="#a99cff" font-family="Consolas, 'Cascadia Mono', monospace" font-size="10.5" style="paint-order:stroke;stroke:#0b0b10;stroke-width:4px;stroke-linejoin:round">1:N</text>
+<path d="M 2120 250 L 2160 250 L 2160 665 L 2120 665" fill="none" stroke="#7e768f" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="2168" y="458" text-anchor="start" fill="#a99cff" font-family="Consolas, 'Cascadia Mono', monospace" font-size="10.5" style="paint-order:stroke;stroke:#0b0b10;stroke-width:4px;stroke-linejoin:round">1:N</text>
+<rect x="50" y="220" width="230" height="90" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="66" y="247" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Genre</text>
+<line x1="66" y1="258" x2="264" y2="258" stroke="#363241" stroke-width="1"/>
+<text x="66" y="276" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">id</text>
+<text x="66" y="294" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">name</text>
+<rect x="50" y="340" width="230" height="90" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="66" y="367" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Tag</text>
+<line x1="66" y1="378" x2="264" y2="378" stroke="#363241" stroke-width="1"/>
+<text x="66" y="396" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">id</text>
+<text x="66" y="414" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">name</text>
+<rect x="50" y="460" width="230" height="90" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="66" y="487" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Studio</text>
+<line x1="66" y1="498" x2="264" y2="498" stroke="#363241" stroke-width="1"/>
+<text x="66" y="516" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">id</text>
+<text x="66" y="534" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">name</text>
+<rect x="520" y="130" width="500" height="160" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="536" y="177" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Franchise</text>
+<line x1="536" y1="188" x2="1004" y2="188" stroke="#363241" stroke-width="1"/>
+<text x="536" y="206" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">id</text>
+<text x="536" y="224" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">slug</text>
+<text x="536" y="242" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">title</text>
+<text x="536" y="260" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">original</text>
+<text x="536" y="278" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">description</text>
+<text x="536" y="296" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">coverImageUrl</text>
+<rect x="500" y="320" width="580" height="260" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="516" y="347" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Title</text>
+<line x1="516" y1="358" x2="1064" y2="358" stroke="#363241" stroke-width="1"/>
+<text x="516" y="378" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">id</text>
+<text x="516" y="396" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">slug</text>
+<text x="516" y="414" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">kind</text>
+<text x="516" y="432" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">title</text>
+<text x="516" y="450" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">original</text>
+<text x="516" y="468" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">romaji</text>
+<text x="516" y="486" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">year</text>
+<text x="516" y="504" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">season</text>
+<text x="516" y="522" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">format</text>
+<text x="801" y="378" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">episodesCount</text>
+<text x="801" y="396" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">airingStatus</text>
+<text x="801" y="414" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">ageRating</text>
+<text x="801" y="432" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">source</text>
+<text x="801" y="450" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">publishStatus</text>
+<text x="801" y="468" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">exhibitStatus</text>
+<text x="801" y="486" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">catalogUpdatedAt</text>
+<text x="801" y="504" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">coverImageUrl</text>
+<text x="801" y="522" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">theme*</text>
+<rect x="190" y="680" width="330" height="210" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="206" y="707" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Author</text>
+<line x1="206" y1="718" x2="504" y2="718" stroke="#363241" stroke-width="1"/>
+<text x="206" y="736" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">id</text>
+<text x="206" y="754" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">slug</text>
+<text x="206" y="772" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">name</text>
+<text x="206" y="790" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">originalName</text>
+<text x="206" y="808" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">bio</text>
+<text x="206" y="826" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">birthDate</text>
+<text x="206" y="844" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">deathDate</text>
+<text x="206" y="862" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">imageUrl</text>
+<rect x="560" y="680" width="460" height="170" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="576" y="707" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Character</text>
+<line x1="576" y1="718" x2="1004" y2="718" stroke="#363241" stroke-width="1"/>
+<text x="576" y="736" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">id</text>
+<text x="576" y="754" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">slug</text>
+<text x="576" y="772" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">name</text>
+<text x="576" y="790" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">originalName</text>
+<text x="576" y="808" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">bio</text>
+<text x="576" y="826" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">imageUrl</text>
+<rect x="1150" y="300" width="370" height="210" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="1166" y="327" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">LibraryEntry</text>
+<line x1="1166" y1="338" x2="1504" y2="338" stroke="#363241" stroke-width="1"/>
+<text x="1166" y="356" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">id</text>
+<text x="1166" y="374" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">userId</text>
+<text x="1166" y="392" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">titleId</text>
+<text x="1166" y="410" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">status</text>
+<text x="1166" y="428" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">progress</text>
+<text x="1166" y="446" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">startedAt</text>
+<text x="1166" y="464" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">finishedAt</text>
+<text x="1166" y="482" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">createdAt</text>
+<text x="1166" y="500" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">updatedAt</text>
+<rect x="1150" y="520" width="370" height="160" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="1166" y="547" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Rating</text>
+<line x1="1166" y1="558" x2="1504" y2="558" stroke="#363241" stroke-width="1"/>
+<text x="1166" y="576" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">id</text>
+<text x="1166" y="594" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">userId</text>
+<text x="1166" y="612" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">titleId</text>
+<text x="1166" y="630" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">overall</text>
+<text x="1166" y="648" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">createdAt</text>
+<text x="1166" y="666" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">updatedAt</text>
+<rect x="1150" y="720" width="370" height="110" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="1166" y="747" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">RatingMetric</text>
+<line x1="1166" y1="758" x2="1504" y2="758" stroke="#363241" stroke-width="1"/>
+<text x="1166" y="776" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">id</text>
+<text x="1166" y="794" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">ratingId</text>
+<text x="1166" y="812" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">metric</text>
+<text x="1166" y="830" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">value</text>
+<rect x="1150" y="880" width="370" height="230" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="1166" y="907" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">UserAction</text>
+<line x1="1166" y1="918" x2="1504" y2="918" stroke="#363241" stroke-width="1"/>
+<text x="1166" y="936" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">id</text>
+<text x="1166" y="954" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">userId</text>
+<text x="1166" y="972" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">type</text>
+<text x="1166" y="990" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">titleId</text>
+<text x="1166" y="1008" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">fromStatus</text>
+<text x="1166" y="1026" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">toStatus</text>
+<text x="1166" y="1044" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">progress</text>
+<text x="1166" y="1062" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">ratingBefore</text>
+<text x="1166" y="1080" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">ratingAfter</text>
+<text x="1166" y="1098" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">createdAt</text>
+<rect x="1760" y="120" width="360" height="230" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="1776" y="147" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">User</text>
+<line x1="1776" y1="158" x2="2104" y2="158" stroke="#363241" stroke-width="1"/>
+<text x="1776" y="176" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">id</text>
+<text x="1776" y="194" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">displayName</text>
+<text x="1776" y="212" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">username</text>
+<text x="1776" y="230" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">avatarUrl</text>
+<text x="1776" y="248" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">bio</text>
+<text x="1776" y="266" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">profilePublic</text>
+<text x="1776" y="284" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">role</text>
+<text x="1776" y="302" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">createdAt</text>
+<rect x="1730" y="410" width="390" height="180" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="1746" y="437" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">AuthIdentity</text>
+<line x1="1746" y1="448" x2="2104" y2="448" stroke="#363241" stroke-width="1"/>
+<text x="1746" y="466" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">id</text>
+<text x="1746" y="484" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">userId</text>
+<text x="1746" y="502" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">provider</text>
+<text x="1746" y="520" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">subject</text>
+<text x="1746" y="538" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">email</text>
+<text x="1746" y="556" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">passwordHash</text>
+<text x="1746" y="574" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">emailVerifiedAt</text>
+<rect x="1730" y="600" width="390" height="150" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="1746" y="627" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Session</text>
+<line x1="1746" y1="638" x2="2104" y2="638" stroke="#363241" stroke-width="1"/>
+<text x="1746" y="656" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">id</text>
+<text x="1746" y="674" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">userId</text>
+<text x="1746" y="692" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">tokenHash</text>
+<text x="1746" y="710" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">expiresAt</text>
+<text x="1746" y="728" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">revokedAt</text>
+<text x="1746" y="746" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">createdAt</text>
+<text x="50" y="1200" fill="#8e879d" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11">Join-таблицы: TitleGenre, TitleTag, TitleStudio, TitleAuthor, TitleCharacter, TitleFranchise.</text>
+<text x="50" y="1222" fill="#8e879d" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11">Title.genre/tag/studio/character/author/franchise связаны many-to-many; AuthorRole, LibraryStatus, RatingMetricKind и остальные enum-поля не разворачиваются.</text>
+</svg>
