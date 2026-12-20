@@ -1,4 +1,5 @@
 import type { TitleSummary as Title } from "@/lib/api-types";
+import { formatTitleEpisodes } from "@/lib/episodes";
 import styles from "../CoverArt.module.scss";
 
 type CoverMetaProps = {
@@ -24,7 +25,7 @@ export function CoverFoot({ title, label }: CoverFootProps) {
   return (
     <div className={styles.coverFoot}>
       <span>{label}</span>
-      <span>{title.episodes}</span>
+      <span>{formatTitleEpisodes(title)}</span>
     </div>
   );
 }

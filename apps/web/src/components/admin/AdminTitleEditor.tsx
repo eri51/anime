@@ -64,8 +64,8 @@ type TitleFormState = {
   year: string;
   season: "" | "WINTER" | "SPRING" | "SUMMER" | "FALL";
   format: "TV_SERIES" | "MOVIE" | "MANGA";
-  episodes: string;
   episodesCount: string;
+  releasedEpisodesCount: string;
   airingStatus: "RELEASED" | "ONGOING" | "ANNOUNCED";
   ageRating: "G" | "PG" | "PG13" | "R" | "R18";
   source: "ORIGINAL" | "MANGA" | "LIGHT_NOVEL" | "VISUAL_NOVEL" | "NOVEL";
@@ -158,8 +158,8 @@ function createEmptyForm(): TitleFormState {
     year: String(new Date().getFullYear()),
     season: "",
     format: "TV_SERIES",
-    episodes: "",
     episodesCount: "0",
+    releasedEpisodesCount: "",
     airingStatus: "RELEASED",
     ageRating: "PG13",
     source: "ORIGINAL",
@@ -187,8 +187,11 @@ function formFromTitle(title: AdminTitle): TitleFormState {
     year: String(title.year),
     season: title.season ?? "",
     format: title.format,
-    episodes: title.episodes,
     episodesCount: String(title.episodesCount),
+    releasedEpisodesCount:
+      title.releasedEpisodesCount === null
+        ? ""
+        : String(title.releasedEpisodesCount),
     airingStatus: title.airingStatus,
     ageRating: title.ageRating,
     source: title.source,
@@ -233,8 +236,11 @@ function buildPayload(form: TitleFormState): CreateAdminTitleInput {
     year: Number(form.year),
     season: form.season === "" ? null : form.season,
     format: form.format,
-    episodes: form.episodes.trim(),
     episodesCount: Number(form.episodesCount),
+    releasedEpisodesCount:
+      form.releasedEpisodesCount.trim() === ""
+        ? null
+        : Number(form.releasedEpisodesCount),
     airingStatus: form.airingStatus,
     ageRating: form.ageRating,
     source: form.source,
@@ -776,28 +782,30 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                 />
 
                 <label className={styles.field}>
-                  <span className={styles.label}>Эпизоды (подпись)</span>
-                  <input
-                    className={styles.input}
-                    required
-                    value={form.episodes}
-                    placeholder="12 эпизодов"
-                    onChange={(event) =>
-                      setField("episodes", event.target.value)
-                    }
-                  />
-                </label>
-
-                <label className={styles.field}>
-                  <span className={styles.label}>Эпизодов / глав</span>
+                  <span className={styles.label}>Всего эпизодов / глав</span>
                   <input
                     className={styles.input}
                     type="number"
                     required
                     min={0}
                     value={form.episodesCount}
+                    placeholder="0 — неизвестно"
                     onChange={(event) =>
                       setField("episodesCount", event.target.value)
+                    }
+                  />
+                </label>
+
+                <label className={styles.field}>
+                  <span className={styles.label}>Вышло эпизодов / глав</span>
+                  <input
+                    className={styles.input}
+                    type="number"
+                    min={0}
+                    value={form.releasedEpisodesCount}
+                    placeholder="Для онгоингов"
+                    onChange={(event) =>
+                      setField("releasedEpisodesCount", event.target.value)
                     }
                   />
                 </label>

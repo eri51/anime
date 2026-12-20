@@ -67,8 +67,8 @@ type SeedTitle = {
   year: number;
   season: "WINTER" | "SPRING" | "SUMMER" | "FALL" | null;
   format: "TV_SERIES" | "MOVIE" | "MANGA";
-  episodes: string;
   episodesCount: number;
+  releasedEpisodesCount?: number | null;
   airingStatus: "RELEASED" | "ONGOING" | "ANNOUNCED";
   ageRating: "G" | "PG" | "PG13" | "R" | "R18";
   source: "ORIGINAL" | "MANGA" | "LIGHT_NOVEL" | "VISUAL_NOVEL" | "NOVEL";
@@ -102,8 +102,8 @@ function titleInput(title: SeedTitle) {
     year: title.year,
     season: title.season,
     format: title.format,
-    episodes: title.episodes,
     episodesCount: title.episodesCount,
+    releasedEpisodesCount: title.releasedEpisodesCount ?? null,
     airingStatus: title.airingStatus,
     ageRating: title.ageRating,
     source: title.source,

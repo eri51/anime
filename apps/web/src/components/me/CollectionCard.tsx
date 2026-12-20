@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { CoverArt } from "@/components/media/CoverArt";
 import type { LibraryEntry } from "@/lib/api-types";
+import { formatTitleEpisodes } from "@/lib/episodes";
 import { cx } from "@/lib/cx";
 import type { DisplayMode } from "@/lib/display-mode";
 import {
@@ -40,8 +41,8 @@ export function CollectionCard({
       ? null
       : title.episodesCount > 0
         ? `${entry.progress} / ${title.episodesCount} ${libraryProgressUnit(title.kind)}`
-        : `${entry.progress} ${libraryProgressUnit(title.kind)}`;
-  const episodesLabel = progress ?? title.episodes;
+        : `${entry.progress} / ?`;
+  const episodesLabel = progress ?? formatTitleEpisodes(title);
 
   if (variant === "list") {
     return (

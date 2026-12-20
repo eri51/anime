@@ -46,11 +46,17 @@ export class TitleDto {
   @ApiProperty({ enum: TitleFormat, example: "TV_SERIES" })
   format!: TitleFormat;
 
-  @ApiProperty({ example: "26 эпизодов" })
-  episodes!: string;
-
   @ApiProperty({ example: 26 })
   episodesCount!: number;
+
+  @ApiProperty({
+    type: Number,
+    nullable: true,
+    example: 5,
+    description:
+      "Число уже вышедших эпизодов или глав; null для завершённых тайтлов",
+  })
+  releasedEpisodesCount!: number | null;
 
   @ApiProperty({ enum: AiringStatus, example: "RELEASED" })
   airingStatus!: AiringStatus;

@@ -15,6 +15,7 @@ import {
   formatMediaKind,
   groupFranchiseParts,
 } from "@/lib/entities";
+import { formatTitleEpisodes } from "@/lib/episodes";
 import {
   formatDate,
   formatScore,
@@ -137,8 +138,8 @@ export function TitlePageView({ title }: TitlePageViewProps) {
                   <dd>{seasonLabel}</dd>
                 </div>
                 <div className={styles.fact}>
-                  <dt>Эпизоды</dt>
-                  <dd>{title.episodes}</dd>
+                  <dt>{title.kind === "MANGA" ? "Главы" : "Эпизоды"}</dt>
+                  <dd>{formatTitleEpisodes(title)}</dd>
                 </div>
                 <div className={styles.fact}>
                   <dt>Статус</dt>

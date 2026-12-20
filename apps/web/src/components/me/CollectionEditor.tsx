@@ -312,9 +312,9 @@ export function CollectionEditor({
                   }}
                   disabled={busy || completed}
                 />
-                {title.episodesCount > 0 ? (
-                  <small>/ {title.episodesCount}</small>
-                ) : null}
+                <small>
+                  / {title.episodesCount > 0 ? title.episodesCount : "?"}
+                </small>
                 <small>{libraryProgressUnit(title.kind)}</small>
               </div>
 

@@ -71,14 +71,15 @@
 <text x="516" y="504" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">season</text>
 <text x="516" y="522" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">format</text>
 <text x="801" y="378" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">episodesCount</text>
-<text x="801" y="396" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">airingStatus</text>
-<text x="801" y="414" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">ageRating</text>
-<text x="801" y="432" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">source</text>
-<text x="801" y="450" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">publishStatus</text>
-<text x="801" y="468" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">exhibitStatus</text>
-<text x="801" y="486" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">catalogUpdatedAt</text>
-<text x="801" y="504" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">coverImageUrl</text>
-<text x="801" y="522" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">theme*</text>
+<text x="801" y="396" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">releasedEpisodesCount</text>
+<text x="801" y="414" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">airingStatus</text>
+<text x="801" y="432" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">ageRating</text>
+<text x="801" y="450" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">source</text>
+<text x="801" y="468" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">publishStatus</text>
+<text x="801" y="486" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">exhibitStatus</text>
+<text x="801" y="504" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">catalogUpdatedAt</text>
+<text x="801" y="522" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">coverImageUrl</text>
+<text x="801" y="540" fill="#c7c2d4" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5">theme*</text>
 <rect x="190" y="680" width="330" height="210" fill="#14131b" stroke="#363241" rx="4"/>
 <text x="206" y="707" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Author</text>
 <line x1="206" y1="718" x2="504" y2="718" stroke="#363241" stroke-width="1"/>

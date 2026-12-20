@@ -202,16 +202,22 @@ export class CreateAdminTitleDto {
   @IsEnum(TitleFormat)
   format!: TitleFormat;
 
-  @ApiProperty({ example: "12 эпизодов" })
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(120)
-  episodes!: string;
-
   @ApiProperty({ minimum: 0, example: 12 })
   @IsInt()
   @Min(0)
   episodesCount!: number;
+
+  @ApiPropertyOptional({
+    type: Number,
+    nullable: true,
+    minimum: 0,
+    example: 5,
+    description: "Сколько эпизодов или глав уже вышло",
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  releasedEpisodesCount?: number | null;
 
   @ApiPropertyOptional({
     enum: AiringStatus,

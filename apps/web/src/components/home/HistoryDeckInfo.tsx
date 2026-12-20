@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import type { LibraryEntry } from "@/lib/api-types";
 import { cx } from "@/lib/cx";
+import { formatTitleEpisodes } from "@/lib/episodes";
 import {
   formatDate,
   formatTitleFormat,
@@ -44,6 +45,7 @@ export function HistoryDeckInfo({
         ? 100
         : 0;
   const progressValue = progress === null ? "—" : String(progress);
+  const totalLabel = episodesCount > 0 ? String(episodesCount) : "?";
   const statusActive =
     entry.status === "IN_PROGRESS" || entry.status === "COMPLETED";
 
@@ -76,11 +78,11 @@ export function HistoryDeckInfo({
 
           <div
             className={styles.progress}
-            aria-label={`Прогресс: ${progressValue} из ${episodesCount}`}
+            aria-label={`Прогресс: ${progressValue} из ${totalLabel}`}
           >
             <span className={styles.progressValue}>{progressValue}</span>
-            {episodesCount > 0 ? (
-              <span className={styles.progressDenom}>/ {episodesCount}</span>
+            {episodesCount > 0 || progress !== null ? (
+              <span className={styles.progressDenom}>/ {totalLabel}</span>
             ) : null}
             <span className={styles.progressLabel}>
               {libraryProgressUnit(title.kind)}
@@ -117,7 +119,7 @@ export function HistoryDeckInfo({
               <span aria-hidden="true">↗</span>
             </Link>
             <span className={styles.infoFormat}>
-              {formatTitleFormat(title.format)} · {title.episodes}
+              {formatTitleFormat(title.format)} · {formatTitleEpisodes(title)}
             </span>
           </div>
         </motion.div>

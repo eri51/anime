@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 
 import type { TitleDetail as Title } from "@/lib/api-types";
+import { formatTitleEpisodes } from "@/lib/episodes";
 import { formatScore, formatTitleFormat, padNumber } from "@/lib/format";
 import { EASE_OUT } from "@/lib/motion";
 import styles from "./eva.module.scss";
@@ -53,7 +54,7 @@ export function EvaHero({ title, exhibitIndex }: EvaHeroProps) {
             <span>Экспонат {padNumber(exhibitIndex)}</span>
             <span>{title.year}</span>
             <span>{formatTitleFormat(title.format)}</span>
-            <span>{title.episodes}</span>
+            <span>{formatTitleEpisodes(title)}</span>
           </motion.div>
 
           <a href="#personal-panel" className={styles.heroScroll}>
@@ -119,7 +120,7 @@ export function EvaHero({ title, exhibitIndex }: EvaHeroProps) {
             </div>
             <div>
               <dt>Эпизоды</dt>
-              <dd>{title.episodes.replace(" эпизодов", "")}</dd>
+              <dd>{title.episodesCount > 0 ? title.episodesCount : "?"}</dd>
             </div>
           </motion.dl>
         </div>

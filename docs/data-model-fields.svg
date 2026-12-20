@@ -27,10 +27,10 @@
 <text x="290" y="360" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">сезон выхода</text>
 <text x="56" y="382" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">format</text>
 <text x="290" y="382" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">сериал, фильм или манга</text>
-<text x="56" y="404" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">episodes</text>
-<text x="290" y="404" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">подпись «26 эпизодов»</text>
-<text x="56" y="426" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">episodesCount</text>
-<text x="290" y="426" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">число для прогресса</text>
+<text x="56" y="404" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">episodesCount</text>
+<text x="290" y="404" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">итоговое число; 0 — неизвестно</text>
+<text x="56" y="426" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">releasedEpisodesCount</text>
+<text x="290" y="426" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">уже вышло; null — не указано</text>
 <text x="56" y="448" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">airingStatus</text>
 <text x="290" y="448" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">вышел / выходит / анонсирован</text>
 <text x="56" y="470" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">ageRating</text>

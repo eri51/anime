@@ -2440,13 +2440,15 @@
             ],
             "example": "TV_SERIES"
           },
-          "episodes": {
-            "type": "string",
-            "example": "26 эпизодов"
-          },
           "episodesCount": {
             "type": "number",
             "example": 26
+          },
+          "releasedEpisodesCount": {
+            "type": "number",
+            "nullable": true,
+            "example": 5,
+            "description": "Число уже вышедших эпизодов или глав; null для завершённых тайтлов"
           },
           "airingStatus": {
             "type": "string",
@@ -2550,8 +2552,8 @@
           "year",
           "season",
           "format",
-          "episodes",
           "episodesCount",
+          "releasedEpisodesCount",
           "airingStatus",
           "ageRating",
           "source",
@@ -2873,13 +2875,15 @@
             ],
             "example": "TV_SERIES"
           },
-          "episodes": {
-            "type": "string",
-            "example": "26 эпизодов"
-          },
           "episodesCount": {
             "type": "number",
             "example": 26
+          },
+          "releasedEpisodesCount": {
+            "type": "number",
+            "nullable": true,
+            "example": 5,
+            "description": "Число уже вышедших эпизодов или глав; null для завершённых тайтлов"
           },
           "airingStatus": {
             "type": "string",
@@ -3001,8 +3005,8 @@
           "year",
           "season",
           "format",
-          "episodes",
           "episodesCount",
+          "releasedEpisodesCount",
           "airingStatus",
           "ageRating",
           "source",
@@ -4055,13 +4059,15 @@
             ],
             "example": "TV_SERIES"
           },
-          "episodes": {
-            "type": "string",
-            "example": "26 эпизодов"
-          },
           "episodesCount": {
             "type": "number",
             "example": 26
+          },
+          "releasedEpisodesCount": {
+            "type": "number",
+            "nullable": true,
+            "example": 5,
+            "description": "Число уже вышедших эпизодов или глав; null для завершённых тайтлов"
           },
           "airingStatus": {
             "type": "string",
@@ -4200,8 +4206,8 @@
           "year",
           "season",
           "format",
-          "episodes",
           "episodesCount",
+          "releasedEpisodesCount",
           "airingStatus",
           "ageRating",
           "source",
@@ -4412,14 +4418,17 @@
             ],
             "example": "TV_SERIES"
           },
-          "episodes": {
-            "type": "string",
-            "example": "12 эпизодов"
-          },
           "episodesCount": {
             "type": "number",
             "minimum": 0,
             "example": 12
+          },
+          "releasedEpisodesCount": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0,
+            "example": 5,
+            "description": "Сколько эпизодов или глав уже вышло"
           },
           "airingStatus": {
             "type": "string",
@@ -4535,7 +4544,6 @@
           "romaji",
           "year",
           "format",
-          "episodes",
           "episodesCount",
           "logline",
           "theme"
@@ -4594,14 +4602,17 @@
             ],
             "example": "TV_SERIES"
           },
-          "episodes": {
-            "type": "string",
-            "example": "12 эпизодов"
-          },
           "episodesCount": {
             "type": "number",
             "minimum": 0,
             "example": 12
+          },
+          "releasedEpisodesCount": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0,
+            "example": 5,
+            "description": "Сколько эпизодов или глав уже вышло"
           },
           "airingStatus": {
             "type": "string",

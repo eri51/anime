@@ -9,7 +9,6 @@
       "romaji": "Shinsei Evangelion",
       "year": 1995,
       "format": "TV_SERIES",
-      "episodes": "26 эпизодов",
       "logline": "История о пилотах, ангелах и о том, как трудно подпустить кого-то ближе, чем на расстояние AT-поля.",
       "tags": [
         "апокалипсис",
@@ -101,7 +100,8 @@
           "slug": "hideaki-anno",
           "role": "DIRECTOR"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "frieren",
@@ -112,7 +112,6 @@
       "romaji": "Sousou no Frieren",
       "year": 2023,
       "format": "TV_SERIES",
-      "episodes": "28 эпизодов",
       "logline": "Эльфийка, для которой век — короткая прогулка, учится помнить людей, успевших стать её семьёй.",
       "tags": [
         "путешествие",
@@ -183,7 +182,8 @@
           "slug": "tsukasa-abe",
           "role": "ORIGINAL_CREATOR"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "steins-gate",
@@ -194,7 +194,6 @@
       "romaji": "Steins;Gate",
       "year": 2011,
       "format": "TV_SERIES",
-      "episodes": "24 эпизода",
       "logline": "Микроволновка, которая шлёт письма в прошлое, и цена, которую платит каждый, кто пытается всё исправить.",
       "tags": [
         "визуальная новелла",
@@ -230,7 +229,8 @@
           "slug": "chiyomaru-shikura",
           "role": "ORIGINAL_CREATOR"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "attack-on-titan",
@@ -241,7 +241,6 @@
       "romaji": "Shingeki no Kyojin",
       "year": 2013,
       "format": "TV_SERIES",
-      "episodes": "89 эпизодов",
       "logline": "Стена, которую строили, чтобы не думать о том, что происходит по ту сторону.",
       "tags": [
         "политика",
@@ -282,7 +281,8 @@
           "slug": "hajime-isayama",
           "role": "ARTIST"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "cowboy-bebop",
@@ -293,7 +293,6 @@
       "romaji": "Cowboy Bebop",
       "year": 1998,
       "format": "TV_SERIES",
-      "episodes": "26 эпизодов",
       "logline": "Команда охотников за головами, у которой нет дома, но есть джаз и привычка уходить.",
       "tags": [
         "космо-вестерн",
@@ -330,7 +329,8 @@
           "slug": "shinichiro-watanabe",
           "role": "DIRECTOR"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "monster",
@@ -341,7 +341,6 @@
       "romaji": "Monster",
       "year": 2004,
       "format": "TV_SERIES",
-      "episodes": "74 эпизода",
       "logline": "Врач спас ребёнка, который не должен был выжить, — и теперь ищет его по всей Европе.",
       "tags": [
         "криминал",
@@ -382,7 +381,8 @@
           "slug": "naoki-urasawa",
           "role": "ARTIST"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "fullmetal-alchemist-brotherhood",
@@ -394,7 +394,6 @@
       "romaji": "Hagane no Renkinjutsushi: Fullmetal Alchemist",
       "year": 2009,
       "format": "TV_SERIES",
-      "episodes": "64 эпизода",
       "logline": "Два брата ищут философский камень, чтобы вернуть тела, — и узнают, что у любой алхимии есть цена.",
       "tags": [
         "алхимия",
@@ -435,7 +434,8 @@
           "slug": "hiromu-arakawa",
           "role": "ARTIST"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "death-note",
@@ -447,7 +447,6 @@
       "romaji": "Death Note",
       "year": 2006,
       "format": "TV_SERIES",
-      "episodes": "37 эпизодов",
       "logline": "Школьник находит тетрадь, которая убивает любого, чьё имя в неё вписано, — и вступает в игру с лучшим детективом мира.",
       "tags": [
         "криминал",
@@ -487,7 +486,8 @@
           "slug": "takeshi-obata",
           "role": "ARTIST"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "one-piece",
@@ -499,7 +499,6 @@
       "romaji": "One Piece",
       "year": 1999,
       "format": "TV_SERIES",
-      "episodes": "более 1000 эпизодов",
       "logline": "Пират Луффи собирает команду в поисках легендарного сокровища и проверяет на прочность мечту стать королём пиратов.",
       "tags": [
         "пираты",
@@ -528,7 +527,7 @@
       "airingStatus": "ONGOING",
       "ageRating": "PG13",
       "source": "MANGA",
-      "episodesCount": 1000,
+      "episodesCount": 0,
       "kind": "ANIME",
       "catalogUpdatedAt": "2026-12-16",
       "authors": [
@@ -540,7 +539,8 @@
           "slug": "eiichiro-oda",
           "role": "ARTIST"
         }
-      ]
+      ],
+      "releasedEpisodesCount": 1000
     },
     {
       "slug": "naruto",
@@ -552,7 +552,6 @@
       "romaji": "Naruto",
       "year": 2002,
       "format": "TV_SERIES",
-      "episodes": "220 эпизодов",
       "logline": "Изгой из деревни ниндзя мечтает о признании и идёт к нему через испытания, дружбу и очень громкие обещания.",
       "tags": [
         "ниндзя",
@@ -591,7 +590,8 @@
           "slug": "masashi-kishimoto",
           "role": "ARTIST"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "hunter-x-hunter",
@@ -603,7 +603,6 @@
       "romaji": "Hunter x Hunter",
       "year": 2011,
       "format": "TV_SERIES",
-      "episodes": "148 эпизодов",
       "logline": "Гон ищет отца в опасном мире охотников, где каждое испытание проверяет не только силу, но и характер.",
       "tags": [
         "охотники",
@@ -643,7 +642,8 @@
           "slug": "yoshihiro-togashi",
           "role": "ARTIST"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "demon-slayer",
@@ -655,7 +655,6 @@
       "romaji": "Kimetsu no Yaiba",
       "year": 2019,
       "format": "TV_SERIES",
-      "episodes": "более 60 эпизодов",
       "logline": "Тандзиро идёт по следу демона, уничтожившего его семью, и пытается вернуть сестре человеческий облик.",
       "tags": [
         "демоны",
@@ -684,7 +683,7 @@
       "airingStatus": "ONGOING",
       "ageRating": "R",
       "source": "MANGA",
-      "episodesCount": 63,
+      "episodesCount": 0,
       "kind": "ANIME",
       "catalogUpdatedAt": "2026-12-03",
       "authors": [
@@ -696,7 +695,8 @@
           "slug": "koyoharu-gotoge",
           "role": "ARTIST"
         }
-      ]
+      ],
+      "releasedEpisodesCount": 63
     },
     {
       "slug": "jujutsu-kaisen",
@@ -708,7 +708,6 @@
       "romaji": "Jujutsu Kaisen",
       "year": 2020,
       "format": "TV_SERIES",
-      "episodes": "47 эпизодов",
       "logline": "Студент-оккультист попадает в мир проклятий и начинает охоту на существ, рождённых человеческими страхами.",
       "tags": [
         "проклятия",
@@ -749,7 +748,8 @@
           "slug": "gege-akutami",
           "role": "ARTIST"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "my-hero-academia",
@@ -761,7 +761,6 @@
       "romaji": "Boku no Hero Academia",
       "year": 2016,
       "format": "TV_SERIES",
-      "episodes": "более 150 эпизодов",
       "logline": "В мире, где почти у всех есть суперспособности, мальчик без причуды поступает в академию героев и учится быть полезным.",
       "tags": [
         "школа",
@@ -801,7 +800,8 @@
           "slug": "kohei-horikoshi",
           "role": "ARTIST"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "chainsaw-man",
@@ -813,7 +813,6 @@
       "romaji": "Chainsaw Man",
       "year": 2022,
       "format": "TV_SERIES",
-      "episodes": "12 эпизодов",
       "logline": "Дэндзи идёт в охотники за демонами ради простой мечты: есть, спать и жить обычной жизнью. Но у его пилы свой план.",
       "tags": [
         "демоны",
@@ -852,7 +851,8 @@
           "slug": "tatsuki-fujimoto",
           "role": "ARTIST"
         }
-      ]
+      ],
+      "releasedEpisodesCount": 12
     },
     {
       "slug": "spy-x-family",
@@ -864,7 +864,6 @@
       "romaji": "Spy x Family",
       "year": 2022,
       "format": "TV_SERIES",
-      "episodes": "более 30 эпизодов",
       "logline": "Шпион, убийца и девочка с телепатией изображают семью, не зная, что каждый скрывает правду, — и постепенно начинают ею дорожить.",
       "tags": [
         "шпионаж",
@@ -893,7 +892,7 @@
       "airingStatus": "ONGOING",
       "ageRating": "PG13",
       "source": "MANGA",
-      "episodesCount": 37,
+      "episodesCount": 0,
       "kind": "ANIME",
       "catalogUpdatedAt": "2026-12-10",
       "authors": [
@@ -905,7 +904,8 @@
           "slug": "tatsuya-endo",
           "role": "ARTIST"
         }
-      ]
+      ],
+      "releasedEpisodesCount": 37
     },
     {
       "slug": "code-geass",
@@ -917,7 +917,6 @@
       "romaji": "Code Geass: Hangyaku no Lelouch",
       "year": 2006,
       "format": "TV_SERIES",
-      "episodes": "50 эпизодов",
       "logline": "Принц в изгнании получает силу подчинять волю и объявляет войну империи, которая лишила его всего.",
       "tags": [
         "политика",
@@ -957,7 +956,8 @@
           "slug": "ichiro-ohkouchi",
           "role": "ORIGINAL_CREATOR"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "psycho-pass",
@@ -969,7 +969,6 @@
       "romaji": "Psycho-Pass",
       "year": 2012,
       "format": "TV_SERIES",
-      "episodes": "22 эпизода",
       "logline": "В городе, где преступность вычисляют по уровню психического давления, детектив ищет разлом между справедливостью и системой.",
       "tags": [
         "антиутопия",
@@ -1005,7 +1004,8 @@
           "slug": "gen-urobuchi",
           "role": "SCREENWRITER"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "fate-zero",
@@ -1017,7 +1017,6 @@
       "romaji": "Fate/Zero",
       "year": 2011,
       "format": "TV_SERIES",
-      "episodes": "25 эпизодов",
       "logline": "Семь магов и семь слуг вступают в войну за Святой Грааль, где победа оказывается не просто наградой, а испытанием.",
       "tags": [
         "магия",
@@ -1047,7 +1046,8 @@
       "source": "LIGHT_NOVEL",
       "episodesCount": 25,
       "kind": "ANIME",
-      "catalogUpdatedAt": "2026-11-12"
+      "catalogUpdatedAt": "2026-11-12",
+      "releasedEpisodesCount": null
     },
     {
       "slug": "mob-psycho-100",
@@ -1059,7 +1059,6 @@
       "romaji": "Mob Psycho 100",
       "year": 2016,
       "format": "TV_SERIES",
-      "episodes": "37 эпизодов",
       "logline": "Мальчик с огромной психической силой работает помощником экзорциста и постепенно учится жить среди обычных людей.",
       "tags": [
         "школа",
@@ -1100,7 +1099,8 @@
           "slug": "yusuke-murata",
           "role": "ARTIST"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "vinland-saga",
@@ -1112,7 +1112,6 @@
       "romaji": "Vinland Saga",
       "year": 2019,
       "format": "TV_SERIES",
-      "episodes": "48 эпизодов",
       "logline": "Викинг Торфинн ищет землю без войн, но путь к ней лежит через месть, насилие и разочарование.",
       "tags": [
         "викинги",
@@ -1153,7 +1152,8 @@
           "slug": "makoto-yukimura",
           "role": "ARTIST"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "made-in-abyss",
@@ -1165,7 +1165,6 @@
       "romaji": "Meido in Abisu",
       "year": 2017,
       "format": "TV_SERIES",
-      "episodes": "25 эпизодов",
       "logline": "Девочка Рико спускается в гигантскую Бездну в поисках матери, и каждый шаг вниз даётся дороже предыдущего.",
       "tags": [
         "бездна",
@@ -1206,7 +1205,8 @@
           "slug": "akihito-tsukushi",
           "role": "ARTIST"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "dragon-ball-z",
@@ -1218,7 +1218,6 @@
       "romaji": "Dragon Ball Z",
       "year": 1989,
       "format": "TV_SERIES",
-      "episodes": "291 эпизод",
       "logline": "Гоку и его друзья защищают Землю от новых врагов и ищут предел собственных сил.",
       "tags": [
         "космос",
@@ -1259,7 +1258,8 @@
           "slug": "akira-toriyama",
           "role": "ARTIST"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "berserk",
@@ -1271,7 +1271,6 @@
       "romaji": "Beruseruku",
       "year": 1997,
       "format": "TV_SERIES",
-      "episodes": "25 эпизодов",
       "logline": "Воитель Гатс идёт против судьбы, пытаясь сохранить себя в мире, где мечты стоят чужой крови.",
       "tags": [
         "меч",
@@ -1312,7 +1311,8 @@
           "slug": "kentaro-miura",
           "role": "ARTIST"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "your-name",
@@ -1324,7 +1324,6 @@
       "romaji": "Kimi no Na wa.",
       "year": 2016,
       "format": "MOVIE",
-      "episodes": "1 фильм",
       "logline": "Городской школьник и девушка из провинции начинают меняться телами и искать друг друга сквозь время.",
       "tags": [
         "время",
@@ -1368,7 +1367,8 @@
           "slug": "makoto-shinkai",
           "role": "ORIGINAL_CREATOR"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "spirited-away",
@@ -1380,7 +1380,6 @@
       "romaji": "Sen to Chihiro no Kamikakushi",
       "year": 2001,
       "format": "MOVIE",
-      "episodes": "1 фильм",
       "logline": "Десятилетняя Тихиро попадает в мир духов, где должна работать в волшебной купальне, чтобы спасти родителей.",
       "tags": [
         "духи",
@@ -1424,7 +1423,8 @@
           "slug": "hayao-miyazaki",
           "role": "ORIGINAL_CREATOR"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "evangelion-manga",
@@ -1435,7 +1435,6 @@
       "romaji": "Shinsei Evangelion",
       "year": 1994,
       "format": "MANGA",
-      "episodes": "112 глав",
       "logline": "Манга-адаптация «Евангелиона»: история тех же пилотов и ангелов в рисунке Ёсиюки Садамото.",
       "tags": [
         "апокалипсис",
@@ -1527,7 +1526,8 @@
           "slug": "yoshiyuki-sadamoto",
           "role": "ARTIST"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     },
     {
       "slug": "frieren-manga",
@@ -1538,7 +1538,6 @@
       "romaji": "Sousou no Frieren",
       "year": 2020,
       "format": "MANGA",
-      "episodes": "140 глав",
       "logline": "Манга о путешествии эльфийки Фрирен: та же история, но в оригинальном рисунке Цукаса Абэ.",
       "tags": [
         "путешествие",
@@ -1609,7 +1608,8 @@
           "slug": "tsukasa-abe",
           "role": "ARTIST"
         }
-      ]
+      ],
+      "releasedEpisodesCount": null
     }
   ],
   "authors": [

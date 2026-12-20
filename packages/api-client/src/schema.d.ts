@@ -791,10 +791,13 @@ export interface components {
              * @enum {string}
              */
             format: "TV_SERIES" | "MOVIE" | "MANGA";
-            /** @example 26 эпизодов */
-            episodes: string;
             /** @example 26 */
             episodesCount: number;
+            /**
+             * @description Число уже вышедших эпизодов или глав; null для завершённых тайтлов
+             * @example 5
+             */
+            releasedEpisodesCount: number | null;
             /**
              * @example RELEASED
              * @enum {string}
@@ -975,10 +978,13 @@ export interface components {
              * @enum {string}
              */
             format: "TV_SERIES" | "MOVIE" | "MANGA";
-            /** @example 26 эпизодов */
-            episodes: string;
             /** @example 26 */
             episodesCount: number;
+            /**
+             * @description Число уже вышедших эпизодов или глав; null для завершённых тайтлов
+             * @example 5
+             */
+            releasedEpisodesCount: number | null;
             /**
              * @example RELEASED
              * @enum {string}
@@ -1437,10 +1443,13 @@ export interface components {
              * @enum {string}
              */
             format: "TV_SERIES" | "MOVIE" | "MANGA";
-            /** @example 26 эпизодов */
-            episodes: string;
             /** @example 26 */
             episodesCount: number;
+            /**
+             * @description Число уже вышедших эпизодов или глав; null для завершённых тайтлов
+             * @example 5
+             */
+            releasedEpisodesCount: number | null;
             /**
              * @example RELEASED
              * @enum {string}
@@ -1593,10 +1602,13 @@ export interface components {
              * @enum {string}
              */
             format: "TV_SERIES" | "MOVIE" | "MANGA";
-            /** @example 12 эпизодов */
-            episodes: string;
             /** @example 12 */
             episodesCount: number;
+            /**
+             * @description Сколько эпизодов или глав уже вышло
+             * @example 5
+             */
+            releasedEpisodesCount?: number | null;
             /**
              * @default RELEASED
              * @enum {string}
@@ -1676,10 +1688,13 @@ export interface components {
              * @enum {string}
              */
             format?: "TV_SERIES" | "MOVIE" | "MANGA";
-            /** @example 12 эпизодов */
-            episodes?: string;
             /** @example 12 */
             episodesCount?: number;
+            /**
+             * @description Сколько эпизодов или глав уже вышло
+             * @example 5
+             */
+            releasedEpisodesCount?: number | null;
             /**
              * @default RELEASED
              * @enum {string}

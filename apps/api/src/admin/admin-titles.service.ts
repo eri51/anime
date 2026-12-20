@@ -280,8 +280,8 @@ export class AdminTitlesService {
       year: dto.year,
       season: dto.season ?? null,
       format: dto.format,
-      episodes: dto.episodes,
       episodesCount: dto.episodesCount,
+      releasedEpisodesCount: dto.releasedEpisodesCount ?? null,
       airingStatus: dto.airingStatus ?? AiringStatus.RELEASED,
       ageRating: dto.ageRating ?? AgeRating.PG13,
       source: dto.source ?? SourceType.ORIGINAL,
@@ -314,9 +314,11 @@ export class AdminTitlesService {
     if (dto.year !== undefined) data.year = dto.year;
     if (dto.season !== undefined) data.season = dto.season;
     if (dto.format !== undefined) data.format = dto.format;
-    if (dto.episodes !== undefined) data.episodes = dto.episodes;
     if (dto.episodesCount !== undefined) {
       data.episodesCount = dto.episodesCount;
+    }
+    if (dto.releasedEpisodesCount !== undefined) {
+      data.releasedEpisodesCount = dto.releasedEpisodesCount;
     }
     if (dto.airingStatus !== undefined) data.airingStatus = dto.airingStatus;
     if (dto.ageRating !== undefined) data.ageRating = dto.ageRating;

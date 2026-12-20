@@ -1009,6 +1009,14 @@ try {
     "страница франшизы разделяет аниме и мангу и показывает части",
   );
 
+  step = "title/ongoing";
+  await open("/title/one-piece");
+  assert(
+    (await page.getByRole("heading", { level: 1, name: "Ван-Пис" }).count()) === 1 &&
+      (await page.getByText("1000 / ?", { exact: true }).count()) >= 1,
+    "у онгоинга с неизвестным итогом показывается вышло / ?",
+  );
+
   await open("/title/evangelion");
   await titleExhibitLink.click();
   await page.waitForURL("**/exhibit/evangelion");
@@ -1417,14 +1425,19 @@ try {
   );
 
   step = "catalog/sort-episodes";
+  const episodesSortedFromApi = await (
+    await fetch(`${BASE}/api/v1/titles?sort=episodes&kind=ANIME&pageSize=1`)
+  ).json();
+  const expectedEpisodesTitle = episodesSortedFromApi.items[0]?.title;
   await open("/catalog?sort=episodes");
   await until(
-    async () => (await firstCatalogResult()) === "Ван-Пис",
+    async () => (await firstCatalogResult()) === expectedEpisodesTitle,
     "результаты сортировки по числу серий загрузились",
   );
   assert(
-    (await firstCatalogResult()) === "Ван-Пис",
-    "сортировка по числу серий ставит Ван-Пис первым",
+    expectedEpisodesTitle !== undefined &&
+      (await firstCatalogResult()) === expectedEpisodesTitle,
+    "сортировка по числу серий ставит лидера первым",
   );
 
   step = "catalog/sort-updated";

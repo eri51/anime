@@ -188,7 +188,7 @@ export function CollectionProgressEditor({
           onKeyDown={handleKeyDown}
         />
         <span className={styles.progressTotal}>
-          / {maxProgress === null ? "—" : maxProgress}
+          / {maxProgress === null ? "?" : maxProgress}
         </span>
         <button
           type="button"
