@@ -150,6 +150,12 @@ export function AuthForm({ mode }: AuthFormProps) {
         ) : null}
       </div>
 
+      {!isRegister ? (
+        <Link href="/forgot-password" className={styles.forgot}>
+          Забыли пароль?
+        </Link>
+      ) : null}
+
       {error ? (
         <p className={styles.error} role="alert">
           {error}

@@ -2,8 +2,10 @@ import {
   BadRequestException,
   ConflictException,
   Injectable,
+  Logger,
   UnauthorizedException,
 } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
 
 import {
   AuthProvider,
@@ -12,26 +14,32 @@ import {
   UserRole,
 } from "../generated/prisma/client.js";
 import { UserActionsService } from "../history/user-actions.service.js";
+import { MailService } from "../mail/mail.service.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 import { ObjectStorageService } from "../storage/object-storage.service.js";
 import type { UploadedImageBuffer } from "../storage/object-storage.service.js";
 import { AuthRateLimitService } from "./auth-rate-limit.service.js";
 import type { AuthSessionResult } from "./auth.types.js";
 import {
+  createPasswordResetToken,
   createSessionToken,
   hashSessionToken,
   normalizeEmail,
 } from "./auth.utils.js";
 import { AuthUserDto } from "./dto/auth-user.dto.js";
 import { ChangePasswordDto } from "./dto/change-password.dto.js";
+import { ForgotPasswordDto } from "./dto/forgot-password.dto.js";
 import { LoginDto } from "./dto/login.dto.js";
 import { RegisterDto } from "./dto/register.dto.js";
+import { ResetPasswordDto } from "./dto/reset-password.dto.js";
 import { UpdateProfileDto } from "./dto/update-profile.dto.js";
 import { hashPassword, verifyPassword } from "./password.js";
 import { SessionCookieService } from "./session-cookie.service.js";
 
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const REGISTER_WINDOW_MS = 60 * 60 * 1000;
+const PASSWORD_RESET_WINDOW_MS = 60 * 60 * 1000;
+const PASSWORD_RESET_TTL_MINUTES = 30;
 
 type UserLike = {
   id: string;
@@ -64,12 +72,16 @@ function toAuthUser(user: UserLike, identity: IdentityLike): AuthUserDto {
 
 @Injectable()
 export class AuthService {
+  private readonly logger = new Logger(AuthService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly sessionCookie: SessionCookieService,
     private readonly rateLimit: AuthRateLimitService,
     private readonly userActions: UserActionsService,
     private readonly storage: ObjectStorageService,
+    private readonly config: ConfigService,
+    private readonly mail: MailService,
   ) {}
 
   async register(dto: RegisterDto, ip: string): Promise<AuthSessionResult> {
@@ -414,6 +426,143 @@ export class AuthService {
     });
   }
 
+  async requestPasswordReset(
+    dto: ForgotPasswordDto,
+    ip: string,
+  ): Promise<void> {
+    const email = normalizeEmail(dto.email);
+    this.rateLimit.consume(
+      `password-reset:ip:${ip}`,
+      20,
+      PASSWORD_RESET_WINDOW_MS,
+    );
+    this.rateLimit.consume(
+      `password-reset:email:${email}`,
+      5,
+      PASSWORD_RESET_WINDOW_MS,
+    );
+
+    const identity = await this.prisma.authIdentity.findUnique({
+      where: {
+        provider_subject: {
+          provider: AuthProvider.LOCAL,
+          subject: email,
+        },
+      },
+      select: {
+        userId: true,
+        email: true,
+        passwordHash: true,
+        user: { select: { displayName: true } },
+      },
+    });
+
+    if (!identity?.passwordHash || !identity.email) return;
+
+    const now = new Date();
+    const { token, tokenHash } = createPasswordResetToken();
+    const expiresAt = new Date(
+      now.getTime() + PASSWORD_RESET_TTL_MINUTES * 60 * 1000,
+    );
+
+    await this.prisma.$transaction(async (tx) => {
+      await tx.passwordResetToken.updateMany({
+        where: { userId: identity.userId, usedAt: null },
+        data: { usedAt: now },
+      });
+      await tx.passwordResetToken.deleteMany({
+        where: { expiresAt: { lt: now } },
+      });
+      await tx.passwordResetToken.create({
+        data: { userId: identity.userId, tokenHash, expiresAt },
+      });
+    });
+
+    try {
+      const resetUrl = `${this.webOrigin()}/reset-password?token=${encodeURIComponent(token)}`;
+      await this.mail.sendPasswordReset({
+        to: identity.email,
+        displayName: identity.user.displayName,
+        resetUrl,
+        expiresInMinutes: PASSWORD_RESET_TTL_MINUTES,
+      });
+    } catch (error) {
+      this.logger.error(
+        `Не удалось отправить письмо для восстановления: ${
+          error instanceof Error ? error.message : String(error)
+        }`,
+      );
+      await this.prisma.passwordResetToken
+        .deleteMany({ where: { tokenHash } })
+        .catch(() => undefined);
+    }
+  }
+
+  async resetPassword(dto: ResetPasswordDto, ip: string): Promise<void> {
+    this.rateLimit.consume(
+      `password-reset-confirm:ip:${ip}`,
+      30,
+      PASSWORD_RESET_WINDOW_MS,
+    );
+
+    const now = new Date();
+    const tokenHash = hashSessionToken(dto.token);
+    const resetToken = await this.prisma.passwordResetToken.findUnique({
+      where: { tokenHash },
+      include: {
+        user: {
+          include: {
+            identities: {
+              where: { provider: AuthProvider.LOCAL },
+              take: 1,
+            },
+          },
+        },
+      },
+    });
+
+    const identity = resetToken?.user.identities[0];
+
+    if (
+      !resetToken ||
+      resetToken.usedAt ||
+      resetToken.expiresAt.getTime() <= now.getTime() ||
+      !identity?.passwordHash
+    ) {
+      throw new BadRequestException(
+        "Ссылка восстановления недействительна или истекла",
+      );
+    }
+
+    const passwordHash = await hashPassword(dto.newPassword);
+
+    await this.prisma.$transaction(async (tx) => {
+      const consumed = await tx.passwordResetToken.updateMany({
+        where: { id: resetToken.id, usedAt: null, expiresAt: { gt: now } },
+        data: { usedAt: now },
+      });
+
+      if (consumed.count === 0) {
+        throw new BadRequestException(
+          "Ссылка восстановления недействительна или истекла",
+        );
+      }
+
+      await tx.authIdentity.update({
+        where: { id: identity.id },
+        data: { passwordHash },
+      });
+      await tx.passwordResetToken.updateMany({
+        where: { userId: resetToken.userId, usedAt: null },
+        data: { usedAt: now },
+      });
+      await tx.session.updateMany({
+        where: { userId: resetToken.userId, revokedAt: null },
+        data: { revokedAt: now },
+      });
+    });
+  }
+
   async logout(token: string | null): Promise<void> {
     if (!token) return;
 
@@ -459,6 +608,26 @@ export class AuthService {
     } catch {
       // Старый файл мог быть удалён вручную или не принадлежать хранилищу.
     }
+  }
+
+  private webOrigin(): string {
+    const configured = this.config
+      .get<string>("WEB_ORIGINS")
+      ?.split(",")
+      .map((origin) => origin.trim())
+      .filter(Boolean);
+
+    const origin =
+      configured?.[0] ??
+      (this.config.get<string>("NODE_ENV") === "production"
+        ? null
+        : "http://localhost:3210");
+
+    if (!origin) {
+      throw new Error("WEB_ORIGINS не настроен");
+    }
+
+    return origin.replace(/\/$/, "");
   }
 
   private sessionExpiresAt(): Date {

@@ -1959,8 +1959,59 @@ try {
   assert(
     (await page.getByRole("heading", { name: "Вход читателя", exact: true }).count()) === 1 &&
       (await page.getByRole("button", { name: "Войти", exact: true }).count()) === 1 &&
-      (await page.getByRole("link", { name: "Зарегистрироваться", exact: true }).count()) === 1,
-    "страница входа содержит форму и переход к регистрации",
+      (await page.getByRole("link", { name: "Зарегистрироваться", exact: true }).count()) === 1 &&
+      (await page.getByRole("link", { name: "Забыли пароль?", exact: true }).count()) === 1,
+    "страница входа содержит форму, восстановление доступа и переход к регистрации",
+  );
+
+  await page.route("**/api/v1/auth/forgot-password", (route) =>
+    route.fulfill({
+      status: 202,
+      contentType: "application/json",
+      body: JSON.stringify({
+        message:
+          "Если аккаунт с таким email существует, мы отправили ссылку для восстановления.",
+      }),
+    }),
+  );
+  await page.getByRole("link", { name: "Забыли пароль?", exact: true }).click();
+  await page.waitForURL("**/forgot-password");
+  step = "auth/forgot-password";
+  assert(
+    (await page.getByRole("heading", { name: "Восстановить доступ", exact: true }).count()) === 1 &&
+      (await page.getByLabel("Email", { exact: true }).count()) === 1 &&
+      (await page.getByRole("button", { name: "Отправить ссылку", exact: true }).count()) === 1,
+    "страница восстановления доступа открыта",
+  );
+  await page.getByLabel("Email", { exact: true }).fill("reader@example.com");
+  await page.getByRole("button", { name: "Отправить ссылку", exact: true }).click();
+  assert(
+    (await page
+      .getByText(
+        "Если аккаунт с таким email существует, мы отправили ссылку для восстановления.",
+        { exact: true },
+      )
+      .count()) === 1,
+    "после запроса восстановления показывается нейтральное подтверждение",
+  );
+
+  await page.route("**/api/v1/auth/reset-password", (route) =>
+    route.fulfill({ status: 204 }),
+  );
+  step = "auth/reset-password";
+  await open("/reset-password?token=verify-reset-token");
+  assert(
+    (await page.getByRole("heading", { name: "Новый пароль", exact: true }).count()) === 1 &&
+      (await page.locator('input[name="new-password"]').count()) === 1 &&
+      (await page.locator('input[name="confirm-password"]').count()) === 1,
+    "страница нового пароля открыта по ссылке с токеном",
+  );
+  await page.locator('input[name="new-password"]').fill("new-password-123");
+  await page.locator('input[name="confirm-password"]').fill("new-password-123");
+  await page.getByRole("button", { name: "Сохранить новый пароль", exact: true }).click();
+  assert(
+    (await page.getByText("Пароль изменён. Теперь можно войти.", { exact: true }).count()) === 1,
+    "после смены пароля показывается подтверждение",
   );
 
   step = "auth/register-page";
@@ -2006,6 +2057,25 @@ try {
   assert(
     missingUsername.status === 400,
     "регистрация требует логин профиля",
+  );
+
+  step = "auth/recovery-api";
+  const forgotUnknown = await fetch(`${BASE}/api/v1/auth/forgot-password`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: "not-used-3@example.com" }),
+  });
+  const badReset = await fetch(`${BASE}/api/v1/auth/reset-password`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      token: "not-a-valid-reset-token-1234567890",
+      newPassword: "new-password-123",
+    }),
+  });
+  assert(
+    forgotUnknown.status === 202 && badReset.status === 400,
+    "запрос восстановления не раскрывает аккаунт, а неверный токен отклоняется",
   );
 
   step = "api/me-unauthorized";

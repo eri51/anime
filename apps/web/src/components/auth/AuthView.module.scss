@@ -196,6 +196,31 @@
   line-height: 1.5;
 }
 
+.success {
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--site-accent) 45%, transparent);
+  background: color-mix(in srgb, var(--site-accent) 8%, transparent);
+  color: var(--site-ink);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.forgot {
+  justify-self: end;
+  margin-top: -8px;
+  color: var(--site-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--site-accent);
+  }
+}
+
 .submit {
   height: 46px;
   border: 1px solid var(--site-accent);

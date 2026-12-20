@@ -29,6 +29,9 @@ export type PaginationMeta = components["schemas"]["PaginationMetaDto"];
 export type AuthUser = components["schemas"]["AuthUserDto"];
 export type LoginInput = components["schemas"]["LoginDto"];
 export type RegisterInput = components["schemas"]["RegisterDto"];
+export type ForgotPasswordInput =
+  components["schemas"]["ForgotPasswordDto"];
+export type ResetPasswordInput = components["schemas"]["ResetPasswordDto"];
 export type UpdateProfileInput = components["schemas"]["UpdateProfileDto"];
 export type ChangePasswordInput = components["schemas"]["ChangePasswordDto"];
 export type PublicProfile = components["schemas"]["PublicProfileDto"];

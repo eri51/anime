@@ -229,6 +229,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/forgot-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Запросить сброс пароля
+         * @description Отправляет на email ссылку для сброса пароля, если локальный аккаунт существует. Ответ не раскрывает существование аккаунта.
+         */
+        post: operations["AuthController_forgotPassword_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/reset-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Задать новый пароль
+         * @description Проверяет одноразовый токен из письма, меняет пароль и отзывает все сессии пользователя.
+         */
+        post: operations["AuthController_resetPassword_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/logout": {
         parameters: {
             query?: never;
@@ -1338,6 +1378,19 @@ export interface components {
              * @example correct horse battery staple
              */
             password: string;
+        };
+        ForgotPasswordDto: {
+            /** @example reader@example.com */
+            email: string;
+        };
+        ResetPasswordDto: {
+            /** @example reset-token-from-email */
+            token: string;
+            /**
+             * Format: password
+             * @example new correct horse battery staple
+             */
+            newPassword: string;
         };
         UpdateProfileDto: {
             /** @example Аня */
@@ -2496,6 +2549,83 @@ export interface operations {
             };
             /** @description Неверный email или пароль */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Слишком много попыток */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AuthController_forgotPassword_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ForgotPasswordDto"];
+            };
+        };
+        responses: {
+            /** @description Если аккаунт с таким email существует, ссылка для восстановления отправлена */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example Если аккаунт существует, мы отправили ссылку для восстановления. */
+                        message: string;
+                    };
+                };
+            };
+            /** @description Некорректный email */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Слишком много попыток */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AuthController_resetPassword_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResetPasswordDto"];
+            };
+        };
+        responses: {
+            /** @description Пароль изменён */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Ссылка недействительна или истекла / некорректный пароль */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };

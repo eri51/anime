@@ -3,8 +3,10 @@
 import type {
   AuthUser,
   ChangePasswordInput,
+  ForgotPasswordInput,
   LoginInput,
   RegisterInput,
+  ResetPasswordInput,
   UpdateProfileInput,
 } from "@/lib/api-types";
 import { readApiErrorMessage } from "@/lib/api-error";
@@ -17,6 +19,14 @@ export type AuthResult =
   | { ok: false; message: string };
 
 export type ChangePasswordResult =
+  | { ok: true }
+  | { ok: false; message: string };
+
+export type ForgotPasswordResult =
+  | { ok: true; message: string }
+  | { ok: false; message: string };
+
+export type ResetPasswordResult =
   | { ok: true }
   | { ok: false; message: string };
 
@@ -102,6 +112,55 @@ export async function register(input: RegisterInput): Promise<AuthResult> {
   }
 
   return { ok: true, user: data };
+}
+
+export async function forgotPassword(
+  input: ForgotPasswordInput,
+): Promise<ForgotPasswordResult> {
+  const { data, error, response } = await getBrowserApiClient().POST(
+    "/api/v1/auth/forgot-password",
+    { body: input },
+  );
+
+  if (!response.ok) {
+    return {
+      ok: false,
+      message: messageFromError(
+        error,
+        response.status,
+        "Не удалось запросить восстановление",
+      ),
+    };
+  }
+
+  return {
+    ok: true,
+    message:
+      data?.message ??
+      "Если аккаунт с таким email существует, мы отправили ссылку для восстановления.",
+  };
+}
+
+export async function resetPassword(
+  input: ResetPasswordInput,
+): Promise<ResetPasswordResult> {
+  const { error, response } = await getBrowserApiClient().POST(
+    "/api/v1/auth/reset-password",
+    { body: input },
+  );
+
+  if (!response.ok) {
+    return {
+      ok: false,
+      message: messageFromError(
+        error,
+        response.status,
+        "Не удалось изменить пароль",
+      ),
+    };
+  }
+
+  return { ok: true };
 }
 
 export async function updateProfile(

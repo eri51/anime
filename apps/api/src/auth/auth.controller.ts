@@ -19,6 +19,7 @@ import {
 } from "@nestjs/common";
 import { FileInterceptor } from "@nestjs/platform-express";
 import {
+  ApiAcceptedResponse,
   ApiBadRequestResponse,
   ApiBody,
   ApiConflictResponse,
@@ -39,8 +40,10 @@ import { AuthService } from "./auth.service.js";
 import { CurrentUser } from "./current-user.decorator.js";
 import { AuthUserDto } from "./dto/auth-user.dto.js";
 import { ChangePasswordDto } from "./dto/change-password.dto.js";
+import { ForgotPasswordDto } from "./dto/forgot-password.dto.js";
 import { LoginDto } from "./dto/login.dto.js";
 import { RegisterDto } from "./dto/register.dto.js";
+import { ResetPasswordDto } from "./dto/reset-password.dto.js";
 import { UpdateProfileDto } from "./dto/update-profile.dto.js";
 import { SessionCookieService } from "./session-cookie.service.js";
 import {
@@ -101,6 +104,56 @@ export class AuthController {
     const result = await this.authService.login(dto, ip);
     this.sessionCookie.set(response, result.token);
     return result.user;
+  }
+
+  @Post("forgot-password")
+  @HttpCode(HttpStatus.ACCEPTED)
+  @ApiOperation({
+    summary: "Запросить сброс пароля",
+    description:
+      "Отправляет на email ссылку для сброса пароля, если локальный аккаунт существует. Ответ не раскрывает существование аккаунта.",
+  })
+  @ApiAcceptedResponse({
+    description:
+      "Если аккаунт с таким email существует, ссылка для восстановления отправлена",
+    schema: {
+      type: "object",
+      required: ["message"],
+      properties: {
+        message: { type: "string", example: "Если аккаунт существует, мы отправили ссылку для восстановления." },
+      },
+    },
+  })
+  @ApiBadRequestResponse({ description: "Некорректный email" })
+  @ApiTooManyRequestsResponse({ description: "Слишком много попыток" })
+  async forgotPassword(
+    @Body() dto: ForgotPasswordDto,
+    @Ip() ip: string,
+  ): Promise<{ message: string }> {
+    await this.authService.requestPasswordReset(dto, ip);
+    return {
+      message:
+        "Если аккаунт с таким email существует, мы отправили ссылку для восстановления.",
+    };
+  }
+
+  @Post("reset-password")
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({
+    summary: "Задать новый пароль",
+    description:
+      "Проверяет одноразовый токен из письма, меняет пароль и отзывает все сессии пользователя.",
+  })
+  @ApiNoContentResponse({ description: "Пароль изменён" })
+  @ApiBadRequestResponse({
+    description: "Ссылка недействительна или истекла / некорректный пароль",
+  })
+  @ApiTooManyRequestsResponse({ description: "Слишком много попыток" })
+  async resetPassword(
+    @Body() dto: ResetPasswordDto,
+    @Ip() ip: string,
+  ): Promise<void> {
+    await this.authService.resetPassword(dto, ip);
   }
 
   @Post("logout")
