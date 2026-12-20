@@ -951,6 +951,33 @@ try {
   );
   await shot("verify-title-template");
 
+  step = "title/catalog-links";
+  const genreHref = await page
+    .getByRole("link", { name: "меха", exact: true })
+    .getAttribute("href");
+  const tagHref = await page
+    .getByRole("link", { name: "апокалипсис", exact: true })
+    .getAttribute("href");
+  const studioHref = await page
+    .getByRole("link", { name: "Gainax", exact: true })
+    .getAttribute("href");
+  assert(
+    genreHref === `/catalog?genre=${encodeURIComponent("меха")}` &&
+      tagHref === `/catalog?tag=${encodeURIComponent("апокалипсис")}` &&
+      studioHref === `/catalog?studio=${encodeURIComponent("Gainax")}`,
+    "жанры, теги и студии на странице тайтла ведут в каталог с фильтром",
+  );
+  await page.getByRole("link", { name: "меха", exact: true }).click();
+  await page.waitForURL(
+    (url) =>
+      url.pathname === "/catalog" && url.searchParams.get("genre") === "меха",
+  );
+  assert(
+    (await page.getByRole("list", { name: "Результаты каталога" }).count()) === 1,
+    "переход по жанру открывает отфильтрованный каталог",
+  );
+  await open("/title/evangelion");
+
   step = "entities/author";
   await open("/author/hideaki-anno");
   assert(

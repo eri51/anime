@@ -154,7 +154,20 @@ export function TitlePageView({ title }: TitlePageViewProps) {
                 </div>
                 <div className={styles.fact}>
                   <dt>Студии</dt>
-                  <dd>{title.studios.join(", ") || "—"}</dd>
+                  <dd>
+                    {title.studios.length > 0
+                      ? title.studios.map((studio, index) => (
+                          <span key={studio}>
+                            {index > 0 ? ", " : null}
+                            <Link
+                              href={`/catalog?studio=${encodeURIComponent(studio)}`}
+                            >
+                              {studio}
+                            </Link>
+                          </span>
+                        ))
+                      : "—"}
+                  </dd>
                 </div>
                 {title.authors.length > 0 ? (
                   <div className={styles.fact}>
@@ -181,7 +194,13 @@ export function TitlePageView({ title }: TitlePageViewProps) {
                     <p className={styles.taxLabel}>Жанры</p>
                     <ul className={styles.chips} aria-label="Жанры">
                       {title.genres.map((genre) => (
-                        <li key={genre}>{genre}</li>
+                        <li key={genre}>
+                          <Link
+                            href={`/catalog?genre=${encodeURIComponent(genre)}`}
+                          >
+                            {genre}
+                          </Link>
+                        </li>
                       ))}
                     </ul>
                   </div>
@@ -191,7 +210,13 @@ export function TitlePageView({ title }: TitlePageViewProps) {
                     <p className={styles.taxLabel}>Теги</p>
                     <ul className={styles.chips} aria-label="Теги">
                       {title.tags.map((tag) => (
-                        <li key={tag}>{tag}</li>
+                        <li key={tag}>
+                          <Link
+                            href={`/catalog?tag=${encodeURIComponent(tag)}`}
+                          >
+                            {tag}
+                          </Link>
+                        </li>
                       ))}
                     </ul>
                   </div>
