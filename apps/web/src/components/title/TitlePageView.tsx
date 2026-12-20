@@ -10,7 +10,11 @@ import {
   CATALOG_SEASON_LABELS,
   CATALOG_SOURCE_LABELS,
 } from "@/lib/catalog-query";
-import { formatAuthorRole, formatMediaKind } from "@/lib/entities";
+import {
+  formatAuthorRole,
+  formatMediaKind,
+  groupFranchiseParts,
+} from "@/lib/entities";
 import {
   formatDate,
   formatScore,
@@ -233,30 +237,43 @@ export function TitlePageView({ title }: TitlePageViewProps) {
                       </p>
                     </div>
 
-                    <ol className={styles.franchiseParts}>
-                      {franchise.parts.map((part) => {
-                        const current = part.id === title.id;
-                        return (
-                          <li key={part.id}>
-                            <Link
-                              href={`/title/${part.slug}`}
-                              className={styles.franchisePart}
-                              aria-current={current ? "page" : undefined}
-                            >
-                              <span className={styles.franchisePartLabel}>
-                                {part.partLabel ?? formatMediaKind(part.kind)}
-                              </span>
-                              <span className={styles.franchisePartName}>
-                                {part.title}
-                              </span>
-                              <span className={styles.franchisePartMeta}>
-                                {formatMediaKind(part.kind)} · {part.year}
-                              </span>
-                            </Link>
-                          </li>
-                        );
-                      })}
-                    </ol>
+                    <div className={styles.franchiseGroups}>
+                      {groupFranchiseParts(franchise.parts).map((group) => (
+                        <div
+                          className={styles.franchiseGroup}
+                          key={group.kind}
+                        >
+                          <p className={styles.franchiseGroupLabel}>
+                            {group.label}
+                          </p>
+                          <ol className={styles.franchiseParts}>
+                            {group.items.map((part) => {
+                              const current = part.id === title.id;
+                              return (
+                                <li key={part.id}>
+                                  <Link
+                                    href={`/title/${part.slug}`}
+                                    className={styles.franchisePart}
+                                    aria-current={current ? "page" : undefined}
+                                  >
+                                    <span className={styles.franchisePartLabel}>
+                                      {part.partLabel ??
+                                        formatMediaKind(part.kind)}
+                                    </span>
+                                    <span className={styles.franchisePartName}>
+                                      {part.title}
+                                    </span>
+                                    <span className={styles.franchisePartMeta}>
+                                      {formatMediaKind(part.kind)} · {part.year}
+                                    </span>
+                                  </Link>
+                                </li>
+                              );
+                            })}
+                          </ol>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 ))}
               </div>

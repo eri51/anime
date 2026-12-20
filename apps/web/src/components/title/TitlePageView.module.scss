@@ -640,6 +640,30 @@
   line-height: 1.4;
 }
 
+.franchiseGroups {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.franchiseGroup {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+
+  & + & {
+    padding-top: 14px;
+    border-top: 1px solid var(--site-line);
+  }
+}
+
+.franchiseGroupLabel {
+  @include kicker;
+  color: var(--site-muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+}
+
 .franchiseParts {
   display: grid;
   gap: 6px;

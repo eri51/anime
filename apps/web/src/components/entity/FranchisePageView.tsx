@@ -1,5 +1,5 @@
 import type { FranchiseDetail } from "@/lib/api-types";
-import { formatMediaKind } from "@/lib/entities";
+import { formatMediaKind, groupFranchiseParts } from "@/lib/entities";
 import { pluralizeRu } from "@/lib/format";
 
 import { EntityPageView } from "./EntityPageView";
@@ -9,9 +9,21 @@ export function FranchisePageView({
 }: {
   franchise: FranchiseDetail;
 }) {
-  const orderedParts = [...franchise.parts].sort(
-    (a, b) => a.position - b.position,
-  );
+  const groups = groupFranchiseParts(franchise.parts);
+  const sections = groups.map((group) => ({
+    id: `franchise-${group.kind.toLowerCase()}`,
+    kicker: "Состав",
+    title: group.label,
+    items: group.items.map((part) => ({
+      id: part.titleId,
+      href: `/title/${part.titleSlug}`,
+      title: part.title,
+      original: part.original,
+      badge: part.partLabel,
+      meta: `${formatMediaKind(part.kind)} · ${part.year}`,
+      coverImageUrl: part.coverImageUrl,
+    })),
+  }));
 
   return (
     <EntityPageView
@@ -32,23 +44,19 @@ export function FranchisePageView({
           )}`,
         },
       ]}
-      sections={[
-        {
-          id: "franchise-parts",
-          kicker: "Состав",
-          title: "Части франшизы",
-          items: orderedParts.map((part) => ({
-            id: part.titleId,
-            href: `/title/${part.titleSlug}`,
-            title: part.title,
-            original: part.original,
-            badge: part.partLabel,
-            meta: `${formatMediaKind(part.kind)} · ${part.year}`,
-            coverImageUrl: part.coverImageUrl,
-          })),
-          empty: "В франшизе пока нет опубликованных частей",
-        },
-      ]}
+      sections={
+        sections.length > 0
+          ? sections
+          : [
+              {
+                id: "franchise-parts",
+                kicker: "Состав",
+                title: "Части франшизы",
+                items: [],
+                empty: "В франшизе пока нет опубликованных частей",
+              },
+            ]
+      }
     />
   );
 }

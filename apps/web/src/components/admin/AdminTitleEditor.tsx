@@ -1217,8 +1217,9 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                   </h2>
                 </div>
                 <p className={styles.sectionNote}>
-                  Связи с франшизами из раздела «Франшизы». Позиция 0 — первая
-                  часть; пустая позиция добавляет связь в конец.
+                  Связи с франшизами из раздела «Франшизы». Части показываются
+                  по году выпуска; позиция используется только при одинаковом
+                  годе.
                 </p>
               </div>
 
@@ -1287,7 +1288,9 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                           </label>
 
                           <label className={styles.field}>
-                            <span className={styles.label}>Позиция</span>
+                            <span className={styles.label}>
+                              Позиция при равном годе
+                            </span>
                             <input
                               className={styles.input}
                               type="number"

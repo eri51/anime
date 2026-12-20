@@ -975,10 +975,11 @@ try {
   await open("/franchise/evangelion");
   assert(
     (await page.getByRole("heading", { level: 1, name: "Евангелион" }).count()) === 1 &&
-      (await page.getByRole("heading", { name: "Части франшизы", exact: true }).count()) === 1 &&
+      (await page.getByRole("heading", { name: "Аниме", exact: true }).count()) === 1 &&
+      (await page.getByRole("heading", { name: "Манга", exact: true }).count()) === 1 &&
       (await page.locator('a[href="/title/evangelion"]').count()) >= 1 &&
       (await page.locator('a[href="/title/evangelion-manga"]').count()) >= 1,
-    "страница франшизы показывает упорядоченные части",
+    "страница франшизы разделяет аниме и мангу и показывает части",
   );
 
   await open("/title/evangelion");
