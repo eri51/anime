@@ -79,7 +79,7 @@ Next.js (apps/web) ── /api/* ──▶ NestJS (apps/api) ──▶ PostgreSQ
 
 Ключевое разделение: общий каталог и личный опыт пользователя — разные сущности.
 
-Визуальная карта текущей схемы: [SVG](docs/data-model.svg) · [PNG](docs/data-model.png).
+Визуальная карта связей: [SVG](docs/data-model.svg) · [PNG](docs/data-model.png). Расшифровка полей: [SVG](docs/data-model-fields.svg) · [PNG](docs/data-model-fields.png).
 
 ### Каталог
 

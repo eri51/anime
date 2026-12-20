@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3260" height="1340" viewBox="0 0 3260 1340">
+<rect width="3260" height="1340" fill="#0b0b10"/>
+<text x="50" y="52" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600">EDELWEISS — расшифровка полей</text>
+<text x="50" y="82" fill="#948da3" font-family="Consolas, 'Cascadia Mono', monospace" font-size="12">Справочник по текущей схеме PostgreSQL / Prisma. Слева — каталог, дальше — люди, аккаунт и личные данные.</text>
+<text x="40" y="125" fill="#b6a0ff" font-family="Consolas, 'Cascadia Mono', monospace" font-size="12" letter-spacing="1.5">КАТАЛОГ</text>
+<text x="840" y="125" fill="#b6a0ff" font-family="Consolas, 'Cascadia Mono', monospace" font-size="12" letter-spacing="1.5">ЛЮДИ И ФРАНШИЗЫ</text>
+<text x="1600" y="125" fill="#b6a0ff" font-family="Consolas, 'Cascadia Mono', monospace" font-size="12" letter-spacing="1.5">АККАУНТ</text>
+<text x="2360" y="125" fill="#b6a0ff" font-family="Consolas, 'Cascadia Mono', monospace" font-size="12" letter-spacing="1.5">ЛИЧНЫЕ ДАННЫЕ</text>
+<rect x="40" y="150" width="760" height="560" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="56" y="175" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Title — произведение каталога</text>
+<line x1="56" y1="186" x2="784" y2="186" stroke="#363241" stroke-width="1"/>
+<text x="56" y="206" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">id</text>
+<text x="290" y="206" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">внутренний идентификатор</text>
+<text x="56" y="228" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">slug</text>
+<text x="290" y="228" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">часть URL страницы</text>
+<text x="56" y="250" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">kind</text>
+<text x="290" y="250" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">аниме или манга</text>
+<text x="56" y="272" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">title</text>
+<text x="290" y="272" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">название на русском</text>
+<text x="56" y="294" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">original</text>
+<text x="290" y="294" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">оригинальное название</text>
+<text x="56" y="316" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">romaji</text>
+<text x="290" y="316" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">запись латиницей</text>
+<text x="56" y="338" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">year</text>
+<text x="290" y="338" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">год выхода</text>
+<text x="56" y="360" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">season</text>
+<text x="290" y="360" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">сезон выхода</text>
+<text x="56" y="382" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">format</text>
+<text x="290" y="382" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">сериал, фильм или манга</text>
+<text x="56" y="404" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">episodes</text>
+<text x="290" y="404" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">подпись «26 эпизодов»</text>
+<text x="56" y="426" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">episodesCount</text>
+<text x="290" y="426" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">число для прогресса</text>
+<text x="56" y="448" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">airingStatus</text>
+<text x="290" y="448" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">вышел / выходит / анонсирован</text>
+<text x="56" y="470" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">ageRating</text>
+<text x="290" y="470" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">возрастной рейтинг</text>
+<text x="56" y="492" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">source</text>
+<text x="290" y="492" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">первоисточник</text>
+<text x="56" y="514" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">logline</text>
+<text x="290" y="514" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">краткое описание</text>
+<text x="56" y="536" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">publishStatus</text>
+<text x="290" y="536" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">черновик / опубликован / архив</text>
+<text x="56" y="558" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">exhibitStatus</text>
+<text x="290" y="558" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">готов ли экспонат</text>
+<text x="56" y="580" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">coverImageUrl</text>
+<text x="290" y="580" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">URL обложки</text>
+<text x="56" y="602" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">theme*</text>
+<text x="290" y="602" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">6 цветов оформления</text>
+<text x="56" y="624" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">catalogUpdatedAt</text>
+<text x="290" y="624" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата обновления карточки</text>
+<text x="56" y="646" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">createdAt</text>
+<text x="290" y="646" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата создания</text>
+<text x="56" y="668" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">updatedAt</text>
+<text x="290" y="668" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата изменения</text>
+<rect x="40" y="730" width="760" height="150" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="56" y="755" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Genre / Tag / Studio — справочники</text>
+<line x1="56" y1="766" x2="784" y2="766" stroke="#363241" stroke-width="1"/>
+<text x="56" y="786" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">id</text>
+<text x="290" y="786" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">идентификатор записи</text>
+<text x="56" y="808" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">name</text>
+<text x="290" y="808" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">название (уникальное)</text>
+<text x="56" y="830" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">createdAt</text>
+<text x="290" y="830" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата создания</text>
+<rect x="40" y="900" width="760" height="240" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="56" y="925" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Join-таблицы — связи many-to-many</text>
+<line x1="56" y1="936" x2="784" y2="936" stroke="#363241" stroke-width="1"/>
+<text x="56" y="956" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">TitleGenre / Tag / Studio</text>
+<text x="290" y="956" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">titleId + справочник + position</text>
+<text x="56" y="978" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2"></text>
+<text x="290" y="978" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">position — порядок вывода</text>
+<text x="56" y="1000" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">TitleAuthor</text>
+<text x="290" y="1000" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">titleId + authorId + role + position</text>
+<text x="56" y="1022" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">TitleCharacter</text>
+<text x="290" y="1022" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">titleId + characterId + role, spec,</text>
+<text x="56" y="1044" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2"></text>
+<text x="290" y="1044" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">accent, quote, note + position</text>
+<text x="56" y="1066" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">TitleFranchise</text>
+<text x="290" y="1066" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">titleId + franchiseId + position,</text>
+<text x="56" y="1088" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2"></text>
+<text x="290" y="1088" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">partLabel — подпись части</text>
+<rect x="840" y="150" width="720" height="240" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="856" y="175" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Franchise — франшиза</text>
+<line x1="856" y1="186" x2="1544" y2="186" stroke="#363241" stroke-width="1"/>
+<text x="856" y="206" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">id</text>
+<text x="1090" y="206" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">внутренний идентификатор</text>
+<text x="856" y="228" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">slug</text>
+<text x="1090" y="228" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">часть URL страницы</text>
+<text x="856" y="250" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">title</text>
+<text x="1090" y="250" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">название франшизы</text>
+<text x="856" y="272" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">original</text>
+<text x="1090" y="272" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">оригинальное название</text>
+<text x="856" y="294" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">description</text>
+<text x="1090" y="294" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">описание</text>
+<text x="856" y="316" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">coverImageUrl</text>
+<text x="1090" y="316" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">URL изображения</text>
+<text x="856" y="338" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">createdAt</text>
+<text x="1090" y="338" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата создания</text>
+<text x="856" y="360" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">updatedAt</text>
+<text x="1090" y="360" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата изменения</text>
+<rect x="840" y="410" width="720" height="290" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="856" y="435" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Author — автор</text>
+<line x1="856" y1="446" x2="1544" y2="446" stroke="#363241" stroke-width="1"/>
+<text x="856" y="466" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">id</text>
+<text x="1090" y="466" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">внутренний идентификатор</text>
+<text x="856" y="488" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">slug</text>
+<text x="1090" y="488" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">часть URL страницы</text>
+<text x="856" y="510" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">name</text>
+<text x="1090" y="510" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">имя автора</text>
+<text x="856" y="532" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">originalName</text>
+<text x="1090" y="532" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">оригинальное имя</text>
+<text x="856" y="554" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">bio</text>
+<text x="1090" y="554" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">биография</text>
+<text x="856" y="576" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">birthDate</text>
+<text x="1090" y="576" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата рождения</text>
+<text x="856" y="598" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">deathDate</text>
+<text x="1090" y="598" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата смерти</text>
+<text x="856" y="620" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">imageUrl</text>
+<text x="1090" y="620" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">URL изображения</text>
+<text x="856" y="642" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">createdAt</text>
+<text x="1090" y="642" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата создания</text>
+<text x="856" y="664" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">updatedAt</text>
+<text x="1090" y="664" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата изменения</text>
+<rect x="840" y="720" width="720" height="240" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="856" y="745" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Character — персонаж</text>
+<line x1="856" y1="756" x2="1544" y2="756" stroke="#363241" stroke-width="1"/>
+<text x="856" y="776" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">id</text>
+<text x="1090" y="776" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">внутренний идентификатор</text>
+<text x="856" y="798" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">slug</text>
+<text x="1090" y="798" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">часть URL страницы</text>
+<text x="856" y="820" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">name</text>
+<text x="1090" y="820" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">имя персонажа</text>
+<text x="856" y="842" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">originalName</text>
+<text x="1090" y="842" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">оригинальное имя</text>
+<text x="856" y="864" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">bio</text>
+<text x="1090" y="864" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">описание</text>
+<text x="856" y="886" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">imageUrl</text>
+<text x="1090" y="886" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">URL изображения</text>
+<text x="856" y="908" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">createdAt</text>
+<text x="1090" y="908" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата создания</text>
+<text x="856" y="930" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">updatedAt</text>
+<text x="1090" y="930" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата изменения</text>
+<rect x="1600" y="150" width="720" height="270" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="1616" y="175" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">User — аккаунт</text>
+<line x1="1616" y1="186" x2="2304" y2="186" stroke="#363241" stroke-width="1"/>
+<text x="1616" y="206" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">id</text>
+<text x="1850" y="206" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">внутренний идентификатор</text>
+<text x="1616" y="228" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">displayName</text>
+<text x="1850" y="228" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">отображаемое имя</text>
+<text x="1616" y="250" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">avatarUrl</text>
+<text x="1850" y="250" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">URL аватара</text>
+<text x="1616" y="272" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">username</text>
+<text x="1850" y="272" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">уникальный логин профиля</text>
+<text x="1616" y="294" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">bio</text>
+<text x="1850" y="294" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">описание профиля</text>
+<text x="1616" y="316" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">profilePublic</text>
+<text x="1850" y="316" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">публичный профиль</text>
+<text x="1616" y="338" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">role</text>
+<text x="1850" y="338" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">USER или ADMIN</text>
+<text x="1616" y="360" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">createdAt</text>
+<text x="1850" y="360" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата регистрации</text>
+<text x="1616" y="382" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">updatedAt</text>
+<text x="1850" y="382" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата изменения</text>
+<rect x="1600" y="440" width="720" height="270" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="1616" y="465" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">AuthIdentity — способ входа</text>
+<line x1="1616" y1="476" x2="2304" y2="476" stroke="#363241" stroke-width="1"/>
+<text x="1616" y="496" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">id</text>
+<text x="1850" y="496" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">внутренний идентификатор</text>
+<text x="1616" y="518" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">userId</text>
+<text x="1850" y="518" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">владелец аккаунта</text>
+<text x="1616" y="540" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">provider</text>
+<text x="1850" y="540" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">LOCAL или OIDC</text>
+<text x="1616" y="562" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">subject</text>
+<text x="1850" y="562" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">ID пользователя у провайдера</text>
+<text x="1616" y="584" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">email</text>
+<text x="1850" y="584" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">email</text>
+<text x="1616" y="606" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">passwordHash</text>
+<text x="1850" y="606" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">хеш пароля, не пароль</text>
+<text x="1616" y="628" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">emailVerifiedAt</text>
+<text x="1850" y="628" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">когда подтверждён email</text>
+<text x="1616" y="650" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">createdAt</text>
+<text x="1850" y="650" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата создания</text>
+<text x="1616" y="672" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">updatedAt</text>
+<text x="1850" y="672" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата изменения</text>
+<rect x="1600" y="730" width="720" height="200" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="1616" y="755" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Session — серверная сессия</text>
+<line x1="1616" y1="766" x2="2304" y2="766" stroke="#363241" stroke-width="1"/>
+<text x="1616" y="786" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">id</text>
+<text x="1850" y="786" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">внутренний идентификатор</text>
+<text x="1616" y="808" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">userId</text>
+<text x="1850" y="808" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">владелец аккаунта</text>
+<text x="1616" y="830" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">tokenHash</text>
+<text x="1850" y="830" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">хеш токена сессии</text>
+<text x="1616" y="852" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">expiresAt</text>
+<text x="1850" y="852" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">срок действия</text>
+<text x="1616" y="874" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">revokedAt</text>
+<text x="1850" y="874" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">когда сессия отозвана</text>
+<text x="1616" y="896" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">createdAt</text>
+<text x="1850" y="896" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата создания</text>
+<rect x="2360" y="150" width="800" height="270" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="2376" y="175" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">LibraryEntry — запись коллекции</text>
+<line x1="2376" y1="186" x2="3144" y2="186" stroke="#363241" stroke-width="1"/>
+<text x="2376" y="206" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">id</text>
+<text x="2610" y="206" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">внутренний идентификатор</text>
+<text x="2376" y="228" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">userId</text>
+<text x="2610" y="228" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">владелец записи</text>
+<text x="2376" y="250" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">titleId</text>
+<text x="2610" y="250" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">тайтл</text>
+<text x="2376" y="272" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">status</text>
+<text x="2610" y="272" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">PLANNED / IN_PROGRESS / COMPLETED / ON_HOLD / DROPPED</text>
+<text x="2376" y="294" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">progress</text>
+<text x="2610" y="294" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">просмотрено эпизодов или глав</text>
+<text x="2376" y="316" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">startedAt</text>
+<text x="2610" y="316" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата начала</text>
+<text x="2376" y="338" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">finishedAt</text>
+<text x="2610" y="338" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата завершения</text>
+<text x="2376" y="360" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">createdAt</text>
+<text x="2610" y="360" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата добавления</text>
+<text x="2376" y="382" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">updatedAt</text>
+<text x="2610" y="382" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата изменения</text>
+<rect x="2360" y="440" width="800" height="200" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="2376" y="465" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Rating — оценка пользователя</text>
+<line x1="2376" y1="476" x2="3144" y2="476" stroke="#363241" stroke-width="1"/>
+<text x="2376" y="496" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">id</text>
+<text x="2610" y="496" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">внутренний идентификатор</text>
+<text x="2376" y="518" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">userId</text>
+<text x="2610" y="518" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">автор оценки</text>
+<text x="2376" y="540" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">titleId</text>
+<text x="2610" y="540" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">оценённый тайтл</text>
+<text x="2376" y="562" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">overall</text>
+<text x="2610" y="562" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">среднее пяти метрик</text>
+<text x="2376" y="584" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">createdAt</text>
+<text x="2610" y="584" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата создания</text>
+<text x="2376" y="606" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">updatedAt</text>
+<text x="2610" y="606" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата изменения</text>
+<rect x="2360" y="660" width="800" height="160" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="2376" y="685" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">RatingMetric — метрика оценки</text>
+<line x1="2376" y1="696" x2="3144" y2="696" stroke="#363241" stroke-width="1"/>
+<text x="2376" y="716" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">id</text>
+<text x="2610" y="716" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">внутренний идентификатор</text>
+<text x="2376" y="738" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">ratingId</text>
+<text x="2610" y="738" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">оценка</text>
+<text x="2376" y="760" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">metric</text>
+<text x="2610" y="760" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">ATMOSPHERE / CHARACTERS / STORY / WORLD / ENDING</text>
+<text x="2376" y="782" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">value</text>
+<text x="2610" y="782" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">целое число 1–10</text>
+<rect x="2360" y="840" width="800" height="340" fill="#14131b" stroke="#363241" rx="4"/>
+<text x="2376" y="865" fill="#efeaff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">UserAction — история действий</text>
+<line x1="2376" y1="876" x2="3144" y2="876" stroke="#363241" stroke-width="1"/>
+<text x="2376" y="896" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">id</text>
+<text x="2610" y="896" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">внутренний идентификатор</text>
+<text x="2376" y="918" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">userId</text>
+<text x="2610" y="918" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">кто выполнил действие</text>
+<text x="2376" y="940" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">type</text>
+<text x="2610" y="940" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">тип действия</text>
+<text x="2376" y="962" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">titleId</text>
+<text x="2610" y="962" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">тайтл, если действие с ним</text>
+<text x="2376" y="984" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">fromStatus</text>
+<text x="2610" y="984" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">статус до изменения</text>
+<text x="2376" y="1006" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">toStatus</text>
+<text x="2610" y="1006" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">статус после изменения</text>
+<text x="2376" y="1028" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">progress</text>
+<text x="2610" y="1028" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">новое значение прогресса</text>
+<text x="2376" y="1050" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">startedAt</text>
+<text x="2610" y="1050" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата начала из записи</text>
+<text x="2376" y="1072" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">finishedAt</text>
+<text x="2610" y="1072" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">дата завершения из записи</text>
+<text x="2376" y="1094" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">ratingBefore</text>
+<text x="2610" y="1094" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">оценка до изменения</text>
+<text x="2376" y="1116" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">ratingAfter</text>
+<text x="2610" y="1116" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">оценка после изменения</text>
+<text x="2376" y="1138" fill="#d7d1e6" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.2">createdAt</text>
+<text x="2610" y="1138" fill="#a9a2ba" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">когда произошло действие</text>
+<text x="50" y="1215" fill="#c9c2da" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11">Уникальность: LibraryEntry и Rating — одна запись пользователя на тайтл; RatingMetric — одна метрика на оценку; TitleAuthor — автор и роль на тайтл; TitleCharacter — персонаж на тайтл.</text>
+<text x="50" y="1240" fill="#c9c2da" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11">Вычисляется на сервере и не хранится: Title.readerRating — байесовское среднее оценок; Title.popularity — по статусам коллекции, оценкам и активности; статистика публичного профиля — по опубликованной коллекции.</text>
+<text x="50" y="1265" fill="#8e879d" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11">Полная схема и связи: apps/api/prisma/schema.prisma и docs/data-model.svg.</text>
+</svg>
