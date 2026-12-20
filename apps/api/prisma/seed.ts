@@ -72,7 +72,6 @@ type SeedTitle = {
   airingStatus: "RELEASED" | "ONGOING" | "ANNOUNCED";
   ageRating: "G" | "PG" | "PG13" | "R" | "R18";
   source: "ORIGINAL" | "MANGA" | "LIGHT_NOVEL" | "VISUAL_NOVEL" | "NOVEL";
-  popularity: number;
   logline: string;
   catalogUpdatedAt: string;
   genres: string[];
@@ -108,7 +107,6 @@ function titleInput(title: SeedTitle) {
     airingStatus: title.airingStatus,
     ageRating: title.ageRating,
     source: title.source,
-    popularity: title.popularity,
     logline: title.logline,
     publishStatus: title.publishStatus,
     exhibitStatus: title.exhibitStatus,

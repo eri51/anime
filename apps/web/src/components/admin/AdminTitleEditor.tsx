@@ -62,7 +62,6 @@ type TitleFormState = {
   airingStatus: "RELEASED" | "ONGOING" | "ANNOUNCED";
   ageRating: "G" | "PG" | "PG13" | "R" | "R18";
   source: "ORIGINAL" | "MANGA" | "LIGHT_NOVEL" | "VISUAL_NOVEL" | "NOVEL";
-  popularity: string;
   publishStatus: "DRAFT" | "PUBLISHED" | "ARCHIVED";
   exhibitStatus: "READY" | "IN_PROGRESS";
   coverImageUrl: string;
@@ -157,7 +156,6 @@ function createEmptyForm(): TitleFormState {
     airingStatus: "RELEASED",
     ageRating: "PG13",
     source: "ORIGINAL",
-    popularity: "0",
     publishStatus: "DRAFT",
     exhibitStatus: "IN_PROGRESS",
     coverImageUrl: "",
@@ -187,7 +185,6 @@ function formFromTitle(title: AdminTitle): TitleFormState {
     airingStatus: title.airingStatus,
     ageRating: title.ageRating,
     source: title.source,
-    popularity: String(title.popularity),
     publishStatus: title.publishStatus,
     exhibitStatus: title.exhibitStatus,
     coverImageUrl: title.coverImageUrl ?? "",
@@ -234,7 +231,6 @@ function buildPayload(form: TitleFormState): CreateAdminTitleInput {
     airingStatus: form.airingStatus,
     ageRating: form.ageRating,
     source: form.source,
-    popularity: Number(form.popularity),
     publishStatus: form.publishStatus,
     exhibitStatus: form.exhibitStatus,
     coverImageUrl: form.coverImageUrl.trim() || null,
@@ -743,19 +739,6 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                     setField("source", nextValue as TitleFormState["source"])
                   }
                 />
-
-                <label className={styles.field}>
-                  <span className={styles.label}>Популярность</span>
-                  <input
-                    className={styles.input}
-                    type="number"
-                    min={0}
-                    value={form.popularity}
-                    onChange={(event) =>
-                      setField("popularity", event.target.value)
-                    }
-                  />
-                </label>
 
                 <label className={cx(styles.field, styles.wide)}>
                   <span className={styles.label}>Логлайн</span>

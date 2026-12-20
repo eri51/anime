@@ -231,12 +231,6 @@ export class CreateAdminTitleDto {
   @IsEnum(SourceType)
   source?: SourceType;
 
-  @ApiPropertyOptional({ minimum: 0, default: 0, example: 60 })
-  @IsOptional()
-  @IsInt()
-  @Min(0)
-  popularity?: number;
-
   @ApiProperty({ example: "Краткое описание тайтла." })
   @IsString()
   @IsNotEmpty()

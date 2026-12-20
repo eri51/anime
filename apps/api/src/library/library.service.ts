@@ -13,6 +13,7 @@ import type {
   Prisma,
 } from "../generated/prisma/client.js";
 import { UserActionsService } from "../history/user-actions.service.js";
+import { getReaderRatingContext } from "../catalog/reader-rating.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 import { RatingsService } from "../ratings/ratings.service.js";
 import { LibraryEntryStateDto, LibraryListResponseDto } from "./dto/library-entry.dto.js";
@@ -50,14 +51,21 @@ export class LibraryService {
       orderBy: [{ updatedAt: "desc" }],
     });
 
-    const ratings = await this.ratingsService.getUserRatingsByTitleIds(
-      userId,
-      entries.map((entry) => entry.titleId),
-    );
+    const [ratings, ratingContext] = await Promise.all([
+      this.ratingsService.getUserRatingsByTitleIds(
+        userId,
+        entries.map((entry) => entry.titleId),
+      ),
+      getReaderRatingContext(this.prisma),
+    ]);
 
     return {
       items: entries.map((entry) =>
-        toLibraryEntryDto(entry, ratings.get(entry.titleId) ?? null),
+        toLibraryEntryDto(
+          entry,
+          ratings.get(entry.titleId) ?? null,
+          ratingContext,
+        ),
       ),
     };
   }
@@ -75,8 +83,11 @@ export class LibraryService {
       return { entry: null };
     }
 
-    const rating = await this.ratingsService.getUserRating(userId, titleId);
-    return { entry: toLibraryEntryDto(entry, rating) };
+    const [rating, ratingContext] = await Promise.all([
+      this.ratingsService.getUserRating(userId, titleId),
+      getReaderRatingContext(this.prisma),
+    ]);
+    return { entry: toLibraryEntryDto(entry, rating, ratingContext) };
   }
 
   async upsertEntry(
@@ -135,8 +146,11 @@ export class LibraryService {
       return saved;
     });
 
-    const rating = await this.ratingsService.getUserRating(userId, titleId);
-    return toLibraryEntryDto(entry, rating);
+    const [rating, ratingContext] = await Promise.all([
+      this.ratingsService.getUserRating(userId, titleId),
+      getReaderRatingContext(this.prisma),
+    ]);
+    return toLibraryEntryDto(entry, rating, ratingContext);
   }
 
   async deleteEntry(userId: string, titleId: string): Promise<void> {

@@ -120,7 +120,6 @@ model Title {
   airingStatus     AiringStatus     @default(RELEASED)
   ageRating        AgeRating        @default(PG13)
   source           SourceType       @default(ORIGINAL)
-  popularity       Int              @default(0)
   logline          String           @db.Text
   publishStatus    PublishStatus    @default(DRAFT)
   exhibitStatus    ExhibitStatus    @default(IN_PROGRESS)

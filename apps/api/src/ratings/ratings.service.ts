@@ -9,6 +9,7 @@ import {
   RatingMetricKind,
   UserActionType,
 } from "../generated/prisma/client.js";
+import { buildReaderRating, getReaderRatingContext } from "../catalog/reader-rating.js";
 import { UserActionsService } from "../history/user-actions.service.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 import { RatingDto } from "./dto/rating.dto.js";
@@ -175,11 +176,9 @@ export class RatingsService {
       metricTotals.set(metric, { sum: 0, count: 0 });
     }
 
-    let overallSum = 0;
+    const ratingContext = await getReaderRatingContext(this.prisma);
 
     for (const rating of ratings) {
-      overallSum += rating.overall;
-
       for (const metric of rating.metrics) {
         const totals = metricTotals.get(metric.metric);
         if (totals) {
@@ -191,7 +190,7 @@ export class RatingsService {
 
     return {
       count: ratings.length,
-      average: ratings.length > 0 ? overallSum / ratings.length : null,
+      average: buildReaderRating(ratings, ratingContext).average,
       metrics: RATING_METRICS.map((metric) => {
         const totals = metricTotals.get(metric);
         const count = totals?.count ?? 0;

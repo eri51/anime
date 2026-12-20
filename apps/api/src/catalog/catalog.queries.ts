@@ -16,6 +16,24 @@ export const titleSummaryInclude = {
   },
 } satisfies Prisma.TitleInclude;
 
+export const titlePopularityInclude = {
+  ...titleSummaryInclude,
+  ratings: {
+    select: {
+      overall: true,
+      userId: true,
+      updatedAt: true,
+    },
+  },
+  libraryEntries: {
+    select: {
+      userId: true,
+      status: true,
+      updatedAt: true,
+    },
+  },
+} satisfies Prisma.TitleInclude;
+
 export const titleDetailInclude = {
   ratings: { select: { overall: true } },
   tags: {
@@ -68,6 +86,10 @@ export const titleDetailInclude = {
 
 export type TitleSummaryRecord = Prisma.TitleGetPayload<{
   include: typeof titleSummaryInclude;
+}>;
+
+export type TitlePopularityRecord = Prisma.TitleGetPayload<{
+  include: typeof titlePopularityInclude;
 }>;
 
 export type TitleDetailRecord = Prisma.TitleGetPayload<{

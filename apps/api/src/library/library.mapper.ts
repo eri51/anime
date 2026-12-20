@@ -1,6 +1,7 @@
 import type { Prisma } from "../generated/prisma/client.js";
 import { titleSummaryInclude } from "../catalog/catalog.queries.js";
 import { toTitleSummary } from "../catalog/catalog.mapper.js";
+import type { ReaderRatingContext } from "../catalog/reader-rating.js";
 import type { RatingDto } from "../ratings/dto/rating.dto.js";
 import type { LibraryEntryDto } from "./dto/library-entry.dto.js";
 
@@ -19,6 +20,7 @@ function formatDateOnly(date: Date | null): string | null {
 export function toLibraryEntryDto(
   record: LibraryEntryRecord,
   rating: RatingDto | null,
+  ratingContext: ReaderRatingContext,
 ): LibraryEntryDto {
   return {
     id: record.id,
@@ -26,7 +28,7 @@ export function toLibraryEntryDto(
     progress: record.progress,
     startedAt: formatDateOnly(record.startedAt),
     finishedAt: formatDateOnly(record.finishedAt),
-    title: toTitleSummary(record.title),
+    title: toTitleSummary(record.title, ratingContext),
     rating,
     createdAt: record.createdAt.toISOString(),
     updatedAt: record.updatedAt.toISOString(),

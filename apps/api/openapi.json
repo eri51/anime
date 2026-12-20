@@ -2334,7 +2334,7 @@
             "type": "number",
             "nullable": true,
             "example": 8.4,
-            "description": "Средняя оценка по всем оценкам читателей"
+            "description": "Взвешенная средняя оценка читателей с байесовским сглаживанием"
           },
           "count": {
             "type": "number",
@@ -2479,11 +2479,6 @@
             ],
             "example": "ORIGINAL"
           },
-          "popularity": {
-            "type": "number",
-            "description": "Условный показатель популярности для сортировки (демо-данные)",
-            "example": 84
-          },
           "catalogUpdatedAt": {
             "type": "string",
             "description": "Дата последнего обновления карточки каталога (YYYY-MM-DD)",
@@ -2560,7 +2555,6 @@
           "airingStatus",
           "ageRating",
           "source",
-          "popularity",
           "catalogUpdatedAt",
           "logline",
           "tags",
@@ -2918,11 +2912,6 @@
             ],
             "example": "ORIGINAL"
           },
-          "popularity": {
-            "type": "number",
-            "description": "Условный показатель популярности для сортировки (демо-данные)",
-            "example": 84
-          },
           "catalogUpdatedAt": {
             "type": "string",
             "description": "Дата последнего обновления карточки каталога (YYYY-MM-DD)",
@@ -3017,7 +3006,6 @@
           "airingStatus",
           "ageRating",
           "source",
-          "popularity",
           "catalogUpdatedAt",
           "logline",
           "tags",
@@ -4106,11 +4094,6 @@
             ],
             "example": "ORIGINAL"
           },
-          "popularity": {
-            "type": "number",
-            "description": "Условный показатель популярности для сортировки (демо-данные)",
-            "example": 84
-          },
           "catalogUpdatedAt": {
             "type": "string",
             "description": "Дата последнего обновления карточки каталога (YYYY-MM-DD)",
@@ -4222,7 +4205,6 @@
           "airingStatus",
           "ageRating",
           "source",
-          "popularity",
           "catalogUpdatedAt",
           "logline",
           "tags",
@@ -4470,12 +4452,6 @@
             ],
             "default": "ORIGINAL"
           },
-          "popularity": {
-            "type": "number",
-            "minimum": 0,
-            "default": 0,
-            "example": 60
-          },
           "logline": {
             "type": "string",
             "example": "Краткое описание тайтла."
@@ -4657,12 +4633,6 @@
               "NOVEL"
             ],
             "default": "ORIGINAL"
-          },
-          "popularity": {
-            "type": "number",
-            "minimum": 0,
-            "default": 0,
-            "example": 60
           },
           "logline": {
             "type": "string",

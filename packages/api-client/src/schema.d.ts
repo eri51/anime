@@ -738,7 +738,7 @@ export interface components {
         };
         ReaderRatingDto: {
             /**
-             * @description Средняя оценка по всем оценкам читателей
+             * @description Взвешенная средняя оценка читателей с байесовским сглаживанием
              * @example 8.4
              */
             average: number | null;
@@ -810,11 +810,6 @@ export interface components {
              * @enum {string}
              */
             source: "ORIGINAL" | "MANGA" | "LIGHT_NOVEL" | "VISUAL_NOVEL" | "NOVEL";
-            /**
-             * @description Условный показатель популярности для сортировки (демо-данные)
-             * @example 84
-             */
-            popularity: number;
             /**
              * Format: date
              * @description Дата последнего обновления карточки каталога (YYYY-MM-DD)
@@ -999,11 +994,6 @@ export interface components {
              * @enum {string}
              */
             source: "ORIGINAL" | "MANGA" | "LIGHT_NOVEL" | "VISUAL_NOVEL" | "NOVEL";
-            /**
-             * @description Условный показатель популярности для сортировки (демо-данные)
-             * @example 84
-             */
-            popularity: number;
             /**
              * Format: date
              * @description Дата последнего обновления карточки каталога (YYYY-MM-DD)
@@ -1467,11 +1457,6 @@ export interface components {
              */
             source: "ORIGINAL" | "MANGA" | "LIGHT_NOVEL" | "VISUAL_NOVEL" | "NOVEL";
             /**
-             * @description Условный показатель популярности для сортировки (демо-данные)
-             * @example 84
-             */
-            popularity: number;
-            /**
              * Format: date
              * @description Дата последнего обновления карточки каталога (YYYY-MM-DD)
              * @example 2026-12-18
@@ -1627,11 +1612,6 @@ export interface components {
              * @enum {string}
              */
             source: "ORIGINAL" | "MANGA" | "LIGHT_NOVEL" | "VISUAL_NOVEL" | "NOVEL";
-            /**
-             * @default 0
-             * @example 60
-             */
-            popularity: number;
             /** @example Краткое описание тайтла. */
             logline: string;
             /**
@@ -1715,11 +1695,6 @@ export interface components {
              * @enum {string}
              */
             source: "ORIGINAL" | "MANGA" | "LIGHT_NOVEL" | "VISUAL_NOVEL" | "NOVEL";
-            /**
-             * @default 0
-             * @example 60
-             */
-            popularity: number;
             /** @example Краткое описание тайтла. */
             logline?: string;
             /**

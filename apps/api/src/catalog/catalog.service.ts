@@ -14,9 +14,12 @@ import { PrismaService } from "../prisma/prisma.service.js";
 import { toTitleDetail, toTitleSummary } from "./catalog.mapper.js";
 import {
   titleDetailInclude,
+  titlePopularityInclude,
   titleSummaryInclude,
 } from "./catalog.queries.js";
 import { CatalogFacetsDto } from "./dto/catalog-facets.dto.js";
+import { buildReaderPopularity } from "./reader-popularity.js";
+import { getReaderRatingContext } from "./reader-rating.js";
 import { CatalogQueryDto, type CatalogSort } from "./dto/catalog-query.dto.js";
 import { TitleListResponseDto } from "./dto/catalog-response.dto.js";
 import { TitleDetailDto } from "./dto/title.dto.js";
@@ -57,6 +60,17 @@ const SOURCE_ORDER: SourceType[] = [
 ];
 
 type RatedTitle = ReturnType<typeof toTitleSummary>;
+type PopularityTitle = { title: RatedTitle; popularity: number };
+
+function compareByPopularity(a: PopularityTitle, b: PopularityTitle): number {
+  if (a.popularity !== b.popularity) {
+    return b.popularity - a.popularity;
+  }
+
+  return a.title.title.localeCompare(b.title.title, "ru", {
+    sensitivity: "base",
+  });
+}
 
 function compareByReaderRating(a: RatedTitle, b: RatedTitle): number {
   const aRated = a.readerRating.count > 0 && a.readerRating.average !== null;
@@ -84,8 +98,10 @@ export class CatalogService {
     const page = query.page ?? 1;
     const pageSize = query.pageSize ?? 24;
     const skip = (page - 1) * pageSize;
+    const sort = query.sort ?? "popularity";
+    const ratingContext = await getReaderRatingContext(this.prisma);
 
-    if (query.sort === "rating") {
+    if (sort === "rating") {
       const [total, titles] = await this.prisma.$transaction([
         this.prisma.title.count({ where }),
         this.prisma.title.findMany({
@@ -94,10 +110,41 @@ export class CatalogService {
           include: titleSummaryInclude,
         }),
       ]);
-      const sorted = titles.map(toTitleSummary).sort(compareByReaderRating);
+      const sorted = titles
+        .map((title) => toTitleSummary(title, ratingContext))
+        .sort(compareByReaderRating);
 
       return {
         items: sorted.slice(skip, skip + pageSize),
+        meta: {
+          page,
+          pageSize,
+          total,
+          totalPages: Math.ceil(total / pageSize),
+        },
+      };
+    }
+
+    if (sort === "popularity") {
+      const [total, titles] = await this.prisma.$transaction([
+        this.prisma.title.count({ where }),
+        this.prisma.title.findMany({
+          where,
+          orderBy: [{ title: "asc" }],
+          include: titlePopularityInclude,
+        }),
+      ]);
+      const sorted = titles
+        .map((title) => ({
+          title: toTitleSummary(title, ratingContext),
+          popularity: buildReaderPopularity(title),
+        }))
+        .sort(compareByPopularity)
+        .slice(skip, skip + pageSize)
+        .map((item) => item.title);
+
+      return {
+        items: sorted,
         meta: {
           page,
           pageSize,
@@ -111,7 +158,7 @@ export class CatalogService {
       this.prisma.title.count({ where }),
       this.prisma.title.findMany({
         where,
-        orderBy: this.buildOrderBy(query.sort),
+        orderBy: this.buildOrderBy(sort),
         skip,
         take: pageSize,
         include: titleSummaryInclude,
@@ -119,7 +166,7 @@ export class CatalogService {
     ]);
 
     return {
-      items: titles.map(toTitleSummary),
+      items: titles.map((title) => toTitleSummary(title, ratingContext)),
       meta: {
         page,
         pageSize,
@@ -142,7 +189,8 @@ export class CatalogService {
       throw new NotFoundException("Тайтл не найден");
     }
 
-    return toTitleDetail(title);
+    const ratingContext = await getReaderRatingContext(this.prisma);
+    return toTitleDetail(title, ratingContext);
   }
 
   async listFacets(kind?: MediaKind): Promise<CatalogFacetsDto> {
@@ -450,9 +498,8 @@ export class CatalogService {
         return [{ episodesCount: "desc" }, { title: "asc" }];
       case "updated":
         return [{ catalogUpdatedAt: "desc" }, { title: "asc" }];
-      case "popularity":
       default:
-        return [{ popularity: "desc" }, { title: "asc" }];
+        return [{ title: "asc" }];
     }
   }
 

@@ -62,12 +62,6 @@ export class TitleDto {
   source!: SourceType;
 
   @ApiProperty({
-    description: "Условный показатель популярности для сортировки (демо-данные)",
-    example: 84,
-  })
-  popularity!: number;
-
-  @ApiProperty({
     description: "Дата последнего обновления карточки каталога (YYYY-MM-DD)",
     format: "date",
     example: "2026-12-18",

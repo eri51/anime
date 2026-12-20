@@ -1127,8 +1127,11 @@ try {
     (await page.getByRole("link", { name: "Открыть страницу «Евангелион»" }).count()) === 1,
     "карточка ведёт на страницу тайтла",
   );
+  const defaultCatalogFromApi = await (
+    await fetch(`${BASE}/api/v1/titles?kind=ANIME&sort=popularity&pageSize=1`)
+  ).json();
   assert(
-    (await firstCatalogResult()) === "Ван-Пис",
+    (await firstCatalogResult()) === defaultCatalogFromApi.items[0]?.title,
     "каталог по умолчанию сортируется по популярности",
   );
   await shot("verify-catalog");
@@ -1162,9 +1165,10 @@ try {
       (title) =>
         title.readerRating !== undefined &&
         typeof title.readerRating.count === "number" &&
-        !("editorialReview" in title),
+        !("editorialReview" in title) &&
+        !("popularity" in title),
     ),
-    "API отдаёт рейтинг читателей без вердикта",
+    "API отдаёт рейтинг читателей без вердикта и ручной популярности",
   );
 
   step = "catalog/search";
@@ -1365,6 +1369,10 @@ try {
   );
 
   step = "catalog/sort-popularity";
+  const popularitySortedFromApi = await (
+    await fetch(`${BASE}/api/v1/titles?sort=popularity&kind=ANIME&pageSize=1`)
+  ).json();
+  const expectedPopularityTitle = popularitySortedFromApi.items[0]?.title;
   await open("/catalog?sort=title");
   await chooseSelect("Сортировка", "по популярности");
   await page.getByRole("button", { name: "Применить", exact: true }).click();
@@ -1372,12 +1380,13 @@ try {
     (url) => url.pathname === "/catalog" && !url.searchParams.has("sort"),
   );
   await until(
-    async () => (await firstCatalogResult()) === "Ван-Пис",
+    async () => (await firstCatalogResult()) === expectedPopularityTitle,
     "результаты сортировки по популярности загрузились",
   );
   assert(
-    (await firstCatalogResult()) === "Ван-Пис",
-    "сортировка по популярности ставит Ван-Пис первым",
+    expectedPopularityTitle !== undefined &&
+      (await firstCatalogResult()) === expectedPopularityTitle,
+    "сортировка по популярности ставит лидера первым",
   );
 
   step = "catalog/sort-episodes";
@@ -2304,8 +2313,9 @@ try {
   );
   assert(
     (await adminPage.getByRole("heading", { name: "Авторы", exact: true }).count()) === 1 &&
-      (await adminPage.getByRole("heading", { name: "Франшиза", exact: true }).count()) === 1,
-    "в редакторе тайтла есть разделы авторов и франшизы",
+      (await adminPage.getByRole("heading", { name: "Франшиза", exact: true }).count()) === 1 &&
+      (await adminPage.getByText("Популярность", { exact: true }).count()) === 0,
+    "в редакторе тайтла есть авторы и франшиза, но нет ручной популярности",
   );
   assert(
     (await adminPage

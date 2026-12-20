@@ -4,6 +4,7 @@ import {
   LibraryStatus,
   PublishStatus,
 } from "../generated/prisma/client.js";
+import { getReaderRatingContext } from "../catalog/reader-rating.js";
 import type { LibraryEntryDto } from "../library/dto/library-entry.dto.js";
 import { libraryEntryInclude, toLibraryEntryDto } from "../library/library.mapper.js";
 import { PrismaService } from "../prisma/prisma.service.js";
@@ -94,13 +95,20 @@ export class ProfilesService {
       orderBy: [{ updatedAt: "desc" }],
     });
 
-    const ratings = await this.ratingsService.getUserRatingsByTitleIds(
-      userId,
-      entries.map((entry) => entry.titleId),
-    );
+    const [ratings, ratingContext] = await Promise.all([
+      this.ratingsService.getUserRatingsByTitleIds(
+        userId,
+        entries.map((entry) => entry.titleId),
+      ),
+      getReaderRatingContext(this.prisma),
+    ]);
 
     return entries.map((entry) =>
-      toLibraryEntryDto(entry, ratings.get(entry.titleId) ?? null),
+      toLibraryEntryDto(
+        entry,
+        ratings.get(entry.titleId) ?? null,
+        ratingContext,
+      ),
     );
   }
 

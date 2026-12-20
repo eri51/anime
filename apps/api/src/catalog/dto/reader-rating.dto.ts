@@ -5,7 +5,8 @@ export class ReaderRatingDto {
     type: Number,
     nullable: true,
     example: 8.4,
-    description: "Средняя оценка по всем оценкам читателей",
+    description:
+      "Взвешенная средняя оценка читателей с байесовским сглаживанием",
   })
   average!: number | null;
 

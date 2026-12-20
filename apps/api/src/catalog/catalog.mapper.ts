@@ -1,6 +1,9 @@
 import type { TitleDetailRecord, TitleSummaryRecord } from "./catalog.queries.js";
 import type { TitleDetailDto, TitleDto, TitleSummaryDto } from "./dto/title.dto.js";
-import { buildReaderRating } from "./reader-rating.js";
+import {
+  buildReaderRating,
+  type ReaderRatingContext,
+} from "./reader-rating.js";
 
 type TitleRecord = TitleSummaryRecord | TitleDetailRecord;
 
@@ -8,7 +11,10 @@ function formatDateOnly(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
 
-function mapTitleBase(record: TitleRecord): TitleDto {
+function mapTitleBase(
+  record: TitleRecord,
+  ratingContext: ReaderRatingContext,
+): TitleDto {
   return {
     id: record.id,
     slug: record.slug,
@@ -24,14 +30,13 @@ function mapTitleBase(record: TitleRecord): TitleDto {
     airingStatus: record.airingStatus,
     ageRating: record.ageRating,
     source: record.source,
-    popularity: record.popularity,
     catalogUpdatedAt: formatDateOnly(record.catalogUpdatedAt),
     logline: record.logline,
     tags: record.tags.map(({ tag }) => tag.name),
     genres: record.genres.map(({ genre }) => genre.name),
     studios: record.studios.map(({ studio }) => studio.name),
     exhibitStatus: record.exhibitStatus,
-    readerRating: buildReaderRating(record.ratings),
+    readerRating: buildReaderRating(record.ratings, ratingContext),
     coverImageUrl: record.coverImageUrl,
     theme: {
       bg: record.themeBg,
@@ -44,13 +49,19 @@ function mapTitleBase(record: TitleRecord): TitleDto {
   };
 }
 
-export function toTitleSummary(record: TitleSummaryRecord): TitleSummaryDto {
-  return mapTitleBase(record);
+export function toTitleSummary(
+  record: TitleSummaryRecord,
+  ratingContext: ReaderRatingContext,
+): TitleSummaryDto {
+  return mapTitleBase(record, ratingContext);
 }
 
-export function toTitleDetail(record: TitleDetailRecord): TitleDetailDto {
+export function toTitleDetail(
+  record: TitleDetailRecord,
+  ratingContext: ReaderRatingContext,
+): TitleDetailDto {
   return {
-    ...mapTitleBase(record),
+    ...mapTitleBase(record, ratingContext),
     characters: record.characters.map((entry) => ({
       id: entry.character.slug,
       name: entry.character.name,

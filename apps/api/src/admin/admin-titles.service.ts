@@ -16,7 +16,11 @@ import {
 } from "../generated/prisma/client.js";
 import { toTitleDetail } from "../catalog/catalog.mapper.js";
 import { titleDetailInclude } from "../catalog/catalog.queries.js";
-import { buildReaderRating } from "../catalog/reader-rating.js";
+import {
+  buildReaderRating,
+  getReaderRatingContext,
+  type ReaderRatingContext,
+} from "../catalog/reader-rating.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 import {
   AdminTitleAuthorInputDto,
@@ -83,7 +87,7 @@ export class AdminTitlesService {
     const pageSize = query.pageSize ?? 24;
     const skip = (page - 1) * pageSize;
 
-    const [total, titles] = await this.prisma.$transaction([
+    const [total, titles, ratingContext] = await Promise.all([
       this.prisma.title.count({ where }),
       this.prisma.title.findMany({
         where,
@@ -92,10 +96,11 @@ export class AdminTitlesService {
         take: pageSize,
         select: adminTitleListSelect,
       }),
+      getReaderRatingContext(this.prisma),
     ]);
 
     return {
-      items: titles.map((title) => this.toListItem(title)),
+      items: titles.map((title) => this.toListItem(title, ratingContext)),
       meta: {
         page,
         pageSize,
@@ -115,7 +120,8 @@ export class AdminTitlesService {
       throw new NotFoundException("Тайтл не найден");
     }
 
-    return this.toAdminTitle(title);
+    const ratingContext = await getReaderRatingContext(this.prisma);
+    return this.toAdminTitle(title, ratingContext);
   }
 
   async createTitle(dto: CreateAdminTitleDto): Promise<AdminTitleDto> {
@@ -231,9 +237,10 @@ export class AdminTitlesService {
 
   private toAdminTitle(
     title: Prisma.TitleGetPayload<{ include: typeof titleDetailInclude }>,
+    ratingContext: ReaderRatingContext,
   ): AdminTitleDto {
     return {
-      ...toTitleDetail(title),
+      ...toTitleDetail(title, ratingContext),
       publishStatus: title.publishStatus,
       createdAt: title.createdAt.toISOString(),
       updatedAt: title.updatedAt.toISOString(),
@@ -242,6 +249,7 @@ export class AdminTitlesService {
 
   private toListItem(
     title: Prisma.TitleGetPayload<{ select: typeof adminTitleListSelect }>,
+    ratingContext: ReaderRatingContext,
   ): AdminTitleListItemDto {
     return {
       id: title.id,
@@ -256,7 +264,7 @@ export class AdminTitlesService {
       episodesCount: title.episodesCount,
       catalogUpdatedAt: formatDateOnly(title.catalogUpdatedAt),
       updatedAt: title.updatedAt.toISOString(),
-      readerRating: buildReaderRating(title.ratings),
+      readerRating: buildReaderRating(title.ratings, ratingContext),
     };
   }
 
@@ -277,7 +285,6 @@ export class AdminTitlesService {
       airingStatus: dto.airingStatus ?? AiringStatus.RELEASED,
       ageRating: dto.ageRating ?? AgeRating.PG13,
       source: dto.source ?? SourceType.ORIGINAL,
-      popularity: dto.popularity ?? 0,
       logline: dto.logline,
       publishStatus: dto.publishStatus ?? PublishStatus.DRAFT,
       exhibitStatus: dto.exhibitStatus ?? ExhibitStatus.IN_PROGRESS,
@@ -314,7 +321,6 @@ export class AdminTitlesService {
     if (dto.airingStatus !== undefined) data.airingStatus = dto.airingStatus;
     if (dto.ageRating !== undefined) data.ageRating = dto.ageRating;
     if (dto.source !== undefined) data.source = dto.source;
-    if (dto.popularity !== undefined) data.popularity = dto.popularity;
     if (dto.logline !== undefined) data.logline = dto.logline;
     if (dto.publishStatus !== undefined) {
       data.publishStatus = dto.publishStatus;
