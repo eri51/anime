@@ -1514,7 +1514,7 @@ try {
       "2026-12-14T09:00:00.000Z",
     ],
     ["steins-gate", "ON_HOLD", 3, 9.0, "2026-12-15T09:00:00.000Z"],
-    ["naruto", "DROPPED", 4, 7.0, "2026-12-13T09:00:00.000Z"],
+    ["naruto", "DROPPED", 154, 7.0, "2026-12-13T09:00:00.000Z"],
   ].map(([slug, status, progress, rating, updatedAt]) => {
     const title = titlesBySlug.get(slug);
     if (!title) throw new Error(`Unknown collection title ${slug}`);
@@ -1692,6 +1692,16 @@ try {
       (await collectionListRow.getByRole("textbox", { name: /Просмотрено эпизодов:/ }).count()) === 1 &&
       (await collectionListRow.locator('[class*="listScore"]').count()) === 1,
     "список коллекции позволяет редактировать эпизоды и показывает оценку",
+  );
+  const largeProgressRow = collectionGroup("DROPPED")
+    .locator("article")
+    .filter({ hasText: "Наруто" });
+  const largeProgressFits = await largeProgressRow
+    .getByRole("textbox", { name: /Просмотрено эпизодов: Наруто/ })
+    .evaluate((element) => element.scrollWidth <= element.clientWidth + 1);
+  assert(
+    largeProgressFits,
+    "в списке коллекции число 154 / 220 помещается в поле прогресса",
   );
 
   step = "collection/sort";

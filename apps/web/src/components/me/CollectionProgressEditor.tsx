@@ -180,6 +180,7 @@ export function CollectionProgressEditor({
           inputMode="numeric"
           pattern="[0-9]*"
           value={draft}
+          style={{ width: `${Math.max(5, String(draft).length + 2)}ch` }}
           disabled={pending || locked}
           aria-label={`${libraryProgressLabel(title.kind)}: ${title.title}`}
           onChange={handleDraftChange}

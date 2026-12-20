@@ -297,6 +297,9 @@ export function CollectionEditor({
                   max={title.episodesCount > 0 ? title.episodesCount : undefined}
                   step={1}
                   value={progressDraft}
+                  style={{
+                    width: `${Math.max(6, String(progressDraft).length + 2)}ch`,
+                  }}
                   onChange={(event) => {
                     setProgressDraft(event.target.value);
                     clearFeedback();
