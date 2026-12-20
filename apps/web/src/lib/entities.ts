@@ -1,5 +1,13 @@
 import type { AuthorRole, MediaKind } from "@/lib/api-types";
 
+export const AUTHOR_ROLES = [
+  "AUTHOR",
+  "ARTIST",
+  "ORIGINAL_CREATOR",
+  "DIRECTOR",
+  "SCREENWRITER",
+] as const satisfies readonly AuthorRole[];
+
 const AUTHOR_ROLE_LABELS: Record<AuthorRole, string> = {
   AUTHOR: "автор",
   ARTIST: "художник",

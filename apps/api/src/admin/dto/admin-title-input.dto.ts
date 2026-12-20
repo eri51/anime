@@ -18,6 +18,7 @@ import {
 import {
   AgeRating,
   AiringStatus,
+  AuthorRole,
   ExhibitStatus,
   MediaKind,
   PublishStatus,
@@ -114,6 +115,46 @@ export class AdminTitleCharacterInputDto {
   @IsString()
   @MaxLength(500)
   imageUrl?: string | null;
+}
+
+export class AdminTitleAuthorInputDto {
+  @ApiProperty({ example: "hideaki-anno" })
+  @IsString()
+  @MaxLength(120)
+  @Matches(SLUG, {
+    message: "Slug автора должен состоять из латиницы, цифр и дефисов",
+  })
+  slug!: string;
+
+  @ApiProperty({ enum: AuthorRole, example: AuthorRole.DIRECTOR })
+  @IsEnum(AuthorRole)
+  role!: AuthorRole;
+}
+
+export class AdminTitleFranchiseInputDto {
+  @ApiProperty({ example: "evangelion" })
+  @IsString()
+  @MaxLength(120)
+  @Matches(SLUG, {
+    message: "Slug франшизы должен состоять из латиницы, цифр и дефисов",
+  })
+  slug!: string;
+
+  @ApiPropertyOptional({ type: String, nullable: true, example: "ТВ-сериал" })
+  @IsOptional()
+  @IsString()
+  @MaxLength(120)
+  partLabel?: string | null;
+
+  @ApiPropertyOptional({
+    minimum: 0,
+    description: "Позиция части во франшизе: 0 — первая",
+    example: 1,
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  position?: number;
 }
 
 export class CreateAdminTitleDto {
@@ -261,4 +302,20 @@ export class CreateAdminTitleDto {
   @ValidateNested({ each: true })
   @Type(() => AdminTitleCharacterInputDto)
   characters?: AdminTitleCharacterInputDto[];
+
+  @ApiPropertyOptional({ type: [AdminTitleAuthorInputDto] })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(30)
+  @ValidateNested({ each: true })
+  @Type(() => AdminTitleAuthorInputDto)
+  authors?: AdminTitleAuthorInputDto[];
+
+  @ApiPropertyOptional({ type: [AdminTitleFranchiseInputDto] })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(10)
+  @ValidateNested({ each: true })
+  @Type(() => AdminTitleFranchiseInputDto)
+  franchises?: AdminTitleFranchiseInputDto[];
 }

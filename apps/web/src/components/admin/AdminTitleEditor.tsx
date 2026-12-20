@@ -7,10 +7,13 @@ import { FormEvent, useEffect, useState } from "react";
 import { Select, type SelectOption } from "@/components/kit/Select";
 import type {
   AdminTitle,
+  AdminTitleAuthorInput,
   AdminTitleCharacterInput,
+  AdminTitleFranchiseInput,
   AdminTitleThemeInput,
   CreateAdminTitleInput,
 } from "@/lib/api-types";
+import { AUTHOR_ROLES, formatAuthorRole } from "@/lib/entities";
 import {
   AGE_RATINGS,
   AGE_RATING_LABELS,
@@ -69,6 +72,8 @@ type TitleFormState = {
   tags: string[];
   studios: string[];
   characters: CharacterFormRow[];
+  authors: AdminTitleAuthorInput[];
+  franchises: AdminTitleFranchiseInput[];
 };
 
 const THEME_FIELDS: Array<{
@@ -132,6 +137,11 @@ const EXHIBIT_OPTIONS: SelectOption[] = EXHIBIT_STATUSES.map((value) => ({
   label: EXHIBIT_STATUS_LABELS[value],
 }));
 
+const AUTHOR_ROLE_OPTIONS: SelectOption[] = AUTHOR_ROLES.map((value) => ({
+  value,
+  label: formatAuthorRole(value),
+}));
+
 function createEmptyForm(): TitleFormState {
   return {
     slug: "",
@@ -157,6 +167,8 @@ function createEmptyForm(): TitleFormState {
     tags: [],
     studios: [],
     characters: [],
+    authors: [],
+    franchises: [],
   };
 }
 
@@ -195,6 +207,15 @@ function formFromTitle(title: AdminTitle): TitleFormState {
       note: character.note,
       imageUrl: character.imageUrl ?? "",
     })),
+    authors: title.authors.map((author) => ({
+      slug: author.slug,
+      role: author.role,
+    })),
+    franchises: title.franchises.map((franchise) => ({
+      slug: franchise.slug,
+      partLabel: franchise.partLabel,
+      position: franchise.position,
+    })),
   };
 }
 
@@ -232,6 +253,15 @@ function buildPayload(form: TitleFormState): CreateAdminTitleInput {
       quote: character.quote.trim(),
       note: character.note.trim(),
       imageUrl: character.imageUrl.trim() || null,
+    })),
+    authors: form.authors.map((author) => ({
+      slug: author.slug.trim(),
+      role: author.role,
+    })),
+    franchises: form.franchises.map((franchise) => ({
+      slug: franchise.slug.trim(),
+      partLabel: franchise.partLabel?.trim() || null,
+      position: franchise.position,
     })),
   };
 
@@ -347,6 +377,67 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
       ...current,
       characters: current.characters.filter(
         (_, characterIndex) => characterIndex !== index,
+      ),
+    }));
+  }
+
+  function updateAuthor(index: number, patch: Partial<AdminTitleAuthorInput>) {
+    mutateForm((current) => ({
+      ...current,
+      authors: current.authors.map((author, authorIndex) =>
+        authorIndex === index ? { ...author, ...patch } : author,
+      ),
+    }));
+  }
+
+  function addAuthor() {
+    mutateForm((current) => ({
+      ...current,
+      authors: [
+        ...current.authors,
+        { slug: "", role: "AUTHOR" },
+      ],
+    }));
+  }
+
+  function removeAuthor(index: number) {
+    mutateForm((current) => ({
+      ...current,
+      authors: current.authors.filter(
+        (_, authorIndex) => authorIndex !== index,
+      ),
+    }));
+  }
+
+  function updateFranchise(
+    index: number,
+    patch: Partial<AdminTitleFranchiseInput>,
+  ) {
+    mutateForm((current) => ({
+      ...current,
+      franchises: current.franchises.map((franchise, franchiseIndex) =>
+        franchiseIndex === index
+          ? { ...franchise, ...patch }
+          : franchise,
+      ),
+    }));
+  }
+
+  function addFranchise() {
+    mutateForm((current) => ({
+      ...current,
+      franchises: [
+        ...current.franchises,
+        { slug: "", partLabel: "" },
+      ],
+    }));
+  }
+
+  function removeFranchise(index: number) {
+    mutateForm((current) => ({
+      ...current,
+      franchises: current.franchises.filter(
+        (_, franchiseIndex) => franchiseIndex !== index,
       ),
     }));
   }
@@ -1014,6 +1105,201 @@ function AdminTitleEditorContent({ titleId }: { titleId: string | null }) {
                               onChange={(event) =>
                                 updateCharacter(index, {
                                   note: event.target.value,
+                                })
+                              }
+                            />
+                          </label>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </section>
+
+            <section
+              className={styles.formSection}
+              aria-labelledby="editor-authors"
+            >
+              <div className={styles.sectionHead}>
+                <div className={styles.sectionHeading}>
+                  <p className={styles.sectionKicker}>06</p>
+                  <h2 className={styles.sectionTitle} id="editor-authors">
+                    Авторы
+                  </h2>
+                </div>
+                <p className={styles.sectionNote}>
+                  Связи с авторами из раздела «Авторы». Новых авторов создавайте
+                  там, затем укажите их slug здесь.
+                </p>
+              </div>
+
+              <div className={styles.repeater}>
+                <div className={styles.repeaterHead}>
+                  <p className={styles.repeaterNote}>
+                    {form.authors.length === 0
+                      ? "Авторов пока нет."
+                      : `Добавлено: ${form.authors.length}`}
+                  </p>
+                  <button
+                    type="button"
+                    className={styles.secondaryButton}
+                    onClick={addAuthor}
+                  >
+                    Добавить автора
+                  </button>
+                </div>
+
+                {form.authors.length === 0 ? null : (
+                  <ul className={styles.characterList}>
+                    {form.authors.map((author, index) => (
+                      <li className={styles.characterCard} key={index}>
+                        <div className={styles.characterHead}>
+                          <span className={styles.characterIndex}>
+                            Автор {index + 1}
+                          </span>
+                          <button
+                            type="button"
+                            className={styles.removeButton}
+                            onClick={() => removeAuthor(index)}
+                            aria-label={`Удалить автора ${index + 1}`}
+                          >
+                            Удалить
+                          </button>
+                        </div>
+
+                        <div className={styles.characterGrid}>
+                          <label className={styles.field}>
+                            <span className={styles.label}>Slug автора</span>
+                            <input
+                              className={styles.input}
+                              required
+                              value={author.slug}
+                              placeholder="hideaki-anno"
+                              onChange={(event) =>
+                                updateAuthor(index, {
+                                  slug: event.target.value,
+                                })
+                              }
+                            />
+                          </label>
+
+                          <Select
+                            id={`author-role-${index}`}
+                            label="Роль"
+                            labelClassName={styles.label}
+                            className={styles.field}
+                            options={AUTHOR_ROLE_OPTIONS}
+                            value={author.role}
+                            onChange={(nextValue) =>
+                              updateAuthor(index, {
+                                role: nextValue as AdminTitleAuthorInput["role"],
+                              })
+                            }
+                          />
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </section>
+
+            <section
+              className={styles.formSection}
+              aria-labelledby="editor-franchises"
+            >
+              <div className={styles.sectionHead}>
+                <div className={styles.sectionHeading}>
+                  <p className={styles.sectionKicker}>07</p>
+                  <h2 className={styles.sectionTitle} id="editor-franchises">
+                    Франшиза
+                  </h2>
+                </div>
+                <p className={styles.sectionNote}>
+                  Связи с франшизами из раздела «Франшизы». Позиция 0 — первая
+                  часть; пустая позиция добавляет связь в конец.
+                </p>
+              </div>
+
+              <div className={styles.repeater}>
+                <div className={styles.repeaterHead}>
+                  <p className={styles.repeaterNote}>
+                    {form.franchises.length === 0
+                      ? "Франшиз пока нет."
+                      : `Добавлено: ${form.franchises.length}`}
+                  </p>
+                  <button
+                    type="button"
+                    className={styles.secondaryButton}
+                    onClick={addFranchise}
+                  >
+                    Добавить франшизу
+                  </button>
+                </div>
+
+                {form.franchises.length === 0 ? null : (
+                  <ul className={styles.characterList}>
+                    {form.franchises.map((franchise, index) => (
+                      <li className={styles.characterCard} key={index}>
+                        <div className={styles.characterHead}>
+                          <span className={styles.characterIndex}>
+                            Франшиза {index + 1}
+                          </span>
+                          <button
+                            type="button"
+                            className={styles.removeButton}
+                            onClick={() => removeFranchise(index)}
+                            aria-label={`Удалить франшизу ${index + 1}`}
+                          >
+                            Удалить
+                          </button>
+                        </div>
+
+                        <div className={styles.characterGrid}>
+                          <label className={styles.field}>
+                            <span className={styles.label}>Slug франшизы</span>
+                            <input
+                              className={styles.input}
+                              required
+                              value={franchise.slug}
+                              placeholder="evangelion"
+                              onChange={(event) =>
+                                updateFranchise(index, {
+                                  slug: event.target.value,
+                                })
+                              }
+                            />
+                          </label>
+
+                          <label className={styles.field}>
+                            <span className={styles.label}>Подпись части</span>
+                            <input
+                              className={styles.input}
+                              value={franchise.partLabel ?? ""}
+                              placeholder="ТВ-сериал"
+                              onChange={(event) =>
+                                updateFranchise(index, {
+                                  partLabel: event.target.value,
+                                })
+                              }
+                            />
+                          </label>
+
+                          <label className={styles.field}>
+                            <span className={styles.label}>Позиция</span>
+                            <input
+                              className={styles.input}
+                              type="number"
+                              min={0}
+                              value={franchise.position ?? ""}
+                              placeholder="0"
+                              onChange={(event) =>
+                                updateFranchise(index, {
+                                  position:
+                                    event.target.value === ""
+                                      ? undefined
+                                      : Number(event.target.value),
                                 })
                               }
                             />

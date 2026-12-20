@@ -1071,6 +1071,582 @@
         ]
       }
     },
+    "/api/v1/admin/authors": {
+      "get": {
+        "operationId": "AdminAuthorsController_list_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminAuthorListDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          }
+        },
+        "summary": "Список авторов для администратора",
+        "tags": [
+          "admin"
+        ]
+      },
+      "post": {
+        "operationId": "AdminAuthorsController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminAuthorInputDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminAuthorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          },
+          "409": {
+            "description": "Slug уже занят"
+          }
+        },
+        "summary": "Создать автора",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/authors/{id}": {
+      "get": {
+        "operationId": "AdminAuthorsController_get_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminAuthorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          },
+          "404": {
+            "description": "Автор не найден"
+          }
+        },
+        "summary": "Автор для администратора",
+        "tags": [
+          "admin"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminAuthorsController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAdminAuthorDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminAuthorDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные автора"
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          },
+          "404": {
+            "description": "Автор не найден"
+          },
+          "409": {
+            "description": "Slug уже занят"
+          }
+        },
+        "summary": "Обновить автора",
+        "tags": [
+          "admin"
+        ]
+      },
+      "delete": {
+        "operationId": "AdminAuthorsController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Автор удалён"
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          },
+          "404": {
+            "description": "Автор не найден"
+          }
+        },
+        "summary": "Удалить автора",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/characters": {
+      "get": {
+        "operationId": "AdminCharactersController_list_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminCharacterListDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          }
+        },
+        "summary": "Список персонажей для администратора",
+        "tags": [
+          "admin"
+        ]
+      },
+      "post": {
+        "operationId": "AdminCharactersController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminCharacterInputDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminCharacterDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          },
+          "409": {
+            "description": "Slug уже занят"
+          }
+        },
+        "summary": "Создать персонажа",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/characters/{id}": {
+      "get": {
+        "operationId": "AdminCharactersController_get_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminCharacterDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          },
+          "404": {
+            "description": "Персонаж не найден"
+          }
+        },
+        "summary": "Персонаж для администратора",
+        "tags": [
+          "admin"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminCharactersController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAdminCharacterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminCharacterDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные персонажа"
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          },
+          "404": {
+            "description": "Персонаж не найден"
+          },
+          "409": {
+            "description": "Slug уже занят"
+          }
+        },
+        "summary": "Обновить персонажа",
+        "tags": [
+          "admin"
+        ]
+      },
+      "delete": {
+        "operationId": "AdminCharactersController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Персонаж удалён"
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          },
+          "404": {
+            "description": "Персонаж не найден"
+          }
+        },
+        "summary": "Удалить персонажа",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/franchises": {
+      "get": {
+        "operationId": "AdminFranchisesController_list_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminFranchiseListDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          }
+        },
+        "summary": "Список франшиз для администратора",
+        "tags": [
+          "admin"
+        ]
+      },
+      "post": {
+        "operationId": "AdminFranchisesController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminFranchiseInputDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminFranchiseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          },
+          "409": {
+            "description": "Slug уже занят"
+          }
+        },
+        "summary": "Создать франшизу",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/franchises/{id}": {
+      "get": {
+        "operationId": "AdminFranchisesController_get_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminFranchiseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          },
+          "404": {
+            "description": "Франшиза не найдена"
+          }
+        },
+        "summary": "Франшиза для администратора",
+        "tags": [
+          "admin"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminFranchisesController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAdminFranchiseDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminFranchiseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные франшизы"
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          },
+          "404": {
+            "description": "Франшиза не найдена"
+          },
+          "409": {
+            "description": "Slug уже занят"
+          }
+        },
+        "summary": "Обновить франшизу",
+        "tags": [
+          "admin"
+        ]
+      },
+      "delete": {
+        "operationId": "AdminFranchisesController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Франшиза удалена"
+          },
+          "401": {
+            "description": "Нет активной сессии"
+          },
+          "403": {
+            "description": "Требуется роль ADMIN"
+          },
+          "404": {
+            "description": "Франшиза не найдена"
+          }
+        },
+        "summary": "Удалить франшизу",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/api/v1/admin/storage/images": {
       "post": {
         "description": "Принимает JPEG, PNG, WebP, GIF или AVIF до 8 МБ, сохраняет объект под случайным ключом и возвращает URL для карточек. По умолчанию папка media; для обложек и персонажей передайте folder=covers или folder=characters.",
@@ -3754,6 +4330,53 @@
           "note"
         ]
       },
+      "AdminTitleAuthorInputDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "example": "hideaki-anno"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "AUTHOR",
+              "ARTIST",
+              "ORIGINAL_CREATOR",
+              "DIRECTOR",
+              "SCREENWRITER"
+            ],
+            "example": "DIRECTOR"
+          }
+        },
+        "required": [
+          "slug",
+          "role"
+        ]
+      },
+      "AdminTitleFranchiseInputDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "example": "evangelion"
+          },
+          "partLabel": {
+            "type": "string",
+            "nullable": true,
+            "example": "ТВ-сериал"
+          },
+          "position": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Позиция части во франшизе: 0 — первая",
+            "example": 1
+          }
+        },
+        "required": [
+          "slug"
+        ]
+      },
       "CreateAdminTitleDto": {
         "type": "object",
         "properties": {
@@ -3914,6 +4537,18 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AdminTitleCharacterInputDto"
+            }
+          },
+          "authors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminTitleAuthorInputDto"
+            }
+          },
+          "franchises": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminTitleFranchiseInputDto"
             }
           }
         },
@@ -4091,6 +4726,396 @@
             "items": {
               "$ref": "#/components/schemas/AdminTitleCharacterInputDto"
             }
+          },
+          "authors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminTitleAuthorInputDto"
+            }
+          },
+          "franchises": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminTitleFranchiseInputDto"
+            }
+          }
+        }
+      },
+      "AdminAuthorDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "originalName": {
+            "type": "string"
+          },
+          "bio": {
+            "type": "string",
+            "nullable": true
+          },
+          "birthDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "deathDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "worksCount": {
+            "type": "number"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "originalName",
+          "bio",
+          "birthDate",
+          "deathDate",
+          "imageUrl",
+          "worksCount",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "AdminAuthorListDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminAuthorDto"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "AdminAuthorInputDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "example": "hideaki-anno"
+          },
+          "name": {
+            "type": "string",
+            "example": "Хидэаки Анно"
+          },
+          "originalName": {
+            "type": "string",
+            "example": "Hideaki Anno"
+          },
+          "bio": {
+            "type": "string",
+            "nullable": true
+          },
+          "birthDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "1960-05-22"
+          },
+          "deathDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "2024-03-01"
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "originalName"
+        ]
+      },
+      "UpdateAdminAuthorDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "example": "hideaki-anno"
+          },
+          "name": {
+            "type": "string",
+            "example": "Хидэаки Анно"
+          },
+          "originalName": {
+            "type": "string",
+            "example": "Hideaki Anno"
+          },
+          "bio": {
+            "type": "string",
+            "nullable": true
+          },
+          "birthDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "1960-05-22"
+          },
+          "deathDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "2024-03-01"
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "AdminCharacterDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "originalName": {
+            "type": "string"
+          },
+          "bio": {
+            "type": "string",
+            "nullable": true
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "appearancesCount": {
+            "type": "number"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "originalName",
+          "bio",
+          "imageUrl",
+          "appearancesCount",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "AdminCharacterListDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminCharacterDto"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "AdminCharacterInputDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "example": "shinji"
+          },
+          "name": {
+            "type": "string",
+            "example": "Синдзи Икари"
+          },
+          "originalName": {
+            "type": "string",
+            "example": "Shinji Ikari"
+          },
+          "bio": {
+            "type": "string",
+            "nullable": true
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "originalName"
+        ]
+      },
+      "UpdateAdminCharacterDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "example": "shinji"
+          },
+          "name": {
+            "type": "string",
+            "example": "Синдзи Икари"
+          },
+          "originalName": {
+            "type": "string",
+            "example": "Shinji Ikari"
+          },
+          "bio": {
+            "type": "string",
+            "nullable": true
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "AdminFranchiseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "original": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "partsCount": {
+            "type": "number"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "original",
+          "description",
+          "coverImageUrl",
+          "partsCount",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "AdminFranchiseListDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminFranchiseDto"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "AdminFranchiseInputDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "example": "evangelion"
+          },
+          "title": {
+            "type": "string",
+            "example": "Евангелион"
+          },
+          "original": {
+            "type": "string",
+            "example": "Neon Genesis Evangelion"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "original"
+        ]
+      },
+      "UpdateAdminFranchiseDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "example": "evangelion"
+          },
+          "title": {
+            "type": "string",
+            "example": "Евангелион"
+          },
+          "original": {
+            "type": "string",
+            "example": "Neon Genesis Evangelion"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "nullable": true
           }
         }
       },

@@ -19,7 +19,9 @@ import { titleDetailInclude } from "../catalog/catalog.queries.js";
 import { buildReaderRating } from "../catalog/reader-rating.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 import {
+  AdminTitleAuthorInputDto,
   AdminTitleCharacterInputDto,
+  AdminTitleFranchiseInputDto,
   CreateAdminTitleDto,
 } from "./dto/admin-title-input.dto.js";
 import {
@@ -138,6 +140,8 @@ export class AdminTitlesService {
       await this.replaceTags(tx, title.id, dto.tags);
       await this.replaceStudios(tx, title.id, dto.studios);
       await this.replaceCharacters(tx, title.id, dto.characters ?? []);
+      await this.replaceAuthors(tx, title.id, dto.authors ?? []);
+      await this.replaceFranchises(tx, title.id, dto.franchises ?? []);
 
       return title.id;
     });
@@ -186,6 +190,12 @@ export class AdminTitlesService {
 
       if (dto.characters !== undefined) {
         await this.replaceCharacters(tx, id, dto.characters);
+      }
+      if (dto.authors !== undefined) {
+        await this.replaceAuthors(tx, id, dto.authors);
+      }
+      if (dto.franchises !== undefined) {
+        await this.replaceFranchises(tx, id, dto.franchises);
       }
     });
 
@@ -454,6 +464,120 @@ export class AdminTitlesService {
           quote: character.quote,
           note: character.note,
           position,
+        },
+      });
+    }
+  }
+
+  private async replaceAuthors(
+    tx: Prisma.TransactionClient,
+    titleId: string,
+    authors: AdminTitleAuthorInputDto[],
+  ): Promise<void> {
+    const seen = new Set<string>();
+
+    for (const author of authors) {
+      const key = `${author.slug}:${author.role}`;
+      if (seen.has(key)) {
+        throw new BadRequestException(
+          `Автор «${author.slug}» с ролью ${author.role} указан повторно`,
+        );
+      }
+      seen.add(key);
+    }
+
+    await tx.titleAuthor.deleteMany({ where: { titleId } });
+
+    for (const [position, link] of authors.entries()) {
+      const author = await tx.author.findUnique({
+        where: { slug: link.slug },
+        select: { id: true },
+      });
+
+      if (!author) {
+        throw new BadRequestException(`Автор «${link.slug}» не найден`);
+      }
+
+      await tx.titleAuthor.create({
+        data: {
+          titleId,
+          authorId: author.id,
+          role: link.role,
+          position,
+        },
+      });
+    }
+  }
+
+  private async replaceFranchises(
+    tx: Prisma.TransactionClient,
+    titleId: string,
+    franchises: AdminTitleFranchiseInputDto[],
+  ): Promise<void> {
+    const seen = new Set<string>();
+
+    for (const franchise of franchises) {
+      if (seen.has(franchise.slug)) {
+        throw new BadRequestException(
+          `Франшиза «${franchise.slug}» указана повторно`,
+        );
+      }
+      seen.add(franchise.slug);
+    }
+
+    const existing = await tx.titleFranchise.findMany({
+      where: { titleId },
+      select: { franchiseId: true, position: true },
+    });
+    const existingPositions = new Map(
+      existing.map((link) => [link.franchiseId, link.position]),
+    );
+
+    await tx.titleFranchise.deleteMany({ where: { titleId } });
+
+    for (const link of franchises) {
+      const franchise = await tx.franchise.findUnique({
+        where: { slug: link.slug },
+        select: { id: true },
+      });
+
+      if (!franchise) {
+        throw new BadRequestException(
+          `Франшиза «${link.slug}» не найдена`,
+        );
+      }
+
+      let position = link.position ?? existingPositions.get(franchise.id);
+
+      if (position === undefined) {
+        const last = await tx.titleFranchise.aggregate({
+          where: { franchiseId: franchise.id },
+          _max: { position: true },
+        });
+        position = (last._max.position ?? -1) + 1;
+      } else {
+        const occupied = await tx.titleFranchise.findFirst({
+          where: {
+            franchiseId: franchise.id,
+            position,
+            titleId: { not: titleId },
+          },
+          select: { titleId: true },
+        });
+
+        if (occupied) {
+          throw new BadRequestException(
+            `Позиция ${position} во франшизе «${link.slug}» уже занята`,
+          );
+        }
+      }
+
+      await tx.titleFranchise.create({
+        data: {
+          titleId,
+          franchiseId: franchise.id,
+          position,
+          partLabel: link.partLabel?.trim() || null,
         },
       });
     }

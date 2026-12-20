@@ -1982,6 +1982,21 @@ try {
     adminRelationsUnauthorized.status === 401,
     "GET /admin/relations без сессии отвечает 401",
   );
+  const adminAuthorsUnauthorized = await fetch(
+    `${BASE}/api/v1/admin/authors`,
+  );
+  const adminCharactersUnauthorized = await fetch(
+    `${BASE}/api/v1/admin/characters`,
+  );
+  const adminFranchisesUnauthorized = await fetch(
+    `${BASE}/api/v1/admin/franchises`,
+  );
+  assert(
+    adminAuthorsUnauthorized.status === 401 &&
+      adminCharactersUnauthorized.status === 401 &&
+      adminFranchisesUnauthorized.status === 401,
+    "GET /admin/authors, /admin/characters и /admin/franchises без сессии отвечают 401",
+  );
   const profileUnauthorized = await fetch(`${BASE}/api/v1/auth/me`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
@@ -2287,6 +2302,11 @@ try {
     "админская форма нового тайтла открывается без полки, ручного порядка, мотива обложки и вердикта",
   );
   assert(
+    (await adminPage.getByRole("heading", { name: "Авторы", exact: true }).count()) === 1 &&
+      (await adminPage.getByRole("heading", { name: "Франшиза", exact: true }).count()) === 1,
+    "в редакторе тайтла есть разделы авторов и франшизы",
+  );
+  assert(
     (await adminPage
       .getByLabel("Год", { exact: true })
       .evaluate((element) => getComputedStyle(element).appearance)) ===
@@ -2396,6 +2416,54 @@ try {
     (await quickEditLink.getAttribute("href")) ===
       `/admin/titles/${evangelionAdminTitle.id}`,
     "админ видит кнопку быстрого редактирования на странице тайтла",
+  );
+
+  step = "admin/entities";
+  await adminPage.route("**/api/v1/admin/authors", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        items: [
+          {
+            id: "verify-admin-author",
+            slug: "hideaki-anno",
+            name: "Хидэаки Анно",
+            originalName: "Hideaki Anno",
+            bio: "Режиссёр",
+            birthDate: "1960-05-22",
+            deathDate: null,
+            imageUrl: null,
+            worksCount: 2,
+            createdAt: "2026-12-19T00:00:00.000Z",
+            updatedAt: "2026-12-19T00:00:00.000Z",
+          },
+        ],
+      }),
+    }),
+  );
+  await adminPage.goto(`${BASE}/admin/authors`, {
+    waitUntil: "load",
+    timeout: 60000,
+  });
+  await adminPage
+    .getByRole("heading", { name: "Авторы каталога", exact: true })
+    .waitFor();
+  await adminPage.getByText("Хидэаки Анно", { exact: true }).first().waitFor();
+  assert(
+    (await adminPage.getByRole("link", { name: "Авторы", exact: true }).getAttribute("aria-current")) === "page" &&
+      (await adminPage.getByRole("button", { name: "Редактировать", exact: true }).count()) === 1,
+    "в админке открывается список авторов с навигацией",
+  );
+  await adminPage.getByRole("button", { name: "Новый автор", exact: true }).click();
+  await adminPage
+    .getByRole("heading", { name: "Новый автор", exact: true })
+    .waitFor();
+  assert(
+    (await adminPage.getByLabel("Slug", { exact: true }).count()) === 1 &&
+      (await adminPage.getByLabel("Имя", { exact: true }).count()) === 1 &&
+      (await adminPage.getByLabel("Биография", { exact: true }).count()) === 1,
+    "в админке можно открыть форму нового автора",
   );
 
   /* ————— Мобильный overflow ————— */

@@ -78,6 +78,117 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/authors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Список авторов */
+        get: operations["AuthorsController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/authors/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Автор и его работы
+         * @description Возвращает автора, биографию и опубликованные аниме и мангу с его участием.
+         */
+        get: operations["AuthorsController_getBySlug_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/characters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Список персонажей */
+        get: operations["CharactersController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/characters/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Персонаж и его появления
+         * @description Возвращает персонажа, описание и опубликованные аниме и мангу с его участием.
+         */
+        get: operations["CharactersController_getBySlug_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/franchises": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Список франшиз */
+        get: operations["FranchisesController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/franchises/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Франшиза и её части
+         * @description Возвращает франшизу и опубликованные тайтлы в правильном порядке.
+         */
+        get: operations["FranchisesController_getBySlug_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/register": {
         parameters: {
             query?: never;
@@ -267,6 +378,117 @@ export interface paths {
          * @description Частичное обновление карточки, публикации, статуса экспоната, связей и персонажей. Переданные массивы жанров, тегов, студий и персонажей заменяют текущий набор; отсутствующие поля не меняются. Дата обновления карточки назначается сервером.
          */
         patch: operations["AdminTitlesController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/admin/authors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Список авторов для администратора */
+        get: operations["AdminAuthorsController_list_v1"];
+        put?: never;
+        /** Создать автора */
+        post: operations["AdminAuthorsController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/authors/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Автор для администратора */
+        get: operations["AdminAuthorsController_get_v1"];
+        put?: never;
+        post?: never;
+        /** Удалить автора */
+        delete: operations["AdminAuthorsController_remove_v1"];
+        options?: never;
+        head?: never;
+        /** Обновить автора */
+        patch: operations["AdminAuthorsController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/admin/characters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Список персонажей для администратора */
+        get: operations["AdminCharactersController_list_v1"];
+        put?: never;
+        /** Создать персонажа */
+        post: operations["AdminCharactersController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/characters/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Персонаж для администратора */
+        get: operations["AdminCharactersController_get_v1"];
+        put?: never;
+        post?: never;
+        /** Удалить персонажа */
+        delete: operations["AdminCharactersController_remove_v1"];
+        options?: never;
+        head?: never;
+        /** Обновить персонажа */
+        patch: operations["AdminCharactersController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/admin/franchises": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Список франшиз для администратора */
+        get: operations["AdminFranchisesController_list_v1"];
+        put?: never;
+        /** Создать франшизу */
+        post: operations["AdminFranchisesController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/franchises/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Франшиза для администратора */
+        get: operations["AdminFranchisesController_get_v1"];
+        put?: never;
+        post?: never;
+        /** Удалить франшизу */
+        delete: operations["AdminFranchisesController_remove_v1"];
+        options?: never;
+        head?: never;
+        /** Обновить франшизу */
+        patch: operations["AdminFranchisesController_update_v1"];
         trace?: never;
     };
     "/api/v1/admin/storage/images": {
@@ -675,6 +897,60 @@ export interface components {
              */
             imageUrl: string | null;
         };
+        TitleAuthorDto: {
+            /** @example cmauthor000000000000000000 */
+            id: string;
+            /** @example hideaki-anno */
+            slug: string;
+            /** @example Хидэаки Анно */
+            name: string;
+            /** @example Hideaki Anno */
+            originalName: string;
+            /**
+             * @example DIRECTOR
+             * @enum {string}
+             */
+            role: "AUTHOR" | "ARTIST" | "ORIGINAL_CREATOR" | "DIRECTOR" | "SCREENWRITER";
+        };
+        TitleFranchisePartDto: {
+            /** @example cm0title000000000000000000 */
+            id: string;
+            /** @example evangelion */
+            slug: string;
+            /** @example Евангелион */
+            title: string;
+            /** @example Neon Genesis Evangelion */
+            original: string;
+            /**
+             * @example ANIME
+             * @enum {string}
+             */
+            kind: "ANIME" | "MANGA";
+            /** @example 1995 */
+            year: number;
+            /** @example ТВ-сериал */
+            partLabel: string | null;
+            /** @example 0 */
+            position: number;
+            coverImageUrl: string | null;
+        };
+        TitleFranchiseDto: {
+            /** @example cmfranchise000000000000000 */
+            id: string;
+            /** @example evangelion */
+            slug: string;
+            /** @example Евангелион */
+            title: string;
+            /** @example Neon Genesis Evangelion */
+            original: string;
+            description: string | null;
+            coverImageUrl: string | null;
+            /** @example ТВ-сериал */
+            partLabel: string | null;
+            /** @example 0 */
+            position: number;
+            parts: components["schemas"]["TitleFranchisePartDto"][];
+        };
         TitleDetailDto: {
             /** @example cm0title000000000000000000 */
             id: string;
@@ -770,6 +1046,8 @@ export interface components {
             coverImageUrl: string | null;
             theme: components["schemas"]["TitleThemeDto"];
             characters: components["schemas"]["TitleCharacterDto"][];
+            authors: components["schemas"]["TitleAuthorDto"][];
+            franchises: components["schemas"]["TitleFranchiseDto"][];
         };
         NamedFacetDto: {
             /** @example приключения */
@@ -841,6 +1119,168 @@ export interface components {
             airingStatuses: components["schemas"]["AiringStatusFacetDto"][];
             ageRatings: components["schemas"]["AgeRatingFacetDto"][];
             sources: components["schemas"]["SourceFacetDto"][];
+        };
+        AuthorSummaryDto: {
+            /** @example cmauthor000000000000000000 */
+            id: string;
+            /** @example hideaki-anno */
+            slug: string;
+            /** @example Хидэаки Анно */
+            name: string;
+            /** @example Hideaki Anno */
+            originalName: string;
+            imageUrl: string | null;
+            /** @example 2 */
+            worksCount: number;
+        };
+        AuthorListDto: {
+            items: components["schemas"]["AuthorSummaryDto"][];
+        };
+        AuthorWorkDto: {
+            /** @example cm0title000000000000000000 */
+            titleId: string;
+            /** @example evangelion */
+            titleSlug: string;
+            /** @example Евангелион */
+            title: string;
+            /** @example Neon Genesis Evangelion */
+            original: string;
+            /**
+             * @example ANIME
+             * @enum {string}
+             */
+            kind: "ANIME" | "MANGA";
+            /** @example 1995 */
+            year: number;
+            /**
+             * @example DIRECTOR
+             * @enum {string}
+             */
+            role: "AUTHOR" | "ARTIST" | "ORIGINAL_CREATOR" | "DIRECTOR" | "SCREENWRITER";
+            coverImageUrl: string | null;
+        };
+        AuthorDetailDto: {
+            /** @example cmauthor000000000000000000 */
+            id: string;
+            /** @example hideaki-anno */
+            slug: string;
+            /** @example Хидэаки Анно */
+            name: string;
+            /** @example Hideaki Anno */
+            originalName: string;
+            imageUrl: string | null;
+            /** @example 2 */
+            worksCount: number;
+            bio: string | null;
+            /** @example 1960-05-22 */
+            birthDate: string | null;
+            deathDate: string | null;
+            works: components["schemas"]["AuthorWorkDto"][];
+        };
+        CharacterSummaryDto: {
+            /** @example cmcharacter00000000000000 */
+            id: string;
+            /** @example shinji */
+            slug: string;
+            /** @example Синдзи Икари */
+            name: string;
+            /** @example Shinji Ikari */
+            originalName: string;
+            imageUrl: string | null;
+            /** @example 1 */
+            appearancesCount: number;
+        };
+        CharacterListDto: {
+            items: components["schemas"]["CharacterSummaryDto"][];
+        };
+        CharacterAppearanceDto: {
+            /** @example cm0title000000000000000000 */
+            titleId: string;
+            /** @example evangelion */
+            titleSlug: string;
+            /** @example Евангелион */
+            title: string;
+            /** @example Neon Genesis Evangelion */
+            original: string;
+            /**
+             * @example ANIME
+             * @enum {string}
+             */
+            kind: "ANIME" | "MANGA";
+            /** @example 1995 */
+            year: number;
+            /** @example Пилот Евы-01 */
+            role: string;
+            coverImageUrl: string | null;
+        };
+        CharacterDetailDto: {
+            /** @example cmcharacter00000000000000 */
+            id: string;
+            /** @example shinji */
+            slug: string;
+            /** @example Синдзи Икари */
+            name: string;
+            /** @example Shinji Ikari */
+            originalName: string;
+            imageUrl: string | null;
+            /** @example 1 */
+            appearancesCount: number;
+            bio: string | null;
+            appearances: components["schemas"]["CharacterAppearanceDto"][];
+        };
+        FranchiseSummaryDto: {
+            /** @example cmfranchise000000000000000 */
+            id: string;
+            /** @example evangelion */
+            slug: string;
+            /** @example Евангелион */
+            title: string;
+            /** @example Neon Genesis Evangelion */
+            original: string;
+            description: string | null;
+            coverImageUrl: string | null;
+            /** @example 2 */
+            partsCount: number;
+        };
+        FranchiseListDto: {
+            items: components["schemas"]["FranchiseSummaryDto"][];
+        };
+        FranchisePartDto: {
+            /** @example cm0title000000000000000000 */
+            titleId: string;
+            /** @example evangelion */
+            titleSlug: string;
+            /** @example Евангелион */
+            title: string;
+            /** @example Neon Genesis Evangelion */
+            original: string;
+            /**
+             * @example ANIME
+             * @enum {string}
+             */
+            kind: "ANIME" | "MANGA";
+            /** @example 1995 */
+            year: number;
+            /** @example ТВ-сериал */
+            partLabel: string | null;
+            /** @example 0 */
+            position: number;
+            coverImageUrl: string | null;
+        };
+        FranchiseDetailDto: {
+            /** @example cmfranchise000000000000000 */
+            id: string;
+            /** @example evangelion */
+            slug: string;
+            /** @example Евангелион */
+            title: string;
+            /** @example Neon Genesis Evangelion */
+            original: string;
+            description: string | null;
+            coverImageUrl: string | null;
+            /** @example 2 */
+            partsCount: number;
+            parts: components["schemas"]["FranchisePartDto"][];
         };
         RegisterDto: {
             /** @example reader@example.com */
@@ -1073,6 +1513,8 @@ export interface components {
             coverImageUrl: string | null;
             theme: components["schemas"]["TitleThemeDto"];
             characters: components["schemas"]["TitleCharacterDto"][];
+            authors: components["schemas"]["TitleAuthorDto"][];
+            franchises: components["schemas"]["TitleFranchiseDto"][];
             /**
              * @example DRAFT
              * @enum {string}
@@ -1119,6 +1561,26 @@ export interface components {
              * @example /api/v1/media/characters/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.jpg
              */
             imageUrl?: string | null;
+        };
+        AdminTitleAuthorInputDto: {
+            /** @example hideaki-anno */
+            slug: string;
+            /**
+             * @example DIRECTOR
+             * @enum {string}
+             */
+            role: "AUTHOR" | "ARTIST" | "ORIGINAL_CREATOR" | "DIRECTOR" | "SCREENWRITER";
+        };
+        AdminTitleFranchiseInputDto: {
+            /** @example evangelion */
+            slug: string;
+            /** @example ТВ-сериал */
+            partLabel?: string | null;
+            /**
+             * @description Позиция части во франшизе: 0 — первая
+             * @example 1
+             */
+            position?: number;
         };
         CreateAdminTitleDto: {
             /** @example new-title */
@@ -1205,6 +1667,8 @@ export interface components {
              */
             studios?: string[];
             characters?: components["schemas"]["AdminTitleCharacterInputDto"][];
+            authors?: components["schemas"]["AdminTitleAuthorInputDto"][];
+            franchises?: components["schemas"]["AdminTitleFranchiseInputDto"][];
         };
         UpdateAdminTitleDto: {
             /** @example new-title */
@@ -1291,6 +1755,126 @@ export interface components {
              */
             studios?: string[];
             characters?: components["schemas"]["AdminTitleCharacterInputDto"][];
+            authors?: components["schemas"]["AdminTitleAuthorInputDto"][];
+            franchises?: components["schemas"]["AdminTitleFranchiseInputDto"][];
+        };
+        AdminAuthorDto: {
+            id: string;
+            slug: string;
+            name: string;
+            originalName: string;
+            bio: string | null;
+            birthDate: string | null;
+            deathDate: string | null;
+            imageUrl: string | null;
+            worksCount: number;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        AdminAuthorListDto: {
+            items: components["schemas"]["AdminAuthorDto"][];
+        };
+        AdminAuthorInputDto: {
+            /** @example hideaki-anno */
+            slug: string;
+            /** @example Хидэаки Анно */
+            name: string;
+            /** @example Hideaki Anno */
+            originalName: string;
+            bio?: string | null;
+            /** @example 1960-05-22 */
+            birthDate?: string | null;
+            /** @example 2024-03-01 */
+            deathDate?: string | null;
+            imageUrl?: string | null;
+        };
+        UpdateAdminAuthorDto: {
+            /** @example hideaki-anno */
+            slug?: string;
+            /** @example Хидэаки Анно */
+            name?: string;
+            /** @example Hideaki Anno */
+            originalName?: string;
+            bio?: string | null;
+            /** @example 1960-05-22 */
+            birthDate?: string | null;
+            /** @example 2024-03-01 */
+            deathDate?: string | null;
+            imageUrl?: string | null;
+        };
+        AdminCharacterDto: {
+            id: string;
+            slug: string;
+            name: string;
+            originalName: string;
+            bio: string | null;
+            imageUrl: string | null;
+            appearancesCount: number;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        AdminCharacterListDto: {
+            items: components["schemas"]["AdminCharacterDto"][];
+        };
+        AdminCharacterInputDto: {
+            /** @example shinji */
+            slug: string;
+            /** @example Синдзи Икари */
+            name: string;
+            /** @example Shinji Ikari */
+            originalName: string;
+            bio?: string | null;
+            imageUrl?: string | null;
+        };
+        UpdateAdminCharacterDto: {
+            /** @example shinji */
+            slug?: string;
+            /** @example Синдзи Икари */
+            name?: string;
+            /** @example Shinji Ikari */
+            originalName?: string;
+            bio?: string | null;
+            imageUrl?: string | null;
+        };
+        AdminFranchiseDto: {
+            id: string;
+            slug: string;
+            title: string;
+            original: string;
+            description: string | null;
+            coverImageUrl: string | null;
+            partsCount: number;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        AdminFranchiseListDto: {
+            items: components["schemas"]["AdminFranchiseDto"][];
+        };
+        AdminFranchiseInputDto: {
+            /** @example evangelion */
+            slug: string;
+            /** @example Евангелион */
+            title: string;
+            /** @example Neon Genesis Evangelion */
+            original: string;
+            description?: string | null;
+            coverImageUrl?: string | null;
+        };
+        UpdateAdminFranchiseDto: {
+            /** @example evangelion */
+            slug?: string;
+            /** @example Евангелион */
+            title?: string;
+            /** @example Neon Genesis Evangelion */
+            original?: string;
+            description?: string | null;
+            coverImageUrl?: string | null;
         };
         StoredImageDto: {
             /** @example covers/6a8e2f3e-0d2a-4b4f-b7a3-8f1f5c9b3c11.jpg */
@@ -1700,6 +2284,147 @@ export interface operations {
             };
             /** @description Некорректный тип медиа */
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AuthorsController_list_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthorListDto"];
+                };
+            };
+        };
+    };
+    AuthorsController_getBySlug_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthorDetailDto"];
+                };
+            };
+            /** @description Автор не найден */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CharactersController_list_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CharacterListDto"];
+                };
+            };
+        };
+    };
+    CharactersController_getBySlug_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CharacterDetailDto"];
+                };
+            };
+            /** @description Персонаж не найден */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    FranchisesController_list_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FranchiseListDto"];
+                };
+            };
+        };
+    };
+    FranchisesController_getBySlug_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FranchiseDetailDto"];
+                };
+            };
+            /** @description Франшиза не найдена */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2256,6 +2981,666 @@ export interface operations {
                 content?: never;
             };
             /** @description Тайтл не найден */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Slug уже занят */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminAuthorsController_list_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminAuthorListDto"];
+                };
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminAuthorsController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminAuthorInputDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminAuthorDto"];
+                };
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Slug уже занят */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminAuthorsController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminAuthorDto"];
+                };
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Автор не найден */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminAuthorsController_remove_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Автор удалён */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Автор не найден */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminAuthorsController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAdminAuthorDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminAuthorDto"];
+                };
+            };
+            /** @description Некорректные данные автора */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Автор не найден */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Slug уже занят */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminCharactersController_list_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCharacterListDto"];
+                };
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminCharactersController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminCharacterInputDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCharacterDto"];
+                };
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Slug уже занят */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminCharactersController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCharacterDto"];
+                };
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Персонаж не найден */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminCharactersController_remove_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Персонаж удалён */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Персонаж не найден */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminCharactersController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAdminCharacterDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCharacterDto"];
+                };
+            };
+            /** @description Некорректные данные персонажа */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Персонаж не найден */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Slug уже занят */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminFranchisesController_list_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminFranchiseListDto"];
+                };
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminFranchisesController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminFranchiseInputDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminFranchiseDto"];
+                };
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Slug уже занят */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminFranchisesController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminFranchiseDto"];
+                };
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Франшиза не найдена */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminFranchisesController_remove_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Франшиза удалена */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Франшиза не найдена */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminFranchisesController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAdminFranchiseDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminFranchiseDto"];
+                };
+            };
+            /** @description Некорректные данные франшизы */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Нет активной сессии */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Требуется роль ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Франшиза не найдена */
             404: {
                 headers: {
                     [name: string]: unknown;

@@ -76,6 +76,29 @@ export type AdminRelationsQuery =
   operations["AdminRelationsController_search_v1"]["parameters"]["query"];
 export type AdminTitleCharacterInput =
   components["schemas"]["AdminTitleCharacterInputDto"];
+export type AdminTitleAuthorInput =
+  components["schemas"]["AdminTitleAuthorInputDto"];
+export type AdminTitleFranchiseInput =
+  components["schemas"]["AdminTitleFranchiseInputDto"];
+export type AdminAuthor = components["schemas"]["AdminAuthorDto"];
+export type AdminAuthorInput = components["schemas"]["AdminAuthorInputDto"];
+export type UpdateAdminAuthorInput =
+  components["schemas"]["UpdateAdminAuthorDto"];
+export type AdminAuthorList = components["schemas"]["AdminAuthorListDto"];
+export type AdminCharacter = components["schemas"]["AdminCharacterDto"];
+export type AdminCharacterInput =
+  components["schemas"]["AdminCharacterInputDto"];
+export type UpdateAdminCharacterInput =
+  components["schemas"]["UpdateAdminCharacterDto"];
+export type AdminCharacterList =
+  components["schemas"]["AdminCharacterListDto"];
+export type AdminFranchise = components["schemas"]["AdminFranchiseDto"];
+export type AdminFranchiseInput =
+  components["schemas"]["AdminFranchiseInputDto"];
+export type UpdateAdminFranchiseInput =
+  components["schemas"]["UpdateAdminFranchiseDto"];
+export type AdminFranchiseList =
+  components["schemas"]["AdminFranchiseListDto"];
 export type CreateAdminTitleInput =
   components["schemas"]["CreateAdminTitleDto"];
 export type UpdateAdminTitleInput =

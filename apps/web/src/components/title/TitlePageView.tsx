@@ -34,6 +34,20 @@ export function TitlePageView({ title }: TitlePageViewProps) {
   const seasonLabel = title.season
     ? `${CATALOG_SEASON_LABELS[title.season]} ${title.year}`
     : String(title.year);
+  const authorGroups = title.authors.reduce<
+    Array<{ slug: string; name: string; roles: string[] }>
+  >((groups, author) => {
+    const group = groups.find((item) => item.slug === author.slug);
+    const role = formatAuthorRole(author.role);
+
+    if (group) {
+      if (!group.roles.includes(role)) group.roles.push(role);
+    } else {
+      groups.push({ slug: author.slug, name: author.name, roles: [role] });
+    }
+
+    return groups;
+  }, []);
 
   return (
     <main className={styles.page}>
@@ -142,14 +156,14 @@ export function TitlePageView({ title }: TitlePageViewProps) {
                   <div className={styles.fact}>
                     <dt>Авторы</dt>
                     <dd>
-                      {title.authors.map((author, index) => (
-                        <span key={`${author.id}-${author.role}`}>
+                      {authorGroups.map((author, index) => (
+                        <span key={author.slug}>
                           {index > 0 ? ", " : null}
                           <Link href={`/author/${author.slug}`}>
                             {author.name}
                           </Link>
                           {" — "}
-                          {formatAuthorRole(author.role)}
+                          {author.roles.join(", ")}
                         </span>
                       ))}
                     </dd>

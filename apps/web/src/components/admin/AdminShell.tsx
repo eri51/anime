@@ -1,15 +1,25 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { cx } from "@/lib/cx";
 import { withNextPath } from "@/lib/next-path";
 import { useViewer } from "@/lib/use-viewer";
 import styles from "./AdminView.module.scss";
 
+const ADMIN_SECTIONS = [
+  { href: "/admin/titles", label: "Тайтлы" },
+  { href: "/admin/authors", label: "Авторы" },
+  { href: "/admin/characters", label: "Персонажи" },
+  { href: "/admin/franchises", label: "Франшизы" },
+] as const;
+
 export function AdminShell({ children }: { children: ReactNode }) {
   const viewer = useViewer();
+  const pathname = usePathname();
 
   return (
     <main className={styles.page}>
@@ -71,7 +81,27 @@ export function AdminShell({ children }: { children: ReactNode }) {
           </section>
         </div>
       ) : (
-        children
+        <>
+          <nav className={styles.adminNav} aria-label="Разделы админки">
+            {ADMIN_SECTIONS.map((section) => {
+              const active = pathname.startsWith(section.href);
+              return (
+                <Link
+                  key={section.href}
+                  href={section.href}
+                  className={cx(
+                    styles.adminNavLink,
+                    active && styles.adminNavCurrent,
+                  )}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {section.label}
+                </Link>
+              );
+            })}
+          </nav>
+          {children}
+        </>
       )}
     </main>
   );
