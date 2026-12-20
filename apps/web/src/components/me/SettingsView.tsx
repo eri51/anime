@@ -12,6 +12,7 @@ import {
 
 import { UserAvatar } from "@/components/auth/UserAvatar";
 import { Checkbox } from "@/components/kit/Checkbox";
+import { PasswordInput } from "@/components/kit/PasswordInput";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import {
   changePassword,
@@ -520,17 +521,16 @@ export function SettingsView() {
                   >
                     Текущий пароль
                   </label>
-                  <input
+                  <PasswordInput
                     id={currentPasswordInputId}
                     name="currentPassword"
-                    type="password"
-                    className={styles.input}
                     value={currentPassword}
                     onChange={(event) => {
                       setCurrentPassword(event.target.value);
                       setPasswordError(null);
                       setPasswordSuccess(null);
                     }}
+                    className={styles.input}
                     autoComplete="current-password"
                     maxLength={128}
                     required
@@ -541,17 +541,16 @@ export function SettingsView() {
                   <label className={styles.label} htmlFor={newPasswordInputId}>
                     Новый пароль
                   </label>
-                  <input
+                  <PasswordInput
                     id={newPasswordInputId}
                     name="newPassword"
-                    type="password"
-                    className={styles.input}
                     value={newPassword}
                     onChange={(event) => {
                       setNewPassword(event.target.value);
                       setPasswordError(null);
                       setPasswordSuccess(null);
                     }}
+                    className={styles.input}
                     autoComplete="new-password"
                     minLength={8}
                     maxLength={128}
@@ -566,17 +565,16 @@ export function SettingsView() {
                   >
                     Повторите новый пароль
                   </label>
-                  <input
+                  <PasswordInput
                     id={confirmPasswordInputId}
                     name="confirmPassword"
-                    type="password"
-                    className={styles.input}
                     value={confirmPassword}
                     onChange={(event) => {
                       setConfirmPassword(event.target.value);
                       setPasswordError(null);
                       setPasswordSuccess(null);
                     }}
+                    className={styles.input}
                     autoComplete="new-password"
                     minLength={8}
                     maxLength={128}

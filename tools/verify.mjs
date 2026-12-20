@@ -1964,6 +1964,33 @@ try {
     "страница входа содержит форму, восстановление доступа и переход к регистрации",
   );
 
+  const loginPassword = page.getByLabel("Пароль", { exact: true });
+  await loginPassword.fill("secret-password");
+  const showPasswordButton = page.getByRole("button", {
+    name: "Показать пароль",
+    exact: true,
+  });
+  assert(
+    (await loginPassword.getAttribute("type")) === "password" &&
+      (await showPasswordButton.count()) === 1,
+    "у поля пароля есть кнопка показа",
+  );
+  await showPasswordButton.click();
+  assert(
+    (await loginPassword.getAttribute("type")) === "text" &&
+      (await page
+        .getByRole("button", { name: "Скрыть пароль", exact: true })
+        .count()) === 1,
+    "кнопка глаза показывает введённый пароль",
+  );
+  await page
+    .getByRole("button", { name: "Скрыть пароль", exact: true })
+    .click();
+  assert(
+    (await loginPassword.getAttribute("type")) === "password",
+    "кнопка глаза снова скрывает пароль",
+  );
+
   await page.route("**/api/v1/auth/forgot-password", (route) =>
     route.fulfill({
       status: 202,
@@ -2003,7 +2030,8 @@ try {
   assert(
     (await page.getByRole("heading", { name: "Новый пароль", exact: true }).count()) === 1 &&
       (await page.locator('input[name="new-password"]').count()) === 1 &&
-      (await page.locator('input[name="confirm-password"]').count()) === 1,
+      (await page.locator('input[name="confirm-password"]').count()) === 1 &&
+      (await page.getByRole("button", { name: "Показать пароль", exact: true }).count()) === 2,
     "страница нового пароля открыта по ссылке с токеном",
   );
   await page.locator('input[name="new-password"]').fill("new-password-123");

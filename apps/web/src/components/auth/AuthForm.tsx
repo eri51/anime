@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useState, type FormEvent } from "react";
 
+import { PasswordInput } from "@/components/kit/PasswordInput";
 import { login, register } from "@/lib/auth-client";
 import {
   readNextPathFromLocation,
@@ -133,13 +134,12 @@ export function AuthForm({ mode }: AuthFormProps) {
         <label className={styles.label} htmlFor={passwordId}>
           Пароль
         </label>
-        <input
+        <PasswordInput
           id={passwordId}
           name="password"
-          type="password"
-          className={styles.input}
           value={password}
           onChange={(event) => setPassword(event.target.value)}
+          className={styles.input}
           autoComplete={isRegister ? "new-password" : "current-password"}
           minLength={isRegister ? 8 : undefined}
           maxLength={128}

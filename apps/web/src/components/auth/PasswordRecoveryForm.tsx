@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
 
+import { PasswordInput } from "@/components/kit/PasswordInput";
 import { forgotPassword, resetPassword } from "@/lib/auth-client";
 import styles from "./AuthView.module.scss";
 
@@ -112,13 +113,12 @@ export function PasswordRecoveryForm({
             <label className={styles.label} htmlFor={passwordId}>
               Новый пароль
             </label>
-            <input
+            <PasswordInput
               id={passwordId}
               name="new-password"
-              type="password"
-              className={styles.input}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
+              className={styles.input}
               autoComplete="new-password"
               minLength={8}
               maxLength={128}
@@ -131,13 +131,12 @@ export function PasswordRecoveryForm({
             <label className={styles.label} htmlFor={confirmId}>
               Повторите пароль
             </label>
-            <input
+            <PasswordInput
               id={confirmId}
               name="confirm-password"
-              type="password"
-              className={styles.input}
               value={confirm}
               onChange={(event) => setConfirm(event.target.value)}
+              className={styles.input}
               autoComplete="new-password"
               minLength={8}
               maxLength={128}
